@@ -168,6 +168,9 @@ for ((i=1; i<=REPEAT; i++)); do
     # và DURATION_MIN nếu params có duration_min.
     declare -a ENVV=()
     ENVV+=("SCENARIO=${family}" "VARIANT_GROUP=${group}:${vid}" "CLASS=attack" "PACE=${pace}")
+    # Giữ kết nối mTLS giữa các request (mỗi curl mới tốn ~1,1 s bắt tay → burst >1 s, trượt
+    # nghiệm thu nhịp độ). Bật cho CẢ burst lẫn slow_drip để hai nhịp khác nhau ĐÚNG MỘT trục.
+    ENVV+=("CRAPI_KEEPALIVE=1")
     # Luân phiên kẻ tấn công cho BOLA (xem chú thích ở đầu file). TARGET_ENTITY
     # và CRAPI_ATTACKER đặt CÙNG tài khoản để nhãn trùng entity đăng nhập thật.
     if [[ "$family" == "bola" ]]; then
