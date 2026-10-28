@@ -37,7 +37,15 @@ _N2_USER="testuser01"
 pick_n2_user(){ _N2_USER="${N2_USER_POOL[RANDOM % ${#N2_USER_POOL[@]}]}"; }
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 
-ADMIN_PATHS=(/workshop/api/management/users/all /identity/api/v2/admin/videos/1 /workshop/api/shop/orders/all)
+# Request admin/management mà crapi-user bị RBAC TỪ CHỐI (403) — đo 2026-10-27. Chỉ method GHI
+# mới 403; GET cùng path KHÔNG phải deny (users/all → 200, admin/videos/1 → 405, shop/orders/all
+# → 200), nên bản cũ (GET) gần như không sinh deny nào cho role_mismatch/client_retry.
+# /workshop/api/management/shop* chỉ có ở bfla (PUT shop/orders/1) → nếu N2 không chạm thì path-class
+# thành nhãn attack hoàn hảo (path_leakage); GET shop* trả 404 nên cũng phải dùng method ghi.
+ADMIN_REQS=("POST /workshop/api/management/users/all" "POST /identity/api/v2/admin/videos/1"
+            "DELETE /identity/api/v2/admin/videos/1" "PUT /identity/api/v2/admin/videos/1"
+            "PUT /workshop/api/management/shop/orders/1" "POST /workshop/api/management/shop/orders"
+            "PUT /workshop/api/management/shop" "DELETE /workshop/api/management/shop/orders/1")
 READS=(/identity/api/v2/user/dashboard /workshop/api/shop/products /community/api/v2/community/posts/recent)
 NONCOMPLIANT_CERT="$CA_DIR/issued/test-noncompliant/device.crt"
 NONCOMPLIANT_KEY="$CA_DIR/issued/test-noncompliant/device.key"
@@ -82,12 +90,13 @@ login_user() { crapi_login "$1" 'Test1234!' 2>/dev/null; }
 # 1) role_mismatch — user thường gọi path admin 1–3 lần RẢI RÁC (không liên tiếp)
 #    xen hành vi bình thường. Deny vì RBAC, không phải ý định.
 noise_role_mismatch() {
-  local jar hits; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
+  local jar hits w; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
   hits="$(rand 1 3)"
   for ((h=0; h<hits; h++)); do
     req role_mismatch "$jar" GET "${READS[RANDOM % ${#READS[@]}]}" >/dev/null
     rand_sleep 1 4
-    req role_mismatch "$jar" GET "${ADMIN_PATHS[RANDOM % ${#ADMIN_PATHS[@]}]}" >/dev/null
+    w="${ADMIN_REQS[RANDOM % ${#ADMIN_REQS[@]}]}"
+    req role_mismatch "$jar" "${w% *}" "${w#* }" '{"x":1}' >/dev/null
     rand_sleep 2 6
     req role_mismatch "$jar" GET "${READS[RANDOM % ${#READS[@]}]}" >/dev/null
   done
@@ -147,9 +156,10 @@ noise_stepup_abandoned() {
 # 5) client_retry — retry 3–8 lần một request bị từ chối, giãn cách KHÔNG đều.
 noise_client_retry() {
   local jar tries path; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
-  path="${ADMIN_PATHS[RANDOM % ${#ADMIN_PATHS[@]}]}"   # bị RBAC deny
+  local w="${ADMIN_REQS[RANDOM % ${#ADMIN_REQS[@]}]}"   # bị RBAC deny (403)
+  local method="${w% *}" path="${w#* }" body='{"x":1}'
   tries="$(rand 3 8)"
-  for ((t=0; t<tries; t++)); do req client_retry "$jar" GET "$path" >/dev/null; rand_sleep 0.5 6; done
+  for ((t=0; t<tries; t++)); do req client_retry "$jar" "$method" "$path" "$body" >/dev/null; rand_sleep 0.5 6; done
   rm -f "$jar"
 }
 

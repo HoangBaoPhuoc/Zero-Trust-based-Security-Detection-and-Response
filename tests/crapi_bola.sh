@@ -124,7 +124,7 @@ for u in "${TARGETS[@]}"; do
   _i=$((_i + 1))
   [[ $_i -gt 1 ]] && crapi_pace_sleep "$_i" "$_n"   # §B1: nhịp thật giữa các request
   path="/identity/api/v2/vehicle/${u}/location"
-  body="$(curl -s -A "$BROWSER_UA" "${_tls_opts[@]}" -b "$J" --max-time 20 -w '\n%{http_code}' "$BFF_URL$path")"
+  body="$(crapi_call_body "$J" GET "$path")"
   code="${body##*$'\n'}"; owner="$(printf '%s' "${body%$'\n'*}" | python3 -c 'import json,sys
 try: print(json.load(sys.stdin).get("email",""))
 except Exception: print("")')"

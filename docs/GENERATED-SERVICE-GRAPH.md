@@ -6,7 +6,7 @@
 
 ## 1. Danh sách SPIFFE entry
 
-**aws (8):**
+**aws (9):**
 
 - `spiffe://ztlab.local/aws/bff`
 - `spiffe://ztlab.local/aws/crapi-community`
@@ -14,6 +14,7 @@
 - `spiffe://ztlab.local/aws/crapi-workshop`
 - `spiffe://ztlab.local/aws/edge-gateway`
 - `spiffe://ztlab.local/aws/opa`
+- `spiffe://ztlab.local/aws/opa-jwks-fetcher`
 - `spiffe://ztlab.local/aws/prometheus` _(spire_only — không tham gia service_acl)_
 - `spiffe://ztlab.local/aws/waf`
 
@@ -37,8 +38,10 @@
 | `spiffe://ztlab.local/aws/bff` | `spiffe://ztlab.local/aws/crapi-web` | GET `/, /static, /images, /index.html, /favicon` |
 | `spiffe://ztlab.local/aws/crapi-community` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
 | `spiffe://ztlab.local/aws/crapi-workshop` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
+| `spiffe://ztlab.local/openstack/crapi-seed` | `spiffe://ztlab.local/openstack/crapi-identity` | GET `/identity/api/v2/vehicle/vehicles`; POST `/identity/api/v2/vehicle/resend_email, /identity/api/v2/vehicle/add_vehicle` |
 | `spiffe://ztlab.local/aws/bff` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms, /resources, /js`; POST `/realms` |
 | `spiffe://ztlab.local/aws/opa` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |
+| `spiffe://ztlab.local/aws/opa-jwks-fetcher` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |
 | `spiffe://ztlab.local/openstack/kc-admin-setup` | `spiffe://ztlab.local/openstack/keycloak` | GET `/`; POST `/`; PUT `/`; DELETE `/` |
 
 ## 3. Edge L4 thuần (không qua OPA service_acl)

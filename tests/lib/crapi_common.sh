@@ -105,7 +105,8 @@ crapi_login() {
 # Orchestrator crapi_campaign_phaseb.sh đặt (từ policy/variant-split.yaml):
 #   PACE=burst|slow_drip ; DURATION_MIN = tổng phút rải cho slow_drip (mặc 30).
 # crapi_pace_sleep <index> <total_N>: nghỉ TRƯỚC request kế.
-#   burst     → 0–0.3s  (khoảng cách giữa request < 1s)
+#   burst     → 0–0.1s  (khoảng cách giữa request < 1s; bfla xen đọc hợp lệ cần biên — mỗi
+#               cặp đọc+deny đã ~1,0 s với kết nối giữ nguyên, xem CRAPI_KEEPALIVE)
 #   slow_drip → ~ DURATION_MIN*60/N mỗi request, jitter ±50% → tổng ≈ DURATION_MIN
 #               phút, khoảng cách hàng chục giây tới vài phút CÓ phương sai (không
 #               đều tăm tắp). Tối thiểu 1s để chắc chắn khác burst.
@@ -120,13 +121,55 @@ crapi_pace_sleep() {
 dur=float(${DURATION_MIN:-30})*60.0; n=max(1,int(${n})); base=dur/n
 print(round(max(1.0, random.uniform(0.5*base, 1.5*base)),2))")" ;;
     *)
-      sleep "$(python3 -c "import random;print(round(random.uniform(0.0,0.3),2))")" ;;
+      sleep "$(python3 -c "import random;print(round(random.uniform(0.0,0.1),2))")" ;;
   esac
 }
 
 # crapi_call <jar> <method> <path> [<data>] → in mã HTTP
+# Giữ kết nối mTLS giữa các request (CRAPI_KEEPALIVE=1). Mỗi curl mới tốn ~1,1 s bắt tay
+# → khoảng cách burst >1 s, trượt nghiệm thu nhịp độ. Daemon (crapi_keepalive.py) khởi động
+# lười ở lần gọi đầu, dùng chung cho mọi subshell của script ($$ = shell chính), tự thoát khi
+# script chính kết thúc. KHÔNG bật cho N1 (nhiều worker song song dùng chung một kết nối).
+_ka_dir() { printf '/tmp/crapi-ka-%s-%s' "$(id -u)" "$$"; }
+_ka_start() {
+  local d; d="$(_ka_dir)"; [[ -e "$d/ready" ]] && return 0
+  mkdir -p "$d" && chmod 700 "$d" && mkfifo "$d/in" "$d/out" 2>/dev/null
+  nohup python3 "$(dirname "${BASH_SOURCE[0]}")/crapi_keepalive.py" "$d" "$$" >"$d/log" 2>&1 &
+  disown
+  local i; for i in $(seq 1 100); do [[ -e "$d/ready" ]] && return 0; sleep 0.05; done
+  return 1
+}
+_crapi_call_ka() {   # [CRAPI_KA_BODY=1 → in "<code> <base64 body>" thay vì "<code>"]
+  local jar="$1" method="$2" path="$3" data="${4:-}" d; d="$(_ka_dir)"
+  _ka_start || return 1
+  local -a t; mapfile -t t < <(crapi_curl_tls_opts)
+  local msg; msg="$(python3 -c 'import json,sys
+a=sys.argv; print(json.dumps({"jar":a[1],"method":a[2],"path":a[3],"data":a[4],"ua":a[5],"body":a[6]=="1",
+  "tls":{"cacert":a[8],"cert":a[10],"key":a[12],"resolve":a[14]}}))' \
+    "$jar" "$method" "$path" "$data" "$BROWSER_UA" "${CRAPI_KA_BODY:-0}" _ "${t[1]}" _ "${t[3]}" _ "${t[5]}" _ "${t[7]}")"
+  local code
+  { flock 9
+    printf '%s\n' "$msg" > "$d/in"
+    code="$(timeout 40 cat "$d/out")"
+  } 9>"$d/lock"
+  printf '%s' "${code:-000}"
+}
+
+# crapi_call_body <jar> <method> <path> → in "<body>\n<mã HTTP>" (như curl -w '\n%{http_code}')
+crapi_call_body() {
+  local jar="$1" method="$2" path="$3" r
+  if [[ "${CRAPI_KEEPALIVE:-0}" == "1" ]] && r="$(CRAPI_KA_BODY=1 _crapi_call_ka "$jar" "$method" "$path")"; then
+    printf '%s\n%s' "$(printf '%s' "${r#* }" | base64 -d 2>/dev/null)" "${r%% *}"; return 0
+  fi
+  local -a tls_opts; mapfile -t tls_opts < <(crapi_curl_tls_opts)
+  curl -s -A "$BROWSER_UA" "${tls_opts[@]}" -b "$jar" -X "$method" --max-time 25 -w '\n%{http_code}' "$BFF_URL$path"
+}
+
 crapi_call() {
   local jar="$1" method="$2" path="$3" data="${4:-}"
+  if [[ "${CRAPI_KEEPALIVE:-0}" == "1" ]]; then
+    _crapi_call_ka "$jar" "$method" "$path" "$data" && return 0
+  fi
   local -a tls_opts; mapfile -t tls_opts < <(crapi_curl_tls_opts)
   if [[ -n "$data" ]]; then
     curl -s -A "$BROWSER_UA" "${tls_opts[@]}" -b "$jar" -X "$method" -H 'Content-Type: application/json' \
