@@ -224,7 +224,7 @@ run_session() { # <profile> <deadline_epoch>
                   # qua mốc 4h (H17); không cần hành vi phong phú.
       jar="$(crapi_login testuser01 'Test1234!' 2>/dev/null)" || return 0 ;;
     *) # viewer — §B1b: ~1/4 phiên là một nạn nhân (đăng bài → vehicleid lộ ra)
-      if (( RANDOM % 4 == 0 )) && [[ ${#VICTIM_POOL[@]} -gt 0 ]]; then
+      if { [[ "${FORCE_VICTIM:-0}" == 1 ]] || (( RANDOM % 4 == 0 )); } && [[ ${#VICTIM_POOL[@]} -gt 0 ]]; then
         vu="${VICTIM_POOL[RANDOM % ${#VICTIM_POOL[@]}]}"
         jar="$(crapi_login "$vu" 'Test1234!' 2>/dev/null)" || jar="$(crapi_login testuser01 'Test1234!' 2>/dev/null)" || return 0
       else
@@ -272,9 +272,17 @@ run_session() { # <profile> <deadline_epoch>
 
 # Worker: lặp phiên tới hard deadline, hồ sơ chọn ngẫu nhiên theo trọng số.
 worker() { # <idx> <hard_end>
-  local idx="$1" hard_end="$2"
+  local idx="$1" hard_end="$2" first=1
   while [[ $(date +%s) -lt $hard_end ]]; do
-    run_session "$(pick_profile "$idx")" "$hard_end"
+    # Cổng 1c cần N1 gọi /vehicle/location hợp lệ (chỉ phiên NẠN NHÂN có xe). Chọn ngẫu nhiên
+    # (~12,5% phiên) từng khiến 30' đầu có thể KHÔNG có phiên nạn nhân nào (xác suất ~18%) →
+    # blocker 1c ngẫu nhiên. Phiên đầu của N1_VICTIM_WORKERS worker đầu tiên LUÔN là nạn nhân.
+    if (( first )) && (( idx <= ${N1_VICTIM_WORKERS:-2} )); then
+      FORCE_VICTIM=1 run_session viewer "$hard_end"
+    else
+      run_session "$(pick_profile "$idx")" "$hard_end"
+    fi
+    first=0
     sleep $(( 2 + RANDOM % 8 ))   # nghỉ giữa 2 phiên
   done
 }
