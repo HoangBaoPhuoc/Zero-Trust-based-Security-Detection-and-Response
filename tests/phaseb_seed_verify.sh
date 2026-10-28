@@ -41,6 +41,30 @@ for vid, em in sorted(seen.items()):
 json.dump({"distinct_vehicleids": len(seen), "distinct_owners": len(owners),
            "pairs": seen}, open(os.environ["OUTJSON"], "w"), indent=2, ensure_ascii=False)
 ' 2>/dev/null || true
+# Chủ xe THẬT: đăng nhập từng victimNN và đọc /vehicle/vehicles. Đếm chủ theo email
+# trên bài đăng bị lẫn — bài của tài khoản pool (testuser02/merchant01/stepup-demo)
+# mang vehicleid của nạn nhân và ghi đè email chủ → thiếu chủ dù đủ nạn nhân thật.
+OWN="$OUT/victim-vehicles.tsv"; : > "$OWN"
+for k in $(seq -w 1 "${VICTIMS_N:-15}"); do
+  jv="$(crapi_login "victim$k" 'Test1234!' 2>/dev/null)" || continue
+  u="$(curl -s -A "$BROWSER_UA" "${TLS[@]}" -b "$jv" --max-time 20 "$BFF_URL/identity/api/v2/vehicle/vehicles" 2>/dev/null \
+      | grep -oE '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -1)"
+  [[ -n "$u" ]] && printf 'victim%s@ztlab.local\t%s\n' "$k" "$u" >> "$OWN"
+  rm -f "$jv"
+done
+python3 - "$OUTJSON" "$OWN" <<'PY' 2>/dev/null || true
+import json, sys
+d = json.load(open(sys.argv[1]))
+pairs = d["pairs"]
+owners = {}
+for line in open(sys.argv[2]):
+    em, uu = line.rstrip("\n").split("\t")
+    if uu in pairs:
+        owners[em] = uu
+d["distinct_owners_by_post_email"] = d["distinct_owners"]
+d["distinct_owners"] = len(owners)
+json.dump(d, open(sys.argv[1], "w"), indent=2, ensure_ascii=False)
+PY
 nv="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["distinct_vehicleids"])' "$OUTJSON" 2>/dev/null || echo 0)"
 no="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["distinct_owners"])' "$OUTJSON" 2>/dev/null || echo 0)"
 log "phát hiện $nv vehicleid / $no chủ (cần ≥ $NEED mỗi loại) → $OUTJSON"
