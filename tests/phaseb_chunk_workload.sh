@@ -73,6 +73,7 @@ if [[ "$SKIP_CHECKPOINT" != "1" && "$CHUNK_SECONDS" -ge 18000 ]]; then
 fi
 
 # ── chiến dịch A — cấu hình ĐỢT DÀI (§B4 0.3): gap 600, repeat≥2, KHÔNG --duration-min ──
+CHUNK_DEADLINE_EPOCH=$(( T_WORKLOAD_START + CHUNK_SECONDS - 180 )) \
 bash tests/crapi_campaign_phaseb.sh --repeat "$CAMPAIGN_REPEAT" --groups train,holdout --gap "$CAMPAIGN_GAP" &
 CAMPAIGN_PID=$!
 

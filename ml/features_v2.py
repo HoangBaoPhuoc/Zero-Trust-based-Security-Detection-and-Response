@@ -59,12 +59,20 @@ FEATURES_A = [  # HTTP thông thường + quan hệ người dùng–đối tư�
 FEATURES_B = [  # chỉ có trong môi trường Zero Trust
     "n_dst", "n_pair", "n_pair_new", "deny_count", "deny_rate",
     "xcloud_ratio", "n_xcloud_pair_new", "stepup_present", "posture_bad",
+    # Cấu trúc quan hệ (call graph) của thực thể, suy ra từ SPIFFE ID đích trong
+    # decision log của PDP — chỉ tồn tại khi có hạ tầng Zero Trust. "Mới" tính
+    # THEO TỪNG THỰC THỂ (so với hành vi bình thường của chính nó), khác
+    # `n_pair_new` tính trên toàn hệ thống.
+    "n_route", "n_route_new_ent", "edge_entropy",
 ]
 META = ["chunk_id", "window_start", "window_end", "entity", "entity_type",
         "label", "run_id", "scenario", "variant_group", "hist_sec"]
 
 _UUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 _NUM_SEG_RE = re.compile(r"/([a-z_]+)/(\d+)(?=/|$)")
+# ID chuỗi mờ (vd bài đăng crAPI `/posts/pNyxCiFSQxgGWaFuGSDg3d`): trước đây bị bỏ sót
+# nên mọi truy cập đối tượng công khai hợp lệ đều "vô hình" với nhóm A.
+_OPAQUE_SEG_RE = re.compile(r"/([a-z_]+)/([A-Za-z0-9]{20,})(?=/|$)")
 _ID_PARAM_RE = re.compile(r"(^id$|_id$|^vin$)", re.I)
 
 
@@ -79,6 +87,8 @@ def object_ids(path: str) -> set[str]:
     parts = urlsplit(path)
     out = {"uuid:" + u.lower() for u in _UUID_RE.findall(parts.path)}
     out |= {f"{res}:{num}" for res, num in _NUM_SEG_RE.findall(parts.path)}
+    out |= {f"{res}:{tok}" for res, tok in _OPAQUE_SEG_RE.findall(parts.path)
+            if any(c.isdigit() for c in tok) or any(c.isupper() for c in tok)}
     for k, v in parse_qsl(parts.query, keep_blank_values=False):
         if _ID_PARAM_RE.search(k) and v:
             out.add(f"{k.lower()}:{v}")
@@ -176,7 +186,7 @@ def _user_from_headers(h: dict, sid_map: dict) -> tuple[str, str]:
 
 
 # ───────────────────── bộ đọc luồng (sự kiện giàu hơn bản Giai đoạn B) ─────
-def _make_opa_parser(sid_map: dict):
+def _make_opa_parser(sid_map: dict, trace_user: dict | None = None):
     def parse(raw: str) -> dict:
         r = json.loads(raw); b = gate._body(r)
         attrs = (b.get("input") or {}).get("attributes") or {}
@@ -189,6 +199,10 @@ def _make_opa_parser(sid_map: dict):
         if dec is None and "opa_result" in r["labels"]:
             dec = r["labels"]["opa_result"] == "true"
         user, _ = _user_from_headers(h, sid_map)
+        if not user and trace_user:
+            # Quyết định PDP ở hop sau không mang cookie/JWT nhưng mang cùng x-request-id
+            # với hop đầu — gán theo bản đồ đã dựng (giống cách parser Envoy làm).
+            user = trace_user.get(h.get("x-request-id", ""), "")
         tok = h.get("x-access-token") or h.get("authorization") or ""
         return dict(ts=int(r["ts_ns"]) / 1e9, stream="opa",
                     entity=user or gate._princ(src), entity_type="user" if user else "workload",
@@ -231,7 +245,7 @@ def _parse_bff(raw: str) -> dict:
 
 def iter_events(chunk_dir: str, sid_map: dict, trace_user: dict):
     gens = [gate._stream_gen([chunk_dir], "envoy", _make_envoy_parser(trace_user)),
-            gate._stream_gen([chunk_dir], "opa", _make_opa_parser(sid_map)),
+            gate._stream_gen([chunk_dir], "opa", _make_opa_parser(sid_map, trace_user)),
             gate._stream_gen([chunk_dir], "bff", _parse_bff)]
     for e in gate._resort_bounded(heapq.merge(*gens, key=lambda e: e["ts"]), lag=300):
         e["objs"] = object_ids(e["path"])   # tính một lần, dùng lại ở mọi cửa sổ chứa sự kiện
@@ -294,7 +308,8 @@ def _p95(vals):
     return s[min(len(s) - 1, int(0.95 * len(s)))]
 
 
-def window_features(events: list[dict], a: float, obj_first: dict, pair_first: dict) -> dict:
+def window_features(events: list[dict], a: float, obj_first: dict, pair_first: dict,
+                    route_first: dict | None = None) -> dict:
     """`obj_first`: đối tượng → lần đầu entity này chạm tới; `pair_first`:
     (src,dst) → lần đầu thấy trên toàn hệ thống. Một đối tượng/cặp là "mới"
     nếu lần đầu xuất hiện của nó nằm TRONG cửa sổ (tức chưa từng có trước a)."""
@@ -320,6 +335,9 @@ def window_features(events: list[dict], a: float, obj_first: dict, pair_first: d
     n_x = sum(1 for e in opa if spiffe_cloud(e["src"]) and spiffe_cloud(e["dst"])
               and spiffe_cloud(e["src"]) != spiffe_cloud(e["dst"]))
     denies = [e for e in events if e["decision"] is False or e["code"] in ("401", "403")]
+    routes = {(e["dst"], norm_path(e["path"])) for e in opa if e["dst"]}
+    rf = route_first or {}
+    edges = [(e["src"], e["dst"]) for e in opa if e["src"] and e["dst"]]
     return {
         "n_req": n_req,
         "pct_4xx": sum(1 for c in codes if c.startswith("4")) / n_code,
@@ -339,6 +357,9 @@ def window_features(events: list[dict], a: float, obj_first: dict, pair_first: d
         "stepup_present": int(any(e["acr"] in ("high", "2", "3") for e in events)),
         "posture_bad": int(any(e["posture"] not in (None, "", "compliant", "not_reported", "unknown")
                                for e in events)),
+        "n_route": len(routes),
+        "n_route_new_ent": sum(1 for r in routes if rf.get(r, a) >= a),
+        "edge_entropy": round(_entropy(edges), 4),
     }
 
 
@@ -351,6 +372,7 @@ class History:
         self.obj_first = defaultdict(dict)
         self.pair_first = {}
         self.ent_first = {}
+        self.route_first = defaultdict(dict)   # entity → {(dst, path chuẩn hoá): lần đầu}
 
     def observe(self, e: dict):
         ent = e["entity"]
@@ -360,6 +382,8 @@ class History:
             of.setdefault(o, e["ts"])
         if e["stream"] == "opa" and e["src"] and e["dst"]:
             self.pair_first.setdefault((e["src"], e["dst"]), e["ts"])
+        if e["stream"] == "opa" and e["dst"]:
+            self.route_first[ent].setdefault((e["dst"], norm_path(e["path"])), e["ts"])
 
 
 def build_chunk(chunk_dir: str, runs: list[dict], hist: History, out_path: str,
@@ -398,7 +422,8 @@ def build_chunk(chunk_dir: str, runs: list[dict], hist: History, out_path: str,
                    "scenario": gate._norm_scenario((run or {}).get("scenario", "")),
                    "variant_group": (run or {}).get("variant_group", ""),
                    "hist_sec": round(a - hist.ent_first.get(ent, a), 1)}
-            row.update(window_features(evs, a, hist.obj_first[ent], hist.pair_first))
+            row.update(window_features(evs, a, hist.obj_first[ent], hist.pair_first,
+                                       hist.route_first[ent]))
             w.writerow(row)
             labels[lab] += 1
             n_rows += 1

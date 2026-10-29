@@ -72,9 +72,28 @@ fi
 # exfil_*=1/1). Xếp ROUND-ROBIN qua các family (xen train/holdout trong từng
 # family) để MỌI family có lượt SỚM trong hàng đợi bất kể cắt ở đâu — KHÔNG
 # đổi policy/variant-split.yaml (đã đóng băng), chỉ đổi THỨ TỰ cấp lượt.
-mapfile -t VARIANTS < <(python3 - "$SPLIT_FILE" "$SEL_GROUPS" "$FAMILIES" <<'PY'
-import sys, json, yaml
+#
+# Giai đoạn C (sửa phân bố lượt): mỗi KHÚC khởi động lại chiến dịch từ ĐẦU hàng
+# đợi, nên biến thể đứng đầu luôn được chạy còn biến thể cuối không bao giờ tới
+# lượt, và BOLA (mục tiêu ML duy nhất) chỉ chiếm ~8/27 lượt. Hai sửa đổi, KHÔNG
+# đổi policy/variant-split.yaml:
+#   1. Trong mỗi họ, biến thể có ÍT lượt (status=attack) nhất trong sổ cái chạy
+#      TRƯỚC → các khúc sau bù cho biến thể khúc trước chưa tới.
+#   2. BOLA được BOLA_WEIGHT suất mỗi vòng round-robin (mặc định 3), quay vòng
+#      qua 8 biến thể của nó → đủ ≥100 lượt BOLA trong 150h mà không bỏ họ khác.
+mapfile -t VARIANTS < <(python3 - "$SPLIT_FILE" "$SEL_GROUPS" "$FAMILIES" "${RUNS_FILE:-$HERE/runs.jsonl}" "${BOLA_WEIGHT:-3}" <<'PY'
+import sys, json, yaml, collections
 split_file, groups_csv, fams_csv = sys.argv[1], sys.argv[2], sys.argv[3]
+runs_file, bola_weight = sys.argv[4], max(1, int(sys.argv[5]))
+done = collections.Counter()
+try:
+    for l in open(runs_file):
+        try: d = json.loads(l)
+        except Exception: continue
+        if d.get("class") == "attack" and d.get("status") == "attack":
+            done[d.get("variant_group", "")] += 1
+except FileNotFoundError:
+    pass
 groups = set(g.strip() for g in groups_csv.split(",") if g.strip())
 fams = set(f.strip() for f in fams_csv.split(",") if f.strip())
 doc = yaml.safe_load(open(split_file))
@@ -94,17 +113,29 @@ for fam in doc["families"]:
     if "holdout" in groups:
         seq += [("holdout", v) for v in ho[len(tr):]]
     if seq:
+        seq.sort(key=lambda gv: done.get(f"{gv[0]}:{gv[1]['id']}", 0))   # sort ổn định: ít lượt trước
         fam_queues.append((fam["name"], fam["scenario"], seq))
 
-maxlen = max((len(q) for _, _, q in fam_queues), default=0)
-for idx in range(maxlen):
-    for name, scenario, seq in fam_queues:
+def emit(name, scenario, grp, v):
+    print("\t".join([
+        name, scenario, grp, v["id"],
+        v.get("pace", ""), json.dumps(v.get("params") or {}, ensure_ascii=False),
+    ]))
+
+others = [q for q in fam_queues if q[0] != "bola"]
+bola = next((q for q in fam_queues if q[0] == "bola"), None)
+maxlen = max((len(q) for _, _, q in others), default=0)
+bi = 0
+for idx in range(max(maxlen, 1 if bola else 0)):
+    if bola:
+        for _ in range(bola_weight):
+            name, scenario, seq = bola
+            grp, v = seq[bi % len(seq)]; bi += 1
+            emit(name, scenario, grp, v)
+    for name, scenario, seq in others:
         if idx < len(seq):
             grp, v = seq[idx]
-            print("\t".join([
-                name, scenario, grp, v["id"],
-                v.get("pace", ""), json.dumps(v.get("params") or {}, ensure_ascii=False),
-            ]))
+            emit(name, scenario, grp, v)
 PY
 )
 
@@ -118,7 +149,20 @@ PY
 # trong log → gán nhãn sai. BOLA là mục tiêu ML của đề cương; các họ khác bị
 # ml/evaluate.py prepare() loại khỏi tập đánh giá nên không cần luân phiên.
 read -r -a ATTACKER_POOL <<<"${CRAPI_ATTACKER_POOL:-testuser01 testuser02 merchant01}"
-bola_run_idx=0
+# Bắt đầu xoay vòng từ số lượt BOLA đã có để mỗi khúc KHÔNG luôn mở đầu bằng testuser01.
+bola_run_idx=$(python3 - "${RUNS_FILE:-$HERE/runs.jsonl}" <<'PY'
+import json, sys
+n = 0
+try:
+    for l in open(sys.argv[1]):
+        try: d = json.loads(l)
+        except Exception: continue
+        if d.get("scenario") == "bola" and d.get("status") == "attack": n += 1
+except FileNotFoundError:
+    pass
+print(n)
+PY
+)
 
 RUNS_FILE_EFF="${RUNS_FILE:-$HERE/runs.jsonl}"
 echo "[campaign] ${#VARIANTS[@]} biến thể × repeat=$REPEAT, gap=${GAP}s, groups=$SEL_GROUPS"
@@ -162,6 +206,18 @@ for ((i=1; i<=REPEAT; i++)); do
       [[ $DRY -eq 0 ]] && sleep "$GAP"
     fi
     FIRST=0
+    # Hết giờ khúc thì collect_chunked SIGTERM cả group và lượt đang chạy thành `aborted`. Bỏ qua
+    # (KHÔNG ghi aborted, KHÔNG tính TOTAL) lượt không kịp xong; lượt ngắn hơn phía sau vẫn có thể
+    # vừa. Biến thể bị bỏ có ít lượt nhất nên khúc sau sẽ xếp lên trước (sort ở trên).
+    if [[ -n "${CHUNK_DEADLINE_EPOCH:-}" && $DRY -eq 0 ]]; then
+      need=$(python3 -c 'import json,sys
+p=json.loads(sys.argv[1]); d=float(p.get("duration_min", 0)) if sys.argv[2]=="slow_drip" else 0
+print(int(d*60 + 300))' "$params" "$pace")   # +300s: đăng nhập, request cuối, truy vấn Loki
+      if (( $(date +%s) + need > CHUNK_DEADLINE_EPOCH )); then
+        echo "[campaign] bỏ qua $family/$vid (cần ~${need}s, khúc còn $(( CHUNK_DEADLINE_EPOCH - $(date +%s) ))s) — không đủ giờ, tránh aborted"
+        continue
+      fi
+    fi
     TOTAL=$((TOTAL+1))
 
     # params_json → biến môi trường VP_<KEY> (scenario opt-in). Knob chung: PACE,

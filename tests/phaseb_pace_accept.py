@@ -115,6 +115,10 @@ def dedup_by_trace_id(lines):
         seen.add(tid); out.append((ts, ln))
     return out
 
+def _iqr(xs):
+    q = statistics.quantiles(xs, n=4, method="inclusive") if len(xs) >= 2 else [0, 0, 0]
+    return q[2] - q[0]
+
 def gap_stats(ts):
     gaps = [b - a for a, b in zip(ts, ts[1:])]
     if not gaps:
@@ -122,7 +126,7 @@ def gap_stats(ts):
     return {"n_requests": len(ts), "n_gaps": len(gaps),
             "min": round(min(gaps), 3), "median": round(statistics.median(gaps), 3),
             "mean": round(statistics.mean(gaps), 3), "max": round(max(gaps), 3),
-            "stdev": round(statistics.pstdev(gaps), 3)}
+            "stdev": round(statistics.pstdev(gaps), 3), "iqr": round(_iqr(gaps), 3)}
 
 def verdict(burst_stats, slow_stats, burst_max, slow_min):
     reasons = []
@@ -133,8 +137,10 @@ def verdict(burst_stats, slow_stats, burst_max, slow_min):
         ok = False; reasons.append(f"burst median={burst_stats['median']}s KHÔNG < {burst_max}s")
     if not slow_stats["median"] > slow_min:
         ok = False; reasons.append(f"slow_drip median={slow_stats['median']}s KHÔNG > {slow_min}s")
-    if not slow_stats["stdev"] > burst_stats["stdev"]:
-        ok = False; reasons.append(f"slow_drip stdev={slow_stats['stdev']} KHÔNG > burst stdev={burst_stats['stdev']}")
+    # IQR thay stdev: lời gọi nền của N1 (cùng path /vehicle/location, envoy log không có danh tính)
+    # lọt vào cửa sổ đo tạo 1 khoảng cách ~28s làm stdev của burst phình (sự cố gate4); IQR không bị outlier kéo.
+    if not slow_stats["iqr"] > burst_stats["iqr"]:
+        ok = False; reasons.append(f"slow_drip iqr={slow_stats['iqr']} KHÔNG > burst iqr={burst_stats['iqr']}")
     if ok: reasons.append("hai phân phối khác nhau rõ rệt → biến thể giữ riêng TỒN TẠI THẬT")
     return ok, reasons
 
