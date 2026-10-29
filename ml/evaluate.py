@@ -43,7 +43,8 @@ except ImportError:          # máy chưa cài xgboost vẫn chạy được, gh
 V2_A = ["n_req", "pct_4xx", "pct_5xx", "n_path", "path_entropy", "rw_ratio", "gap_mean", "gap_cv",
         "bytes_sum", "bytes_max", "rt_p95", "n_obj", "n_obj_new", "frac_obj_new"]
 V2_B = ["n_dst", "n_pair", "n_pair_new", "deny_count", "deny_rate", "xcloud_ratio",
-        "n_xcloud_pair_new", "stepup_present", "posture_bad"]
+        "n_xcloud_pair_new", "stepup_present", "posture_bad",
+        "n_route", "n_route_new_ent", "edge_entropy"]
 V2_BASELINES = ["deny_rate", "n_obj_new"]
 LEGACY_A = ["n_path", "n_target", "n_actionclass", "rw_ratio", "gap_mean", "gap_var", "code_4xx",
             "code_5xx", "ust_p95", "ust_max", "rt_p95", "n_actions", "bytes_max", "bytes_sum"]
@@ -108,6 +109,20 @@ def fit(X, y, seed=0):
 def recall_at_fpr(y, s, fpr=0.01) -> float:
     f, t, _ = roc_curve(y, s)
     return float(np.interp(fpr, f, t))
+
+
+def detection_delay(te: pd.DataFrame, pred) -> dict:
+    """Độ trễ phát hiện theo lượt: giây từ cửa sổ dương đầu tiên của lượt tới cửa sổ đầu tiên bị gắn cờ.
+    Recall theo lượt cao gần như theo cấu trúc nếu lượt dài; số này cho biết phát hiện sớm hay muộn."""
+    ws = "window_start" if "window_start" in te.columns else "wstart"
+    pos = te.loc[te["y"] == 1, ["run_id", ws]].assign(hit=pred[te["y"].values == 1])
+    first_pos = pos.groupby("run_id")[ws].min()
+    first_hit = pos[pos["hit"]].groupby("run_id")[ws].min()
+    d = (first_hit - first_pos.loc[first_hit.index]).clip(lower=0)
+    if d.empty:
+        return {"n_runs_detected": 0}
+    return {"n_runs_detected": int(len(d)), "median": float(d.median()),
+            "p90": float(d.quantile(0.9)), "max": float(d.max())}
 
 
 def thr_at_fpr(y_neg_scores, fpr=0.01) -> float:
@@ -177,6 +192,7 @@ def evaluate_scope(df, fmt, scope, args) -> dict:
             r["fpr_at_val_thr"] = round(float(pred[te["y"].values == 0].mean()), 4)
             pos_runs = te.loc[te["y"] == 1].assign(hit=pred[te["y"].values == 1]).groupby("run_id")["hit"].any()
             r["run_recall_at_val_thr"] = round(float(pos_runs.mean()), 4)
+            r["detection_delay_sec"] = detection_delay(te, pred)
         res.setdefault("metrics", {})[name] = r
     best_base = max(baselines, key=lambda b: res["metrics"][f"baseline:{b}"]["pr_auc"])
     res["ci_pr_auc_AB_minus_A"] = block_bootstrap_diff(te, scores["A+B"], scores["A"], args.boot)
@@ -282,6 +298,7 @@ def main():
             for k, v in r["metrics"].items():
                 md.append(f"| {k} | {v['pr_auc']} | {v['recall_at_fpr_oracle']} | {v.get('recall_at_val_thr', '')} "
                           f"| {v.get('fpr_at_val_thr', '')} | {v.get('run_recall_at_val_thr', '')} |")
+            md += ["", f"Độ trễ phát hiện A+B (giây, theo lượt): {r['metrics']['A+B'].get('detection_delay_sec')}"]
             md += ["", f"Đặc trưng quan trọng (A+B): {r['top_features_AB']}", ""]
         md += verdict(r, args.fpr) + [""]
         if r.get("saved_model"):

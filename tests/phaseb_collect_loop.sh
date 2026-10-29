@@ -22,6 +22,7 @@ RESULTS_ROUND="${RESULTS_ROUND:-b4}"
 GAP_STREAK_MAX=3
 ABORT_STREAK_MAX=1   # §C2 mục 2.4: bff=0 → khúc vô dụng hoàn toàn (build_sid_map rỗng), dừng ngay
 ABORTED_RATIO_MAX=0.20
+ABORTED_RATIO_MIN_RUNS=5   # dưới số lượt này trong một khúc thì không áp ngưỡng tỉ lệ
 # Giai đoạn C: collect_chunked.py đánh `low_quality` khi bff-audit câm (bff≈0,
 # kiểu c0014/c0015 — WireGuard đứt) hoặc non-200 quá cao. Export của khúc như
 # vậy KHÔNG rỗng (envoy vẫn có log) nên ABORT_STREAK_MAX ở trên không bắt được
@@ -168,7 +169,10 @@ PY
   ratio_frac="$(echo "$ratio_line" | sed -n '1p')"
   ratio_num="$(echo "$ratio_line" | sed -n '2p')"
   log "tỉ lệ aborted campaign khúc này: $ratio_frac ($ratio_num)"
-  if awk -v r="${ratio_num:-0}" -v m="$ABORTED_RATIO_MAX" 'BEGIN{exit !(r>m)}'; then
+  # Cần đủ mẫu mới kết luận: với 1–2 lượt/khúc, một lượt abort đã là 50% (2026-10-28).
+  ratio_total="${ratio_frac#*/}"
+  if [[ "${ratio_total:-0}" -ge "$ABORTED_RATIO_MIN_RUNS" ]] \
+     && awk -v r="${ratio_num:-0}" -v m="$ABORTED_RATIO_MAX" 'BEGIN{exit !(r>m)}'; then
     log "⚠ TỈ LỆ ABORTED VƯỢT ${ABORTED_RATIO_MAX} TRONG MỘT KHÚC — dừng, báo người dùng."; exit 1
   fi
 
@@ -181,8 +185,8 @@ PY
 done
 
 log "HOÀN TẤT 150 GIỜ — chạy gate cộng dồn MỘT LẦN DUY NHẤT từ bảng đặc trưng (B7 mục 3)."
-FEATURE_DIRS="$(python3 - "$RUNS_FILE" <<'PY'
-import json
+FEATURE_DIRS="$(RESULTS_ROUND="$RESULTS_ROUND" python3 - "$RUNS_FILE" <<'PY'
+import json, os
 by = {}
 for l in open("tests/runs.jsonl"):
     l = l.strip()
@@ -193,10 +197,10 @@ for l in open("tests/runs.jsonl"):
     c = by.setdefault(d["chunk_id"], {})
     c.update({k: v for k, v in d.items() if k != "event"})
 valid = [c["chunk_id"] for c in by.values() if c.get("status") == "valid"]
-print(",".join(f"results/b4/chunks/{cid}" for cid in valid))
+print(",".join(f"results/{os.environ['RESULTS_ROUND']}/chunks/{cid}" for cid in valid))
 PY
 )"
-mkdir -p results/b4/cumulative_final
-python3 tests/phaseb_gate.py run --features "$FEATURE_DIRS" --out results/b4/cumulative_final --window 60
-log "GATE CỘNG DỒN XONG -> results/b4/cumulative_final/gate_result.json"
+mkdir -p results/${RESULTS_ROUND}/cumulative_final
+python3 tests/phaseb_gate.py run --features "$FEATURE_DIRS" --out results/${RESULTS_ROUND}/cumulative_final --window 60
+log "GATE CỘNG DỒN XONG -> results/${RESULTS_ROUND}/cumulative_final/gate_result.json"
 log "CHỜ XÁC NHẬN THỦ CÔNG trước khi coi Giai đoạn B là xong (B7 mục 6)."
