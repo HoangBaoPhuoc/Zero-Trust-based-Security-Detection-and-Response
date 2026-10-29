@@ -62,4 +62,32 @@ if [[ "$FOUND" -lt 1 ]]; then
   exit 1
 fi
 echo "[preflight] 3/3 OK — $FOUND dòng opa deny thấy trong Loki — decision log đang chảy thật."
+
+# 4/5: đủ nạn nhân cho các biến thể BOLA victims=8/10 (seed_verify đăng nhập lại từng victim,
+# nên đồng thời sinh dòng user_login mới cho bước 5). Thiếu nạn nhân → lượt BOLA `fail` → aborted.
+echo "[preflight] 4/5 seed nạn nhân (NEED=${SEED_NEED:-10})..."
+T_LOGIN="$(date -u +%s)"
+if ! NEED="${SEED_NEED:-10}" RESULTS_ROUND="${RESULTS_ROUND:-final}" bash "$(dirname "${BASH_SOURCE[0]}")/phaseb_seed_verify.sh" >/tmp/preflight-seed.log 2>&1; then
+  tail -n 4 /tmp/preflight-seed.log
+  echo "[preflight] FAIL: seed nạn nhân không đủ — xem /tmp/preflight-seed.log"; exit 1
+fi
+echo "[preflight] 4/5 OK"
+
+# 5/5: user_login phải mang sid, nếu không phiên ngắn (lượt BOLA) mất entity trong featurizer
+# và khúc cho 0 cửa sổ dương (lỗi 2026-10-28; sửa ở services/bff/main.py).
+echo "[preflight] 5/5 user_login có sid trong bff-audit..."
+sleep 6
+NOSID="$(curl -fsS --max-time 10 -G "$LOKI_URL/loki/api/v1/query_range" \
+    --data-urlencode 'query={job="bff-audit"} |= "user_login"' \
+    --data-urlencode "start=${T_LOGIN}000000000" --data-urlencode "end=$(( $(date -u +%s) + 5 ))000000000" \
+    --data-urlencode "limit=500" \
+  | python3 -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: print("ERR"); sys.exit()
+rows=[json.loads(v[1]) for r in d.get("data",{}).get("result",[]) for v in r.get("values",[])]
+print("ERR" if not rows else sum(1 for r in rows if not r.get("sid")))' 2>/dev/null)"
+if [[ "$NOSID" != "0" ]]; then
+  echo "[preflight] FAIL: user_login thiếu sid (đếm=$NOSID; ERR = không thấy dòng nào) — bff chưa chạy bản đã sửa?"; exit 1
+fi
+echo "[preflight] 5/5 OK"
 echo "[preflight] TẤT CẢ OK — an toàn để mở khúc."

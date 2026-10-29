@@ -590,8 +590,11 @@ async def auth_callback(request: Request, code: str = "", state: str = "", error
     }
     resp = RedirectResponse("/", status_code=302)
     resp.delete_cookie(PKCE_COOKIE)
-    await _set_session(resp, data)
-    await _audit("user_login", username=username, email=email, roles=realm_roles, acr=acr,
+    sid = await _set_session(resp, data)
+    # sid mới tạo phải vào dòng audit: request callback chưa có phiên nên _ctx_sid rỗng, và
+    # phiên ngắn (vd lượt BOLA ~40 s, toàn 200) không bao giờ sinh token_refreshed/rbac_denied
+    # → không vào bản đồ sid→user của featurizer → lời gọi tấn công mất entity (2026-10-29).
+    await _audit("user_login", sid=sid, username=username, email=email, roles=realm_roles, acr=acr,
                  device_id=device["device_id"], device_trust=device["device_trust"],
                  device_posture=device["posture"], stepup=(client_id == KEYCLOAK_STEPUP_CLIENT_ID))
     return resp

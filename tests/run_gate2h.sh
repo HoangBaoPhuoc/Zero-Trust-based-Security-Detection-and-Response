@@ -12,6 +12,9 @@ N1_DURATION="${N1_DURATION:-10800}"; ALONE_SEC="${ALONE_SEC:-1800}"; LOC_MIN="${
 WINDOW_SEC="${WINDOW_SEC:-7200}"
 CAMPAIGN_ARGS="${CAMPAIGN_ARGS:---repeat 1 --groups train,holdout --gap 120 --duration-min 3}"
 export RUNS_FILE="${RUNS_FILE:-$PWD/tests/runs.jsonl}"; export RUNS="$RUNS_FILE"
+# SSH rớt (sshd "client not responding") gửi SIGHUP cho job foreground → cổng 3h chết sau ~48 phút.
+# Bỏ qua SIGHUP ở đây; các tiến trình con (N1, N2, chiến dịch) kế thừa. Vẫn nên chạy trong tmux.
+trap '' HUP
 stop_bg(){ kill "${N1_PID:-}" 2>/dev/null; pkill -f crapi_load_n1 2>/dev/null; pkill -f crapi_noise_n2 2>/dev/null; true; }
 trap stop_bg EXIT
 mkdir -p "results/$RESULTS_ROUND/pace"
@@ -23,7 +26,7 @@ say(){ echo "[$(date -u +%FT%TZ)] $*"; }
 say "PHA 0 — N1 nền 3h + seed"
 DURATION="$N1_DURATION" WORKERS=8 bash tests/crapi_load_n1.sh &
 N1_PID=$!
-bash tests/phaseb_seed_posts.sh
+bash tests/phaseb_seed_posts.sh || say "!! seed_posts chưa đủ 15 bài — để seed_verify (đếm chủ xe thật) quyết định"
 NEED=15 bash tests/phaseb_seed_verify.sh || { say "BLOCKER 1b"; stop_bg; echo "GATE_EXIT=BLOCKER_1b"; exit 1; }
 say "N1 chạy một mình ${ALONE_SEC}s"; sleep "$ALONE_SEC"
 LOCQ='sum(count_over_time({job="envoy-access"} |~ `vehicle/[^/]+/location` ['"${ALONE_SEC}"'s]))'

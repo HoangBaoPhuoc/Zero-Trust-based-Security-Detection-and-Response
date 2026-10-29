@@ -148,8 +148,12 @@ a=sys.argv; print(json.dumps({"jar":a[1],"method":a[2],"path":a[3],"data":a[4],"
   "tls":{"cacert":a[8],"cert":a[10],"key":a[12],"resolve":a[14]}}))' \
     "$jar" "$method" "$path" "$data" "$BROWSER_UA" "${CRAPI_KA_BODY:-0}" _ "${t[1]}" _ "${t[3]}" _ "${t[5]}" _ "${t[7]}")"
   local code
+  # Ghi vào FIFO có timeout: nếu daemon đã thoát (không còn bên đọc) thì `>` treo vĩnh viễn.
+  # Khi đó xoá `ready` để lần gọi sau khởi động lại daemon, và trả lỗi để caller rơi về curl.
   { flock 9
-    printf '%s\n' "$msg" > "$d/in"
+    if ! printf '%s\n' "$msg" | timeout 10 tee "$d/in" >/dev/null; then
+      rm -f "$d/ready"; return 1
+    fi
     code="$(timeout 40 cat "$d/out")"
   } 9>"$d/lock"
   printf '%s' "${code:-000}"

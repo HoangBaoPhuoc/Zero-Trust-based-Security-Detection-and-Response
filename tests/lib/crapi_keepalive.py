@@ -8,12 +8,14 @@ Khoảng cách giữa request của burst vì vậy luôn >1 s và nghiệm thu 
 chỉ đổi cách gửi request — path, method, cookie, cert đều như curl.
 
 Giao thức (qua 2 FIFO trong thư mục $1): một dòng JSON vào `in`, một dòng mã HTTP ra `out`.
-Tự thoát khi tiến trình cha ($2) chết hoặc rảnh quá 300 s.
+Tự thoát khi tiến trình cha ($2) chết hoặc rảnh quá IDLE_MAX. slow_drip nghỉ tới ~22 phút giữa
+hai request (DURATION_MIN*60/N, jitter ±50%) nên IDLE_MAX phải lớn hơn thế, nếu không daemon
+thoát giữa chừng và request kế treo vĩnh viễn trên FIFO (lỗi 2026-10-28: 1 lượt chạy 6 giờ).
 """
 import base64, http.client, json, os, socket, ssl, sys, time
 
 D, PPID = sys.argv[1], int(sys.argv[2])
-IDLE_MAX = 300
+IDLE_MAX = float(os.environ.get("CRAPI_KA_IDLE_MAX", 7200))
 _conns = {}   # (cacert, cert, key, host, port) → HTTPSConnection
 
 

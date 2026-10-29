@@ -175,6 +175,20 @@ req() { # <profile> <jar> <method> <path> [data]  → ghi dòng + in code
   echo "$c"
 }
 
+# Giai đoạn C: người dùng lành tính LIÊN TỤC chạm đối tượng MỚI hợp lệ (mở bài đăng công
+# khai theo ID). Trước đây nền không bao giờ chạm đối tượng mới nên `n_obj_new` tách
+# được tấn công một cách tầm thường (trung vị 0 ở nền lành tính) và nhóm B không còn
+# chỗ đóng góp. Đây là hành vi thật của người dùng crAPI, không tiêm marker.
+browse_posts() { # <profile> <jar> → mở 1–2 bài trong danh sách gần đây
+  local body ids id n
+  body="$(crapi_call_body "$2" GET '/community/api/v2/community/posts/recent?limit=10' 2>/dev/null)" || return 0
+  ids="$(printf '%s' "${body%$'\n'*}" | python3 -c 'import json,random,sys
+try: p=[x["id"] for x in json.load(sys.stdin)["posts"]]
+except Exception: p=[]
+random.shuffle(p); print(" ".join(p[:random.randint(1,2)]))' 2>/dev/null)"
+  for id in $ids; do req "$1" "$2" GET "/community/api/v2/community/posts/$id" >/dev/null; rand_sleep; done
+}
+
 # §1.2: đặt đơn, nếu 400 (hết credit) thì nạp coupon rồi thử lại 1 lần.
 _COUPON_EXHAUSTED=0
 place_order() { # <profile> <jar>
@@ -244,6 +258,7 @@ run_session() { # <profile> <deadline_epoch>
     # §B1c: xem vị trí xe CỦA CHÍNH MÌNH (hợp lệ) — tần suất tự nhiên ~1/5 vòng.
     [[ -n "$own_uuid" ]] && (( i % 5 == 0 )) && \
       req "$profile" "$jar" GET "/identity/api/v2/vehicle/$own_uuid/location" >/dev/null
+    (( i % 4 == 0 )) && browse_posts "$profile" "$jar"
     case "$profile" in
       buyer)    (( i % 8 == 0 ))  && place_order "$profile" "$jar" ;;
       long)     (( i % 12 == 0 )) && place_order "$profile" "$jar"
