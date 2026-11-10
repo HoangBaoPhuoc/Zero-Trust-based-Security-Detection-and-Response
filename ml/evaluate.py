@@ -46,6 +46,43 @@ V2_B = ["n_dst", "n_pair", "n_pair_new", "deny_count", "deny_rate", "xcloud_rati
         "n_xcloud_pair_new", "stepup_present", "posture_bad",
         "n_route", "n_route_new_ent", "edge_entropy"]
 V2_BASELINES = ["deny_rate", "n_obj_new"]
+
+# Đặc trưng LỊCH SỬ theo entity (nhân quả: chỉ dùng cửa sổ có window_end ≤ cửa sổ hiện tại).
+# Lý do: biến thể slow-drip chậm chạm ít đối tượng mỗi cửa sổ 5 phút nên các đặc trưng đếm
+# (n_obj, n_obj_new) không phân biệt được với lưu lượng lành tính; nhưng kẻ tấn công vẫn chạm
+# đối tượng mới đều đặn trong 30 phút–2 giờ, lệch so với mức nền của chính entity đó (6 giờ).
+# Tính từ bảng đặc trưng có sẵn, không đọc lại log thô. Tắt bằng ZT_NO_HIST=1 để tái lập số cũ.
+USE_HIST = os.environ.get("ZT_NO_HIST", "") != "1"
+HIST_A = ["obj_dens", "new_per_req", "z_new30", "base6h_newobj",
+          "r30m_newobj_mean", "r30m_newobj_max", "r30m_new_active", "r30m_nobj_mean",
+          "r2h_newobj_mean", "r2h_newobj_max", "r2h_new_active", "r2h_nobj_mean"]   # quan hệ người dùng–đối tượng → nhóm A
+HIST_B = ["r30m_deny_mean", "r2h_deny_mean"]                                          # quyết định ủy quyền → nhóm B
+if USE_HIST:
+    V2_A = V2_A + HIST_A
+    V2_B = V2_B + HIST_B
+
+
+def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Thêm đặc trưng lịch sử theo entity vào bảng v2. Trả về bảng giữ NGUYÊN thứ tự hàng ban đầu."""
+    df = df.copy()
+    df["_row"] = np.arange(len(df))
+    d = df.sort_values(["entity", "window_end"]).copy()
+    d["_t"] = pd.to_datetime(d["window_end"], unit="s")
+    d["_new_active"] = (d["n_obj_new"] > 0).astype(float)
+    d["obj_dens"] = d["n_obj"] / d["n_req"].clip(lower=1)
+    d["new_per_req"] = d["n_obj_new"] / d["n_req"].clip(lower=1)
+    g = d.set_index("_t").groupby("entity")
+    for tag, win in (("30m", "30min"), ("2h", "2h")):
+        d[f"r{tag}_newobj_mean"] = g["n_obj_new"].rolling(win).mean().values
+        d[f"r{tag}_newobj_max"] = g["n_obj_new"].rolling(win).max().values
+        d[f"r{tag}_new_active"] = g["_new_active"].rolling(win).mean().values
+        d[f"r{tag}_deny_mean"] = g["deny_rate"].rolling(win).mean().values
+        d[f"r{tag}_nobj_mean"] = g["n_obj"].rolling(win).mean().values
+    d["base6h_newobj"] = g["n_obj_new"].rolling("6h").mean().values
+    bstd = g["n_obj_new"].rolling("6h").std().fillna(0).values
+    d["z_new30"] = (d["r30m_newobj_mean"] - d["base6h_newobj"]) / (bstd + 0.5)
+    d = d.drop(columns=["_t", "_new_active"]).sort_values("_row")
+    return d.drop(columns=["_row"]).reset_index(drop=True)
 LEGACY_A = ["n_path", "n_target", "n_actionclass", "rw_ratio", "gap_mean", "gap_var", "code_4xx",
             "code_5xx", "ust_p95", "ust_max", "rt_p95", "n_actions", "bytes_max", "bytes_sum"]
 LEGACY_B = ["deny_count", "deny_rate", "n_dest", "reason_kinds", "stepup_present", "posture_bad"]
@@ -59,6 +96,8 @@ def load(pattern: str) -> tuple[pd.DataFrame, str]:
         sys.exit(f"không có file nào khớp {pattern}")
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     fmt = "v2" if "n_obj_new" in df.columns else "legacy"
+    if fmt == "v2" and USE_HIST:
+        df = add_history_features(df)
     if "entity_type" not in df.columns:
         df["entity_type"] = np.where(df["entity"].astype(str).str.match(USER_RE), "user", "workload")
     for c in ("scenario", "variant_group", "run_id"):
@@ -84,21 +123,33 @@ def prepare(df: pd.DataFrame, target: str, scope: str, warmup_sec: float) -> pd.
     return d
 
 
+# Số khúc validation để chọn ngưỡng FPR 1%. Với 1 khúc (≈6 lượt dương, ngưỡng lệch) FPR thực trên test
+# tới 2%; dùng 3 khúc cho ngưỡng ổn định hơn. ZT_VAL_CHUNKS=1 tái lập số cũ.
+VAL_CHUNKS = int(os.environ.get("ZT_VAL_CHUNKS", "3"))
+
+
 def split_by_chunk(d: pd.DataFrame, test_chunks: int, buffer_chunks: int):
     chunks = sorted(d["chunk"].unique())
-    if len(chunks) < test_chunks + buffer_chunks + 2:
-        sys.exit(f"cần ≥ {test_chunks + buffer_chunks + 2} khúc, chỉ có {chunks}")
+    if len(chunks) < test_chunks + buffer_chunks + VAL_CHUNKS + 1:
+        sys.exit(f"cần ≥ {test_chunks + buffer_chunks + VAL_CHUNKS + 1} khúc, chỉ có {chunks}")
     test = chunks[-test_chunks:]
     train = chunks[:-(test_chunks + buffer_chunks)]
-    return d[d["chunk"].isin(train[:-1])], d[d["chunk"] == train[-1]], d[d["chunk"].isin(test)], \
-        {"train": train[:-1], "val": train[-1:], "buffer": chunks[len(train):-test_chunks], "test": test}
+    v = VAL_CHUNKS
+    return d[d["chunk"].isin(train[:-v])], d[d["chunk"].isin(train[-v:])], d[d["chunk"].isin(test)], \
+        {"train": train[:-v], "val": train[-v:], "buffer": chunks[len(train):-test_chunks], "test": test}
+
+
+# Siêu tham số XGBoost. Mặc định = bản đã dùng cho mọi kết quả trước 10/11. ZT_XGB_PARAMS=<file json>
+# nạp bộ tham số chọn bằng ml/select_params.py (chọn trên VALIDATION, không nhìn test).
+XGB_PARAMS = dict(n_estimators=400, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8)
+if os.environ.get("ZT_XGB_PARAMS"):
+    XGB_PARAMS.update(json.load(open(os.environ["ZT_XGB_PARAMS"])))
 
 
 def fit(X, y, seed=0):
     spw = (len(y) - y.sum()) / max(y.sum(), 1)
     if HAVE_XGB:
-        m = XGBClassifier(n_estimators=400, max_depth=4, learning_rate=0.05, subsample=0.8,
-                          colsample_bytree=0.8, scale_pos_weight=spw, eval_metric="aucpr",
+        m = XGBClassifier(**XGB_PARAMS, scale_pos_weight=spw, eval_metric="aucpr",
                           random_state=seed, n_jobs=4)
     else:
         m = HistGradientBoostingClassifier(max_depth=4, learning_rate=0.05, max_iter=400,
