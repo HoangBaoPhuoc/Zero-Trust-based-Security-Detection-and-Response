@@ -1,0 +1,104 @@
+package zta.crapi.authz
+
+# v6 — quyền sở hữu object nằm TRONG PDP.
+#
+# File này THÊM vào package zta.crapi.authz (không sửa zta_crapi.rego). PDP tự quyết định
+# "object này của ai" từ:
+#   - danh tính người gọi: JWT Keycloak ĐÃ XÁC THỰC CHỮ KÝ (jwt_payload, đã có trong zta_crapi.rego),
+#     không phải header do BFF tự khai;
+#   - dữ liệu sở hữu: data.zta_owners, do job owners-sync ghi vào ConfigMap (cùng mẫu với JWKS).
+#     Định dạng: {"zta_owners": {"vehicle": {"<uuid chữ thường>": ["user"]}, "report": {"<id>": ["user"]}}}
+#
+# Chế độ SHADOW: quyết định cho phép/từ chối (`allow`) KHÔNG đổi. Kết quả đối tượng chỉ được ghi vào
+# decision log (trường result) để phát hiện, không để chặn. Muốn Envoy ghi được các trường này, đổi path
+# của ext_authz sang `zta/crapi/authz/decision` (kết quả là object có khóa `allowed`).
+
+import future.keywords.if
+import future.keywords.in
+
+# ── Tách path và query ──────────────────────────────────────────────────────
+_path_parts := split(path, "?")
+
+_path_only := _path_parts[0]
+
+_query := _path_parts[1] if { count(_path_parts) > 1 }
+
+default _query := ""
+
+# ── Object trong request (chỉ request ĐỌC, cùng phạm vi với B_AUTHZ của v5) ──
+object_ref := ["vehicle", lower(m[0][1])] if {
+  method == "GET"
+  m := regex.find_all_string_submatch_n(`^/identity/api/v2/vehicle/([0-9a-fA-F-]{36})/location$`, _path_only, 1)
+  count(m) == 1
+}
+
+object_ref := ["report", sprintf("%d", [to_number(ids[0])])] if {
+  method == "GET"
+  _path_only == "/workshop/api/mechanic/mechanic_report"
+  ids := [v |
+    some p in split(_query, "&")
+    startswith(p, "report_id=")
+    v := substring(p, 10, -1)
+    regex.match(`^[0-9]{1,18}$`, v)
+  ]
+  count(ids) == 1
+}
+
+# ── Người gọi: từ token đã xác thực ─────────────────────────────────────────
+default object_caller := ""
+
+object_caller := lower(jwt_payload.preferred_username) if {
+  valid_jwt
+  is_string(jwt_payload.preferred_username)
+}
+
+# ── Chủ sở hữu theo dữ liệu của PDP ─────────────────────────────────────────
+# Chỉ tham chiếu data.zta_owners (KHÔNG tham chiếu cả `data`: package này nằm trong data.zta.* nên sẽ đệ quy).
+default _owners_doc := {}
+
+_owners_doc := data.zta_owners
+
+object_owners := {u |
+  some u in object.get(object.get(_owners_doc, object_ref[0], {}), object_ref[1], [])
+}
+
+# ── Kết luận: owner | foreign | unknown (không phải request object thì không có) ─
+_verdict := "unknown" if { object_caller == "" }
+
+_verdict := "unknown" if {
+  object_caller != ""
+  count(object_owners) == 0
+}
+
+_verdict := "owner" if {
+  object_caller != ""
+  object_caller in object_owners
+}
+
+_verdict := "foreign" if {
+  object_caller != ""
+  count(object_owners) > 0
+  not object_caller in object_owners
+}
+
+object_verdict := _verdict if { object_ref }
+
+default object_shadow_deny := false
+
+object_shadow_deny if { object_verdict == "foreign" }
+
+# ── Kết quả trả cho Envoy: `allowed` giữ NGUYÊN `allow`; phần còn lại chỉ để ghi log ─
+default _logged_verdict := "none"
+
+_logged_verdict := object_verdict
+
+default _logged_kind := "none"
+
+_logged_kind := object_ref[0]
+
+decision := {
+  "allowed": allow,
+  "object_kind": _logged_kind,
+  "object_verdict": _logged_verdict,
+  "object_shadow_deny": object_shadow_deny,
+}

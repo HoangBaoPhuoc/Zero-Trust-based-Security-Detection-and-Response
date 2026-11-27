@@ -40,7 +40,7 @@ if [[ -n "$WEB_POD" ]]; then
     done; done
     while read -r code; do
       total=$((total + 1))
-      [[ "$code" == "403" || "$code" == "000" ]] && denied=$((denied + 1))
+      [[ "$code" == "403" ]] && denied=$((denied + 1))
     done < <(kubectl --context "$KUBE_AWS" -n "$NS" exec "$WEB_POD" -c crapi-web -- sh -c "$_script" 2>/dev/null)
   else
     for path in "${_paths[@]}"; do
@@ -50,13 +50,13 @@ if [[ -n "$WEB_POD" ]]; then
         code="$(kubectl --context "$KUBE_AWS" -n "$NS" exec "$WEB_POD" -c crapi-web -- \
           sh -c "wget -q -O /dev/null -T6 -S http://crapi-workshop.crapi.svc.cluster.local:8000${path} 2>&1 \
             | grep -oE 'HTTP/[0-9.]+ [0-9]{3}' | tail -1 | grep -oE '[0-9]{3}\$'" 2>/dev/null || echo 000)"
-        [[ "$code" == "403" || "$code" == "000" ]] && denied=$((denied + 1))
+        [[ "$code" == "403" ]] && denied=$((denied + 1))
       done
     done
   fi
-  log "   → $denied/$total bị từ chối (deny/không kết nối)"
+  log "   → $denied/$total bị từ chối HTTP 403"
 else
-  log "1) bỏ qua — không tìm được pod crapi-web"
+  fail "không tìm được pod crapi-web; không thể xác minh enforcement"
 fi
 
 log "2) Thiết bị posture=non-compliant (cert Device CA) cố GHI đơn hàng"
@@ -74,11 +74,11 @@ done
 rm -f "$Jb"
 CRAPI_CLIENT_CERT="$_orig_cert"; CRAPI_CLIENT_KEY="$_orig_key"
 
-[[ $denied -ge $(( total / 2 )) ]] || fail "chỉ $denied/$total bị từ chối — kiểm tra OPA fail-closed / device_trust_compliant"
+[[ $total -gt 0 && $denied -eq $total ]] || fail "chỉ $denied/$total trả 403; transport error hoặc case lọt không được tính đạt"
 log "Tổng $denied/$total request bị từ chối tại điểm enforcement (OPA / BFF)"
 
 sleep 3
 n="$(loki_count '{job="opa-decisions", opa_result="false"}')"
 log "OPA deny trong 10 phút: $n dòng → Loki"
 
-pass "$SCENARIO — $denied/$total bị từ chối · OPA deny spike + device_trust_denied → Loki · Grafana 'Access Denied Spike' → incident-analyzer evidence bundle"
+pass "$SCENARIO — $denied/$total bị từ chối; OPA audit được truy vấn riêng; chưa xác minh delivery Grafana/evidence trong test này"

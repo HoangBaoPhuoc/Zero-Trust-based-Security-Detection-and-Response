@@ -186,9 +186,9 @@ done
 
 log "HOÀN TẤT 150 GIỜ — chạy gate cộng dồn MỘT LẦN DUY NHẤT từ bảng đặc trưng (B7 mục 3)."
 FEATURE_DIRS="$(RESULTS_ROUND="$RESULTS_ROUND" python3 - "$RUNS_FILE" <<'PY'
-import json, os
+import json, os, sys
 by = {}
-for l in open("tests/runs.jsonl"):
+for l in open(sys.argv[1]):   # sổ thật của vòng thu ($RUNS_FILE), không cứng tests/runs.jsonl
     l = l.strip()
     if not l: continue
     try: d = json.loads(l)
@@ -200,6 +200,9 @@ valid = [c["chunk_id"] for c in by.values() if c.get("status") == "valid"]
 print(",".join(f"results/{os.environ['RESULTS_ROUND']}/chunks/{cid}" for cid in valid))
 PY
 )"
+if [[ -z "$FEATURE_DIRS" ]]; then
+  log "⚠ KHÔNG có khúc nào status=valid trong $RUNS_FILE — bỏ gate cộng dồn, cần người kiểm tra."; exit 1
+fi
 mkdir -p results/${RESULTS_ROUND}/cumulative_final
 python3 tests/phaseb_gate.py run --features "$FEATURE_DIRS" --out results/${RESULTS_ROUND}/cumulative_final --window 60
 log "GATE CỘNG DỒN XONG -> results/${RESULTS_ROUND}/cumulative_final/gate_result.json"

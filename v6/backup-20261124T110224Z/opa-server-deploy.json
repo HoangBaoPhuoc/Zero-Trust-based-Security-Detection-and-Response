@@ -1,0 +1,195 @@
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "2",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"opa\"},\"name\":\"opa-server\",\"namespace\":\"crapi\"},\"spec\":{\"replicas\":3,\"selector\":{\"matchLabels\":{\"app\":\"opa\"}},\"template\":{\"metadata\":{\"annotations\":{\"sidecar.istio.io/userVolume\":\"[{\\\"name\\\":\\\"spire-workload-socket\\\",\\\"hostPath\\\":{\\\"path\\\":\\\"/run/spire/sockets/agent.sock\\\",\\\"type\\\":\\\"Socket\\\"}}]\",\"sidecar.istio.io/userVolumeMount\":\"[{\\\"name\\\":\\\"spire-workload-socket\\\",\\\"mountPath\\\":\\\"/var/run/secrets/workload-spiffe-uds/socket\\\"}]\"},\"labels\":{\"app\":\"opa\",\"ztlab.io/nonroot-enforced\":\"true\"}},\"spec\":{\"containers\":[{\"args\":[\"run\",\"--server\",\"--addr=0.0.0.0:8181\",\"--config-file=/etc/opa/opa-config.yaml\",\"--ignore=.*\",\"--watch\",\"/policies\",\"/policies-data\"],\"image\":\"openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/health\",\"port\":\"http\"},\"initialDelaySeconds\":10,\"periodSeconds\":10},\"name\":\"opa\",\"ports\":[{\"containerPort\":8181,\"name\":\"http\"},{\"containerPort\":9191,\"name\":\"grpc-authz\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/health\",\"port\":\"http\"},\"initialDelaySeconds\":5,\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"200m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"runAsNonRoot\":true,\"runAsUser\":1000},\"volumeMounts\":[{\"mountPath\":\"/etc/opa\",\"name\":\"opa-config\",\"readOnly\":true},{\"mountPath\":\"/policies\",\"name\":\"opa-policies\",\"readOnly\":true},{\"mountPath\":\"/policies-data\",\"name\":\"opa-jwks-data\",\"readOnly\":true}]}],\"serviceAccountName\":\"opa\",\"volumes\":[{\"configMap\":{\"name\":\"opa-config\"},\"name\":\"opa-config\"},{\"configMap\":{\"name\":\"opa-policies-crapi\"},\"name\":\"opa-policies\"},{\"configMap\":{\"name\":\"opa-jwks-data\",\"optional\":true},\"name\":\"opa-jwks-data\"}]}}}}\n"
+        },
+        "creationTimestamp": "2026-11-24T10:43:00Z",
+        "generation": 2,
+        "labels": {
+            "app": "opa"
+        },
+        "name": "opa-server",
+        "namespace": "crapi",
+        "resourceVersion": "3884",
+        "uid": "50168b58-519f-4644-9711-9f6cae634b76"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "opa"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": "25%",
+                "maxUnavailable": "25%"
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-24T10:47:11Z",
+                    "sidecar.istio.io/userVolume": "[{\"name\":\"spire-workload-socket\",\"hostPath\":{\"path\":\"/run/spire/sockets/agent.sock\",\"type\":\"Socket\"}}]",
+                    "sidecar.istio.io/userVolumeMount": "[{\"name\":\"spire-workload-socket\",\"mountPath\":\"/var/run/secrets/workload-spiffe-uds/socket\"}]"
+                },
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "opa",
+                    "ztlab.io/nonroot-enforced": "true"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "run",
+                            "--server",
+                            "--addr=0.0.0.0:8181",
+                            "--config-file=/etc/opa/opa-config.yaml",
+                            "--ignore=.*",
+                            "--watch",
+                            "/policies",
+                            "/policies-data"
+                        ],
+                        "image": "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 10,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "opa",
+                        "ports": [
+                            {
+                                "containerPort": 8181,
+                                "name": "http",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 9191,
+                                "name": "grpc-authz",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 5,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "64Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1000
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/opa",
+                                "name": "opa-config",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/policies",
+                                "name": "opa-policies",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/policies-data",
+                                "name": "opa-jwks-data",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "opa",
+                "serviceAccountName": "opa",
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "opa-config"
+                        },
+                        "name": "opa-config"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "opa-policies-crapi"
+                        },
+                        "name": "opa-policies"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "opa-jwks-data",
+                            "optional": true
+                        },
+                        "name": "opa-jwks-data"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-24T10:43:16Z",
+                "lastUpdateTime": "2026-11-24T10:43:16Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-11-24T10:43:00Z",
+                "lastUpdateTime": "2026-11-24T10:47:37Z",
+                "message": "ReplicaSet \"opa-server-bcc86c87d\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 2,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}

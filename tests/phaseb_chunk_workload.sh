@@ -35,6 +35,11 @@ T_WORKLOAD_START="$(date +%s)"
 # lúc khúc bắt đầu để mốc kiểm giờ 4-5 so sánh — phải chụp Ở ĐÂY (đầu workload,
 # gần đúng t_start thật của collect_chunked nhất) không phải lúc checkpoint.
 mkdir -p "$OUT"
+# Sửa 30/10/2026: tên file theo mốc bắt đầu của TỪNG khúc (trước đây cố định
+# chunk1_*.log nên khúc sau ghi đè bằng chứng checkpoint của khúc trước).
+CHECKPOINT_TAG="checkpoint_$(date -u -d "@$T_WORKLOAD_START" +%Y%m%dT%H%M%SZ)"
+INIT_SVID_FILE="$OUT/${CHECKPOINT_TAG}_initial_svid_valid_from.txt"
+CHECKPOINT_LOG="$OUT/${CHECKPOINT_TAG}.log"
 kubectl --context ctx-aws exec -n crapi deploy/bff -c istio-proxy -- curl -s localhost:15000/certs 2>/dev/null \
   | python3 -c '
 import json,sys
@@ -46,7 +51,7 @@ for c in d.get("certificates",[]):
             if san.get("uri","").endswith("/aws/bff"):
                 print(cc.get("valid_from","")); sys.exit()
 print("")
-' > "$OUT/chunk1_initial_svid_valid_from.txt" 2>/dev/null || true
+' > "$INIT_SVID_FILE" 2>/dev/null || true
 
 echo "[workload] bắt đầu $(date -u -d "@$T_WORKLOAD_START" +%FT%TZ) chunk_minutes=$CHUNK_MINUTES loadgen_duration=${LOADGEN_DURATION}s workers=$N1_WORKERS repeat=$CAMPAIGN_REPEAT gap=$CAMPAIGN_GAP"
 
@@ -66,10 +71,10 @@ if [[ "$SKIP_CHECKPOINT" != "1" && "$CHUNK_SECONDS" -ge 18000 ]]; then
     CHECK_AT=$(( T_WORKLOAD_START + 4*3600 + 1800 ))  # giờ 4h30 — giữa mốc 4-5h yêu cầu
     now="$(date +%s)"
     sleep_s=$(( CHECK_AT - now )); [[ $sleep_s -gt 0 ]] && sleep "$sleep_s"
-    bash tests/phaseb_chunk1_checkpoint.sh "$T_WORKLOAD_START" > "$OUT/chunk1_checkpoint.log" 2>&1
+    bash tests/phaseb_chunk1_checkpoint.sh "$T_WORKLOAD_START" > "$CHECKPOINT_LOG" 2>&1
   ) &
   CHECKPOINT_PID=$!
-  echo "[workload] mốc kiểm giờ 4h30 sẽ chạy lúc $(date -u -d "@$(( T_WORKLOAD_START + 4*3600 + 1800 ))" +%FT%TZ), log → $OUT/chunk1_checkpoint.log"
+  echo "[workload] mốc kiểm giờ 4h30 sẽ chạy lúc $(date -u -d "@$(( T_WORKLOAD_START + 4*3600 + 1800 ))" +%FT%TZ), log → $CHECKPOINT_LOG"
 fi
 
 # ── chiến dịch A — cấu hình ĐỢT DÀI (§B4 0.3): gap 600, repeat≥2, KHÔNG --duration-min ──

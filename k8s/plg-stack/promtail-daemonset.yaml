@@ -81,7 +81,9 @@ data:
             regex: ${NODE_NAME}
           - source_labels: [__meta_kubernetes_namespace]
             action: keep
-            regex: crapi|identity|plg-stack
+            # spire (server/agent: SVID issuance, attestation) and istio-system (istiod, ingress gateway) were NOT shipped before.
+            # Re-enabled 19/11 at the user's request for the v8 dataset; see docs/DATASET-SCHEMA-V8.md.
+            regex: crapi|identity|plg-stack|spire|istio-system
           - source_labels: [__meta_kubernetes_namespace]
             target_label: namespace
           - source_labels: [__meta_kubernetes_pod_name]

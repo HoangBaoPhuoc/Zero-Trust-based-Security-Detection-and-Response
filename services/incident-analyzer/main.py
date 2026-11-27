@@ -38,7 +38,7 @@ import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from prometheus_client import CONTENT_TYPE_LATEST, Gauge, generate_latest
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 APP_NAME = "incident-analyzer"
 LOKI_URL = os.getenv("LOKI_URL", "http://loki.plg-stack.svc.cluster.local:3100").rstrip("/")
@@ -158,6 +158,21 @@ class GenericAlert(BaseModel):
     affected_service: str | None = None
     evidence: list[str] = Field(default_factory=list)
     ts: str | None = None
+    entity: str | None = None
+    window_start: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    window_end: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    model_id: str | None = None
+    score_id: str | None = None
+
+    @model_validator(mode="after")
+    def validate_interval(self):
+        if self.window_start is not None or self.window_end is not None:
+            if (self.window_start is None or self.window_end is None
+                    or not 0 < self.window_end-self.window_start <= 86400):
+                raise ValueError("Provide both interval bounds, ordered and at most 24h apart")
+        if self.ts and datetime.fromisoformat(self.ts.replace("Z", "+00:00")).tzinfo is None:
+            raise ValueError("Alert timestamp must include a timezone")
+        return self
 
 
 class RiskScore(BaseModel):
@@ -179,6 +194,13 @@ class EvidenceRecord(BaseModel):
     source_ip: str | None = None
     affected_service: str | None = None
     window_seconds: int
+    interval_start: float | None = None
+    interval_end: float | None = None
+    entity: str | None = None
+    model_id: str | None = None
+    score_id: str | None = None
+    collection_status: str = "legacy_unknown"
+    query_errors: dict[str, str] = Field(default_factory=dict)
     loki_queries: dict[str, str] = Field(default_factory=dict)
     bundle: dict[str, list[str]] = Field(default_factory=dict)
     bundle_line_count: int = 0
@@ -276,6 +298,12 @@ def _grafana_to_alert(alert_data: dict) -> GenericAlert | None:
     )
 
 
+class EvidenceTruncated(RuntimeError):
+    def __init__(self, lines):
+        self.lines = lines
+        super().__init__("Evidence query reached its result limit; completeness unknown")
+
+
 async def _loki_range(query: str, start_ns: int, end_ns: int, limit: int) -> list[str]:
     try:
         async with httpx.AsyncClient(timeout=10) as h:
@@ -286,41 +314,64 @@ async def _loki_range(query: str, start_ns: int, end_ns: int, limit: int) -> lis
             )
             resp.raise_for_status()
             data = resp.json()
+            if (data.get("status") != "success" or data.get("warnings")
+                    or data.get("data", {}).get("resultType") != "streams"):
+                raise ValueError("Loki query did not return complete successful log streams")
     except Exception as exc:
         logger.warning(json.dumps({"event_type": "loki_query_failed", "query": query, "error": str(exc)}))
-        return []
+        raise
     lines: list[str] = []
     for stream in data.get("data", {}).get("result", []):
         for _, raw in stream.get("values", []):
             lines.append(raw if len(raw) <= 1200 else raw[:1200] + "…")
             if len(lines) >= limit:
-                return lines
+                raise EvidenceTruncated(lines)
     return lines
 
 
-async def _collect_bundle(alert: GenericAlert) -> tuple[dict[str, list[str]], dict[str, str]]:
-    """Query Loki ±EVIDENCE_WINDOW_S around now for each evidence job + the
-    attack-specific exact query. Returns (bundle, queries_used)."""
-    end_ns = time.time_ns()
-    start_ns = end_ns - EVIDENCE_WINDOW_S * 10 ** 9
-    end_ns += EVIDENCE_WINDOW_S * 10 ** 9  # ±window
+def _evidence_interval(alert: GenericAlert) -> tuple[float, float]:
+    if alert.window_start is not None or alert.window_end is not None:
+        if (alert.window_start is None or alert.window_end is None
+                or alert.window_end <= alert.window_start
+                or alert.window_end - alert.window_start > 86400):
+            raise HTTPException(status_code=422, detail="Provide a valid scored interval of at most 24h")
+        return alert.window_start, alert.window_end
+    anchor = datetime.fromisoformat(alert.ts.replace("Z", "+00:00")).timestamp() if alert.ts else time.time()
+    return anchor - EVIDENCE_WINDOW_S, anchor + EVIDENCE_WINDOW_S
+
+
+async def _collect_bundle(alert: GenericAlert):
+    """Collect the scored interval; retain query failures separately from empty results.
+
+    Job-wide context is retained: entity attribution cannot be inferred from
+    timestamp proximity and this bundle does not claim request correlation.
+    """
+    start, end = _evidence_interval(alert)
+    start_ns, end_ns = int(start * 10 ** 9), int(end * 10 ** 9)
 
     bundle: dict[str, list[str]] = {}
     queries: dict[str, str] = {}
+    errors: dict[str, str] = {}
+
+    async def collect(key, query):
+        queries[key] = query
+        try:
+            bundle[key] = await _loki_range(query, start_ns, end_ns, EVIDENCE_LIMIT_PER_JOB)
+        except Exception as exc:
+            bundle[key] = getattr(exc, "lines", [])
+            errors[key] = type(exc).__name__
 
     for job in EVIDENCE_JOBS:
         q = '{job="%s"}' % job
         if alert.source_ip:
             q = f'{q} |~ "{re.escape(alert.source_ip)}"'
-        queries[job] = q
-        bundle[job] = await _loki_range(q, start_ns, end_ns, EVIDENCE_LIMIT_PER_JOB)
+        await collect(job, q)
 
     exact = _EXACT_QUERY.get(alert.attack_type)
     if exact:
-        queries["exact"] = exact
-        bundle["exact"] = await _loki_range(exact, start_ns, end_ns, EVIDENCE_LIMIT_PER_JOB)
+        await collect("exact", exact)
 
-    return bundle, queries
+    return bundle, queries, errors, start, end
 
 
 def _bundle_html(rec: EvidenceRecord) -> str:
@@ -352,7 +403,7 @@ def _bundle_html(rec: EvidenceRecord) -> str:
       <tr><td style="padding:5px 10px;background:#f5f5f5;font-weight:bold">Source IP</td><td style="padding:5px 10px"><code>{_esc(rec.source_ip or '—')}</code></td></tr>
       <tr><td style="padding:5px 10px;background:#f5f5f5;font-weight:bold">Affected service</td><td style="padding:5px 10px">{_esc(rec.affected_service or '—')}</td></tr>
       <tr><td style="padding:5px 10px;background:#f5f5f5;font-weight:bold">Evidence ID</td><td style="padding:5px 10px"><code style="font-size:11px">{_esc(rec.evidence_id)}</code></td></tr>
-      <tr><td style="padding:5px 10px;background:#f5f5f5;font-weight:bold">Window</td><td style="padding:5px 10px">±{rec.window_seconds}s around {_esc(rec.ts)}</td></tr>
+      <tr><td style="padding:5px 10px;background:#f5f5f5;font-weight:bold">Window</td><td style="padding:5px 10px">{rec.interval_start} → {rec.interval_end} (Unix seconds); {_esc(rec.collection_status)}</td></tr>
     </table>
     <p style="font-size:13px;color:#555;margin:0 0 4px"><strong>Summary:</strong> {_esc(rec.summary)}</p>
     {sections}
@@ -407,7 +458,7 @@ async def _push_summary_to_loki(rec: EvidenceRecord) -> None:
 
 
 async def _build_evidence(alert: GenericAlert, alert_name: str) -> EvidenceRecord:
-    bundle, queries = await _collect_bundle(alert)
+    bundle, queries, errors, start, end = await _collect_bundle(alert)
     line_count = sum(len(v) for v in bundle.values())
     attack = alert.attack_type
     rec = EvidenceRecord(
@@ -422,6 +473,10 @@ async def _build_evidence(alert: GenericAlert, alert_name: str) -> EvidenceRecor
         source_ip=alert.source_ip or _extract_source_ip(" ".join(sum(bundle.values(), []))[:5000]),
         affected_service=alert.affected_service,
         window_seconds=EVIDENCE_WINDOW_S,
+        interval_start=start, interval_end=end, entity=alert.entity,
+        model_id=alert.model_id, score_id=alert.score_id,
+        collection_status="partial" if errors else "complete",
+        query_errors=errors,
         loki_queries=queries,
         bundle=bundle,
         bundle_line_count=line_count,

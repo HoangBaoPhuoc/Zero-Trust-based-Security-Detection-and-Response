@@ -1,0 +1,235 @@
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "testuser01", "t_start": "2026-10-31T01:29:04Z", "t_end": "2026-10-31T01:29:29Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "testuser02", "t_start": "2026-10-31T01:29:32Z", "t_end": "2026-10-31T01:29:54Z"}
+{"run_id": "933c5b3a-d0c7-47d1-8395-2e5ea053bc0d", "scenario": "bola", "variant_group": "train:bola_burst_lo", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:30:03Z", "t_end": "2026-10-31T01:30:29Z", "status": "attack", "exit_code": 0, "victims_used": ["5f2ecde6-19db-46a7-92dd-e033f6e40368", "095dd3e1-540f-43c4-aab3-f172d33e323b"], "victim_pool_size": 3}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T01:30:02Z", "t_end": "2026-10-31T01:30:40Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim12", "t_start": "2026-10-31T01:30:48Z", "t_end": "2026-10-31T01:31:14Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "testuser02", "t_start": "2026-10-31T01:31:19Z", "t_end": "2026-10-31T01:31:58Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim10", "t_start": "2026-10-31T01:32:09Z", "t_end": "2026-10-31T01:32:35Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim13", "t_start": "2026-10-31T01:32:39Z", "t_end": "2026-10-31T01:33:10Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim14", "t_start": "2026-10-31T01:33:12Z", "t_end": "2026-10-31T01:33:29Z"}
+{"run_id": "b915acf7-6d49-45c5-b741-34821952e52a", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_lo", "class": "attack", "target_entity": "testuser02", "t_start": "2026-10-31T01:32:28Z", "t_end": "2026-10-31T01:34:04Z", "status": "attack", "exit_code": 0, "victims_used": ["095dd3e1-540f-43c4-aab3-f172d33e323b", "8e2c9730-ae31-4f91-b010-fbd64eea68e4"], "victim_pool_size": 3}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim12", "t_start": "2026-10-31T01:33:40Z", "t_end": "2026-10-31T01:34:21Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim10", "t_start": "2026-10-31T01:34:30Z", "t_end": "2026-10-31T01:35:01Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim15", "t_start": "2026-10-31T01:35:05Z", "t_end": "2026-10-31T01:35:40Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim04", "t_start": "2026-10-31T01:35:48Z", "t_end": "2026-10-31T01:36:08Z"}
+{"run_id": "26fa77fb-cb1c-4968-b74d-c00fa35b7100", "scenario": "bola", "variant_group": "train:bola_burst_lo3", "class": "attack", "target_entity": "merchant01", "t_start": "2026-10-31T01:36:03Z", "t_end": "2026-10-31T01:36:31Z", "status": "attack", "exit_code": 0, "victims_used": ["095dd3e1-540f-43c4-aab3-f172d33e323b", "8e2c9730-ae31-4f91-b010-fbd64eea68e4", "5f2ecde6-19db-46a7-92dd-e033f6e40368"], "victim_pool_size": 3}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim12", "t_start": "2026-10-31T01:36:15Z", "t_end": "2026-10-31T01:36:34Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim11", "t_start": "2026-10-31T01:36:42Z", "t_end": "2026-10-31T01:37:07Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim13", "t_start": "2026-10-31T01:37:14Z", "t_end": "2026-10-31T01:37:53Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim03", "t_start": "2026-10-31T01:37:57Z", "t_end": "2026-10-31T01:38:17Z"}
+{"run_id": "c3238bdd-8556-413a-89e6-8c1beddd8bcb", "scenario": "bfla", "variant_group": "train:bfla_burst_plain", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:38:30Z", "t_end": "2026-10-31T01:38:44Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim13", "t_start": "2026-10-31T01:38:21Z", "t_end": "2026-10-31T01:39:08Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "merchant01", "t_start": "2026-10-31T01:39:15Z", "t_end": "2026-10-31T01:39:37Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim14", "t_start": "2026-10-31T01:39:44Z", "t_end": "2026-10-31T01:40:01Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim03", "t_start": "2026-10-31T01:40:06Z", "t_end": "2026-10-31T01:40:55Z"}
+{"run_id": "27215d20-bb1c-42e8-8504-a53ed34301ee", "scenario": "lateral_movement", "variant_group": "train:lateral_community", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:40:43Z", "t_end": "2026-10-31T01:41:10Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim03", "t_start": "2026-10-31T01:41:03Z", "t_end": "2026-10-31T01:41:37Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim15", "t_start": "2026-10-31T01:41:43Z", "t_end": "2026-10-31T01:42:34Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim09", "t_start": "2026-10-31T01:42:37Z", "t_end": "2026-10-31T01:43:22Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim15", "t_start": "2026-10-31T01:43:31Z", "t_end": "2026-10-31T01:44:02Z"}
+{"run_id": "75bb83c3-4ad9-45dc-ac4d-0e5d188f9653", "scenario": "brute_force", "variant_group": "train:brute_burst_dense", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:43:09Z", "t_end": "2026-10-31T01:44:22Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim01", "t_start": "2026-10-31T01:44:09Z", "t_end": "2026-10-31T01:44:55Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "testuser01", "t_start": "2026-10-31T01:45:00Z", "t_end": "2026-10-31T01:45:34Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim03", "t_start": "2026-10-31T01:45:39Z", "t_end": "2026-10-31T01:46:01Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim10", "t_start": "2026-10-31T01:46:09Z", "t_end": "2026-10-31T01:46:39Z"}
+{"run_id": "49e83994-aa50-419d-958a-986e40db64e2", "scenario": "access_denied_spike", "variant_group": "train:denied_burst", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:46:21Z", "t_end": "2026-10-31T01:46:42Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim06", "t_start": "2026-10-31T01:46:42Z", "t_end": "2026-10-31T01:47:07Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim10", "t_start": "2026-10-31T01:47:15Z", "t_end": "2026-10-31T01:47:48Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim06", "t_start": "2026-10-31T01:47:57Z", "t_end": "2026-10-31T01:48:13Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim02", "t_start": "2026-10-31T01:48:19Z", "t_end": "2026-10-31T01:48:44Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim03", "t_start": "2026-10-31T01:48:48Z", "t_end": "2026-10-31T01:49:09Z"}
+{"run_id": "7e034afe-bf27-46af-96ec-b36b3b54c579", "scenario": "privilege_escalation", "variant_group": "train:privesc_default", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:48:41Z", "t_end": "2026-10-31T01:49:39Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim08", "t_start": "2026-10-31T01:49:12Z", "t_end": "2026-10-31T01:49:45Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim04", "t_start": "2026-10-31T01:49:48Z", "t_end": "2026-10-31T01:50:06Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim12", "t_start": "2026-10-31T01:50:13Z", "t_end": "2026-10-31T01:50:26Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim04", "t_start": "2026-10-31T01:50:36Z", "t_end": "2026-10-31T01:50:54Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim11", "t_start": "2026-10-31T01:51:03Z", "t_end": "2026-10-31T01:51:37Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim13", "t_start": "2026-10-31T01:51:45Z", "t_end": "2026-10-31T01:52:29Z"}
+{"run_id": "44a592a6-5840-4697-aa4d-6a246fdf6c88", "scenario": "large_response", "variant_group": "train:exfil_burst_12", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:51:38Z", "t_end": "2026-10-31T01:52:37Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "testuser02", "t_start": "2026-10-31T01:52:36Z", "t_end": "2026-10-31T01:53:07Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim02", "t_start": "2026-10-31T01:53:12Z", "t_end": "2026-10-31T01:53:58Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim01", "t_start": "2026-10-31T01:54:03Z", "t_end": "2026-10-31T01:54:30Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim03", "t_start": "2026-10-31T01:54:35Z", "t_end": "2026-10-31T01:55:11Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T01:55:21Z", "t_end": "2026-10-31T01:56:06Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim09", "t_start": "2026-10-31T01:56:11Z", "t_end": "2026-10-31T01:56:45Z"}
+{"run_id": "9dcbb162-0d65-44af-9f56-b8647654d8ed", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_lo3", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T01:54:36Z", "t_end": "2026-10-31T01:56:59Z", "status": "attack", "exit_code": 0, "victims_used": ["095dd3e1-540f-43c4-aab3-f172d33e323b", "5f2ecde6-19db-46a7-92dd-e033f6e40368", "8e2c9730-ae31-4f91-b010-fbd64eea68e4"], "victim_pool_size": 3}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim07", "t_start": "2026-10-31T01:56:53Z", "t_end": "2026-10-31T01:57:18Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "merchant01", "t_start": "2026-10-31T01:57:28Z", "t_end": "2026-10-31T01:57:53Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim14", "t_start": "2026-10-31T01:58:03Z", "t_end": "2026-10-31T01:58:17Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim09", "t_start": "2026-10-31T01:58:26Z", "t_end": "2026-10-31T01:58:49Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "testuser01", "t_start": "2026-10-31T01:58:58Z", "t_end": "2026-10-31T01:59:19Z"}
+{"run_id": "75f5f139-3f8a-4589-bc71-af8b9ebe3e95", "scenario": "bola", "variant_group": "train:bola_burst_hi8", "class": "attack", "target_entity": "testuser02", "t_start": "2026-10-31T01:58:58Z", "t_end": "2026-10-31T01:59:37Z", "status": "attack", "exit_code": 0, "victims_used": ["8e2c9730-ae31-4f91-b010-fbd64eea68e4", "70bb0a35-b106-425a-8f8d-19f15a56630c", "99dd24c2-e846-4db4-a509-7ce073247c82", "f4941317-9f94-4b88-baff-98364f5bcc28", "da7125b5-8361-4cfb-ab9e-fa7ee180402a", "5f2ecde6-19db-46a7-92dd-e033f6e40368", "1ca0438b-2239-404a-84dc-c658d647494d", "095dd3e1-540f-43c4-aab3-f172d33e323b"], "victim_pool_size": 15}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T01:59:26Z", "t_end": "2026-10-31T02:00:03Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim11", "t_start": "2026-10-31T02:00:11Z", "t_end": "2026-10-31T02:00:27Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim13", "t_start": "2026-10-31T02:00:34Z", "t_end": "2026-10-31T02:00:54Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "testuser01", "t_start": "2026-10-31T02:01:04Z", "t_end": "2026-10-31T02:01:27Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "testuser02", "t_start": "2026-10-31T02:01:34Z", "t_end": "2026-10-31T02:01:50Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T02:01:55Z", "t_end": "2026-10-31T02:02:31Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim06", "t_start": "2026-10-31T02:02:39Z", "t_end": "2026-10-31T02:03:08Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim06", "t_start": "2026-10-31T02:03:17Z", "t_end": "2026-10-31T02:03:39Z"}
+{"run_id": "58b11696-9382-456a-a5a7-74fafa46cec1", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_hi8", "class": "attack", "target_entity": "merchant01", "t_start": "2026-10-31T02:01:36Z", "t_end": "2026-10-31T02:04:08Z", "status": "attack", "exit_code": 0, "victims_used": ["70bb0a35-b106-425a-8f8d-19f15a56630c", "0e5238e9-75f1-4bd4-9a89-2d62024f182d", "1ca0438b-2239-404a-84dc-c658d647494d", "8e2c9730-ae31-4f91-b010-fbd64eea68e4", "f4941317-9f94-4b88-baff-98364f5bcc28", "739a8ea3-6ab1-4fdf-83ca-c057991d82a3", "9016cabd-cc62-4d9b-849d-ea2d4111c2a1", "081a167d-c682-4068-af23-4c6356449287"], "victim_pool_size": 13}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim15", "t_start": "2026-10-31T02:03:50Z", "t_end": "2026-10-31T02:04:24Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim11", "t_start": "2026-10-31T02:04:29Z", "t_end": "2026-10-31T02:04:48Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim08", "t_start": "2026-10-31T02:04:53Z", "t_end": "2026-10-31T02:05:30Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim11", "t_start": "2026-10-31T02:05:40Z", "t_end": "2026-10-31T02:06:02Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "testuser01", "t_start": "2026-10-31T02:06:13Z", "t_end": "2026-10-31T02:06:46Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim10", "t_start": "2026-10-31T02:06:56Z", "t_end": "2026-10-31T02:07:47Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim01", "t_start": "2026-10-31T02:07:49Z", "t_end": "2026-10-31T02:08:15Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim13", "t_start": "2026-10-31T02:08:24Z", "t_end": "2026-10-31T02:08:51Z"}
+{"run_id": "917c64cd-64fe-4620-a340-e2ced5f85b6b", "scenario": "bfla", "variant_group": "holdout:bfla_slow_plain", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:06:07Z", "t_end": "2026-10-31T02:09:01Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "merchant01", "t_start": "2026-10-31T02:08:58Z", "t_end": "2026-10-31T02:09:28Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim03", "t_start": "2026-10-31T02:09:31Z", "t_end": "2026-10-31T02:09:50Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim11", "t_start": "2026-10-31T02:09:53Z", "t_end": "2026-10-31T02:10:33Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim14", "t_start": "2026-10-31T02:10:40Z", "t_end": "2026-10-31T02:11:04Z"}
+{"run_id": "dbcbe257-7f2b-4ff1-b507-84a063ec1b27", "scenario": "lateral_movement", "variant_group": "holdout:lateral_web", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:11:00Z", "t_end": "2026-10-31T02:11:28Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim15", "t_start": "2026-10-31T02:11:07Z", "t_end": "2026-10-31T02:11:31Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim04", "t_start": "2026-10-31T02:11:40Z", "t_end": "2026-10-31T02:12:05Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim15", "t_start": "2026-10-31T02:12:13Z", "t_end": "2026-10-31T02:12:43Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim02", "t_start": "2026-10-31T02:12:50Z", "t_end": "2026-10-31T02:13:12Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim15", "t_start": "2026-10-31T02:13:19Z", "t_end": "2026-10-31T02:13:40Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim02", "t_start": "2026-10-31T02:13:48Z", "t_end": "2026-10-31T02:14:03Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim07", "t_start": "2026-10-31T02:14:07Z", "t_end": "2026-10-31T02:14:21Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim09", "t_start": "2026-10-31T02:14:31Z", "t_end": "2026-10-31T02:14:54Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim03", "t_start": "2026-10-31T02:14:57Z", "t_end": "2026-10-31T02:15:33Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "testuser02", "t_start": "2026-10-31T02:15:40Z", "t_end": "2026-10-31T02:16:12Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim03", "t_start": "2026-10-31T02:16:18Z", "t_end": "2026-10-31T02:16:35Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim13", "t_start": "2026-10-31T02:16:43Z", "t_end": "2026-10-31T02:17:08Z"}
+{"run_id": "da9f15a0-b69b-4d46-991f-26d0df9acff1", "scenario": "brute_force", "variant_group": "holdout:brute_slow_dense", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:13:27Z", "t_end": "2026-10-31T02:17:30Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim06", "t_start": "2026-10-31T02:17:18Z", "t_end": "2026-10-31T02:17:50Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim03", "t_start": "2026-10-31T02:17:54Z", "t_end": "2026-10-31T02:18:09Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "testuser02", "t_start": "2026-10-31T02:18:14Z", "t_end": "2026-10-31T02:18:49Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim10", "t_start": "2026-10-31T02:18:56Z", "t_end": "2026-10-31T02:19:21Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim06", "t_start": "2026-10-31T02:19:31Z", "t_end": "2026-10-31T02:19:57Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim12", "t_start": "2026-10-31T02:20:06Z", "t_end": "2026-10-31T02:20:19Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim07", "t_start": "2026-10-31T02:20:29Z", "t_end": "2026-10-31T02:20:57Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim11", "t_start": "2026-10-31T02:21:07Z", "t_end": "2026-10-31T02:21:26Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T02:21:31Z", "t_end": "2026-10-31T02:22:01Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim09", "t_start": "2026-10-31T02:22:11Z", "t_end": "2026-10-31T02:22:48Z"}
+{"run_id": "2009cb43-78e8-408d-adc4-fbe592668eef", "scenario": "access_denied_spike", "variant_group": "holdout:denied_slowdrip", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:19:29Z", "t_end": "2026-10-31T02:23:16Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim11", "t_start": "2026-10-31T02:22:56Z", "t_end": "2026-10-31T02:23:34Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim07", "t_start": "2026-10-31T02:23:40Z", "t_end": "2026-10-31T02:24:10Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim11", "t_start": "2026-10-31T02:24:17Z", "t_end": "2026-10-31T02:24:53Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim01", "t_start": "2026-10-31T02:24:57Z", "t_end": "2026-10-31T02:25:17Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim06", "t_start": "2026-10-31T02:25:22Z", "t_end": "2026-10-31T02:25:42Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim07", "t_start": "2026-10-31T02:25:48Z", "t_end": "2026-10-31T02:26:15Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T02:26:25Z", "t_end": "2026-10-31T02:26:46Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim08", "t_start": "2026-10-31T02:26:54Z", "t_end": "2026-10-31T02:27:33Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim02", "t_start": "2026-10-31T02:27:41Z", "t_end": "2026-10-31T02:28:12Z"}
+{"run_id": "c496ce83-b155-47ec-bbb8-cf422d2a7333", "scenario": "large_response", "variant_group": "holdout:exfil_slow_12", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:25:15Z", "t_end": "2026-10-31T02:28:37Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim10", "t_start": "2026-10-31T02:28:21Z", "t_end": "2026-10-31T02:28:40Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim04", "t_start": "2026-10-31T02:28:46Z", "t_end": "2026-10-31T02:29:08Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "testuser01", "t_start": "2026-10-31T02:29:18Z", "t_end": "2026-10-31T02:30:05Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim15", "t_start": "2026-10-31T02:30:14Z", "t_end": "2026-10-31T02:30:42Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim04", "t_start": "2026-10-31T02:30:46Z", "t_end": "2026-10-31T02:31:22Z"}
+{"run_id": "0e2654ed-ee65-4358-be61-d0ca64f29e1b", "scenario": "bola", "variant_group": "train:bola_burst_hi", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:30:36Z", "t_end": "2026-10-31T02:31:24Z", "status": "attack", "exit_code": 0, "victims_used": ["dc94c199-6791-49a2-a6d3-09ab44b53234", "e8292d78-8bba-43f5-bf2e-3b2bd77dd2ec", "f4941317-9f94-4b88-baff-98364f5bcc28", "e2dc4446-16f7-4c52-8dba-5cc7a2ea25ca", "9016cabd-cc62-4d9b-849d-ea2d4111c2a1", "095dd3e1-540f-43c4-aab3-f172d33e323b", "081a167d-c682-4068-af23-4c6356449287", "99dd24c2-e846-4db4-a509-7ce073247c82", "739a8ea3-6ab1-4fdf-83ca-c057991d82a3", "0e5238e9-75f1-4bd4-9a89-2d62024f182d"], "victim_pool_size": 15}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T02:31:28Z", "t_end": "2026-10-31T02:31:52Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim11", "t_start": "2026-10-31T02:32:02Z", "t_end": "2026-10-31T02:32:39Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim07", "t_start": "2026-10-31T02:32:42Z", "t_end": "2026-10-31T02:33:01Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim05", "t_start": "2026-10-31T02:33:06Z", "t_end": "2026-10-31T02:33:33Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim08", "t_start": "2026-10-31T02:33:43Z", "t_end": "2026-10-31T02:34:19Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim05", "t_start": "2026-10-31T02:34:23Z", "t_end": "2026-10-31T02:35:09Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim06", "t_start": "2026-10-31T02:35:13Z", "t_end": "2026-10-31T02:35:42Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "merchant01", "t_start": "2026-10-31T02:35:46Z", "t_end": "2026-10-31T02:36:22Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim08", "t_start": "2026-10-31T02:36:32Z", "t_end": "2026-10-31T02:36:48Z"}
+{"run_id": "8f98d170-6ee1-43aa-a0f0-1ff92fceece3", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_hi", "class": "attack", "target_entity": "testuser02", "t_start": "2026-10-31T02:33:23Z", "t_end": "2026-10-31T02:37:00Z", "status": "attack", "exit_code": 0, "victims_used": ["0e5238e9-75f1-4bd4-9a89-2d62024f182d", "8e2c9730-ae31-4f91-b010-fbd64eea68e4", "e2dc4446-16f7-4c52-8dba-5cc7a2ea25ca", "70bb0a35-b106-425a-8f8d-19f15a56630c", "739a8ea3-6ab1-4fdf-83ca-c057991d82a3", "095dd3e1-540f-43c4-aab3-f172d33e323b", "081a167d-c682-4068-af23-4c6356449287", "9016cabd-cc62-4d9b-849d-ea2d4111c2a1", "1ca0438b-2239-404a-84dc-c658d647494d", "e8292d78-8bba-43f5-bf2e-3b2bd77dd2ec"], "victim_pool_size": 13}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim15", "t_start": "2026-10-31T02:36:53Z", "t_end": "2026-10-31T02:37:10Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "merchant01", "t_start": "2026-10-31T02:37:14Z", "t_end": "2026-10-31T02:37:26Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim13", "t_start": "2026-10-31T02:37:32Z", "t_end": "2026-10-31T02:37:48Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim08", "t_start": "2026-10-31T02:37:53Z", "t_end": "2026-10-31T02:38:39Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim15", "t_start": "2026-10-31T02:38:44Z", "t_end": "2026-10-31T02:39:03Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim11", "t_start": "2026-10-31T02:39:11Z", "t_end": "2026-10-31T02:39:37Z"}
+{"run_id": "b3db9814-15c8-43fa-97ac-6967f91d85f8", "scenario": "bola", "variant_group": "train:bola_burst_lo", "class": "attack", "target_entity": "merchant01", "t_start": "2026-10-31T02:38:59Z", "t_end": "2026-10-31T02:39:37Z", "status": "attack", "exit_code": 0, "victims_used": ["095dd3e1-540f-43c4-aab3-f172d33e323b", "70bb0a35-b106-425a-8f8d-19f15a56630c"], "victim_pool_size": 4}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim10", "t_start": "2026-10-31T02:39:43Z", "t_end": "2026-10-31T02:40:08Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "testuser02", "t_start": "2026-10-31T02:40:18Z", "t_end": "2026-10-31T02:40:38Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim08", "t_start": "2026-10-31T02:40:40Z", "t_end": "2026-10-31T02:41:05Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim05", "t_start": "2026-10-31T02:41:11Z", "t_end": "2026-10-31T02:41:30Z"}
+{"run_id": "2ef81b0f-1535-48e3-99c9-c7ec0f476189", "scenario": "bfla", "variant_group": "train:bfla_burst_inter", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:41:36Z", "t_end": "2026-10-31T02:41:52Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim13", "t_start": "2026-10-31T02:41:37Z", "t_end": "2026-10-31T02:41:55Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim12", "t_start": "2026-10-31T02:42:01Z", "t_end": "2026-10-31T02:42:17Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim12", "t_start": "2026-10-31T02:42:22Z", "t_end": "2026-10-31T02:42:51Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T02:42:55Z", "t_end": "2026-10-31T02:43:14Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim15", "t_start": "2026-10-31T02:43:18Z", "t_end": "2026-10-31T02:43:35Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim04", "t_start": "2026-10-31T02:43:43Z", "t_end": "2026-10-31T02:44:07Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim06", "t_start": "2026-10-31T02:44:12Z", "t_end": "2026-10-31T02:44:42Z"}
+{"run_id": "38d846fb-06c0-4311-a60e-782a0982dbf7", "scenario": "brute_force", "variant_group": "train:brute_burst_spray", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:43:51Z", "t_end": "2026-10-31T02:45:03Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim07", "t_start": "2026-10-31T02:44:49Z", "t_end": "2026-10-31T02:45:18Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim11", "t_start": "2026-10-31T02:45:23Z", "t_end": "2026-10-31T02:45:38Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim04", "t_start": "2026-10-31T02:45:48Z", "t_end": "2026-10-31T02:46:18Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim12", "t_start": "2026-10-31T02:46:25Z", "t_end": "2026-10-31T02:46:46Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "testuser01", "t_start": "2026-10-31T02:46:56Z", "t_end": "2026-10-31T02:47:13Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim15", "t_start": "2026-10-31T02:47:17Z", "t_end": "2026-10-31T02:48:02Z"}
+{"run_id": "6efda3e2-ff97-4b92-b931-c083872349a9", "scenario": "large_response", "variant_group": "train:exfil_burst_20", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:47:02Z", "t_end": "2026-10-31T02:48:26Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim03", "t_start": "2026-10-31T02:48:10Z", "t_end": "2026-10-31T02:48:45Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim11", "t_start": "2026-10-31T02:48:48Z", "t_end": "2026-10-31T02:49:08Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim02", "t_start": "2026-10-31T02:49:13Z", "t_end": "2026-10-31T02:49:29Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim09", "t_start": "2026-10-31T02:49:37Z", "t_end": "2026-10-31T02:50:04Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim10", "t_start": "2026-10-31T02:50:09Z", "t_end": "2026-10-31T02:50:40Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim01", "t_start": "2026-10-31T02:50:50Z", "t_end": "2026-10-31T02:51:11Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim15", "t_start": "2026-10-31T02:51:16Z", "t_end": "2026-10-31T02:51:49Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim02", "t_start": "2026-10-31T02:51:55Z", "t_end": "2026-10-31T02:52:09Z"}
+{"run_id": "801f89f5-f17a-4f16-8009-c3ec1afa93c9", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_lo", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T02:50:25Z", "t_end": "2026-10-31T02:52:35Z", "status": "attack", "exit_code": 0, "victims_used": ["5f2ecde6-19db-46a7-92dd-e033f6e40368", "095dd3e1-540f-43c4-aab3-f172d33e323b"], "victim_pool_size": 4}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim15", "t_start": "2026-10-31T02:52:17Z", "t_end": "2026-10-31T02:52:47Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim04", "t_start": "2026-10-31T02:52:55Z", "t_end": "2026-10-31T02:53:24Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim08", "t_start": "2026-10-31T02:53:31Z", "t_end": "2026-10-31T02:54:10Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "merchant01", "t_start": "2026-10-31T02:54:16Z", "t_end": "2026-10-31T02:55:06Z"}
+{"run_id": "c5386d67-7c47-499a-bdc9-82710d010dee", "scenario": "bola", "variant_group": "train:bola_burst_lo3", "class": "attack", "target_entity": "testuser02", "t_start": "2026-10-31T02:54:34Z", "t_end": "2026-10-31T02:55:18Z", "status": "attack", "exit_code": 0, "victims_used": ["70bb0a35-b106-425a-8f8d-19f15a56630c", "8e2c9730-ae31-4f91-b010-fbd64eea68e4", "5f2ecde6-19db-46a7-92dd-e033f6e40368"], "victim_pool_size": 5}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T02:55:12Z", "t_end": "2026-10-31T02:55:45Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "merchant01", "t_start": "2026-10-31T02:55:49Z", "t_end": "2026-10-31T02:56:06Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim13", "t_start": "2026-10-31T02:56:14Z", "t_end": "2026-10-31T02:56:45Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T02:56:49Z", "t_end": "2026-10-31T02:57:23Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim05", "t_start": "2026-10-31T02:57:32Z", "t_end": "2026-10-31T02:57:47Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim07", "t_start": "2026-10-31T02:57:49Z", "t_end": "2026-10-31T02:58:23Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim04", "t_start": "2026-10-31T02:58:31Z", "t_end": "2026-10-31T02:59:02Z"}
+{"run_id": "d275ec57-d324-492e-afdd-3616300ed057", "scenario": "bola", "variant_group": "holdout:bola_slowdrip_lo3", "class": "attack", "target_entity": "merchant01", "t_start": "2026-10-31T02:57:17Z", "t_end": "2026-10-31T02:59:32Z", "status": "attack", "exit_code": 0, "victims_used": ["70bb0a35-b106-425a-8f8d-19f15a56630c", "5f2ecde6-19db-46a7-92dd-e033f6e40368", "095dd3e1-540f-43c4-aab3-f172d33e323b"], "victim_pool_size": 5}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T02:59:10Z", "t_end": "2026-10-31T02:59:54Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim09", "t_start": "2026-10-31T03:00:00Z", "t_end": "2026-10-31T03:00:41Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim05", "t_start": "2026-10-31T03:00:50Z", "t_end": "2026-10-31T03:01:37Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim13", "t_start": "2026-10-31T03:01:42Z", "t_end": "2026-10-31T03:02:10Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T03:02:14Z", "t_end": "2026-10-31T03:02:58Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim09", "t_start": "2026-10-31T03:03:04Z", "t_end": "2026-10-31T03:03:38Z"}
+{"run_id": "d4bec7e9-bb76-4906-9d95-dfe409a76b6e", "scenario": "bfla", "variant_group": "holdout:bfla_slow_inter", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T03:01:31Z", "t_end": "2026-10-31T03:04:10Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "testuser01", "t_start": "2026-10-31T03:03:44Z", "t_end": "2026-10-31T03:04:31Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim03", "t_start": "2026-10-31T03:04:42Z", "t_end": "2026-10-31T03:05:29Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T03:05:33Z", "t_end": "2026-10-31T03:05:58Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim07", "t_start": "2026-10-31T03:06:02Z", "t_end": "2026-10-31T03:06:22Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T03:06:27Z", "t_end": "2026-10-31T03:06:48Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim11", "t_start": "2026-10-31T03:06:52Z", "t_end": "2026-10-31T03:07:15Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim14", "t_start": "2026-10-31T03:07:23Z", "t_end": "2026-10-31T03:07:49Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim08", "t_start": "2026-10-31T03:08:00Z", "t_end": "2026-10-31T03:08:13Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim09", "t_start": "2026-10-31T03:08:18Z", "t_end": "2026-10-31T03:08:45Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim01", "t_start": "2026-10-31T03:08:52Z", "t_end": "2026-10-31T03:09:23Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim03", "t_start": "2026-10-31T03:09:29Z", "t_end": "2026-10-31T03:10:02Z"}
+{"run_id": "35df99a5-a504-4331-85b0-7e73a79782ec", "scenario": "brute_force", "variant_group": "holdout:brute_slow_spray", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T03:06:09Z", "t_end": "2026-10-31T03:10:19Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim04", "t_start": "2026-10-31T03:10:10Z", "t_end": "2026-10-31T03:10:40Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim03", "t_start": "2026-10-31T03:10:48Z", "t_end": "2026-10-31T03:11:09Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim15", "t_start": "2026-10-31T03:11:15Z", "t_end": "2026-10-31T03:11:38Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim11", "t_start": "2026-10-31T03:11:49Z", "t_end": "2026-10-31T03:12:18Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim11", "t_start": "2026-10-31T03:12:23Z", "t_end": "2026-10-31T03:12:46Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim01", "t_start": "2026-10-31T03:12:51Z", "t_end": "2026-10-31T03:13:18Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "testuser02", "t_start": "2026-10-31T03:13:28Z", "t_end": "2026-10-31T03:13:56Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim04", "t_start": "2026-10-31T03:13:59Z", "t_end": "2026-10-31T03:14:38Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim07", "t_start": "2026-10-31T03:14:44Z", "t_end": "2026-10-31T03:15:20Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T03:15:27Z", "t_end": "2026-10-31T03:15:55Z"}
+{"run_id": "8e63c928-da78-4f18-9cd3-a607eedbb04c", "scenario": "large_response", "variant_group": "holdout:exfil_slow_20", "class": "attack", "target_entity": "testuser01", "t_start": "2026-10-31T03:12:18Z", "t_end": "2026-10-31T03:16:37Z", "status": "attack", "exit_code": 0}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim14", "t_start": "2026-10-31T03:16:03Z", "t_end": "2026-10-31T03:16:45Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim01", "t_start": "2026-10-31T03:16:49Z", "t_end": "2026-10-31T03:17:08Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim03", "t_start": "2026-10-31T03:17:13Z", "t_end": "2026-10-31T03:17:48Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim07", "t_start": "2026-10-31T03:17:54Z", "t_end": "2026-10-31T03:18:39Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim09", "t_start": "2026-10-31T03:18:42Z", "t_end": "2026-10-31T03:19:02Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim02", "t_start": "2026-10-31T03:19:11Z", "t_end": "2026-10-31T03:19:53Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T03:19:58Z", "t_end": "2026-10-31T03:20:27Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim03", "t_start": "2026-10-31T03:20:38Z", "t_end": "2026-10-31T03:21:10Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim07", "t_start": "2026-10-31T03:21:16Z", "t_end": "2026-10-31T03:21:53Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim14", "t_start": "2026-10-31T03:21:56Z", "t_end": "2026-10-31T03:22:30Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim13", "t_start": "2026-10-31T03:22:36Z", "t_end": "2026-10-31T03:23:14Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim12", "t_start": "2026-10-31T03:23:23Z", "t_end": "2026-10-31T03:24:07Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim12", "t_start": "2026-10-31T03:24:13Z", "t_end": "2026-10-31T03:24:49Z"}
+{"class": "benign_noise", "noise_type": "session_expired", "target_entity": "victim04", "t_start": "2026-10-31T03:25:00Z", "t_end": "2026-10-31T03:25:20Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim01", "t_start": "2026-10-31T03:25:27Z", "t_end": "2026-10-31T03:25:49Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T03:25:52Z", "t_end": "2026-10-31T03:26:23Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim06", "t_start": "2026-10-31T03:26:31Z", "t_end": "2026-10-31T03:26:58Z"}
+{"class": "benign_noise", "noise_type": "stepup_abandoned", "target_entity": "victim14", "t_start": "2026-10-31T03:27:02Z", "t_end": "2026-10-31T03:27:32Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim05", "t_start": "2026-10-31T03:27:35Z", "t_end": "2026-10-31T03:27:53Z"}
+{"class": "benign_noise", "noise_type": "role_mismatch", "target_entity": "victim01", "t_start": "2026-10-31T03:28:03Z", "t_end": "2026-10-31T03:28:41Z"}
+{"class": "benign_noise", "noise_type": "client_retry", "target_entity": "victim12", "t_start": "2026-10-31T03:28:49Z", "t_end": "2026-10-31T03:29:14Z"}
+{"class": "benign_noise", "noise_type": "posture_degraded", "target_entity": "victim05", "t_start": "2026-10-31T03:29:23Z", "t_end": "2026-10-31T03:29:44Z"}

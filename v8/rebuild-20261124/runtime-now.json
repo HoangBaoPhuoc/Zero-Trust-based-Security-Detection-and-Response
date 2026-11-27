@@ -1,0 +1,241 @@
+{
+  "passed": true,
+  "snapshot": {
+    "ctx-aws": {
+      "policy_sha256": {
+        "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "object_authz_v6.rego": "25892a2e3bd84fd645b38225cba6e5028b6a31a0d159ae1930f3a94cf7447100",
+        "service_acl.rego": "1f3d36fd8b311272b418c8aa168a964da868cef35e1db3b971e2701a1605473f",
+        "zta_crapi.rego": "783666d383cd042a01db46c05feabde61fd6a5f3c71fc80fa5be1cc9744a933f",
+        "opa-config": "e020603670ed3736530678485366c83587a52199b89df6182461290128ad81ed"
+      },
+      "deployments": {
+        "redis": [
+          "redis:7-alpine"
+        ],
+        "crapi-web": [
+          "crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151"
+        ],
+        "crapi-community": [
+          "crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e"
+        ],
+        "crapi-workshop": [
+          "crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815"
+        ],
+        "waf": [
+          "owasp/modsecurity-crs@sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b"
+        ],
+        "opa-server": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ],
+        "bff": [
+          "ztlab/bff:authz-20261116"
+        ]
+      },
+      "running_image_ids": {
+        "redis": [
+          "docker.io/library/redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        ],
+        "crapi-web": [
+          "docker.io/crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ],
+        "crapi-community": [
+          "docker.io/crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ],
+        "crapi-workshop": [
+          "docker.io/crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ],
+        "waf": [
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f",
+          "docker.io/owasp/modsecurity-crs@sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b"
+        ],
+        "bff": [
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f",
+          "sha256:c8bddd36632406b72b756aa6bb400b5b85935c56ac81246cd5bb686ac17bb896"
+        ]
+      },
+      "mesh_config_sha256": "e4ab437f2ccecd6bd7cb0d22f048a6dddb4d0cc0f5ccf341351dbd0e0406b43f",
+      "enforcement_resource_sha256": {
+        "crapi/AuthorizationPolicy/opa-inbound-allow": "06635c01670691a9b4965d6c6b011259a251c9f6a6d19094432db03e03416c75",
+        "crapi/AuthorizationPolicy/waf-opa-authz": "7d806fa44f1c5c31baffe3bb75aa8a3ae4e129f41130f1bcf647a0ccbd2a4147",
+        "crapi/AuthorizationPolicy/crapi-web-opa-authz": "f5e82d063ae1ba0dc8b7c3c612a076a027b8056312c4789680cd980cc4aa5da8",
+        "crapi/AuthorizationPolicy/bff-opa-authz": "394dc357995fd8082564e5c7b91f16f3e791e9b12d1d86caf14e81397d9851b3",
+        "crapi/AuthorizationPolicy/crapi-community-opa-authz": "58850dc533488ad9de663aed15698830780056d756e82437e72596869cd2fc97",
+        "crapi/AuthorizationPolicy/crapi-workshop-opa-authz": "ec4ab515e7b4faa8115e8c0c84cc935b809cdf9557453580166d8478f14ef14b",
+        "crapi/AuthorizationPolicy/crapi-identity-opa-authz": "7035bdf2e061cbc09f2618f0808f0427d2828bebfc05071e8b331d1705a25530",
+        "crapi/PeerAuthentication/opa-strict": "81b9153fbe65b205ea2fdd67c7abd90c32c0d52be7889c7e634867c2ba775ef4",
+        "crapi/PeerAuthentication/bff-strict": "c187d1d010b2f020ca9154f7c8a6cf135f6916ec8538566be9e058029e0806c0",
+        "crapi/PeerAuthentication/waf-strict": "0ee9a0723f28e22f1bcc54ef7f7092b7213e2e32cebf1296710a5fef52c97a34",
+        "crapi/PeerAuthentication/default": "a85aae3ae822a64a591d45f3b17541f1848b54d63bd5929f657d5810121da415",
+        "crapi/PeerAuthentication/crapi-web-permissive": "6c58f8b4b4601b558d3474544e3399e1534754bfd3afd26560959f7bfb3ef8f7",
+        "crapi/NetworkPolicy/aws-crapi-allow-baseline": "8d0c7b55e14b88a0b86ea24dde29e583f943f8ec33f0a26472da6598dfdd12d4",
+        "crapi/NetworkPolicy/aws-pod-bff": "4c5f3e8cfb9a124809a99e7cb8f49ce74f0afd4ab782a7d2a12d5a64fe97aaae",
+        "crapi/NetworkPolicy/aws-pod-crapi-community": "9bb8c8ecb1994da4aa8024d46ba8cb758c4eafb4ac143facbdeb11da80ad2426",
+        "crapi/NetworkPolicy/aws-pod-crapi-web": "92a4539fc37301de97495d81dc82a610035ff2f56c19a6fba43c1d9ca976b3c0",
+        "crapi/NetworkPolicy/aws-pod-crapi-workshop": "9f97438e984759a898b12cfbb4c8a7af89bcbe46b1e0e0a5d1546bf0786a02f3",
+        "crapi/NetworkPolicy/aws-pod-mongodb": "0d28503eae2ac3066718e445c1f40419df9014852291df1f4dd0349281d2f99f",
+        "crapi/NetworkPolicy/aws-pod-opa": "cbb7334f07f177e2cf70bc323381c16317d10359cb5e5a51268abec9639cbcb9",
+        "crapi/NetworkPolicy/aws-pod-redis": "9c79e906ab1c67c3f7f411abf33188ce06eb4f7e8e5994dc92a3fde074118825",
+        "crapi/NetworkPolicy/aws-pod-waf": "e5522b96f3f86d1529bff9f741c42306ff6492c9320bd24fccffc63cef2d46a2"
+      }
+    },
+    "ctx-openstack": {
+      "policy_sha256": {
+        "opa-config": "976a62c72c946a2372f50d862df08343c63beb3813fc3d6a586db7d537c34644",
+        "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "object_authz_v6_crosscloud.rego": "bc962cfe5d2368b01be9d7de066c4dfcb1f03210c6a7ea15362c99319f615cb9",
+        "service_acl.rego": "1f3d36fd8b311272b418c8aa168a964da868cef35e1db3b971e2701a1605473f",
+        "zta_crapi.rego": "783666d383cd042a01db46c05feabde61fd6a5f3c71fc80fa5be1cc9744a933f"
+      },
+      "deployments": {
+        "mailhog": [
+          "crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd"
+        ],
+        "crapi-identity": [
+          "crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260"
+        ],
+        "opa-server": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ]
+      },
+      "running_image_ids": {
+        "mailhog": [
+          "docker.io/crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd"
+        ],
+        "crapi-identity": [
+          "docker.io/crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ]
+      },
+      "mesh_config_sha256": "e4ab437f2ccecd6bd7cb0d22f048a6dddb4d0cc0f5ccf341351dbd0e0406b43f",
+      "enforcement_resource_sha256": {
+        "crapi/AuthorizationPolicy/bff-opa-authz": "394dc357995fd8082564e5c7b91f16f3e791e9b12d1d86caf14e81397d9851b3",
+        "crapi/AuthorizationPolicy/crapi-community-opa-authz": "58850dc533488ad9de663aed15698830780056d756e82437e72596869cd2fc97",
+        "crapi/AuthorizationPolicy/crapi-workshop-opa-authz": "ec4ab515e7b4faa8115e8c0c84cc935b809cdf9557453580166d8478f14ef14b",
+        "crapi/AuthorizationPolicy/crapi-identity-opa-authz": "7035bdf2e061cbc09f2618f0808f0427d2828bebfc05071e8b331d1705a25530",
+        "crapi/AuthorizationPolicy/opa-inbound-allow": "06635c01670691a9b4965d6c6b011259a251c9f6a6d19094432db03e03416c75",
+        "crapi/AuthorizationPolicy/crapi-web-opa-authz": "f5e82d063ae1ba0dc8b7c3c612a076a027b8056312c4789680cd980cc4aa5da8",
+        "crapi/PeerAuthentication/opa-strict": "81b9153fbe65b205ea2fdd67c7abd90c32c0d52be7889c7e634867c2ba775ef4",
+        "crapi/PeerAuthentication/default": "a85aae3ae822a64a591d45f3b17541f1848b54d63bd5929f657d5810121da415",
+        "crapi/PeerAuthentication/crapi-web-permissive": "6c58f8b4b4601b558d3474544e3399e1534754bfd3afd26560959f7bfb3ef8f7",
+        "crapi/NetworkPolicy/os-crapi-allow-baseline": "379655bc35d85a0bf8a82e85114b5b562862c3fd7c685c8e234002123b6a540d",
+        "crapi/NetworkPolicy/os-pod-crapi-identity": "b043e93cb7011ba7acac7b6afdef6a00b08e74ff5cc81a2b19b594db9c13ab75",
+        "crapi/NetworkPolicy/os-pod-opa": "82acd431fd337065da3b6c09014bd49a86610ba3bb54d9e7467b5937d80a696d",
+        "crapi/NetworkPolicy/os-pod-postgresdb": "406158cb0c5e63bd20db974c5d4272d950af8b425aaf08d3c92eea4d6a9f24cd",
+        "identity/AuthorizationPolicy/keycloak-opa-authz": "4624034746b465c630819105aa90ba0477f541688d051dbd0a6fe2351bb00150",
+        "identity/PeerAuthentication/keycloak-strict": "983ec31b3c2480c23a87e9cfe9b86571e19fc1ef5cbc4d0bd88ad9aa33885578",
+        "identity/NetworkPolicy/os-pod-keycloak": "fafb240f807fb502c30a6f24f6bc5a27ac78e8ca63a54fa38ddc41e1046858eb"
+      }
+    }
+  },
+  "inventory": {
+    "ctx-aws": {
+      "pods": [
+        {
+          "app": "bff",
+          "pod": "bff-ccfd96946-hdwfd",
+          "node": "ip-10-10-1-10",
+          "service_account": "bff"
+        },
+        {
+          "app": "crapi-community",
+          "pod": "crapi-community-6ff785574b-xq5vq",
+          "node": "ip-10-10-1-11",
+          "service_account": "crapi-community"
+        },
+        {
+          "app": "crapi-web",
+          "pod": "crapi-web-58bd54bcfb-wk6xx",
+          "node": "ip-10-10-1-12",
+          "service_account": "crapi-web"
+        },
+        {
+          "app": "crapi-workshop",
+          "pod": "crapi-workshop-7849fb95c4-mzmrz",
+          "node": "ip-10-10-1-10",
+          "service_account": "crapi-workshop"
+        },
+        {
+          "app": "mongodb",
+          "pod": "mongodb-0",
+          "node": "ip-10-10-1-12",
+          "service_account": "default"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-5ff6846764-2ncqs",
+          "node": "ip-10-10-1-11",
+          "service_account": "opa"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-5ff6846764-gswql",
+          "node": "ip-10-10-1-12",
+          "service_account": "opa"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-5ff6846764-j687k",
+          "node": "ip-10-10-1-10",
+          "service_account": "opa"
+        },
+        {
+          "app": "redis",
+          "pod": "redis-69c58dbb5b-wp8lb",
+          "node": "ip-10-10-1-12",
+          "service_account": "default"
+        },
+        {
+          "app": "waf",
+          "pod": "waf-5758b9485-s9cgw",
+          "node": "ip-10-10-1-12",
+          "service_account": "waf"
+        }
+      ]
+    },
+    "ctx-openstack": {
+      "pods": [
+        {
+          "app": "crapi-identity",
+          "pod": "crapi-identity-789f864d9-np2pm",
+          "node": "os-k3s-worker-2",
+          "service_account": "crapi-identity"
+        },
+        {
+          "app": "mailhog",
+          "pod": "mailhog-7db85578b5-vzq7d",
+          "node": "os-k3s-worker-2",
+          "service_account": "default"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-54fcfb5c94-b8n47",
+          "node": "os-k3s-master",
+          "service_account": "opa"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-54fcfb5c94-km9q2",
+          "node": "os-k3s-worker-1",
+          "service_account": "opa"
+        },
+        {
+          "app": "opa",
+          "pod": "opa-server-54fcfb5c94-nmdpf",
+          "node": "os-k3s-worker-2",
+          "service_account": "opa"
+        },
+        {
+          "app": "postgresdb",
+          "pod": "postgresdb-0",
+          "node": "os-k3s-master",
+          "service_account": "default"
+        }
+      ]
+    }
+  },
+  "scope": "ConfigMap policies/config and deployment/image metadata; not proof of every OPA process memory or complete mTLS coverage"
+}

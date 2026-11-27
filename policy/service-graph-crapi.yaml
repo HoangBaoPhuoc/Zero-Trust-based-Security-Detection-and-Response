@@ -172,6 +172,15 @@ edges:
       - { method: POST, paths: ["/identity/api/v2/vehicle/resend_email", "/identity/api/v2/vehicle/add_vehicle"] }
     l4_ports: [8080, 15006]
 
+  # contact_mechanic calls receive_report inside the workshop service.
+  # Keep the query delimiter: the ACL matcher uses startswith, and this
+  # endpoint requires query parameters. Do not allow receive_report_* routes.
+  - from: aws/crapi-workshop
+    to: aws/crapi-workshop
+    rules:
+      - { method: GET, paths: ["/workshop/api/mechanic/receive_report?"] }
+    l4_ports: [8000, 15006]
+
   # ── Hạ tầng (L4 thuần, không qua OPA service_acl) ────────────────────────
   - { from: aws/bff,             to: aws/redis,             l4_only: true, l4_ports: [6379] }
   - { from: aws/crapi-community, to: aws/mongodb,           l4_only: true, l4_ports: [27017] }

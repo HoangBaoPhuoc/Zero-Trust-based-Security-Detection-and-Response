@@ -21,6 +21,8 @@ trap 'rm -f "$J"' EXIT
 log "Đăng nhập testuser01 (realm role: crapi-user) — thử thao tác admin/management"
 
 declare -a TRIES=(
+  "GET /workshop/api/management/users/all?limit=1"
+  "HEAD /workshop/api/management/users/all?limit=1"
   "POST /workshop/api/management/users/all"
   "POST /identity/api/v2/admin/videos/1"
   "DELETE /identity/api/v2/admin/videos/1"
@@ -53,12 +55,12 @@ for t in "${TRIES[@]}"; do
   [[ "$code" == "403" ]] && denied=$((denied + 1))
 done
 
-[[ $denied -ge 3 ]] || fail "chỉ $denied/4 bị chặn (cần ≥3) — kiểm tra BFF _rbac_ok / OPA role_permits_action"
-log "BFF + OPA từ chối $denied/4 — crapi-user không leo thang lên function admin/management"
+[[ $denied -eq ${#TRIES[@]} ]] || fail "chỉ $denied/${#TRIES[@]} bị chặn (cần tất cả) — kiểm tra BFF _rbac_ok / OPA role_permits_action"
+log "$denied/${#TRIES[@]} bị từ chối qua đường gateway/BFF — crapi-user không leo thang lên function admin/management"
 
 wait   # chờ các đọc xen chạy nền
 sleep 3
 n="$(loki_count '{job="bff-audit"} | json | event="rbac_denied"')"
 log "BFF audit rbac_denied trong 10 phút: $n dòng → Loki"
 
-pass "$SCENARIO — $denied/4 BFLA bị chặn · bff-audit rbac_denied → Loki · Grafana 'BFLA' → incident-analyzer evidence bundle"
+pass "$SCENARIO — $denied/${#TRIES[@]} BFLA bị chặn; bff-audit được truy vấn riêng; chưa xác minh delivery Grafana/evidence trong test này"

@@ -32,9 +32,26 @@ IFS=',' read -ra NOISE_TYPES <<<"${NOISE_TYPES:-$(IFS=,; echo "${ALL_TYPES[*]}")
 # công". Gồm pool kẻ tấn công (crapi_common.sh) + merchant01. Mỗi phiên nhiễu
 # chọn 1 user; pick_n2_user đặt $_N2_USER (KHÔNG chạy trong subshell để biến
 # truyền được tới record_run), các hàm noise_* dùng lại $_N2_USER.
-read -r -a N2_USER_POOL <<<"${N2_USER_POOL:-${CRAPI_ATTACKER_POOL[*]}}"
+#
+# Sửa lần 2 (30/10, sau khi kiểm khúc c0001 — BAOCAO-TONG-HOP §9.5): dồn N2 vào
+# ĐÚNG 3 tài khoản tấn công (≈1 phiên nhiễu mỗi 30 s) làm 97,8–98,6% cửa sổ 5 phút
+# của chúng chạm một phiên N2 → hầu như không còn cửa sổ `benign`, và deny/posture
+# của N2 trộn vào cửa sổ BOLA (đặc trưng nhóm B). Nay chỉ N2_ATTACKER_PCT% phiên
+# nhiễu (mặc định 10) rơi vào pool kẻ tấn công, phần còn lại rải qua victim01..15.
+# Vẫn GIỮ nhiễu lành tính trên tài khoản tấn công (đúng ý định lần 1: không để
+# "entity X + deny" thành đường tắt) nhưng chỉ ≈30% cửa sổ chạm nhiễu, ≈70% là benign.
+# KHÔNG đổi phương pháp đề cương (mục 6 bước 3 không quy định tài khoản nào chạy luồng nào).
+read -r -a N2_ATTACKER_POOL <<<"${N2_ATTACKER_POOL:-${CRAPI_ATTACKER_POOL[*]}}"
+read -r -a N2_OTHER_POOL <<<"${N2_OTHER_POOL:-$(for k in $(seq -w 1 15); do printf 'victim%s ' "$k"; done)}"
+N2_ATTACKER_PCT="${N2_ATTACKER_PCT:-10}"
+# Cho phép ghi đè cả pool như cũ: N2_USER_POOL="u1 u2 ..." (bỏ qua tỉ lệ).
+[[ -n "${N2_USER_POOL:-}" ]] && read -r -a _N2_FORCED <<<"$N2_USER_POOL" || _N2_FORCED=()
 _N2_USER="testuser01"
-pick_n2_user(){ _N2_USER="${N2_USER_POOL[RANDOM % ${#N2_USER_POOL[@]}]}"; }
+pick_n2_user(){
+  if (( ${#_N2_FORCED[@]} )); then _N2_USER="${_N2_FORCED[RANDOM % ${#_N2_FORCED[@]}]}"
+  elif (( RANDOM % 100 < N2_ATTACKER_PCT )); then _N2_USER="${N2_ATTACKER_POOL[RANDOM % ${#N2_ATTACKER_POOL[@]}]}"
+  else _N2_USER="${N2_OTHER_POOL[RANDOM % ${#N2_OTHER_POOL[@]}]}"; fi
+}
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 
 # Request admin/management mà crapi-user bị RBAC TỪ CHỐI (403) — đo 2026-10-27. Chỉ method GHI

@@ -42,6 +42,9 @@ service_acl := {
       "POST": ["/identity/api/auth/verify"],
       "GET": ["/identity/health_check"],
     },
+    "spiffe://ztlab.local/aws/crapi-workshop": {
+      "GET": ["/workshop/api/mechanic/receive_report?"],
+    },
   },
   "spiffe://ztlab.local/aws/edge-gateway": {
     "spiffe://ztlab.local/aws/waf": {
