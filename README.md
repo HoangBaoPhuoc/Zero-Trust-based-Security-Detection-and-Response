@@ -6,6 +6,26 @@ Khoá luận tốt nghiệp — Trường Đại học Công nghệ Thông tin, 
 
 ---
 
+## Bản sửa ngày 16/11/2026
+
+Pipeline development hiện tại: `bash scripts/run_thesis_collection_v5.sh`.
+V5 xác minh user thường bằng audit BFF, đăng nhập mới trước từng cặp own/foreign,
+giữ cùng phiên trong cặp và dừng ngay khi response/transport không xác minh được.
+Script localhost trong `services/bola-detector/attacks/bola_*` đã ngừng cho chạy vì
+không đáp ứng hợp đồng dữ liệu; dùng runner v5 cho cả vehicle và mechanic report.
+Xem [bản sửa BOLA v5](docs/BOLA-VERIFICATION-V5-2026-11-17.md).
+Collector v5 thu vehicle và mechanic report, tách nhãn nguồn request khỏi kết quả khai thác,
+kiểm bằng chứng response và runtime trước/sau. Runner kiểm manifest phiên bản mới và dùng output mới.
+Đây là lượt development nhiều giờ; lệnh không tự train, chạy confirmation hay triển khai model.
+
+Scorer prospective: `ml/online_shadow_v4.py` dùng schema HTTP/OPA hiện tại, lưu thời điểm
+quan sát đầu tiên và áp cùng deadline cho A/B. Cần model được train/freeze đúng phiên bản;
+model và dữ liệu legacy không được tự chuyển sang schema mới.
+
+Xem [trạng thái sửa và giới hạn](docs/REMEDIATION-V4-2026-11-16.md). Runner ngày 15/11 được giữ để tái hiện lịch sử;
+manifest cũ có thể không còn khớp code hiện tại và không được dùng cho đợt thu mới.
+
+
 ## Tóm tắt
 
 Kiến trúc microservices làm tăng mạnh bề mặt giao tiếp nội bộ (east–west) giữa các dịch vụ. Trong mô hình bảo mật dựa trên vành đai (perimeter-based), một dịch vụ đã nằm "bên trong" ranh giới mạng được mặc nhiên tin cậy, nên khi một dịch vụ bị chiếm quyền, kẻ tấn công có thể di chuyển ngang (lateral movement) mà không bị kiểm soát. Khoá luận hiện thực hoá các nguyên lý của **Kiến trúc Zero Trust theo NIST SP 800-207** trên một hệ microservices thật, triển khai **lai giữa hai đám mây (AWS và OpenStack)**, và xây dựng lớp **phát hiện – đóng gói bằng chứng** dựa trên log của chính các điểm thực thi chính sách.
@@ -178,7 +198,7 @@ Mô tả chi tiết từng thành phần, cấu hình và sáu luồng hoạt đ
 | `crapi_step_up.sh` | Hành động nhạy cảm khi phiên chưa xác thực bước hai, trả `401 step_up_required` | — |
 | `crapi_access_denied.sh` | Gọi nội bộ không có SVID; thiết bị không tuân thủ thực hiện thao tác ghi | ATT&CK T1078 |
 | `crapi_brute_force.sh` | Đăng nhập sai liên tiếp trên Keycloak | ATT&CK T1110 |
-| `crapi_bola.sh` | Đối chứng BOLA: WAF không phát hiện, chỉ lớp ZTA xử lý được | OWASP API1:2023 |
+| `crapi_bola.sh` | Smoke test BOLA vehicle: kiểm đúng UUID/chủ xe/tọa độ; dataset mới dùng runner v5 | OWASP API1:2023 |
 | `crapi_sqli_waf.sh` | Đối chứng SQLi: CRS phát hiện và ghi nhận | — |
 | `chaos_opa_failover.sh`, `chaos_spire_failover.sh` | Hành vi fail-closed của PDP; SVID cache khi SPIRE server ngừng | — |
 

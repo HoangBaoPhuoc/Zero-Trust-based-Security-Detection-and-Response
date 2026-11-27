@@ -1,0 +1,17 @@
+{
+    "apiVersion": "v1",
+    "data": {
+        "opa-config.yaml": "plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/crosscloud/allow\ndecision_logs:\n  console: true"
+    },
+    "kind": "ConfigMap",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"data\":{\"opa-config.yaml\":\"plugins:\\n  envoy_ext_authz_grpc:\\n    addr: :9191\\n    path: zta/crapi/crosscloud/allow\\ndecision_logs:\\n  console: true\"},\"kind\":\"ConfigMap\",\"metadata\":{\"annotations\":{},\"name\":\"opa-config\",\"namespace\":\"crapi\"}}\n"
+        },
+        "creationTimestamp": "2026-10-27T04:10:20Z",
+        "name": "opa-config",
+        "namespace": "crapi",
+        "resourceVersion": "3123",
+        "uid": "ea48071e-8e71-4a6b-ade4-eb3e9fae55d4"
+    }
+}

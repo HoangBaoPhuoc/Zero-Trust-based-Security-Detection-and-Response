@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frozen": true,
+  "purpose": "Post-freeze confirmation only; never training or threshold calibration",
+  "historical_variant_file_unchanged": "policy/variant-split.yaml",
+  "families": [
+    {
+      "name": "bola",
+      "scenario": "crapi_bola.sh",
+      "train": [
+        {"id": "confirmation_burst5", "pace": "burst", "params": {"victims": 5}, "note": "Seen attack family, new width; confirmation only"}
+      ],
+      "holdout": [
+        {"id": "confirmation_slow5_20m", "pace": "slow_drip", "params": {"victims": 5, "duration_min": 20}, "note": "New width and duration; test only"},
+        {"id": "confirmation_slow7_40m", "pace": "slow_drip", "params": {"victims": 7, "duration_min": 40}, "note": "New width and duration; test only"}
+      ]
+    }
+  ]
+}

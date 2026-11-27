@@ -1,0 +1,1 @@
+OS DEPLOYED at 2026-11-18T11:58:20Z; backups: /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/v6/backup-os-20261118T115512Z

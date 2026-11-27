@@ -1,0 +1,23 @@
+{
+  "format": "campaign-evaluation-bundle-v1",
+  "role": "pre-registered evaluation protocol; NOT a trained model (single campaign, time-split design: models are fitted after collection from the frozen fit block only)",
+  "preregistration": ["docs/PREREGISTRATION-B-AUTHZ-2026-11-17.md", "docs/PREREGISTRATION-B-AUTHZ-ADDENDUM-REGIME3-2026-11-17.md"],
+  "split_by_unit_round": {"fit": [0, 1, 2, 3], "calibration": [4], "test_seen": [5], "test_unseen_holdout_slow": [6, 7, 8, 9, 10]},
+  "buffer_seconds_between_blocks": 8000,
+  "model": "XGBoost (params of ml/bola_experiment.PARAMS)",
+  "recipes": {
+    "A": "feature_contract.A_COLS (14 HTTP columns)",
+    "A+B_CORE": "A + feature_contract.B_COLS (7 columns)",
+    "A+B_AUTHZ": "A + object_authz_features.COLUMNS (oa_*, 6 columns)",
+    "A_strong": "A + http_experiment_data.STRONG",
+    "A+PM": "A + policy_mining_features.PM_COLUMNS (regime 3, no oa_*)",
+    "rules": ["rule_oa_foreign (oa_foreign_rate)", "rule_pm_other_prior (pm_n_obj_other_prior > 0)", "threshold on n_obj"]
+  },
+  "evidence_regimes": {"full_grants": "as logged", "thinned": [0.3, 0.5], "no_grants": "pm_* only"},
+  "threshold": "from calibration negatives only, target FPR 0.01",
+  "ci": "temporal block bootstrap (bola_experiment.difference_ci)",
+  "primary_criteria": "docs/PREREGISTRATION-B-AUTHZ-2026-11-17.md section 'Hipotesis chinh (H1) va tieu chi'",
+  "claims_limits": "docs/PREREGISTRATION-B-AUTHZ-2026-11-17.md and ADDENDUM-REGIME3 'Quy tac gioi han khang dinh'",
+  "eligibility": "ml/campaign_eligibility.eligible_unpaired (unpaired campaign design)",
+  "forbidden": ["optional stopping", "replacing failed units", "selecting recipe after seeing test", "owner map / ledger / run id / pair id as features"]
+}

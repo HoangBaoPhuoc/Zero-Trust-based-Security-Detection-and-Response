@@ -37,7 +37,10 @@ def main():
     ap.add_argument("--scopes", default="all,user,same-user")
     ap.add_argument("--fpr", type=float, default=0.01)
     ap.add_argument("--diag-no-obj", action="store_true")
+    ap.add_argument("--seen", default="", help="các biến thể holdout:* (phân tách bằng dấu phẩy) cho vào train; "
+                    "chúng bị loại khỏi test. Mặc định rỗng = giao thức gốc (train chỉ burst).")
     a = ap.parse_args()
+    seen = [x for x in a.seen.split(",") if x]
     df, fmt = ev.load(a.features)
     A, B = ev.V2_A, ev.V2_B
     cfgs = {"A": A, "A+B": A + B}
@@ -52,8 +55,10 @@ def main():
         for fi, f in enumerate(folds(chunks)):
             tr = d[d["chunk"].isin(f["train"])]; va = d[d["chunk"].isin(f["val"])]
             te = d[d["chunk"].isin(f["test"])]
-            tr = tr[~((tr["y"] == 1) & tr["variant_group"].str.startswith("holdout:"))]
-            teu = te[(te["y"] == 0) | te["variant_group"].str.startswith("holdout:")]
+            tr = tr[~((tr["y"] == 1) & tr["variant_group"].str.startswith("holdout:")
+                      & ~tr["variant_group"].isin(seen))]
+            teu = te[(te["y"] == 0) | (te["variant_group"].str.startswith("holdout:")
+                                       & ~te["variant_group"].isin(seen))]
             if tr["y"].sum() < 3 or teu["y"].sum() < 3:
                 continue
             for name, cols in cfgs.items():

@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "role": "development-only v4 example, never confirmation",
+  "actors": [
+    "victim01",
+    "victim02",
+    "victim03",
+    "victim04"
+  ],
+  "actor_emails": {
+    "victim01": "victim01@ztlab.local",
+    "victim02": "victim02@ztlab.local",
+    "victim03": "victim03@ztlab.local",
+    "victim04": "victim04@ztlab.local"
+  },
+  "workflows": [
+    "vehicle_location",
+    "mechanic_report"
+  ],
+  "patterns": {
+    "burst": [
+      2,
+      2,
+      2
+    ],
+    "slow": [
+      60,
+      60,
+      60
+    ]
+  },
+  "holdout_patterns": [
+    "slow"
+  ],
+  "requests_per_episode": 4,
+  "reports_per_episode": 2,
+  "window_seconds": 300,
+  "step_seconds": 60,
+  "observation_delay_seconds": 5,
+  "minimum_history_seconds": 7200,
+  "warmup_seconds": 7200,
+  "gap_seconds": 360,
+  "background_gap_seconds": 10,
+  "seed": 23520414,
+  "permission_basis": "Controlled fixtures for the documented OWASP crAPI owner-only vehicle/report challenges. Own vehicle authenticated via own-list endpoint; reports created under that owner's session using verified VIN. No delegation/share grants introduced. Do not generalize nonownership to denial in systems with sharing. Unknown/mismatching bodies remain unverified.",
+  "truth": "Request-origin-v4: positive for any valid measured request from a BOLA episode, independent of HTTP success. Outcome captured and replayed separately; blocked attack remains positive. Unknown authentication/response validity fails QA.",
+  "object_definition": "All syntactically recognized resource IDs, including opaque public post IDs, counted consistently in A and A+B. Public/private permission is not inferred from ID shape. Per-type ablations secondary and predefined.",
+  "features": "A from canonical Envoy; B original workload/PDP/cross-cloud families from OPA. No owner map, expected label, pair/episode, fixture identity, request ID or QA fields as model input. B_workload_object secondary only.",
+  "quality": "Origin and outcome separate. Both workflows, complete matched budgets and valid own reads. No requirement that foreign reads succeed. Log coverage and timing checked separately; no automatic independence or 150h claim.",
+  "full_campaign": "Not automatically started. After pilot quality, freeze separate model/feature/threshold and time-blocked collection plan with buffers. Target >=100 independent BOLA episodes and >=150h valid background; keep each matched pair in one temporal partition. Pilot is development-only, slow holdout tag is a scheduling declaration and not an unseen-test claim until training exclusion verified.",
+  "isolation": "Queue behind completion of existing frozen BOLA campaign and any active traffic generators. Separate outputs, ledgers, caches and feature parser; no edits to existing frozen artifacts, no policy changes, no automatic deployment. Do not merge datasets as one design version.",
+  "secondary_workflow": "Mechanic report enabled after owner-only feasibility verified on 2026-11-16. Do not restrict owner GET to mechanic role.",
+  "patterns_note": "First-read pace is randomly assigned and balanced between actors (two per pace); every actor subsequently does both paces on known own/foreign objects. Within each actor/familiarity/pace pair both classes have equal budgets. First-read within-actor full crossing is impossible with one owned vehicle; do not claim all four cells independently observed for each actor.",
+  "observability_gate": "Audit complete paired episode windows and full empirical B_CORE distributions, not only medians. Equal within-pair distributions => no paired B separation observed; differences alone are not proof of incremental information beyond strong HTTP. No optional stopping on confirmation.",
+  "B_extension": "Authoritative, pre-request authorization evidence optional and separate from original B. Owner endpoint/creation gives positive grant only; nonowner remains UNKNOWN without complete policy. Never load fixture/attack labels as features. Rule-only baseline mandatory if complete rights supplied.",
+  "evaluation": "Keep A base and strong HTTP route/object history controls. Assess A+B_core relative to both; matched pair/time-block resampling; report every frozen recipe and 95% CI. No weakening A, optional stopping, selecting B after confirmation, or treating signal audit as a performance result.",
+  "require_actor_sessions": true,
+  "release": "v5-ordinary-user-per-pair",
+  "session_design": "Fresh authenticated ordinary-user BFF session per contiguous matched pair; same session for own/foreign; no mid-pair retries; role evidence excluded from model input."
+}

@@ -63,12 +63,20 @@ start_pf_daemon() {
   fi
 
   # Chạy vòng lặp auto-restart trong session mới (setsid) → tồn tại sau khi terminal đóng
+  # Sửa 30/10/2026: lùi dần 3 s → ×2 → trần 120 s khi kubectl chết nhanh (<60 s), reset
+  # khi sống ≥60 s; cắt log khi vượt 20 MiB. Trước đây thử lại cố định 3 s × ~12 cổng
+  # trong lúc đường hầm AWS chết làm /tmp/ztlab-pf.log phình tới 48 MB toàn dòng lỗi.
   setsid bash -c "
+    delay=3
     while true; do
+      t0=\$(date +%s)
       kubectl --context '$ctx' port-forward 'svc/$svc' -n '$ns' \
         '${local_port}:${remote_port}' --address=127.0.0.1 \
         >>'$LOG_FILE' 2>&1
-      sleep 3
+      up=\$(( \$(date +%s) - t0 ))
+      [ \$(stat -c %s '$LOG_FILE' 2>/dev/null || echo 0) -gt 20971520 ] && : > '$LOG_FILE'
+      sleep \$delay
+      if (( up >= 60 )); then delay=3; else delay=\$(( delay * 2 )); (( delay > 120 )) && delay=120; fi
     done
   " &
   local daemon_pid=$!

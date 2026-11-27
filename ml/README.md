@@ -1,5 +1,37 @@
 # ml/ — Giai đoạn C: phát hiện BOLA theo đề cương KLTN
 
+## Bản sửa ngày 16/11/2026
+
+Pipeline development hiện tại: `bash scripts/run_thesis_collection_v4.sh`.
+Collector v4 thu vehicle và mechanic report, tách nhãn nguồn request khỏi kết quả khai thác,
+kiểm bằng chứng response và runtime trước/sau. Runner kiểm manifest phiên bản mới và dùng output mới.
+Đây là lượt development nhiều giờ; lệnh không tự train, chạy confirmation hay triển khai model.
+
+Scorer prospective: `ml/online_shadow_v4.py` dùng schema HTTP/OPA hiện tại, lưu thời điểm
+quan sát đầu tiên và áp cùng deadline cho A/B. Cần model được train/freeze đúng phiên bản;
+model và dữ liệu legacy không được tự chuyển sang schema mới.
+
+Xem [trạng thái sửa và giới hạn](../docs/REMEDIATION-V4-2026-11-16.md). Runner ngày 15/11 được giữ để tái hiện lịch sử;
+manifest cũ có thể không còn khớp code hiện tại và không được dùng cho đợt thu mới.
+
+`ml/features.py` là bộ trích xuất mặc định cho dữ liệu mới: A chỉ từ HTTP;
+B chỉ từ OPA, quyết định thiếu giữ là unknown; đếm object gồm cả public post.
+Trước khi trích xuất phải qua kiểm tra từng cặp đối chứng và bằng chứng response.
+Schema được ghi trong `feature-schema.json`; phải train và khóa model theo
+schema này trước khi chấm điểm. Không nạp feature mới vào model legacy.
+
+Sau collection, wrapper tạo `experiment-data` với A_strong từ HTTP.
+`bola_experiment.py develop` train bốn cấu hình A/A+B và A_strong/A_strong+B,
+baseline luật, negative controls và TreeSHAP. Cần ba dataset development riêng
+đủ history/buffer; không auto-train từ một pilot nhỏ. `confirm` chấm model/ngưỡng
+đã khóa; `score` là batch shadow theo schema mới. Chưa phải dịch vụ Loki mới.
+Xem lệnh và các giới hạn trong tài liệu pipeline ở link bên trên.
+
+Các lệnh `features_v2`, `evaluate.py` và `score.py` bên dưới phục vụ pipeline
+legacy để tái lập kết quả cũ; chúng không phải đường train/deploy của schema mới.
+Pilot chưa thay thế yêu cầu 100 lượt tấn công, 150 giờ nền và xác nhận độc lập.
+Chi tiết: [bản sửa code](../docs/BOLA-EXPERIMENT-CODE-2026-11-15.md).
+
 Nguồn sự thật cho tiêu chí: **đề cương chi tiết** (mục 6 Bước 2–4, mục 7), không
 phải `docs/FEATURES-GIAIDOAN-C.md` (tài liệu đó chốt recall theo lượt, đề cương
 dùng recall theo cửa sổ 5 phút tại FPR 1%).
@@ -20,7 +52,7 @@ python3 ml/score.py loop --loki http://localhost:13100 --interval 60
 ```
 
 Chạy SONG SONG, chỉ đọc log sau khi đã ghi → không nằm trên đường xử lý đồng bộ,
-không làm tăng độ trễ giao dịch (ràng buộc đề cương mục 7). Mặc định **shadow**
+cần đo overhead tài nguyên để xác nhận ảnh hưởng đến độ trễ giao dịch (ràng buộc đề cương mục 7). Mặc định **shadow**
 (chỉ ghi `results/c4/shadow/shadow_scores.jsonl` để đo false positive thực tế).
 `--post` phát cảnh báo tới incident-analyzer — còn TẠM: cần endpoint tạo evidence
 cho cảnh báo do ML phát hiện (xem `HUONG-DAN-TIEP-THEO-VM.md` §5). Cần mô hình

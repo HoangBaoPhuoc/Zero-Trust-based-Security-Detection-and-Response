@@ -1,0 +1,12 @@
+# ctx-openstack crapi/postgresdb-0, values before 19/11 (restore with ALTER SYSTEM RESET <name>; SELECT pg_reload_conf();)
+log_statement = none
+log_connections = off
+log_disconnections = off
+log_line_prefix = %m [%p] 
+
+# ctx-openstack identity/keycloak-db (postgres:16-alpine), same four values before 19/11:
+log_statement = none
+log_connections = off
+log_disconnections = off (not read; default off)
+log_line_prefix = %m [%p] 
+# ctx-aws crapi/mongodb-0 before 19/11: db.adminCommand({profile:-1}) -> was 0, slowms 100, sampleRate 1  (restore: db.adminCommand({profile:0, slowms:100}))

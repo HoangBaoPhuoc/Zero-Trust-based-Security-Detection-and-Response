@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "frozen": true,
+  "status": "FROZEN with PREREG.sha256 before any traffic",
+  "purpose": "Post-freeze confirmation only; never training or threshold calibration",
+  "historical_variant_file_unchanged": "policy/variant-split.yaml",
+  "families": [
+    {
+      "name": "bola",
+      "scenario": "crapi_bola.sh",
+      "train": [
+        {"id": "conf2_burst3", "pace": "burst", "params": {"victims": 3}, "note": "Seen family, narrow width; confirmation only"},
+        {"id": "conf2_burst5", "pace": "burst", "params": {"victims": 5}, "note": "Seen family, new width; confirmation only"}
+      ],
+      "holdout": [
+        {"id": "conf2_slow2_30m", "pace": "slow_drip", "params": {"victims": 2, "duration_min": 30}, "note": "Few victims, long slow; hard for object-count features"},
+        {"id": "conf2_slow3_45m", "pace": "slow_drip", "params": {"victims": 3, "duration_min": 45}, "note": "Few victims, longer slow"},
+        {"id": "conf2_slow7_40m", "pace": "slow_drip", "params": {"victims": 7, "duration_min": 40}, "note": "New width and duration"}
+      ],
+      "runs_per_variant_target": 8,
+      "note": "5 variants x 8 = 40 independent runs minimum; each run has its own run_id and bootstrap unit"
+    }
+  ]
+}

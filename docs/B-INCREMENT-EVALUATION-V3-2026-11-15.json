@@ -1,0 +1,37 @@
+{
+  "role": "prospective evaluation contract; not evidence of performance",
+  "purpose": "Test incremental information in original Zero Trust B without weakening HTTP A",
+  "inputs": "Only complete, owner-verified, trace-covered matched development data, then independent future confirmation",
+  "primary_feature_sets": {
+    "A_base": "Canonical HTTP/user-object; all recognized IDs including public opaque IDs",
+    "A_strong": "A_base plus causally available HTTP route/method and 30min/2h object/route history; same observation deadline as B",
+    "A_base+B_core": "Original workload/OPA/cross-cloud B families",
+    "A_strong+B_core": "Original B added to strong HTTP information comparator"
+  },
+  "primary_comparison": "A_strong+B_core versus A_strong; also report original A_base ablation and threshold baselines",
+  "secondary_feature_sets": ["A_strong+B_context", "A_strong+B_workload_object", "A_strong+B_authorization_context only if independent authenticated producer exists"],
+  "B_authorization_context": "Extension beyond original proposal. Require evidence available before each request, valid policy/version, complete rights for DENY; ownership alone cannot prove DENY. No fixture, owner label or attack-run metadata as evidence. An authenticated exporter is NOT yet connected.",
+  "mandatory_controls": [
+    "Threshold baselines n_obj, n_obj_new, object density and OPA deny",
+    "Same HTTP route/history and matched observation delay",
+    "Missingness-only/coverage-only diagnostic; QA excluded from primary models",
+    "A plus same authorization evidence and rule-only baseline for any B_authorization_context experiment",
+    "Within-pair negative control, permuting fit labels only, untouched calibration/confirmation labels",
+    "All declared cohorts, all recipes and failures reported; no selected winner after confirmation"
+  ],
+  "ground_truth": "Independent application ownership/permission verification and exact request join; never train on the fixture used to label the request as if it were a runtime B feature",
+  "split": "Time ordered; entire pair within one partition; buffers longer than maximum 2h feature history plus 5min window; no holdout positives used to fit/select/calibrate",
+  "threshold": "Fixed using calibration negatives; no adjustment on confirmation",
+  "uncertainty": "Paired cluster resampling retaining all windows from each matched pair; account for shared 2h history using prespecified temporal super-blocks. Report number of independent pairs and time blocks; do not count windows as independent trials.",
+  "minimum_dataset_targets": {"independent_BOLA_runs":100, "valid_background_hours":150},
+  "provisional_long_campaign": "250 BOLA episodes paired with 250 benign, 25x6h valid chunks; feasibility and power must be checked and full protocol frozen before traffic",
+  "power": {"estimated":false, "note":"Estimate sample requirements from development variability and a predeclared practical effect, never by extending confirmation until CI turns positive"},
+  "acceptance": {
+    "recall":0.8, "FPR":0.01, "unseen_variant_recall":0.7,
+    "CI":"95% PR-AUC difference positive against declared A and threshold baselines",
+    "extra_reporting":"Recall@FPR on ROC and metrics at the frozen deployment threshold reported separately"
+  },
+  "signal_gate": "Matched B variation is not evidence of incremental gain. Identical B episode summaries trigger investigation rather than a claim a larger model will help. Pilot may still support a scientifically useful negative result.",
+  "forbidden": ["Drop A object/history information to inflate gain", "Inject B-only attack identifiers or workload paths", "Select traffic to favor B after observing confirmation", "Use expected labels/fixtures/response owner fields as B", "Claim synthetic tests prove real A+B superiority", "Skip negative comparisons or stop after a positive CI"],
+  "guarantee_AB_exceeds_A": false
+}

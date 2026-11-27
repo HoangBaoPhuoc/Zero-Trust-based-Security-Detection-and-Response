@@ -52,7 +52,7 @@ for c in d.get("certificates",[]):
                 print(cc.get("valid_from","")); sys.exit()
 print("")
 ' 2>/dev/null)"
-INIT_SVID_FILE="$OUT/chunk1_initial_svid_valid_from.txt"
+INIT_SVID_FILE="$OUT/checkpoint_$(date -u -d "@$T_WORKLOAD_START" +%Y%m%dT%H%M%SZ)_initial_svid_valid_from.txt"   # khớp phaseb_chunk_workload.sh
 if [[ -n "$svid_valid_from" ]]; then
   if [[ -f "$INIT_SVID_FILE" ]]; then
     init_vf="$(cat "$INIT_SVID_FILE")"

@@ -64,6 +64,7 @@ def run_attack(
     out_meta_path: str,
     delay_seconds: float = 1.0,
 ) -> tuple[str, list[dict]]:
+    raise RuntimeError("Unverified prototype retired; use scripts/run_thesis_collection_v5.sh")
     attack_run_id = str(uuid.uuid4())
     headers = {
         "Authorization": f"Bearer {attacker_token}",
@@ -103,6 +104,7 @@ def run_attack(
 
 
 if __name__ == "__main__":
+    raise SystemExit("Retired unverified prototype. Use scripts/run_thesis_collection_v5.sh for vehicle/report BOLA.")
     victim_token = login("victim@test.local", "Victim123@")
     attacker_token = login("attacker@test.local", "Attacker123@")
 

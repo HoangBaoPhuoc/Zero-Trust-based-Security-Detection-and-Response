@@ -58,3 +58,14 @@ terraform/aws/keycloak-saml-metadata.xml
 # Bản chụp diff/tfstate cục bộ theo từng vòng — không đưa lên repo
 snapshots/
 
+# Bản sao .env có khóa AWS và backup cấu hình WireGuard có PrivateKey — không đưa lên git
+.env.bak*
+v8/backup-wireguard-*/
+# Bản sao lưu database (chứa hash mật khẩu, token, có thể cả Secret) — chỉ giữ trên máy cá nhân
+kltn-db-backup-*/
+*.tar.gz
+# Mọi biến thể terraform state (đổi tên theo tài khoản AWS) — chứa private key/secret
+terraform/**/*.tfstate*
+# Inventory cũ theo tài khoản AWS, log của vòng đồng bộ owner v6
+ansible/inventory/*.bak-acct-*
+v6/**/*.log

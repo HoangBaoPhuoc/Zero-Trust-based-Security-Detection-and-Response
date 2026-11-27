@@ -1,0 +1,29 @@
+{
+  "role": "development_only",
+  "partitions": {
+    "fit": [
+      "../results/development-fit/experiment-data"
+    ],
+    "calibration": [
+      "../results/development-calibration/experiment-data"
+    ],
+    "selection": [
+      "../results/development-selection/experiment-data"
+    ]
+  },
+  "minimum_history_seconds": 7200,
+  "buffer_seconds": 7500,
+  "target_fpr": 0.01,
+  "bootstrap_block_seconds": 10800,
+  "bootstrap_repeats": 1000,
+  "seed": 23520414,
+  "xgboost_params": {
+    "n_estimators": 100,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "min_child_weight": 1,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0
+  }
+}

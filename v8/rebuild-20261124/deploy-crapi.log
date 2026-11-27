@@ -1,0 +1,335 @@
+[0;32m[  OK  ][0m Connected ctx-aws
+[0;32m[  OK  ][0m Connected ctx-openstack
+
+[0;34m══════ Secrets (cả 2 cluster) ══════[0m
+secret/crapi-jwt-key created
+secret/crapi-jwt-key unchanged
+[0;32m[  OK  ][0m crapi-jwt-key created
+
+[0;34m══════ Namespace + ConfigMaps ══════[0m
+namespace/crapi configured
+namespace/crapi configured
+namespace/crapi not labeled
+namespace/crapi not labeled
+configmap/crapi-identity-configmap created
+configmap/crapi-community-configmap created
+configmap/crapi-workshop-configmap created
+configmap/crapi-web-configmap created
+configmap/postgres-config created
+configmap/mongodb-config created
+configmap/mailhog-configmap created
+configmap/crapi-identity-configmap unchanged
+configmap/crapi-community-configmap unchanged
+configmap/crapi-workshop-configmap unchanged
+configmap/crapi-web-configmap unchanged
+configmap/postgres-config unchanged
+configmap/mongodb-config unchanged
+configmap/mailhog-configmap unchanged
+[0;32m[  OK  ][0m namespace + configmaps
+
+[0;34m══════ Databases — Postgres (OpenStack) + Mongo/Redis (AWS) ══════[0m
+persistentvolumeclaim/postgresdb-pvc unchanged
+statefulset.apps/postgresdb unchanged
+service/postgresdb unchanged
+persistentvolumeclaim/mongodb-pvc created
+statefulset.apps/mongodb created
+service/mongodb created
+secret/redis-auth created
+persistentvolumeclaim/redis-pvc created
+deployment.apps/redis created
+service/redis created
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+deployment "redis" successfully rolled out
+[0;32m[  OK  ][0m databases
+
+[0;34m══════ crAPI workloads — identity + mailhog (OpenStack) + web/community/workshop (AWS) ══════[0m
+deployment.apps/mailhog unchanged
+service/mailhog unchanged
+serviceaccount/crapi-identity unchanged
+deployment.apps/crapi-identity configured
+service/crapi-identity unchanged
+serviceaccount/crapi-web created
+serviceaccount/crapi-community created
+serviceaccount/crapi-workshop created
+deployment.apps/crapi-web created
+service/crapi-web created
+deployment.apps/crapi-community created
+service/crapi-community created
+deployment.apps/crapi-workshop created
+service/crapi-workshop created
+service/crapi-identity-openstack created
+endpoints/crapi-identity-openstack created
+destinationrule.networking.istio.io/crapi-identity-openstack-mtls created
+service/postgresdb-openstack created
+endpoints/postgresdb-openstack created
+destinationrule.networking.istio.io/postgresdb-openstack-plaintext created
+service/keycloak-openstack created
+endpoints/keycloak-openstack created
+destinationrule.networking.istio.io/keycloak-openstack-mtls created
+[0;34m[DEPLOY-CRAPI][0m cross-cloud-os.yaml: không có object YAML — bỏ qua
+deployment "mailhog" successfully rolled out
+deployment "crapi-identity" successfully rolled out
+Waiting for deployment "crapi-web" rollout to finish: 0 of 1 updated replicas are available...
+deployment "crapi-web" successfully rolled out
+Waiting for deployment "crapi-community" rollout to finish: 0 of 1 updated replicas are available...
+deployment "crapi-community" successfully rolled out
+deployment "crapi-workshop" successfully rolled out
+serviceaccount/posture-agent created
+role.rbac.authorization.k8s.io/posture-agent created
+rolebinding.rbac.authorization.k8s.io/posture-agent created
+cronjob.batch/posture-agent created
+serviceaccount/posture-agent unchanged
+role.rbac.authorization.k8s.io/posture-agent unchanged
+rolebinding.rbac.authorization.k8s.io/posture-agent unchanged
+cronjob.batch/posture-agent unchanged
+[0;32m[  OK  ][0m crAPI workloads
+
+[0;34m══════ SPIRE workload entries cho crapi ══════[0m
+[SPIRE-ENTRIES] Waiting for spire-server/spire-agent on both clusters...
+deployment "spire-server" successfully rolled out
+daemon set "spire-agent" successfully rolled out
+deployment "spire-server" successfully rolled out
+daemon set "spire-agent" successfully rolled out
+[SPIRE-ENTRIES] Registering node aliases...
+[SPIRE-ENTRIES] Registering crAPI workload SVID entries...
+[SPIRE-ENTRIES] Verified entries present: AWS=9 (expect 9), OpenStack=5 (expect 5)
+[SPIRE-ENTRIES] SPIRE workload registration verified OK
+
+[0;34m══════ OPA PDP cho crapi (2 cluster, path khác nhau) ══════[0m
+Sinh xong: opa/crapi-policies/service_acl.rego
+Sinh xong: k8s/crapi/network-policies/{aws,os}-{pod-segmentation,allow-list}.yaml
+configmap/opa-config created
+configmap/opa-config configured
+configmap/opa-policies-crapi created
+serviceaccount/opa created
+deployment.apps/opa-server created
+poddisruptionbudget.policy/opa-server created
+service/opa-service created
+destinationrule.networking.istio.io/opa-service-mtls created
+peerauthentication.security.istio.io/opa-strict created
+authorizationpolicy.security.istio.io/opa-inbound-allow created
+configmap/opa-policies-crapi configured
+serviceaccount/opa unchanged
+deployment.apps/opa-server unchanged
+poddisruptionbudget.policy/opa-server configured
+service/opa-service unchanged
+destinationrule.networking.istio.io/opa-service-mtls unchanged
+peerauthentication.security.istio.io/opa-strict unchanged
+authorizationpolicy.security.istio.io/opa-inbound-allow configured
+serviceaccount/opa-jwks-fetcher created
+role.rbac.authorization.k8s.io/opa-jwks-fetcher created
+rolebinding.rbac.authorization.k8s.io/opa-jwks-fetcher created
+cronjob.batch/opa-jwks-fetcher created
+deployment "opa-server" successfully rolled out
+deployment "opa-server" successfully rolled out
+[0;32m[  OK  ][0m opa-jwks-data đã seed (AWS)
+[0;32m[  OK  ][0m crapi OPA ready (2 cluster)
+
+[0;34m══════ NetworkPolicy L4 (Phase 4) — baseline + pod-segmentation (per-destination) ══════[0m
+networkpolicy.networking.k8s.io/aws-crapi-allow-baseline unchanged
+networkpolicy.networking.k8s.io/os-crapi-allow-baseline unchanged
+networkpolicy.networking.k8s.io/aws-pod-bff created
+networkpolicy.networking.k8s.io/aws-pod-crapi-community created
+networkpolicy.networking.k8s.io/aws-pod-crapi-web created
+networkpolicy.networking.k8s.io/aws-pod-crapi-workshop created
+networkpolicy.networking.k8s.io/aws-pod-mongodb created
+networkpolicy.networking.k8s.io/aws-pod-opa created
+networkpolicy.networking.k8s.io/aws-pod-redis created
+networkpolicy.networking.k8s.io/aws-pod-waf created
+networkpolicy.networking.k8s.io/os-pod-crapi-identity unchanged
+networkpolicy.networking.k8s.io/os-pod-keycloak unchanged
+networkpolicy.networking.k8s.io/os-pod-opa unchanged
+networkpolicy.networking.k8s.io/os-pod-postgresdb unchanged
+[0;32m[  OK  ][0m network-policies (baseline + pod-segmentation)
+
+[0;34m══════ Keycloak — role crapi-* + client crapi-bff/-stepup (Admin API, idempotent) ══════[0m
+client crapi-bff exists, redirectUris up to date
+client crapi-bff-stepup exists, redirectUris up to date
+user testuser01 + ['crapi-user']
+user testuser02 + ['crapi-user']
+user merchant01 + ['crapi-user', 'crapi-mechanic']
+user analyst01 + ['soc-analyst']
+user demoadmin + ['crapi-user', 'crapi-mechanic', 'crapi-admin', 'soc-analyst']
+user stepup-demo + ['crapi-user']
+user victim01 + ['crapi-user']
+user victim02 + ['crapi-user']
+user victim03 + ['crapi-user']
+user victim04 + ['crapi-user']
+user victim05 + ['crapi-user']
+user victim06 + ['crapi-user']
+user victim07 + ['crapi-user']
+user victim08 + ['crapi-user']
+user victim09 + ['crapi-user']
+user victim10 + ['crapi-user']
+user victim11 + ['crapi-user']
+user victim12 + ['crapi-user']
+user victim13 + ['crapi-user']
+user victim14 + ['crapi-user']
+user victim15 + ['crapi-user']
+crapi keycloak config OK
+[0;32m[  OK  ][0m Keycloak crapi roles/clients ensured
+
+[0;34m══════ BFF (edge PEP + Keycloak) + WAF (ModSecurity/CRS DetectionOnly) ══════[0m
+configmap/device-revocation-list created
+[0;32m[  OK  ][0m device-revocation-list ConfigMap khởi tạo (rỗng)
+serviceaccount/bff created
+secret/bff-secret created
+deployment.apps/bff created
+service/bff created
+peerauthentication.security.istio.io/bff-strict created
+destinationrule.networking.istio.io/bff-custom-san created
+serviceaccount/waf created
+configmap/waf-crs-exclusions created
+configmap/waf-proxy-backend-conf created
+deployment.apps/waf created
+service/waf created
+peerauthentication.security.istio.io/waf-strict created
+destinationrule.networking.istio.io/waf-custom-san created
+authorizationpolicy.security.istio.io/waf-opa-authz created
+ingressroute.traefik.io/crapi-mailhog unchanged
+deployment "bff" successfully rolled out
+Waiting for deployment "waf" rollout to finish: 0 of 1 updated replicas are available...
+deployment "waf" successfully rolled out
+[0;32m[  OK  ][0m bff + waf
+
+[0;34m══════ Re-install Istio (meshConfig: +extensionProvider opa-ext-authz-crapi) ══════[0m
+[0;32m[  OK  ][0m istio AWS
+[0;32m[  OK  ][0m istio OS
+
+[0;34m══════ Istio mesh policies (PeerAuth + DestinationRule + AuthorizationPolicy→OPA) ══════[0m
+peerauthentication.security.istio.io/default created
+peerauthentication.security.istio.io/crapi-web-permissive created
+destinationrule.networking.istio.io/crapi-web-custom-san created
+destinationrule.networking.istio.io/crapi-community-custom-san created
+destinationrule.networking.istio.io/crapi-workshop-custom-san created
+destinationrule.networking.istio.io/crapi-identity-custom-san created
+authorizationpolicy.security.istio.io/crapi-web-opa-authz created
+authorizationpolicy.security.istio.io/bff-opa-authz created
+authorizationpolicy.security.istio.io/crapi-community-opa-authz created
+authorizationpolicy.security.istio.io/crapi-workshop-opa-authz created
+authorizationpolicy.security.istio.io/crapi-identity-opa-authz created
+destinationrule.networking.istio.io/mailhog-plaintext created
+peerauthentication.security.istio.io/default unchanged
+peerauthentication.security.istio.io/crapi-web-permissive configured
+destinationrule.networking.istio.io/crapi-web-custom-san unchanged
+destinationrule.networking.istio.io/crapi-community-custom-san unchanged
+destinationrule.networking.istio.io/crapi-workshop-custom-san unchanged
+destinationrule.networking.istio.io/crapi-identity-custom-san unchanged
+authorizationpolicy.security.istio.io/crapi-web-opa-authz created
+authorizationpolicy.security.istio.io/bff-opa-authz unchanged
+authorizationpolicy.security.istio.io/crapi-community-opa-authz unchanged
+authorizationpolicy.security.istio.io/crapi-workshop-opa-authz unchanged
+authorizationpolicy.security.istio.io/crapi-identity-opa-authz unchanged
+destinationrule.networking.istio.io/mailhog-plaintext unchanged
+gateway.networking.istio.io/crapi-edge-gateway created
+virtualservice.networking.istio.io/crapi-edge-gateway created
+Warning: EnvoyFilter exposes internal implementation details that may change at any time. Prefer other APIs if possible, and exercise extreme caution, especially around upgrades.
+envoyfilter.networking.istio.io/edge-gateway-device-cert-header created
+Warning: EnvoyFilter exposes internal implementation details that may change at any time. Prefer other APIs if possible, and exercise extreme caution, especially around upgrades.
+envoyfilter.networking.istio.io/waf-strip-forged-device-cert-header created
+[0;32m[  OK  ][0m istio-policies + edge-gateway
+
+[0;34m══════ Restart workload crAPI để istio-proxy tái lập SDS/mТLS (sau SPIRE + mesh policy) — TUẦN TỰ ══════[0m
+deployment.apps/redis restarted
+Waiting for deployment "redis" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "redis" rollout to finish: 1 old replicas are pending termination...
+deployment "redis" successfully rolled out
+deployment.apps/crapi-web restarted
+Waiting for deployment "crapi-web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "crapi-web" rollout to finish: 1 old replicas are pending termination...
+deployment "crapi-web" successfully rolled out
+deployment.apps/crapi-community restarted
+Waiting for deployment "crapi-community" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "crapi-community" rollout to finish: 1 old replicas are pending termination...
+deployment "crapi-community" successfully rolled out
+deployment.apps/crapi-workshop restarted
+Waiting for deployment "crapi-workshop" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "crapi-workshop" rollout to finish: 1 old replicas are pending termination...
+deployment "crapi-workshop" successfully rolled out
+deployment.apps/opa-server restarted
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "opa-server" rollout to finish: 1 old replicas are pending termination...
+deployment "opa-server" successfully rolled out
+deployment.apps/bff restarted
+Waiting for deployment "bff" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "bff" rollout to finish: 1 old replicas are pending termination...
+deployment "bff" successfully rolled out
+deployment.apps/waf restarted
+Waiting for deployment "waf" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "waf" rollout to finish: 1 old replicas are pending termination...
+deployment "waf" successfully rolled out
+deployment.apps/mailhog restarted
+Waiting for deployment "mailhog" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "mailhog" rollout to finish: 1 old replicas are pending termination...
+deployment "mailhog" successfully rolled out
+deployment.apps/crapi-identity restarted
+Waiting for deployment "crapi-identity" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "crapi-identity" rollout to finish: 1 old replicas are pending termination...
+deployment "crapi-identity" successfully rolled out
+deployment.apps/opa-server restarted
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "opa-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "opa-server" rollout to finish: 1 old replicas are pending termination...
+deployment "opa-server" successfully rolled out
+[0;32m[  OK  ][0m workloads restarted tuần tự — SVID nên VALID trở lại (kiểm: istioctl proxy-config secret deploy/crapi-workshop -n crapi)
+
+[0;34m══════ Seed dữ liệu crAPI (Job trên OpenStack — thao tác app, KHÔNG phải hạ tầng) ══════[0m
+serviceaccount/crapi-seed unchanged
+secret/crapi-seed configured
+job.batch/crapi-seed created
+job.batch/crapi-seed condition met
+signup victim13: 403
+  claim victim13: đã có xe
+signup victim14: 403
+  claim victim14: đã có xe
+signup victim15: 403
+  claim victim15: đã có xe
+§B1b victims: 15/15 có xe
+seed done
+
+[0;34m══════ Trạng thái ══════[0m
+[0;34m[DEPLOY-CRAPI][0m AWS ns crapi
+NAME                               READY   STATUS      RESTARTS   AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+mongodb-0                          1/1     Running     0          9m51s   10.42.2.8    ip-10-10-1-12   <none>           <none>
+opa-jwks-fetcher-29925285-b2gmz    0/2     Completed   0          4m50s   10.42.2.13   ip-10-10-1-12   <none>           <none>
+redis-69c58dbb5b-wp8lb             1/1     Running     0          4m7s    10.42.2.14   ip-10-10-1-12   <none>           <none>
+posture-agent-29925286-rb278       0/1     Completed   0          3m50s   10.42.1.10   ip-10-10-1-11   <none>           <none>
+crapi-web-58bd54bcfb-wk6xx         2/2     Running     0          3m55s   10.42.2.15   ip-10-10-1-12   <none>           <none>
+crapi-community-6ff785574b-xq5vq   2/2     Running     0          3m33s   10.42.1.11   ip-10-10-1-11   <none>           <none>
+crapi-workshop-7849fb95c4-mzmrz    2/2     Running     0          3m11s   10.42.0.13   ip-10-10-1-10   <none>           <none>
+opa-server-bcc86c87d-62kv8         2/2     Running     0          2m39s   10.42.2.16   ip-10-10-1-12   <none>           <none>
+opa-server-bcc86c87d-d5nbj         2/2     Running     0          2m29s   10.42.1.12   ip-10-10-1-11   <none>           <none>
+opa-server-bcc86c87d-b9cvv         2/2     Running     0          2m23s   10.42.0.14   ip-10-10-1-10   <none>           <none>
+bff-7bdd9f9d8b-zj79s               2/2     Running     0          2m11s   10.42.2.17   ip-10-10-1-12   <none>           <none>
+posture-agent-29925288-kbl55       0/1     Completed   0          110s    10.42.1.13   ip-10-10-1-11   <none>           <none>
+waf-5758b9485-s9cgw                2/2     Running     0          119s    10.42.2.18   ip-10-10-1-12   <none>           <none>
+[0;34m[DEPLOY-CRAPI][0m OpenStack ns crapi
+NAME                             READY   STATUS      RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+postgresdb-0                     1/1     Running     0          28d     10.42.0.11   os-k3s-master     <none>           <none>
+posture-agent-29925286-t8bzw     0/1     Completed   0          3m50s   10.42.1.34   os-k3s-worker-2   <none>           <none>
+posture-agent-29925288-vswd8     0/1     Completed   0          110s    10.42.1.38   os-k3s-worker-2   <none>           <none>
+mailhog-7db85578b5-vzq7d         1/1     Running     0          98s     10.42.1.39   os-k3s-worker-2   <none>           <none>
+crapi-identity-789f864d9-np2pm   2/2     Running     0          82s     10.42.1.40   os-k3s-worker-2   <none>           <none>
+opa-server-54fcfb5c94-b8n47      2/2     Running     0          52s     10.42.0.32   os-k3s-master     <none>           <none>
+opa-server-54fcfb5c94-nmdpf      2/2     Running     0          41s     10.42.1.43   os-k3s-worker-2   <none>           <none>
+opa-server-54fcfb5c94-km9q2      2/2     Running     0          30s     10.42.2.35   os-k3s-worker-1   <none>           <none>
+crapi-seed-5hfmr                 0/2     Completed   0          23s     10.42.0.33   os-k3s-master     <none>           <none>
+
+[0;34m══════ Kiểm connectivity THẬT giữa các service (không chỉ đọc trạng thái Ready) ══════[0m
+[0;32m[  OK  ][0m waf -> bff (AWS, nội cụm): HTTP 200
+[0;32m[  OK  ][0m crapi-community -> crapi-identity (cross-cloud): HTTP 200
+[0;32m[  OK  ][0m mesh connectivity: TẤT CẢ cặp kiểm đều thông
+[0;32m[  OK  ][0m deploy-crapi hoàn tất

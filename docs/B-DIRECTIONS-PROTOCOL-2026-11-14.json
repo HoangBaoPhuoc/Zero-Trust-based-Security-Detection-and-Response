@@ -1,0 +1,25 @@
+{
+  "role": "exploratory_multi_method_development_not_confirmation",
+  "parent_protocol": "docs/AB-FEATURE-PROTOCOL-2026-11-14.json",
+  "max_chunk": "c0022",
+  "primary_scope": "same-user cohort from fit only",
+  "A_comparators": ["canonical_HTTP_14", "canonical_HTTP_14_plus_8_object_history"],
+  "B_families": ["reference", "request_graph", "workload_object_interaction", "all"],
+  "trace_observation_delay_seconds": 5,
+  "trace_definition": "user/request ID; graph edge set observed strictly before first-event+5s; summarize at deterministic deadline, ignore later hops and audit them",
+  "trace_order": "No causal parent/child order inferred from timestamp",
+  "route": "HTTP method + UUID/numeric-path-normalized path + sorted query parameter names, never raw query values",
+  "history": "2h rolling reference ending strictly before window_start; no label-based history filtering",
+  "object_history": "canonical Envoy objects only; all A comparators have identical source/population",
+  "fusion": "logistic regression C=1, balanced classes on logits of A/B model probabilities, trained on temporal out-of-fold predictions only",
+  "OOF_folds": [
+    {"fit_through": "c0006", "buffer": "c0007", "predict": ["c0008", "c0009", "c0010"]},
+    {"fit_through": "c0009", "buffer": "c0010", "predict": ["c0011", "c0012", "c0013"]}
+  ],
+  "calibration": "same fixed calibration chunks/tail as parent, no calibration or threshold fitting on selection",
+  "selection": "same fixed selection chunks, train positives only; exploratory rank feasible recall>=0.8,FPR<=0.01 then PR-AUC; all trials reported",
+  "CI": "1000 paired run/block bootstrap samples; unadjusted exploratory intervals, no confirmatory significance from winner selection",
+  "ownership": "separate observer/rule feasibility; no attack-ledger/victim-list input to features; unknown unless trusted complete entitlement source exists",
+  "fresh_data": "Never alter existing frozen models, policies, runners or confirmation manifests; confirmation must follow freezing this suite",
+  "promotion": "no automatic deployment"
+}

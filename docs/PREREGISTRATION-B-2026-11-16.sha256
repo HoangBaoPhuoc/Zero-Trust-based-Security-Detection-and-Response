@@ -1,0 +1,6 @@
+47db88b5e9d5c8a734e8c8c8a7c02f6aa98edb70c09ebd7d1babb8fb59041718  docs/PREREGISTRATION-B-2026-11-16.md
+42dc15be737afd7fbc52a9cb4202c7532a9fbee1c47843720e03487e8fc1ef5d  docs/KET-QUA-VA-DE-XUAT-MUC7-2026-11-16.md
+2d15446cb3bb47c9476e68b578d4389948b465781864433b2d82feacdf08c732  ml/slowdrip_evaluation.py
+1c13aa285936f4b5f78bf8375bf18ece8313c999d2fc932c02ded6519d329f5f  results/slowdrip-eval-20261116/report.json
+2ac2238a6577849fcb965658f9865790d539f17bd6605c8a1fb9c2338313370a  ml/b_direction_features.py
+59904be4e2d62e910b982f5e30f8dcbe365725278be5063bd5af1f95bdcd8832  ml/object_context.py

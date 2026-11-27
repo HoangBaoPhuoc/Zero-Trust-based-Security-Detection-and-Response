@@ -1,0 +1,10 @@
+== 1/7 tests
+Ran 416 tests in 55.009s
+
+OK
+== 2/7 consolidated freeze
+froze 76 files -> FREEZE-V8-20261124T1122Z-DRY.sha256 + FREEZE-V8-20261124T1122Z-DRY.runtime.json
+mismatch: none
+== 3/7 environment and prechecks
+notAfter=Dec 17 09:20:10 2026 GMT
+Loki has no stream job=bff-audit (http://localhost:13100); not launching

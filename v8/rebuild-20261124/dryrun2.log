@@ -1,0 +1,20 @@
+== 1/7 tests
+Ran 416 tests in 56.037s
+
+OK
+== 2/7 consolidated freeze
+froze 76 files -> FREEZE-V8-20261124T1129Z-DRY.sha256 + FREEZE-V8-20261124T1129Z-DRY.runtime.json
+mismatch: none
+== 3/7 environment and prechecks
+notAfter=Dec 17 09:20:10 2026 GMT
+keycloak LOGIN events visible in Loki: 2
+== 4/7 plan (start epoch 1795522274)
+  "planned_bola_units": 132,
+  "planned_background_hours": 172.0,
+  "independence_established": false,
+  "limits": "Design units only; verify actual reset, representative background and QA after collection"
+}
+{"probes": 112, "sha256": "5105f84ad1e306b8765afb86eaa7d866d837dd39285481476917fe16e6b2e278"}
+== 5/7 executor freeze
+== 6/7 private config
+DRY_RUN: freeze + prechecks + plan + executor freeze succeeded; stopping before tmux. Artifacts: results/campaign-v8-20261124T1129Z-DRY, docs/FREEZE-V8-20261124T1129Z-DRY.*

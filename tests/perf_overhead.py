@@ -30,9 +30,8 @@ trên CÙNG một cặp, CÙNG đường mạng thật (không loopback):
                  bị iptables Istio bỏ qua, không Envoy, không mạng: thời gian xử lý của app.
                  KHÔNG đo được "không mesh" trên cùng cặp: crapi-workshop CrashLoopBackOff
                  nếu thiếu sidecar (cần mТLS tới identity; đo 2026-09-26 với cả tắt
-                 injection lẫn excludeInboundPorts). => báo CẬN TRÊN overhead = (1) − (A0),
-                 gồm cả độ trễ mạng pod-to-pod; nếu cận trên ≤ 20ms p99 thì ngưỡng đề cương
-                 chắc chắn đạt. (1)−(2) xấp xỉ chi phí OPA ext_authz.
+                 injection lẫn excludeInboundPorts). Chỉ báo chênh lệch quantile (1) − (A0);
+                 không suy ra p99 overhead hoặc nghiệm thu ngưỡng 20ms.
 Client đo chạy trong container ứng dụng `bff` (python), KHÔNG phải curl trong `istio-proxy`
 (uid 1337 bị iptables RETURN khỏi Envoy => plaintext vào STRICT mTLS => reset; xem
 BAOCAO-CUOI-2026-09-26.md mục 2.3).
@@ -131,7 +130,7 @@ def _run_in_pod(pod: str, container: str, url: str, n: int, ctx: str = AWS_CTX,
     out = subprocess.run(
         ["kubectl", "--context", ctx, "-n", NS, "exec", pod, "-c", container, "--",
          "python", "-c", _PY_CLIENT, u.hostname, str(port), u.path or "/", str(n), json.dumps(headers or {})],
-        capture_output=True, text=True, timeout=120 + n,
+        capture_output=True, text=True, timeout=120 + n * PER_REQ_TIMEOUT_S,
     )
     if out.returncode != 0:
         raise RuntimeError(f"kubectl exec thất bại (pod={pod}): {out.stderr.strip()[:400]}")
@@ -152,7 +151,12 @@ def _run_in_pod(pod: str, container: str, url: str, n: int, ctx: str = AWS_CTX,
 # 320 × 200 rồi 1730 × 403 (cùng lớp lỗi H16, lần này trong công cụ đo). Chạy theo LÔ, mỗi lô ngắn hơn
 # TTL; trước mỗi lô xin JWT mới nếu token đã quá BATCH_TOKEN_MAX_AGE_S. Khoảng nghỉ giữa các lô (kubectl
 # exec, xin token) nằm NGOÀI vòng đo nên không cộng vào độ trễ.
-BATCH_SIZE = int(os.environ.get("PERF_BATCH_SIZE", "150"))
+# 10/11/2026: trên hạ tầng mới, request có token hợp lệ tới crapi-workshop mất ≈ 2,4 s NGAY CẢ ở vòng loopback
+# trong pod (A0) — thời gian ứng dụng, triệt tiêu khi lấy (1)−(A0). Hệ quả: lô 150 req ≈ 360 s > TTL JWT 300 s
+# (token hết hạn giữa lô → 403) và > timeout cũ 120+n. Lô mặc định giảm còn 60 (≈ 145 s) và timeout theo
+# thời gian mỗi request (PERF_PER_REQ_S, mặc định 4 s).
+PER_REQ_TIMEOUT_S = float(os.environ.get("PERF_PER_REQ_S", "4"))
+BATCH_SIZE = int(os.environ.get("PERF_BATCH_SIZE", "60"))
 BATCH_TOKEN_MAX_AGE_S = 150
 
 
@@ -281,7 +285,7 @@ def _kc_admin_pod_ensure() -> None:
           "--ignore-not-found", "--wait=true"], check=False)
     _run(["kubectl", "--context", OS_CTX, "run", "kc-admin-setup-perf", "--image=python:3.12-alpine",
           "-n", "identity", "--restart=Never", "--overrides", KC_ADMIN_SETUP_OVERRIDES,
-          "--command", "--", "sh", "-c", "sleep 90"], check=False)
+          "--command", "--", "sh", "-c", "sleep 86400"], check=False)   # 2050 request × ~2s × 3 cấu hình vượt 1h; teardown xoá pod
     for _ in range(12):
         r = _run(["kubectl", "--context", OS_CTX, "wait", "--for=condition=Ready",
                    "pod/kc-admin-setup-perf", "-n", "identity", "--timeout=15s"], check=False)
@@ -447,7 +451,7 @@ def measure_mtls_opa_overhead(n: int, warmup: int) -> dict:
         # chính ứng dụng. Không đo được "không mesh" đúng nghĩa trên cùng cặp vì
         # crapi-workshop KHÔNG chạy được nếu thiếu sidecar (cần mТLS tới identity — đo
         # 2026-09-26: tắt injection hoặc excludeInboundPorts đều cho pod 0/1 crash "Identity
-        # Server is down"). Do đó (1)-(A0) là CẬN TRÊN của overhead (gồm cả mạng + Envoy 2 đầu).
+        # Server is down"). (1)-(A0) chỉ là chênh lệch quantile, không phải cận trên.
         workshop_pod = _pod("crapi-workshop")
         print(f"  [(A0) app_only] {total} req TRONG {workshop_pod} -> 127.0.0.1:8000 (không Envoy, không mạng)")
         cfs4 = _cfs_snapshot()
@@ -484,24 +488,24 @@ def measure_mtls_opa_overhead(n: int, warmup: int) -> dict:
                 "p95_ms": round(full_stats["p95_ms"] - app_stats["p95_ms"], 2),
                 "p99_ms": round(full_stats["p99_ms"] - app_stats["p99_ms"], 2),
                 "mean_ms": round(full_stats["mean_ms"] - app_stats["mean_ms"], 2),
-                "meets_20ms_p99_budget": (full_stats["p99_ms"] - app_stats["p99_ms"]) <= 20.0,
-                "note": "CẬN TRÊN overhead Zero-Trust: cấu hình đầy đủ (Envoy 2 đầu + mТLS STRICT + OPA "
-                        "ext_authz + JWT RS256 + mạng pod-to-pod) trừ thời gian xử lý app-only (loopback "
-                        "trong pod đích). Bao gồm cả độ trễ mạng nên KHÔNG thuần là chi phí mesh; nếu cận "
-                        "trên đã <= 20ms p99 thì ngưỡng đề cương chắc chắn đạt.",
+                "meets_20ms_p99_budget": None,
+                "budget_acceptance_established": False,
+                "note": "Difference of marginal latency quantiles from separate configurations. "
+                        "This is neither the quantile of per-request added latency nor an upper bound; "
+                        "loopback also changes the network path. It cannot establish the 20ms p99 budget.",
             }
         no_mesh_stats = app_stats
         delta_mtls_component = {}
         if "p50_ms" in mtls_stats and "p50_ms" in no_mesh_stats:
             delta_mtls_component = {
                 "p99_ms": round(mtls_stats["p99_ms"] - no_mesh_stats["p99_ms"], 2),
-                "note": "xấp xỉ chi phí mТLS+Envoy L7 (không có ext_authz) — vẫn còn 2 chặng proxy, không phải mТLS thuần tuý đơn lẻ",
+                "note": "Chênh lệch p99 giữa mtls_only và app_only; không phải p99 của chi phí thêm trên mỗi request",
             }
         delta_opa_component = {}
         if "p50_ms" in full_stats and "p50_ms" in mtls_stats:
             delta_opa_component = {
                 "p99_ms": round(full_stats["p99_ms"] - mtls_stats["p99_ms"], 2),
-                "note": "xấp xỉ chi phí riêng vòng OPA ext_authz (full trừ mtls_only, cùng bff->workshop)",
+                "note": "Chênh lệch p99 full và mtls_only; không phải p99 của thời gian OPA trên mỗi request",
             }
 
         result = {
@@ -516,11 +520,11 @@ def measure_mtls_opa_overhead(n: int, warmup: int) -> dict:
                 "AuthorizationPolicy crapi-workshop-opa-authz, giữ sidecar/mТLS; "
                 "(A0) app_only = client chạy TRONG pod crapi-workshop gọi 127.0.0.1:8000 (loopback bỏ "
                 "qua Envoy; không mạng). KHÔNG đo được 'không mesh' đúng nghĩa trên cùng cặp vì "
-                "crapi-workshop crash nếu thiếu sidecar (cần mТLS tới identity) — nên báo CẬN TRÊN "
-                "overhead = (1) - (A0), gồm cả độ trễ mạng. Client đo là python trong container "
+                "crapi-workshop crash nếu thiếu sidecar (cần mТLS tới identity) — chỉ báo chênh lệch quantile "
+                "(1) - (A0), có khác biệt đường mạng. Client đo là python trong container "
                 "ứng dụng (KHÔNG phải curl trong istio-proxy uid 1337: bị iptables RETURN khỏi Envoy "
                 "=> plaintext vào STRICT mTLS => reset). "
-                "So với ngưỡng 20ms p99 bằng cận trên (1) - (A0). "
+                "Không dùng chênh lệch quantile để nghiệm thu 20ms p99. "
                 "(2)-(3) và (1)-(2) là XẤP XỈ tách mТLS/OPA (không hoàn toàn sạch vì "
                 "(2) vẫn còn 2 chặng Envoy L7 proxy). Mọi thay đổi cấu hình đã HOÀN "
                 "NGUYÊN + xác nhận lại ngay sau khi đo (xem trường 'reverted_ok')."
@@ -539,7 +543,7 @@ def measure_mtls_opa_overhead(n: int, warmup: int) -> dict:
             "histogram": {"full": histogram(full), "mtls_only": histogram(mtls), "app_only": histogram(app)},
             "raw_ms": {"full": [round(v, 3) for v in full], "mtls_only": [round(v, 3) for v in mtls],
                        "app_only": [round(v, 3) for v in app]},
-            "overhead_upper_bound_full_minus_app_only": delta_full_vs_pure,
+            "quantile_difference_full_minus_app_only": delta_full_vs_pure,
             "approx_mtls_l7_component_mtls_minus_app_only": delta_mtls_component,
             "approx_opa_component_full_minus_mtls": delta_opa_component,
         }
@@ -549,6 +553,7 @@ def measure_mtls_opa_overhead(n: int, warmup: int) -> dict:
         if authz_removed:
             _restore_authz_policy()
         try:
+            _kc_admin_pod_ensure()   # pod phụ có thể đã thoát giữa chừng; không có nó thì không tắt lại được
             _set_bff_direct_access_grants(False, admin_pass)
             reverted_ok = _verify_bff_direct_access_grants_reverted(admin_pass)
         except Exception as e:
@@ -680,10 +685,10 @@ def main() -> int:
     line("(2) mtls_only (bỏ ext_authz)", a_.get("mtls_only", {}))
     line("(A0) app_only (loopback trong pod)", a_.get("app_only_loopback", {}))
     print(f"  mã HTTP chủ đạo: {a_.get('http_codes')}")
-    d = a_.get("overhead_upper_bound_full_minus_app_only", {})
+    d = a_.get("quantile_difference_full_minus_app_only", {})
     if d:
-        print(f"  CẬN TRÊN overhead (1)-(A0)  P50=+{d['p50_ms']:.2f}ms P99=+{d['p99_ms']:.2f}ms"
-              f"  (ngưỡng đề cương: 20ms p99 — {'ĐẠT' if d.get('meets_20ms_p99_budget') else 'KHÔNG ĐẠT'})")
+        print(f"  Chênh lệch quantile (1)-(A0)  P50=+{d['p50_ms']:.2f}ms P99=+{d['p99_ms']:.2f}ms"
+              "  (chưa đủ bằng chứng nghiệm thu 20ms p99)")
     print(f"  Hoàn nguyên cấu hình: {a_.get('reverted_ok')}")
     for cfg, dd in a_.get("cfs_throttling_delta", {}).items():
         thr = {k: v for k, v in dd.items() if v["nr_throttled"]}

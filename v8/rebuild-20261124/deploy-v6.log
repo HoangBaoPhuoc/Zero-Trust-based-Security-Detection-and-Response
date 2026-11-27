@@ -1,0 +1,4 @@
+[2026-11-24T11:00:25Z] step 0: preflight (backups in /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/v6/backup-20261124T110025Z)
+[2026-11-24T11:00:28Z] FAIL: edge /health is not 200 before we start
+[2026-11-24T11:00:28Z] ROLLBACK started (S1=0 S2=0 S4=0)
+[2026-11-24T11:00:30Z] WARNING: edge /health NOT 200 after rollback — investigate (backups in /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/v6/backup-20261124T110025Z)

@@ -39,10 +39,10 @@ for i in $(seq 1 "$ATTEMPTS"); do
       http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/shop/orders 2>&1 \
       | grep -oE "HTTP/[0-9.]+ [0-9]{3}" | tail -1 | grep -oE "[0-9]{3}$"' 2>/dev/null || echo "000")"
   log "  attempt $i → HTTP ${code:-000}"
-  [[ "$code" == "403" || "$code" == "000" ]] && denied=$((denied + 1))
+  [[ "$code" == "403" ]] && denied=$((denied + 1))
 done
 
-[[ $denied -ge $(( ATTEMPTS - 1 )) ]] || fail "OPA chỉ chặn $denied/$ATTEMPTS (cần ≥$(( ATTEMPTS - 1 ))) — kiểm tra service_acl / AuthorizationPolicy crapi-workshop"
+[[ $denied -eq $ATTEMPTS ]] || fail "chỉ $denied/$ATTEMPTS trả 403 (cần tất cả; lỗi kết nối không chứng minh PDP chặn) — kiểm tra service_acl / AuthorizationPolicy crapi-workshop"
 log "OPA chặn $denied/$ATTEMPTS — lateral movement $SOURCE→workshop bị từ chối tại mesh (mТLS SVID + service_acl)"
 
 sleep 3

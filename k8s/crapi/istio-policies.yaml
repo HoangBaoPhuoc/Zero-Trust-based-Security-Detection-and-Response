@@ -1,6 +1,6 @@
 # Istio mesh policy cho ns crapi — mẫu k8s/financial/istio-policies.yaml.
 #
-# PeerAuthentication (STRICT + PERMISSIVE cho điểm vào) + DestinationRule
+# PeerAuthentication STRICT + DestinationRule
 # custom-SAN (bắt buộc: SPIRE cấp SPIFFE scheme riêng spiffe://ztlab.local/
 # <cloud>/<svc>) + CUSTOM AuthorizationPolicy → opa-ext-authz-crapi (PHASE 3).
 ---
@@ -13,9 +13,9 @@ spec:
   mtls:
     mode: STRICT
 ---
-# crapi-web: nhận traffic từ bff (in-mesh, Phase 2) và — trong Phase 1 —
-# từ kubectl port-forward khi test. PERMISSIVE để cả 2 chạy được.
-# Phase 2: giữ PERMISSIVE (bff vẫn gọi qua, và đây không phải điểm enforce authz).
+# crapi-web nhận traffic từ bff qua mesh. Kiểm thử giao diện qua BFF/gateway;
+# không mở plaintext chỉ để hỗ trợ port-forward trực tiếp vào ứng dụng.
+# Giữ tên resource cũ để nâng cấp tại chỗ, không để selector policy trùng nhau.
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
@@ -25,7 +25,7 @@ spec:
   selector:
     matchLabels: { app: crapi-web }
   mtls:
-    mode: PERMISSIVE
+    mode: STRICT
 ---
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
@@ -83,6 +83,18 @@ spec:
 # Provider `opa-ext-authz-crapi` → opa-service.crapi:9191 (istio-operator.yaml).
 # Selector không match trên cluster không chạy workload đó → cùng file apply
 # được cho cả 2 cluster.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: crapi-web-opa-authz
+  namespace: crapi
+spec:
+  selector:
+    matchLabels: { app: crapi-web }
+  action: CUSTOM
+  provider: { name: opa-ext-authz }
+  rules: [ {} ]
+---
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:

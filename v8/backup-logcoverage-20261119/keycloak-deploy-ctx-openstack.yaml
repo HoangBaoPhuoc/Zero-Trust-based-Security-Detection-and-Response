@@ -1,0 +1,151 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"keycloak"},"name":"keycloak","namespace":"identity"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"keycloak"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/userVolume":"[{\"name\":\"spire-workload-socket\",\"hostPath\":{\"path\":\"/run/spire/sockets/agent.sock\",\"type\":\"Socket\"}}]","sidecar.istio.io/userVolumeMount":"[{\"name\":\"spire-workload-socket\",\"mountPath\":\"/var/run/secrets/workload-spiffe-uds/socket\"}]"},"labels":{"app":"keycloak"}},"spec":{"containers":[{"args":["start-dev","--import-realm"],"env":[{"name":"KEYCLOAK_ADMIN","value":"admin"},{"name":"KEYCLOAK_ADMIN_PASSWORD","valueFrom":{"secretKeyRef":{"key":"admin-password","name":"keycloak-secret"}}},{"name":"KC_DB","value":"postgres"},{"name":"KC_DB_URL","value":"jdbc:postgresql://keycloak-db:5432/keycloak"},{"name":"KC_DB_USERNAME","value":"keycloak"},{"name":"KC_DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"postgres-password","name":"keycloak-secret"}}},{"name":"KC_HOSTNAME","value":"keycloak.ztlab.local"},{"name":"KC_HOSTNAME_PORT","value":"8180"},{"name":"KC_HOSTNAME_ADMIN","value":"localhost"},{"name":"KC_HOSTNAME_STRICT","value":"false"},{"name":"KC_HTTP_ENABLED","value":"true"}],"image":"quay.io/keycloak/keycloak:24.0.3","livenessProbe":{"httpGet":{"path":"/realms/master","port":8080},"initialDelaySeconds":90,"periodSeconds":20},"name":"keycloak","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/realms/master","port":8080},"initialDelaySeconds":60,"periodSeconds":10},"resources":{"limits":{"cpu":"1000m","memory":"1280Mi"},"requests":{"cpu":"100m","memory":"256Mi"}},"startupProbe":{"failureThreshold":60,"httpGet":{"path":"/realms/master","port":8080},"initialDelaySeconds":10,"periodSeconds":5},"volumeMounts":[{"mountPath":"/opt/keycloak/data/import/realm-config.json","name":"realm-config","subPath":"realm-config.json"}]}],"serviceAccountName":"keycloak","volumes":[{"configMap":{"name":"keycloak-realm-config"},"name":"realm-config"}]}}}}
+  creationTimestamp: "2026-10-27T03:57:30Z"
+  generation: 2
+  labels:
+    app: keycloak
+  name: keycloak
+  namespace: identity
+  resourceVersion: "2941252"
+  uid: e3539d19-daf5-4ee1-836b-cab1d3c4f10d
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: keycloak
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-10-27T06:00:47Z"
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+      creationTimestamp: null
+      labels:
+        app: keycloak
+    spec:
+      containers:
+      - args:
+        - start-dev
+        - --import-realm
+        env:
+        - name: KEYCLOAK_ADMIN
+          value: admin
+        - name: KEYCLOAK_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: admin-password
+              name: keycloak-secret
+        - name: KC_DB
+          value: postgres
+        - name: KC_DB_URL
+          value: jdbc:postgresql://keycloak-db:5432/keycloak
+        - name: KC_DB_USERNAME
+          value: keycloak
+        - name: KC_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: postgres-password
+              name: keycloak-secret
+        - name: KC_HOSTNAME
+          value: keycloak.ztlab.local
+        - name: KC_HOSTNAME_PORT
+          value: "8180"
+        - name: KC_HOSTNAME_ADMIN
+          value: localhost
+        - name: KC_HOSTNAME_STRICT
+          value: "false"
+        - name: KC_HTTP_ENABLED
+          value: "true"
+        image: quay.io/keycloak/keycloak:24.0.3
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /realms/master
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 90
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: keycloak
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /realms/master
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: "1"
+            memory: 1280Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        startupProbe:
+          failureThreshold: 60
+          httpGet:
+            path: /realms/master
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /opt/keycloak/data/import/realm-config.json
+          name: realm-config
+          subPath: realm-config.json
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: keycloak
+      serviceAccountName: keycloak
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: keycloak-realm-config
+        name: realm-config
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-10-27T03:57:30Z"
+    lastUpdateTime: "2026-10-27T06:01:58Z"
+    message: ReplicaSet "keycloak-86dc4fc599" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-11-14T10:47:39Z"
+    lastUpdateTime: "2026-11-14T10:47:39Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

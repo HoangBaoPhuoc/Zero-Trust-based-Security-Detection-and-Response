@@ -51,7 +51,7 @@ spec:
             optional: true
       containers:
         - name: bff
-          image: ztlab/bff:1.0.0
+          image: ztlab/bff:repair-20261116-2
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c", "exec python -m uvicorn main:app --host 0.0.0.0 --port 8080"]
           # Phần 1.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) —

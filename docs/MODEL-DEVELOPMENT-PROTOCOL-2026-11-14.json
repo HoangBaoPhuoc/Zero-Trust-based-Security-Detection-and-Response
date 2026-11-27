@@ -1,0 +1,37 @@
+{
+  "role": "exploratory_development_requires_fresh_confirmation",
+  "historical_test_already_inspected": true,
+  "selection_must_not_read_chunks_after": "c0022",
+  "excluded_historical_test_and_buffer": ["c0023", "c0024", "c0025", "c0026"],
+  "fit_chunks": ["c0001", "c0002", "c0003", "c0004", "c0005", "c0006", "c0007", "c0008", "c0009", "c0010", "c0011", "c0012", "c0013"],
+  "fit_calibration_buffer": "c0014",
+  "calibration_chunks": ["c0015", "c0016", "c0017", "c0018"],
+  "calibration_selection_buffer": "c0020",
+  "selection_chunks": ["c0021", "c0022"],
+  "positive_training_and_selection_variants": "train:* only; no holdout positives used for any ranking",
+  "scope": "same-user",
+  "minimum_entity_history_seconds": 1800,
+  "exclude_partial_chunk_windows": true,
+  "target_fpr": 0.01,
+  "calibration_tail_probability": 0.005,
+  "threshold_method": "strict empirical upper quantile on calibration negatives; worst per-chunk threshold with >=100 negatives",
+  "fixed_xgboost_params_file": "results/final/param_select_clean/chosen.json",
+  "candidates": [
+    {"name": "reference", "object_context": false, "augmentation": false},
+    {"name": "object_context", "object_context": true, "augmentation": false},
+    {"name": "burst_thinning", "object_context": false, "augmentation": true},
+    {"name": "context_and_thinning", "object_context": true, "augmentation": true}
+  ],
+  "augmentation": {
+    "type": "feature_level_object_subset_approximation_not_real_slowdrip",
+    "fractions": [0.25, 0.5],
+    "scale_only": ["n_obj", "n_obj_new", "ctx_obj_unseen_30m", "ctx_obj_unseen_1h", "ctx_uuid_unseen_30m", "ctx_uuid_unseen_1h"],
+    "recompute": ["frac_obj_new", "obj_dens", "new_per_req"],
+    "keep_http_background_and_all_B_features": true,
+    "context_distinct_counts_are_kept_as_historical_context": true
+  },
+  "ranking": "validation-only: feasible FPR<=1% and recall>=80%, then PR-AUC; no performance claim on unseen variants",
+  "fit_seed": 0,
+  "promotion": "never overwrite existing model or running shadow; no automatic deployment",
+  "future_confirmation": "Freeze code/model/threshold, then obtain independent labelled data and new challenge variants; report FPR, recall, ablation CI, negative control and latency without selecting on confirmation results."
+}

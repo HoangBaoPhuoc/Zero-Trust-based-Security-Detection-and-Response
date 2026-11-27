@@ -1,0 +1,1 @@
+DEPLOYED at 2026-11-24T11:06:29Z; backups: /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/v6/backup-20261124T110224Z

@@ -87,8 +87,10 @@ def object_ids(path: str) -> set[str]:
     parts = urlsplit(path)
     out = {"uuid:" + u.lower() for u in _UUID_RE.findall(parts.path)}
     out |= {f"{res}:{num}" for res, num in _NUM_SEG_RE.findall(parts.path)}
-    out |= {f"{res}:{tok}" for res, tok in _OPAQUE_SEG_RE.findall(parts.path)
-            if any(c.isdigit() for c in tok) or any(c.isupper() for c in tok)}
+    # ID chuỗi mờ (bài đăng cộng đồng) KHÔNG tính: đó là nội dung công khai, không có chủ sở hữu, nên đọc
+    # chúng không phải vi phạm quyền sở hữu đối tượng. Tính chúng làm n_obj_new của lưu lượng N1 hợp lệ
+    # ngang với lượt BOLA (AUC cùng-người-dùng 0,531 trên gate6; bỏ đi thì 0,826).
+
     for k, v in parse_qsl(parts.query, keep_blank_values=False):
         if _ID_PARAM_RE.search(k) and v:
             out.add(f"{k.lower()}:{v}")
