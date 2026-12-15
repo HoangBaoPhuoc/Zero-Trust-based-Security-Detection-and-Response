@@ -1,0 +1,14 @@
+{
+  "taken_at": 1795963491.8787239,
+  "bff_image": "ztlab/bff:1.0.0",
+  "opa_policies_ctx-aws": {
+    "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+    "service_acl.rego": "8fc3f36893676666eb3677273a8c01541735c32dc3515c6904bce3df96e0afea",
+    "zta_crapi.rego": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e"
+  },
+  "opa_policies_ctx-openstack": {
+    "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+    "service_acl.rego": "8fc3f36893676666eb3677273a8c01541735c32dc3515c6904bce3df96e0afea",
+    "zta_crapi.rego": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e"
+  }
+}
