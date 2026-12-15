@@ -713,6 +713,75 @@ async def _proxy(request: Request, base: str, upstream_path: str,
     return resp
 
 
+# Script chèn vào trang HTML của crAPI: bỏ bước gõ lại email/mật khẩu ở form đăng nhập của SPA.
+# SPA chỉ giữ trạng thái đăng nhập trong bộ nhớ (Redux) nên BFF không gán được từ ngoài; script
+# dùng chính form của SPA. Chỉ chạy khi cầu nối /identity/api/auth/login trả 200 (đã có phiên BFF);
+# mỗi tab chỉ tự gửi form một lần (sessionStorage) để đăng xuất không bị tự đăng nhập lại.
+_AUTOLOGIN_JS = """(function () {
+  var KEY = 'ztlab_autologin_done';
+  function setVal(el, v) {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+  fetch('/identity/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'})
+    .then(function (r) {
+      if (!r.ok) { sessionStorage.removeItem(KEY); return; }
+      if (sessionStorage.getItem(KEY)) return;
+      var t0 = Date.now();
+      var iv = setInterval(function () {
+        var e = document.getElementById('basic_email'), p = document.getElementById('basic_password');
+        if (e && p) {
+          clearInterval(iv);
+          sessionStorage.setItem(KEY, '1');
+          setVal(e, 'sso@ztlab.local');
+          setVal(p, 'sso-session');
+          var f = e.closest('form');
+          setTimeout(function () { if (f.requestSubmit) f.requestSubmit(); }, 150);
+        } else if (Date.now() - t0 > 15000) { clearInterval(iv); }
+      }, 200);
+    }).catch(function () {});
+})();
+"""
+_AUTOLOGIN_TAG = b'<script src="/ztlab-autologin.js"></script>'
+
+
+def _inject_autologin(resp: Response) -> Response:
+    ct = resp.headers.get("content-type", "")
+    if resp.status_code != 200 or not ct.startswith("text/html") or b"</body>" not in resp.body:
+        return resp
+    new = Response(content=resp.body.replace(b"</body>", _AUTOLOGIN_TAG + b"</body>", 1),
+                   status_code=200, media_type=ct)
+    for k, v in resp.headers.raw:
+        if k.lower() not in (b"content-length", b"content-type"):
+            new.headers.append(k.decode(), v.decode())
+    return new
+
+
+@app.get("/ztlab-autologin.js")
+async def autologin_js():
+    return Response(content=_AUTOLOGIN_JS, media_type="application/javascript",
+                    headers={"Cache-Control": "no-store"})
+
+
+@app.post("/identity/api/auth/login")
+async def spa_login_bridge(request: Request):
+    """Cầu nối cho giao diện crAPI (React SPA).
+
+    SPA chỉ coi là "đã đăng nhập" khi POST /identity/api/auth/login trả về token (lưu trong
+    bộ nhớ Redux), còn BFF chặn mọi /identity/* khi chưa có phiên → người dùng đã qua
+    Keycloak vẫn quay về trang login. Khi ĐÃ có phiên BFF hợp lệ, trả đúng dạng phản hồi
+    đăng nhập của crAPI với token phiên của BFF; mật khẩu người dùng gõ vào form bị bỏ qua
+    và KHÔNG được chuyển tiếp tới crAPI. Chưa có phiên → 401 như api_proxy. Mọi lời gọi
+    sau đó vẫn đi qua api_proxy (kiểm tra phiên, posture, RBAC, step-up) và Authorization
+    do BFF tự gắn, nên không mở thêm quyền nào."""
+    session = await _get_session(request)
+    if not session or not await _ensure_fresh_access_token(request, session):
+        return JSONResponse({"error": "unauthenticated", "login_url": "/auth/start"}, status_code=401)
+    await _audit("spa_login_bridge", username=session.get("username"))
+    return JSONResponse({"token": session["crapi_token"], "type": "Bearer",
+                         "message": "Login successful", "mfaRequired": False})
+
+
 @app.api_route("/{svc}/{path:path}", methods=["GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"])
 async def api_proxy(svc: str, path: str, request: Request):
     if svc not in _BACKENDS:
@@ -776,9 +845,9 @@ async def api_proxy(svc: str, path: str, request: Request):
 # fallthrough: mọi path còn lại → crapi-web (index.html / static / images)
 @app.api_route("/{path:path}", methods=["GET", "HEAD"])
 async def static_proxy(path: str, request: Request):
-    return await _proxy(request, CRAPI_WEB_URL, request.url.path)
+    return _inject_autologin(await _proxy(request, CRAPI_WEB_URL, request.url.path))
 
 
 @app.get("/")
 async def root(request: Request):
-    return await _proxy(request, CRAPI_WEB_URL, "/")
+    return _inject_autologin(await _proxy(request, CRAPI_WEB_URL, "/"))
