@@ -96,8 +96,42 @@ default _logged_kind := "none"
 
 _logged_kind := object_ref[0]
 
+# ── Lý do từ chối ───────────────────────────────────────────────────────────
+# Ghi vào decision log để phân biệt "sai quyền" với "gọi ngoài service_acl", và trả cho BFF qua header
+# để BFF chỉ còn việc diễn đạt lại cho trình duyệt (vd. chuyển step_up_required thành luồng OTP).
+# Thứ tự giống thứ tự kiểm tra trước đây của BFF nên phản hồi tới người dùng không đổi.
+default deny_reason := "unspecified"
+
+deny_reason := "none" if {
+  allow
+} else := "invalid_svid" if {
+  not valid_svid
+} else := "service_acl" if {
+  not allowed_by_acl
+} else := "invalid_token" if {
+  not valid_jwt
+} else := "suspicious_device" if {
+  not device_trust_ok
+} else := "insufficient_role" if {
+  not role_permits_action
+} else := "device_posture" if {
+  not posture_ok
+} else := "step_up_required" if {
+  not step_up_ok
+}
+
+# Chỉ trả lý do cho BFF; workload khác bị từ chối thì không được biết vì sao.
+default _deny_headers := {}
+
+_deny_headers := {"x-zt-deny-reason": deny_reason} if {
+  not allow
+  source_principal == "spiffe://ztlab.local/aws/bff"
+}
+
 decision := {
   "allowed": allow,
+  "deny_reason": deny_reason,
+  "headers": _deny_headers,
   "object_kind": _logged_kind,
   "object_verdict": _logged_verdict,
   "object_shadow_deny": object_shadow_deny,

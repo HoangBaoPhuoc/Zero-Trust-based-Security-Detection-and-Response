@@ -109,8 +109,113 @@ default _logged_kind := "none"
 
 _logged_kind := object_ref[0]
 
+# ── Cổng người dùng cho hop bff -> crapi-identity ───────────────────────────
+# crosscloud_crapi.rego chỉ kiểm SVID, service_acl và posture. Token, vai trò, độ tin cậy thiết bị và step-up
+# trước đây chỉ do BFF kiểm, tức PDP phía OpenStack không quyết định các điều kiện đó. Phần dưới dùng cùng
+# quy tắc với keycloak_gate của AWS (opa/crapi-policies/zta_crapi.rego).
+#
+# user_gate_enforced = false: chỉ ghi user_gate vào log, `allowed` không đổi.
+# user_gate_enforced = true : PDP từ chối thật. Chỉ bật khi log cho thấy lưu lượng hợp lệ 100 % là "pass".
+user_gate_enforced := false
+
+_from_bff if {
+  source_principal == "spiffe://ztlab.local/aws/bff"
+  destination_principal == "spiffe://ztlab.local/openstack/crapi-identity"
+}
+
+user_gate_applies if {
+  _from_bff
+  not public_path
+}
+
+_roles := {r | some r in kc_payload.realm_access.roles} if { kc_valid }
+
+default _roles := set()
+
+_is_read if { method in ["GET", "HEAD", "OPTIONS"] }
+
+_is_write if { method in ["POST", "PUT", "PATCH", "DELETE"] }
+
+_admin_path if { startswith(path, "/identity/api/v2/admin") }
+
+_role_ok if { _is_read; not _admin_path; count(_roles & {"crapi-user", "crapi-mechanic", "crapi-admin", "soc-analyst"}) > 0 }
+
+_role_ok if { _is_write; not _admin_path; count(_roles & {"crapi-user", "crapi-mechanic", "crapi-admin"}) > 0 }
+
+_role_ok if { _admin_path; _is_read; "crapi-admin" in _roles }
+
+_role_ok if { _admin_path; _is_write; "crapi-admin" in _roles }
+
+# Ở hop này header thiết bị PHẢI có mặt khi ghi: BFF luôn đặt, thiếu nghĩa là request không đi đúng đường.
+_device_trust_ok if { not _is_write }
+
+_device_trust_ok if { _is_write; headers["x-device-trust"]; headers["x-device-trust"] != "suspicious" }
+
+_posture_ok if { not _is_write }
+
+_posture_ok if { _is_write; headers["x-device-posture"] == "compliant" }
+
+_sensitive if {
+  method == "POST"
+  some p in ["/identity/api/v2/user/reset-password", "/identity/api/v2/user/change-email"]
+  startswith(path, p)
+}
+
+_step_up_ok if { not _sensitive }
+
+_step_up_ok if { _sensitive; kc_payload.acr == "high" }
+
+_user_gate_reason := "invalid_token" if {
+  not kc_valid
+} else := "suspicious_device" if {
+  not _device_trust_ok
+} else := "insufficient_role" if {
+  not _role_ok
+} else := "device_posture" if {
+  not _posture_ok
+} else := "step_up_required" if {
+  not _step_up_ok
+} else := "none"
+
+default user_gate := "not_applicable"
+
+user_gate := "pass" if { user_gate_applies; _user_gate_reason == "none" }
+
+user_gate := _user_gate_reason if { user_gate_applies; _user_gate_reason != "none" }
+
+_gate_blocks if {
+  user_gate_enforced
+  user_gate_applies
+  _user_gate_reason != "none"
+}
+
+default final_allow := false
+
+final_allow if { allow; not _gate_blocks }
+
+default deny_reason := "unspecified"
+
+deny_reason := "none" if {
+  final_allow
+} else := _user_gate_reason if {
+  _gate_blocks
+} else := "invalid_svid" if {
+  not startswith(source_principal, "spiffe://ztlab.local/")
+} else := "service_acl" if {
+  not allowed_by_acl
+} else := "device_posture" if {
+  not posture_compliant
+}
+
+default _deny_headers := {}
+
+_deny_headers := {"x-zt-deny-reason": deny_reason} if { not final_allow; _from_bff }
+
 decision := {
-  "allowed": allow,
+  "allowed": final_allow,
+  "deny_reason": deny_reason,
+  "headers": _deny_headers,
+  "user_gate": user_gate,
   "object_kind": _logged_kind,
   "object_verdict": _logged_verdict,
   "object_shadow_deny": object_shadow_deny,
