@@ -244,7 +244,8 @@ def gen_for_cluster(graph: dict, cluster: str, prefix: str, allow_list_file: str
     intended_cidr = graph["clusters"][cluster]["private_cidr"]
     cross_ingress: dict[str, list[tuple[str, list[int], str]]] = {}
     for dest, ports in cross_ingress_raw.items():
-        sources = graph["clusters"][cluster].get("nodeport_source_cidrs")
+        sources = (graph["workloads"][dest].get("nodeport_source_cidrs")
+                   or graph["clusters"][cluster].get("nodeport_source_cidrs"))
         for cidr in sources or ["0.0.0.0/0"]:
             cross_ingress.setdefault(dest, []).append((cidr, sorted(ports), intended_cidr))
 

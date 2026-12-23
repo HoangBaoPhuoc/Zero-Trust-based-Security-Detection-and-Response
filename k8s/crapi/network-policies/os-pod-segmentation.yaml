@@ -44,10 +44,8 @@ spec:
           protocol: TCP
     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
     - from:
-        - ipBlock: { cidr: 192.168.101.0/24 }
+        - ipBlock: { cidr: 192.168.101.1/32 }
         - ipBlock: { cidr: 10.42.0.0/32 }
-        - ipBlock: { cidr: 10.42.1.0/32 }
-        - ipBlock: { cidr: 10.42.2.0/32 }
       ports:
         - port: 8080
           protocol: TCP
@@ -77,10 +75,8 @@ spec:
           protocol: TCP
     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
     - from:
-        - ipBlock: { cidr: 192.168.101.0/24 }
+        - ipBlock: { cidr: 192.168.101.1/32 }
         - ipBlock: { cidr: 10.42.0.0/32 }
-        - ipBlock: { cidr: 10.42.1.0/32 }
-        - ipBlock: { cidr: 10.42.2.0/32 }
       ports:
         - port: 8080
           protocol: TCP
@@ -141,10 +137,7 @@ spec:
           protocol: TCP
     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
     - from:
-        - ipBlock: { cidr: 192.168.101.0/24 }
-        - ipBlock: { cidr: 10.42.0.0/32 }
-        - ipBlock: { cidr: 10.42.1.0/32 }
-        - ipBlock: { cidr: 10.42.2.0/32 }
+        - ipBlock: { cidr: 192.168.101.1/32 }
       ports:
         - port: 5432
           protocol: TCP

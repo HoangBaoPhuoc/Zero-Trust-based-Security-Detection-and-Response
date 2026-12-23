@@ -18,14 +18,17 @@ trust_domain: ztlab.local
 # (register_node_alias) — không đổi tuỳ tiện, mọi workload entry parent vào đây.
 clusters:
   aws:       { context: ctx-aws,       node_parent: "spiffe://ztlab.local/nodes/aws-k3s",  private_cidr: 10.10.1.0/24 }
-  # nodeport_source_cidrs: địa chỉ nguồn THẬT mà pod đích nhìn thấy khi có gọi xuyên cloud qua NodePort.
-  #   - Pod nằm ngay trên node nhận NodePort: nguồn = IP SNAT của os_gateway, thuộc private_cidr.
-  #   - Pod nằm ở node khác: kube-proxy MASQUERADE khi gói ra flannel.1, nên nguồn = địa chỉ của
-  #     flannel.1 trên node nhận, tức 10.42.<N>.0 (địa chỉ mạng của podCIDR node đó, không bao giờ là IP pod).
-  # Ca thứ hai là lời giải thích cho ghi chú cũ "ipBlock /24, /32 không khớp, chỉ 0.0.0.0/0 chạy".
-  # PHẢI khớp `kubectl get nodes -o custom-columns=N:.metadata.name,C:.spec.podCIDR`.
+  # nodeport_source_cidrs: địa chỉ nguồn mà NetworkPolicy ở node ĐÍCH nhìn thấy khi có gọi xuyên cloud qua NodePort.
+  # AWS luôn gọi vào 192.168.101.11 (os-k3s-master, xem k8s/crapi/cross-cloud-aws.yaml).
+  #   - Pod đích nằm trên master: kube-router xét ở FORWARD, TRƯỚC khi kube-proxy MASQUERADE ở POSTROUTING, nên nguồn
+  #     là IP SNAT của os_gateway, 192.168.101.1. Địa chỉ 10.42.0.1 mà ứng dụng (pg_stat_activity) hay chiều trả lời của
+  #     conntrack cho thấy là địa chỉ SAU MASQUERADE, không phải địa chỉ được xét.
+  #   - Pod đích nằm ở worker: gói đã MASQUERADE khi ra flannel.1 của master nên nguồn là 10.42.0.0.
+  # KHÔNG khai cả 192.168.101.0/24 hay flannel của worker: pod lạ gọi vòng qua NodePort của node khác sẽ mang đúng các địa
+  # chỉ đó và lọt qua policy. Workload nào không có sidecar (Postgres) thì ghi đè bằng đúng IP gateway.
+  # Đổi podCIDR của master hoặc node mà AWS gọi vào thì phải sửa ở đây.
   openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24,
-               nodeport_source_cidrs: [192.168.101.0/24, 10.42.0.0/32, 10.42.1.0/32, 10.42.2.0/32] }
+               nodeport_source_cidrs: [192.168.101.1/32, 10.42.0.0/32] }
 
 workloads:
   aws/waf:              { cluster: aws, namespace: crapi, service_account: waf }
@@ -61,7 +64,10 @@ workloads:
   # PERMISSIVE có chủ đích, giới hạn CHỈ GET /health bằng cùng AuthorizationPolicy.
   aws/opa:              { cluster: aws, namespace: crapi, service_account: opa }
   openstack/crapi-identity: { cluster: openstack, namespace: crapi, service_account: crapi-identity }
-  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false }
+  # Không có sidecar nên L4 là lớp chặn duy nhất: chỉ nhận IP của gateway. Điều kiện: pod nằm trên os-k3s-master (PVC
+  # local-path giữ pod ở đó). Pod chuyển sang node khác thì lưu lượng từ AWS sẽ bị chặn, là hỏng theo hướng đóng.
+  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false,
+                              nodeport_source_cidrs: [192.168.101.1/32] }
   openstack/opa:            { cluster: openstack, namespace: crapi, service_account: opa }
   # Phần 1.2 (remediation 2026-09) — Keycloak (ns identity, OpenStack) vào mesh
   # thật: sidecar + SPIFFE riêng, không còn `spiffe: false`/DestinationRule

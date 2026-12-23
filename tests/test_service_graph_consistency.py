@@ -244,7 +244,7 @@ def test_no_ingress_from_whole_pod_network():
     for _, d in _all_netpols():
         for rule in d["spec"].get("ingress") or []:
             for peer in rule.get("from", []):
-                if peer.get("ipBlock", {}).get("cidr") in ("0.0.0.0/0", "10.42.0.0/16"):
+                if peer.get("ipBlock", {}).get("cidr") in ("0.0.0.0/0", "10.42.0.0/16", "192.168.101.0/24"):
                     bad.append((d["metadata"]["name"], peer["ipBlock"]["cidr"]))
     assert not bad, bad
 
