@@ -240,7 +240,7 @@ spec:
             matchLabels: { kubernetes.io/metadata.name: istio-system }
           podSelector:
             matchLabels:
-              app: istio-ingressgateway-service-account
+              app: istio-ingressgateway
       ports:
         - port: 8080
           protocol: TCP

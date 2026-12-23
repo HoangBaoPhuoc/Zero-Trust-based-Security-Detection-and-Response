@@ -25,7 +25,9 @@ workloads:
   # Phần 1.3 — biên vào mesh thật (Istio IngressGateway, k8s/istio/istio-operator.yaml
   # components.ingressGateways), thay hop Traefik->waf (không sidecar, đã chứng
   # minh trong KIEM-KE-HOP.md là KHÔNG hề có source_principal/enforcement).
-  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account }
+  # app_label: nhãn thật của pod gateway là `app: istio-ingressgateway` (k8s/istio/istio-operator.yaml);
+  # thiếu trường này thì aws-pod-waf chọn nhầm theo tên ServiceAccount và không khớp pod nào.
+  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account, app_label: istio-ingressgateway }
   aws/bff:              { cluster: aws, namespace: crapi, service_account: bff }
   aws/crapi-web:        { cluster: aws, namespace: crapi, service_account: crapi-web }
   aws/crapi-community:  { cluster: aws, namespace: crapi, service_account: crapi-community }
@@ -260,12 +262,9 @@ edges:
 netpol_baseline:
   aws:
     ingress:
-      - from_ns: kube-system
-        ports: [8080, 15006]
-        comment: "Traefik (kube-system) -> waf :8080 (bien CU, giu song song toi khi bien MOI verify xong - Phan 1.3)"
-      - from_ns: istio-system
-        ports: [8080, 15006]
-        comment: "Istio IngressGateway (istio-system) -> waf :8080 (bien MOI, Phan 1.3) - xac nhan song 2026-09-13: thieu rule nay lam ECONNREFUSED tu gateway pod, kube-router THAT SU enforce netpol namespace-scoped cho traffic nay (khac mo ta chung 'khong enforce cho sidecar' trong tai lieu - do la ve L7/rule khac, khong phai default-deny theo namespace)"
+      # Đã bỏ hai rule `from_ns: kube-system` (Traefik, không còn trên đường crAPI) và
+      # `from_ns: istio-system` :8080/:15006. Baseline chọn MỌI pod nên hai rule này mở
+      # cả bff:8080 cho gateway, bỏ qua WAF. Quyền gateway -> waf nay nằm ở aws-pod-waf.
       - from_ns: monitoring
         ports: [8080, 15006, 8181]
         comment: "Prometheus scrape"

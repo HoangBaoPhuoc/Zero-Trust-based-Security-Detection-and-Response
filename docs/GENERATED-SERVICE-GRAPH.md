@@ -39,6 +39,7 @@
 | `spiffe://ztlab.local/aws/crapi-community` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
 | `spiffe://ztlab.local/aws/crapi-workshop` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
 | `spiffe://ztlab.local/openstack/crapi-seed` | `spiffe://ztlab.local/openstack/crapi-identity` | GET `/identity/api/v2/vehicle/vehicles`; POST `/identity/api/v2/vehicle/resend_email, /identity/api/v2/vehicle/add_vehicle` |
+| `spiffe://ztlab.local/aws/crapi-workshop` | `spiffe://ztlab.local/aws/crapi-workshop` | GET `/workshop/api/mechanic/receive_report?` |
 | `spiffe://ztlab.local/aws/bff` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms, /resources, /js`; POST `/realms` |
 | `spiffe://ztlab.local/aws/opa` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |
 | `spiffe://ztlab.local/aws/opa-jwks-fetcher` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |

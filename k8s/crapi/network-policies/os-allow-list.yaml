@@ -18,16 +18,15 @@
 # service-graph (_intra_ns_egress_ports) và hợp vào danh sách viết tay.
 # Chẩn đoán cũ "node thiếu ipset nên rule vô hiệu" là SAI (xem
 # aws-pod-segmentation.yaml).
-
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: os-crapi-allow-baseline
+  name: os-crapi-allow-baseline-ingress
   namespace: crapi
 spec:
   podSelector: {}
-  policyTypes: [Ingress, Egress]
+  policyTypes: [Ingress]
   ingress:
     # cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz
     - from:
@@ -55,6 +54,15 @@ spec:
             matchLabels: { kubernetes.io/metadata.name: spire }
       ports:
         - { port: 8181, protocol: TCP }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: os-crapi-allow-baseline-egress
+  namespace: crapi
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
   egress:
     # DNS
     - to:
