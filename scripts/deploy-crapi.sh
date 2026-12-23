@@ -253,10 +253,13 @@ deploy_crapi_opa() {
   python3 "$REPO_ROOT/scripts/gen-rego-acl.py" --crapi
   python3 "$REPO_ROOT/scripts/gen-networkpolicy.py" --crapi 2>/dev/null || true
   # opa-config per-cluster
-  kaws -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/authz/allow\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kaws apply -f -
-  kos  -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/crosscloud/allow\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kos apply -f -
+  kaws -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/authz/decision\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kaws apply -f -
+  kos  -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/crosscloud/decision\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kos apply -f -
   for k in kaws kos; do
-    $k -n crapi create configmap opa-policies-crapi --from-file="$REPO_ROOT/opa/crapi-policies" --dry-run=client -o yaml | $k apply -f -
+    # v6 (PDP ghi owner/foreign vào decision log) nằm sẵn trong bộ chính sách, mỗi cụm một file riêng.
+    local v6rego="$REPO_ROOT/v6/opa/object_authz_v6.rego"
+    [[ $k == kos ]] && v6rego="$REPO_ROOT/v6/opa/object_authz_v6_crosscloud.rego"
+    $k -n crapi create configmap opa-policies-crapi --from-file="$REPO_ROOT/opa/crapi-policies" --from-file="$v6rego" --dry-run=client -o yaml | $k apply -f -
     $k apply -f "$CRAPI_DIR/opa.yaml"
     # Phần 1.2 remediation (2026-09-18): opa.yaml đổi tên 2 object khi sửa
     # inbound sang STRICT — object cũ (PERMISSIVE/DISABLE) không tự mất khi

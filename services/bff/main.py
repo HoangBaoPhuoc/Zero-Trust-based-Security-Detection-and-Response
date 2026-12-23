@@ -172,7 +172,7 @@ def _revoked_device_ids() -> set[str]:
 REDIS_URL = os.getenv("REDIS_URL", "redis://redis.crapi.svc.cluster.local:6379/0")
 LOKI_URL = os.getenv("LOKI_URL", "http://loki.plg-stack.svc.cluster.local:3100").rstrip("/")
 
-OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "86400"))
+OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "0"))
 
 _signer = URLSafeTimedSerializer(SESSION_SECRET)
 # Session store: Redis (bff có thể scale + phiên sống qua restart). Fallback
@@ -461,7 +461,10 @@ async def _learn_object_grants(username: str, method: str, path: str, status: in
         for ref in refs:
             key = object_authz.grant_key(ref)
             await redis_client.sadd(key, username)
-            await redis_client.expire(key, OBJECT_GRANT_TTL)
+            if OBJECT_GRANT_TTL > 0:          # 0 = giữ chủ sở hữu vĩnh viễn
+                await redis_client.expire(key, OBJECT_GRANT_TTL)
+            else:
+                await redis_client.persist(key)
     except Exception as exc:
         await _audit("object_grant_learn_error", error=str(exc)[:200])
 
