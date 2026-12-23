@@ -15,24 +15,23 @@ groups:
         condition: A
         data:
           - refId: A
-            relativeTimeRange: { from: 600, to: 0 }
+            relativeTimeRange: { from: 300, to: 0 }
             datasourceUid: Loki
             model:
               datasource: { type: loki, uid: Loki }
-              # step_up_required là bước OTP bình thường của người dùng hợp lệ, không phải dấu hiệu tấn công.
-              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason!="step_up_required"} [10m]))'
+              # Các lý do đã có luật riêng theo trụ cột (pillar-denials, bfla, lateral-movement) không đếm lại ở đây.
+              # Còn lại: token không hợp lệ hoặc từ chối không rõ lý do.
+              expr: 'sum by (source_principal, deny_reason) (count_over_time({job="opa-decisions", opa_result="false", deny_reason!~"step_up_required|device_posture|suspicious_device|insufficient_role|service_acl|invalid_svid"} [5m])) > 5'
               instant: true
               queryType: instant
               refId: A
         noDataState: OK
         execErrState: Alerting
         annotations:
-          summary: "Nhiều request bị OPA từ chối trong ns crapi (RBAC / lateral movement / step-up / posture)"
+          summary: "OPA từ chối nhiều request vì token không hợp lệ hoặc không rõ lý do"
           description: >
-            OPA trả result.allowed = false. Có thể là:
-            RBAC (crapi-user cố gọi endpoint admin), lateral movement (crapi-community
-            gọi crapi-workshop path ngoài service_acl), step-up chưa đạt, hoặc
-            device-posture/trust non-compliant.
+            OPA trả result.allowed = false hơn 5 lần trong 5 phút, không thuộc các lý do đã có luật riêng.
+            Nhãn deny_reason và source_principal cho biết lý do và bên gọi.
           recommended_response: |
             🔎 Đề xuất cho người vận hành: chặn IP nguồn / cô lập workload (thủ công — không tự thực thi)
             🔧 Bằng chứng: Grafana → ZTLab → Incident Evidence Dashboard

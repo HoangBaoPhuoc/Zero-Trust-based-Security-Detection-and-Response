@@ -287,7 +287,8 @@ def _grafana_to_alert(alert_data: dict) -> GenericAlert | None:
                                    labels.get("attack_type", ""))
     source_ip = labels.get("source_ip") or annotations.get("source_ip") or _extract_source_ip(desc)
     affected = "crapi-identity" if labels.get("gap") == "gap1" else labels.get("affected_service")
-    evidence = [e for e in [desc, f"fingerprint={alert_data.get('fingerprint', '')}"] if e and e != "fingerprint="]
+    subject = [f"{k}={labels[k]}" for k in ("user", "source_principal", "pod", "source_ip", "tls_failure") if labels.get(k)]
+    evidence = [e for e in [desc, "chủ thể: " + ", ".join(subject) if subject else "", f"fingerprint={alert_data.get('fingerprint', '')}"] if e and e != "fingerprint="]
     return GenericAlert(
         severity=severity,  # type: ignore[arg-type]
         attack_type=attack_type,

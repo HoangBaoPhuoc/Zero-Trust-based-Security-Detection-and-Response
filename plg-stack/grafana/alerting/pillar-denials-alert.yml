@@ -1,0 +1,65 @@
+apiVersion: 1
+
+# Cảnh báo khi MỘT CHỦ THỂ liên tục bị từ chối, đúng khuôn của Bảng "Các điều kiện cảnh báo" ở Chương 3:
+# đếm theo từng người dùng trong 5 phút rồi so với ngưỡng, mỗi trụ cột một luật.
+#   Thiết bị  : file này (device posture) và device-rejected-alert.yml (bắt tay TLS)
+#   Danh tính : file này (chưa xác thực tăng cường)
+#   Mạng      : lateral-movement-alert.yml (báo ngay lần đầu)
+#   Ứng dụng  : bfla-alert.yml
+# `sum by (user)` cho mỗi người dùng một cảnh báo riêng: người này đang bị báo không che mất người khác.
+# Chỉ có nghĩa khi PDP là nơi quyết định (ZT_ENFORCE_AT=pdp); ở chế độ bff, OPA không thấy các yêu cầu này.
+# Ngưỡng 5 là GIẢ ĐỊNH: lưu lượng hợp lệ đã thu không có lần từ chối nào để hiệu chỉnh.
+groups:
+  - orgId: 1
+    name: pillar-denials
+    folder: ZTLab
+    interval: 1m
+    rules:
+      - uid: pillar-device-posture
+        title: "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần"
+        for: 0s
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: Loki
+            model:
+              datasource: { type: loki, uid: Loki }
+              expr: 'sum by (user) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"device_posture|suspicious_device"} | json user="result.user" [5m])) > 5'
+              instant: true
+              queryType: instant
+              refId: A
+        noDataState: OK
+        execErrState: Alerting
+        annotations:
+          summary: "Một người dùng liên tục ghi dữ liệu từ thiết bị không đạt trạng thái an toàn"
+          description: "Hơn 5 lần trong 5 phút. Nhãn user cho biết người dùng."
+          recommended_response: "Đề xuất cho người vận hành: kiểm tra thiết bị của người dùng, thu hồi chứng chỉ nếu cần (thủ công, hệ thống không tự thực thi)"
+        labels:
+          severity: high
+          category: security
+          attack_type: device_rejected
+      - uid: pillar-identity-stepup
+        title: "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường"
+        for: 0s
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: Loki
+            model:
+              datasource: { type: loki, uid: Loki }
+              expr: 'sum by (user) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"step_up_required"} | json user="result.user" [5m])) > 5'
+              instant: true
+              queryType: instant
+              refId: A
+        noDataState: OK
+        execErrState: Alerting
+        annotations:
+          summary: "Một người dùng liên tục gọi thao tác nhạy cảm mà không hoàn tất OTP"
+          description: "Giao diện hợp lệ chuyển người dùng sang bước OTP ngay lần đầu, nên hơn 5 lần trong 5 phút là bất thường. Nhãn user cho biết người dùng."
+          recommended_response: "Đề xuất cho người vận hành: nghi mật khẩu bị lộ, buộc đăng xuất và đổi mật khẩu (thủ công, hệ thống không tự thực thi)"
+        labels:
+          severity: high
+          category: security
+          attack_type: access_denied

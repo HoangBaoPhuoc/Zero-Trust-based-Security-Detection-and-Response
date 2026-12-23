@@ -128,11 +128,21 @@ _deny_headers := {"x-zt-deny-reason": deny_reason} if {
   source_principal == "spiffe://ztlab.local/aws/bff"
 }
 
-decision := {
+# Người dùng đứng sau yêu cầu BỊ TỪ CHỐI, để luật cảnh báo đếm theo từng chủ thể. Chỉ lấy từ token đã kiểm chữ ký.
+# Chỉ thêm khi từ chối: decision log của yêu cầu được phép giữ nguyên từng trường, dữ liệu học máy không đổi.
+default _deny_subject := {}
+
+_deny_subject := {"user": lower(jwt_payload.preferred_username)} if {
+  not allow
+  valid_jwt
+  is_string(jwt_payload.preferred_username)
+}
+
+decision := object.union(_deny_subject, {
   "allowed": allow,
   "deny_reason": deny_reason,
   "headers": _deny_headers,
   "object_kind": _logged_kind,
   "object_verdict": _logged_verdict,
   "object_shadow_deny": object_shadow_deny,
-}
+})

@@ -211,7 +211,17 @@ default _deny_headers := {}
 
 _deny_headers := {"x-zt-deny-reason": deny_reason} if { not final_allow; _from_bff }
 
-decision := {
+# Người dùng đứng sau yêu cầu BỊ TỪ CHỐI, để luật cảnh báo đếm theo từng chủ thể. Chỉ lấy từ token đã kiểm chữ ký.
+# Chỉ thêm khi từ chối: decision log của yêu cầu được phép giữ nguyên từng trường, dữ liệu học máy không đổi.
+default _deny_subject := {}
+
+_deny_subject := {"user": lower(kc_payload.preferred_username)} if {
+  not final_allow
+  kc_valid
+  is_string(kc_payload.preferred_username)
+}
+
+decision := object.union(_deny_subject, {
   "allowed": final_allow,
   "deny_reason": deny_reason,
   "headers": _deny_headers,
@@ -219,4 +229,4 @@ decision := {
   "object_kind": _logged_kind,
   "object_verdict": _logged_verdict,
   "object_shadow_deny": object_shadow_deny,
-}
+})

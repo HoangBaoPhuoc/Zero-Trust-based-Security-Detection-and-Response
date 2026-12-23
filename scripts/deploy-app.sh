@@ -819,6 +819,7 @@ provision_grafana_configmaps() {
     --from-file=lateral-movement-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/lateral-movement-alert.yml" \
     --from-file=access-denied-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/access-denied-alert.yml" \
     --from-file=device-rejected-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/device-rejected-alert.yml" \
+    --from-file=pillar-denials-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/pillar-denials-alert.yml" \
     --from-file=privilege-escalation-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/privilege-escalation-alert.yml" \
     --from-file=incident-analyzer-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/incident-analyzer-alert.yml" \
     --from-file=security-control-plane-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/security-control-plane-alert.yml" \

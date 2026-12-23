@@ -18,7 +18,7 @@ groups:
             datasourceUid: Loki
             model:
               datasource: { type: loki, uid: Loki }
-              expr: 'sum(count_over_time({namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != "" [5m])) > 5'
+              expr: 'sum by (source_ip, tls_failure) (count_over_time({namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != "" [5m])) > 5'
               instant: true
               queryType: instant
               refId: A
