@@ -2,7 +2,7 @@ apiVersion: 1
 
 # crAPI (KE-HOACH-CRAPI.md Phase 7). Lateral movement = một crapi backend
 # (crapi-community/crapi-workshop) gọi backend khác theo đường KHÔNG có trong
-# service_acl → OPA deny. `request_path` label do promtail parse từ decision log.
+# service_acl → OPA deny với deny_reason = service_acl.
 groups:
   - orgId: 1
     name: lateral-movement
@@ -19,14 +19,9 @@ groups:
             datasourceUid: Loki
             model:
               datasource: { type: loki, uid: Loki }
-              # OPA deny + request_path (label promtail parse từ decision log) là
-              # API nghiệp vụ — loại trừ /verify (đường verify JWT service-to-service
-              # hợp lệ trong service_acl).
-              expr: >
-                sum(count_over_time(
-                  {job="opa-decisions", opa_result="false",
-                   request_path=~"/(workshop|community)/api/.*|/identity/api/v2/.*"}
-                  != "/identity/api/auth/verify" [10m]))
+              # Dựa vào LÝ DO từ chối của PDP, không dựa vào đường dẫn: gọi ngoài service_acl hoặc không có
+              # SVID hợp lệ, bất kể workload nào gọi và gọi đường nào.
+              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [10m]))'
               instant: true
               queryType: instant
               refId: A

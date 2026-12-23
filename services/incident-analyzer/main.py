@@ -85,6 +85,7 @@ ATTACK_MITRE: dict[str, str] = {
     "port_scan": "T1046",
     "exploit_probe": "T1203",
     "access_denied": "T1078",
+    "device_rejected": "T1078",
     "bfla": "T1078",
     "bola": "T1078",
 }
@@ -140,8 +141,9 @@ GRAFANA_ATTACK_KEYWORDS = {
 # Mirrors the Grafana alert-rule LogQL so the bundle contains exactly what fired.
 _EXACT_QUERY: dict[str, str] = {
     "brute_force": '{namespace="identity", app="keycloak"} |~ "(?i)login_error|invalid_user_credentials"',
-    "access_denied": '{job="opa-decisions", opa_result="false"}',
-    "lateral_movement": '{job="opa-decisions", opa_result="false", request_path=~"/(workshop|community)/api/.*"} != "/identity/api/auth/verify"',
+    "access_denied": '{job="opa-decisions", opa_result="false", deny_reason!="step_up_required"}',
+    "device_rejected": '{namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != ""',
+    "lateral_movement": '{job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"}',
     "large_response": '{job="envoy-access", namespace="crapi"} | json | bytes_sent > 1048576',
 }
 

@@ -337,6 +337,7 @@ deploy_mesh_policies() {
   # tồn tại, đọc secret edge-gateway-tls do provision_device_ca tạo).
   kaws apply -f "$CRAPI_DIR/edge-gateway.yaml"
   kaws apply -f "$REPO_ROOT/k8s/istio/edge-gateway-cert-header.yaml"
+  kaws apply -f "$REPO_ROOT/k8s/istio/edge-gateway-connection-log.yaml"
   kaws apply -f "$CRAPI_DIR/waf-strip-forged-cert-header.yaml"
   ok "istio-policies + edge-gateway"
 }
@@ -364,6 +365,9 @@ apply_network_policies() {
   kos  apply -f "$CRAPI_DIR/network-policies/os-allow-list.yaml"
   kaws apply -f "$CRAPI_DIR/network-policies/aws-pod-segmentation.yaml"
   kos  apply -f "$CRAPI_DIR/network-policies/os-pod-segmentation.yaml"
+  # Baseline hai chiều cũ phải bị XOÁ: còn nó thì rule egress của nó vẫn mở thủng ingress (xem gen-networkpolicy.py).
+  kaws -n crapi delete networkpolicy aws-crapi-allow-baseline --ignore-not-found
+  kos  -n crapi delete networkpolicy os-crapi-allow-baseline --ignore-not-found
   ok "network-policies (baseline + pod-segmentation)"
 }
 
