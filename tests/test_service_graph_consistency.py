@@ -224,6 +224,31 @@ def test_baseline_egress_covers_every_intra_namespace_edge_port():
         )
 
 
+def _all_netpols():
+    for path in (NETPOL_AWS, NETPOL_OS, ALLOWLIST_AWS, ALLOWLIST_OS):
+        for doc in yaml.safe_load_all(path.read_text()):
+            if doc:
+                yield path.name, doc
+
+
+def test_no_policy_mixes_ingress_and_egress():
+    """kube-router (k3s v1.29.3) không lọc -d/-s cho policy có cả hai chiều: rule egress nội ns của policy đó mở thủng
+    ingress của pod đích. Mỗi policy chỉ được một chiều."""
+    mixed = [d["metadata"]["name"] for _, d in _all_netpols() if len(d["spec"].get("policyTypes", [])) > 1]
+    assert not mixed, f"policy hai chiều: {mixed}"
+
+
+def test_no_ingress_from_whole_pod_network():
+    """Ingress không được mở cho cả dải pod hay mọi địa chỉ: Postgres không có sidecar nên L4 là lớp chặn duy nhất."""
+    bad = []
+    for _, d in _all_netpols():
+        for rule in d["spec"].get("ingress") or []:
+            for peer in rule.get("from", []):
+                if peer.get("ipBlock", {}).get("cidr") in ("0.0.0.0/0", "10.42.0.0/16"):
+                    bad.append((d["metadata"]["name"], peer["ipBlock"]["cidr"]))
+    assert not bad, bad
+
+
 if __name__ == "__main__":
     test_generated_files_match_source_of_truth()
     print("test_generated_files_match_source_of_truth: PASS")
@@ -233,3 +258,5 @@ if __name__ == "__main__":
     print("test_every_l7_workload_has_spire_entry_and_real_spiffe: PASS")
     test_baseline_egress_covers_every_intra_namespace_edge_port()
     print("test_baseline_egress_covers_every_intra_namespace_edge_port: PASS")
+    test_no_policy_mixes_ingress_and_egress()
+    test_no_ingress_from_whole_pod_network()
