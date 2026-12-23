@@ -131,21 +131,17 @@ def render_policy(
     # since that's its real listening port (a NodePort's l4_ports value is
     # the externally-visible port, already rewritten by kube-proxy DNAT by
     # the time NetworkPolicy admission actually inspects the packet).
+    grouped: dict[tuple, list[str]] = {}
     for cidr, ports, intended_cidr in cross_cluster_ingress or []:
-        from_blocks.append(
-            f"""    # Ý ĐỊNH thật: {intended_cidr} (private_cidr của cụm đích) — kube-router
-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng {cidr}, giới hạn đúng
-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
-    - from:
-        - ipBlock:
-            cidr: {cidr}
-      ports:
-{render_ports(ports)}"""
-        )
+        grouped.setdefault((tuple(ports), intended_cidr), []).append(cidr)
+    for (ports, intended_cidr), cidrs in grouped.items():
+        if "0.0.0.0/0" in cidrs:
+            note = (f"    # CHƯA SIẾT: cụm này chưa khai nodeport_source_cidrs nên phải mở 0.0.0.0/0 "
+                    f"(ý định: {intended_cidr}).")
+        else:
+            note = "    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph."
+        peers = "\n".join(f"        - ipBlock: {{ cidr: {c} }}" for c in cidrs)
+        from_blocks.append(f"{note}\n    - from:\n{peers}\n      ports:\n{render_ports(list(ports))}")
     ingress = "\n".join(from_blocks)
     return f"""apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -248,7 +244,9 @@ def gen_for_cluster(graph: dict, cluster: str, prefix: str, allow_list_file: str
     intended_cidr = graph["clusters"][cluster]["private_cidr"]
     cross_ingress: dict[str, list[tuple[str, list[int], str]]] = {}
     for dest, ports in cross_ingress_raw.items():
-        cross_ingress.setdefault(dest, []).append(("0.0.0.0/0", sorted(ports), intended_cidr))
+        sources = graph["clusters"][cluster].get("nodeport_source_cidrs")
+        for cidr in sources or ["0.0.0.0/0"]:
+            cross_ingress.setdefault(dest, []).append((cidr, sorted(ports), intended_cidr))
 
     policies = [HEADER.format(allow_list_file=allow_list_file)]
     for dest in sorted(by_dest):

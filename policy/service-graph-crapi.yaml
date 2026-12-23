@@ -18,7 +18,14 @@ trust_domain: ztlab.local
 # (register_node_alias) — không đổi tuỳ tiện, mọi workload entry parent vào đây.
 clusters:
   aws:       { context: ctx-aws,       node_parent: "spiffe://ztlab.local/nodes/aws-k3s",  private_cidr: 10.10.1.0/24 }
-  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24 }
+  # nodeport_source_cidrs: địa chỉ nguồn THẬT mà pod đích nhìn thấy khi có gọi xuyên cloud qua NodePort.
+  #   - Pod nằm ngay trên node nhận NodePort: nguồn = IP SNAT của os_gateway, thuộc private_cidr.
+  #   - Pod nằm ở node khác: kube-proxy MASQUERADE khi gói ra flannel.1, nên nguồn = địa chỉ của
+  #     flannel.1 trên node nhận, tức 10.42.<N>.0 (địa chỉ mạng của podCIDR node đó, không bao giờ là IP pod).
+  # Ca thứ hai là lời giải thích cho ghi chú cũ "ipBlock /24, /32 không khớp, chỉ 0.0.0.0/0 chạy".
+  # PHẢI khớp `kubectl get nodes -o custom-columns=N:.metadata.name,C:.spec.podCIDR`.
+  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24,
+               nodeport_source_cidrs: [192.168.101.0/24, 10.42.0.0/32, 10.42.1.0/32, 10.42.2.0/32] }
 
 workloads:
   aws/waf:              { cluster: aws, namespace: crapi, service_account: waf }
@@ -322,18 +329,10 @@ netpol_baseline:
         comment: "opa-jwks-fetcher -> kube-apiserver node thật (VIP bị DNAT trước khi netpol filter chạy)"
   openstack:
     ingress:
-      - from_cidrs: [10.10.1.0/24, 10.10.0.0/24, 10.200.0.0/24, 10.42.0.0/16, 192.168.101.0/24]
-        ports: [8080, 5432, 15006, 8181, 9191]
-        # Phần 2.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) — 9191
-        # (ext_authz thật của OPA) THIẾU ở đây từ đầu; "fix" ban đầu tối nay
-        # (đăng ký thêm edge keycloak->opa ở dưới, sinh ra os-pod-opa) dựa vào
-        # rule podSelector — bản 2026-09-19 kết luận "0% hiệu lực vì node thiếu
-        # ipset": KẾT LUẬN ĐÓ SAI (đã đo lại 2026-09-26: k3s tự có ipset, policy
-        # podSelector chạy đúng; baocao-hatang/AUDIT-THUC-THI.md §3.1). Thêm 9191 thẳng vào
-        # baseline này vẫn là fix đúng (cổng ext_authz phải nằm trong danh sách
-        # cho phép của baseline). Verify sống: sau khi thêm, keycloak -> opa:9191
-        # (ext_authz) hết cx_connect_fail, decision log xuất hiện lại.
-        comment: "cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz"
+      # Đã bỏ rule from_cidrs [.., 10.42.0.0/16, 192.168.101.0/24] :8080/:5432/:8181/:9191/:15006.
+      # 10.42.0.0/16 là dải pod của chính cụm, nên rule đó cho MỌI pod ở MỌI namespace vào thẳng
+      # Postgres, OPA và crapi-identity. Quyền xuyên cloud nay nằm ở từng policy os-pod-* với
+      # nodeport_source_cidrs; quyền keycloak -> opa:9191 nằm ở os-pod-opa.
       - from_ns: monitoring
         ports: [8080, 15006]
         comment: "Prometheus scrape"
