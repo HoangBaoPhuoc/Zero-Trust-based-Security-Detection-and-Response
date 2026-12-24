@@ -116,7 +116,7 @@ _logged_kind := object_ref[0]
 #
 # user_gate_enforced = false: chỉ ghi user_gate vào log, `allowed` không đổi.
 # user_gate_enforced = true : PDP từ chối thật. Chỉ bật khi log cho thấy lưu lượng hợp lệ 100 % là "pass".
-user_gate_enforced := false
+user_gate_enforced := true
 
 _from_bff if {
   source_principal == "spiffe://ztlab.local/aws/bff"

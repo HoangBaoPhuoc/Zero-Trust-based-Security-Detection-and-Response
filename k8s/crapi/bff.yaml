@@ -51,7 +51,7 @@ spec:
             optional: true
       containers:
         - name: bff
-          image: ztlab/bff:repair-20261116-2
+          image: ztlab/bff:zt-20261223
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c", "exec python -m uvicorn main:app --host 0.0.0.0 --port 8080"]
           # Phần 1.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) —
@@ -75,6 +75,10 @@ spec:
           env:
             - name: CLOUD_PROVIDER
               value: "aws"
+            # Noi quyet dinh: pdp = OPA tu choi, BFF chi dich ly do cho trinh duyet. Bat 24/12/2026 sau 60 phut chi ghi.
+            # Quay lui: dat lai "bff" TRUOC, roi moi tat user_gate_enforced o OpenStack.
+            - name: ZT_ENFORCE_AT
+              value: "pdp"
             # A1: Keycloak trên OpenStack — BFF proxy /kc/* + token/authorize qua
             # selectorless Service cross-cloud (k8s/crapi/cross-cloud-aws.yaml).
             - name: KEYCLOAK_URL
