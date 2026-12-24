@@ -82,7 +82,7 @@ trap cleanup EXIT
 start_probes() {
   for n in "${PROBE_NS[@]}"; do
     kubectl --context "$AWS" -n "$n" delete pod netpol-probe --ignore-not-found --wait=true >/dev/null 2>&1
-    kubectl --context "$AWS" -n "$n" run netpol-probe --image=curlimages/curl --restart=Never \
+    kubectl --context "$AWS" -n "$n" run netpol-probe --image=curlimages/curl --restart=Never --labels=run=netpol-probe,sidecar.istio.io/inject=false \
       --command -- sleep 600 >/dev/null 2>&1
   done
   for n in "${PROBE_NS[@]}"; do
