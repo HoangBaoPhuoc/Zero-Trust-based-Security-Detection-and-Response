@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent / p) for p in ("ml", "tests")]
 import features_v2 as fv  # noqa: E402
 
+PAGE = 800  # Loki tra toi da 4 MB moi lan (grpc_server_max_send_msg_size); 5000 dong decision log khoang 19 MB
 USER_REASONS = {"step_up_required", "insufficient_role", "device_posture", "suspicious_device"}
 SIGNED = re.compile(r"eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{40,}")
 
@@ -27,11 +28,11 @@ SIGNED = re.compile(r"eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{40,}")
 def from_loki(url, t0, t1):
     start, end = int(float(t0) * 1e9), int(float(t1) * 1e9)
     while start < end:
-        qs = urllib.parse.urlencode({"query": '{job="opa-decisions"} |= "decision_id"', "start": start, "end": end, "limit": 5000, "direction": "forward"})
+        qs = urllib.parse.urlencode({"query": '{job="opa-decisions"} |= "decision_id"', "start": start, "end": end, "limit": PAGE, "direction": "forward"})
         streams = json.load(urllib.request.urlopen(f"{url}/loki/api/v1/query_range?{qs}", timeout=60))["data"]["result"]
         rows = sorted((int(ts), line) for s in streams for ts, line in s["values"])
         yield from (line for _, line in rows)
-        if len(rows) < 5000:
+        if len(rows) < PAGE:
             return
         start = rows[-1][0] + 1
 
