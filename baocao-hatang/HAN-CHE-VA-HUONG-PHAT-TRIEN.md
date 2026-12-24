@@ -33,29 +33,27 @@
 - **Còn lại:** request qua `kubectl port-forward` thẳng vào app không đi qua sidecar inbound nên không bị rule thấy (và không cần: đó là
   đường debug nằm ngoài mesh, không phải bypass từ workload).
 
-## H3. Phân đoạn L4 trong namespace `crapi` KHÔNG hiệu lực (lỗi của kube-router) — NÂNG THÀNH PHÁT HIỆN
+## H3. Phân đoạn L4 trong namespace `crapi` — ĐÃ SỬA ngày 24/12/2026
 
-> Trạng thái cuối 2026-10-04: **HẠN CHẾ có chủ đích + phát hiện có tên riêng** — xem `PHAT-HIEN-PHAN-DOAN-L4.md` (mục riêng cho luận văn,
-> tái hiện lại trên cụm dựng từ trống cả hai cloud). Không sửa. Phần dưới giữ chi tiết kỹ thuật.
+> Trước đây ghi là hạn chế không sửa (xem `PHAT-HIEN-PHAN-DOAN-L4.md`). Đã sửa bằng cách tách mỗi policy theo một chiều.
 
-- **Hiện tượng:** `tests/netpol_matrix.sh` (22 ô): 14 MATCH / 8 MISMATCH. Cả 8 ô "kỳ vọng bị chặn" đều là nguồn TRONG ns `crapi`
-  (crapi-web → bff/workshop/redis/mongodb, community → bff/redis, bff → mongodb) hoặc `monitoring → redis`, và vẫn kết nối
-  được. Nguồn ngoài ns (`default` → bff/opa) và egress cross-cloud (community → k3s-API/ssh của node OpenStack) bị chặn đúng.
-- **Nguyên nhân đã xác định:** baseline `podSelector: {}` Ingress+Egress có rule egress "cùng ns :<cổng>"; kube-router áp
-  rule đó như "cho phép" ở phía ingress của pod đích, làm thủng default-deny ingress đúng cho các cổng nằm trong danh sách
-  egress. Tái hiện cô lập (`tests/netpol_podselector_probe.sh`, biến thể `egress-shadow`, ns tạm): policy chỉ cho `a` vào
-  `srv` nhưng `c → srv:80` vẫn thông, cả cùng node lẫn khác node, ở cả 2 cụm chạy được.
-- **Đã loại trừ bằng thực nghiệm:** (i) thiếu `ipset` — sai (k3s tự có `ipset`, PATH đặt trước host; policy `podSelector` đơn
-  lẻ chạy đúng 8/8); (ii) do sidecar/uid 1337 — sai (pod không sidecar trong ns `crapi` cũng vượt); (iii) lỗi đồng bộ thoáng
-  qua — sai (lặp lại nhiều lần, ổn định).
-- **Vì sao không xử lý:** sửa đúng đòi hỏi tách egress theo từng pod nguồn (policy egress riêng cho mỗi nguồn theo edge) và
-  rà lại egress ngoài đồ thị (posture-agent, seed job, sidecar); rủi ro làm gãy deploy ở vòng cuối là cao, trong khi L7
-  (mТLS STRICT + OPA `service_acl`) đã phân đoạn được nội ns (7/7 kịch bản tấn công PASS).
-- **Hướng đúng:** (1) sinh policy egress theo từng pod nguồn từ edge của service-graph, baseline chỉ giữ DNS/istiod/Loki/cross-cloud;
-  hoặc (2) đổi bộ điều khiển NetworkPolicy (Calico/Cilium) và chạy lại đúng ma trận này; (3) giữ `tests/netpol_matrix.sh` làm cổng
-  nghiệm thu.
-- **Tác động tới luận văn:** L4 CÓ hiệu lực với nguồn ngoài namespace và egress cross-cloud; KHÔNG được tuyên bố là lớp phân đoạn
-  giữa các pod cùng namespace. `redis --requirepass` và `mongod --auth` là lớp bù cho đích không sidecar.
+- **Nguyên nhân:** kube-router trong K3s v1.29.3 bỏ qua phần địa chỉ (`-d`/`-s`) khi một NetworkPolicy có cả Ingress và Egress.
+  Baseline `podSelector: {}` có cả hai chiều nên luật egress "cùng namespace" mở luôn ingress của pod đích.
+- **Cách sửa:** (1) tách baseline thành `*-allow-baseline-ingress` và `*-allow-baseline-egress`, mỗi policy một chiều;
+  (2) ở OpenStack bỏ nguồn `10.42.0.0/16` và `0.0.0.0/0`, Postgres chỉ nhận `192.168.101.1/32` là địa chỉ mà NetworkPolicy
+  thấy ở FORWARD, trước khi kube-proxy đổi nguồn; (3) giữ `tests/netpol_matrix.sh` và `tests/netpol_nodeport_probe.sh` làm cổng nghiệm thu.
+
+| Phép đo trên cụm thật | Trước (23/12, 16:09–16:11 UTC) | Sau (24/12) |
+|---|---|---|
+| `tests/netpol_matrix.sh`, AWS | 14/22 ô đúng | 22/22 (03:02 UTC) |
+| `tests/netpol_nodeport_probe.sh`, pod lạ vào Postgres ở OpenStack | lọt 12/12 đường | lọt 0/12 (03:05 UTC) |
+| Pod lạ trong `eval-bench` gọi thẳng Postgres 5432, identity 8080, OPA 9191 và 8181 ở OpenStack | chưa đo riêng | bị chặn cả bốn |
+
+- **Lưu ý khi đọc ma trận trước khi sửa:** ô A2-03 (`monitoring → redis`) đo bằng pod có sidecar, sidecar nhận kết nối trước nên
+  curl trả 56 dù L4 có chặn. Pod thử nay không gắn sidecar.
+- **Còn lại:** mọi pod trong `crapi` ở AWS, gồm `crapi-web`, vẫn mở được kết nối tới NodePort 30432 của Postgres, vì egress xuyên cloud
+  cho theo namespace và OpenStack chỉ thấy một địa chỉ gateway chung. Lớp còn lại ở đường này là mật khẩu Postgres. Muốn hẹp hơn phải sinh
+  egress theo từng pod nguồn. Lưu lượng của uid 1337 (container `istio-proxy`) không qua sidecar nên khi bị chặn ở L4 thì không có nhật ký.
 
 ## H4. Thu hồi cert thiết bị chỉ chặn hành động GHI, không phải CRL tầng TLS
 
