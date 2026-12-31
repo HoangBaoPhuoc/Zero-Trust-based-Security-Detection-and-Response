@@ -1,0 +1,8 @@
+[n2] bắt đầu khúc tag=n2_20261226110808 DURATION=165600s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-b2/n2/n2_20261226110808.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-b2/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1041
+   stepup_abandoned   957
+   role_mismatch      988
+   session_expired    973
+   posture_degraded   953
+[n2] runs.jsonl (benign_noise) đã ghi: 4912 dòng tổng

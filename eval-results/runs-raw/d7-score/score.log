@@ -1,0 +1,61 @@
+02:50:17 0000: 226 object requests, 3631 http requests with user
+02:50:19 0001: 270 object requests, 3758 http requests with user
+02:50:21 0002: 226 object requests, 3645 http requests with user
+02:50:23 0003: 234 object requests, 3667 http requests with user
+02:50:24 0004: 236 object requests, 2732 http requests with user
+02:50:25 0005: 253 object requests, 1930 http requests with user
+02:50:26 0006: 252 object requests, 1930 http requests with user
+02:50:27 0007: 252 object requests, 1945 http requests with user
+02:50:29 0008: 247 object requests, 1921 http requests with user
+02:50:30 0009: 240 object requests, 1923 http requests with user
+02:50:31 0010: 268 object requests, 1940 http requests with user
+02:50:33 0011: 251 object requests, 1948 http requests with user
+02:50:34 0012: 241 object requests, 1912 http requests with user
+02:50:35 0013: 250 object requests, 1931 http requests with user
+02:50:36 0014: 240 object requests, 1914 http requests with user
+02:50:38 0015: 250 object requests, 1931 http requests with user
+02:50:39 0016: 244 object requests, 1908 http requests with user
+02:50:40 0017: 258 object requests, 1942 http requests with user
+02:50:41 0018: 260 object requests, 1943 http requests with user
+02:50:42 0019: 246 object requests, 1952 http requests with user
+02:50:42 0020: 69 object requests, 528 http requests with user
+{
+ "model": "final-xgb",
+ "thr": 0.8345239909291163,
+ "k": 2,
+ "features": 16,
+ "hours": 10.27,
+ "windows": 7659,
+ "benign_windows": 7096,
+ "benign_windows_flagged": 19,
+ "false_alerts": 9,
+ "false_alerts_per_day": 21.04,
+ "units": 20,
+ "units_detected": 20
+}
+                    sum  count
+kind                          
+holdout:interleave    5      5
+holdout:scan          5      5
+holdout:slow          5      5
+train:burst           5      5
+{
+ "model": "h7",
+ "thr": 0.7192503803968854,
+ "k": 2,
+ "features": 17,
+ "hours": 10.27,
+ "windows": 7659,
+ "benign_windows": 7096,
+ "benign_windows_flagged": 19,
+ "false_alerts": 9,
+ "false_alerts_per_day": 21.04,
+ "units": 20,
+ "units_detected": 20
+}
+                    sum  count
+kind                          
+holdout:interleave    5      5
+holdout:scan          5      5
+holdout:slow          5      5
+train:burst           5      5

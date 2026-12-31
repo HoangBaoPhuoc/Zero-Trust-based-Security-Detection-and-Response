@@ -1,0 +1,5 @@
+1798040884.450080837	session_expired	GET	/identity/api/v2/user/dashboard	200
+1798040888.145759947	session_expired	GET	/identity/api/v2/user/dashboard	401
+1798040893.058721162	session_expired	GET	/identity/api/v2/user/dashboard	401
+1798040896.096754894	session_expired	GET	/community/api/v2/community/posts/recent	401
+1798040898.565579323	session_expired	GET	/workshop/api/shop/products	401

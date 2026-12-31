@@ -1,0 +1,118 @@
+{"event": "start", "outage_started": 1798194814.9390652, "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194817.3102992}
+{"event": "start", "outage_started": 1798194816.2741127, "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194817.315903}
+{"event": "start", "outage_started": 1798194808.3702939, "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194817.3180718}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194817.3297482}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194817.333275}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194817.3349447}
+{"event": "start", "outage_started": 1798194818.5454037, "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194818.5598874}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194818.5755017}
+{"event": "start", "outage_started": 1798194819.8652308, "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194819.8798285}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194819.8939996}
+{"event": "start", "outage_started": 1798194821.4793196, "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194821.4962442}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194821.51258}
+{"event": "start", "outage_started": 1798194822.1213078, "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194822.1358597}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194822.1511824}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194822.3447714}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194822.3465645}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194822.3487508}
+{"event": "start", "outage_started": 1798194823.2433443, "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194823.2571528}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194823.271607}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194823.5904026}
+{"event": "start", "outage_started": 1798194824.320639, "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194824.3352795}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194824.3506713}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194824.9104125}
+{"event": "start", "outage_started": 1798194825.1109552, "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194825.124005}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194825.137758}
+{"event": "start", "outage_started": 1798194825.8560555, "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194825.8723652}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194825.8879461}
+{"event": "start", "outage_started": 1798194825.9994206, "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194826.01304}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194826.026511}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194826.5272157}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194827.166388}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194828.2865431}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194829.3650768}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194830.1519291}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194830.9022655}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194831.0446906}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194832.361272}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194832.3629427}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194832.3649914}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194833.6044812}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194834.925251}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194836.541465}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194837.1822052}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194838.3009017}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194839.3801057}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194840.1695974}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194840.9188104}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194841.0647368}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194852.3799498}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194852.381587}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194852.3832695}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194853.6206887}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194854.9406474}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194856.5562892}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194857.1978621}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194858.319632}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194859.3948078}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194860.1853607}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194860.9341736}
+{"attempt": 4, "delay_seconds": 40, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194861.082489}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194892.3953507}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194892.3971856}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194892.3986595}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798194893.636318}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798194894.956201}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798194896.5711179}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798194897.216052}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798194898.335069}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798194899.4092042}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798194900.2055995}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798194900.9502885}
+{"attempt": 5, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798194901.0979047}
+{"attempt": 6, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798194952.4110994}
+{"attempt": 6, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798194952.4131372}
+{"attempt": 6, "delay_seconds": 60, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798194952.414848}
+{"duration_seconds": 136.40555871790275, "event": "recovered", "service": "bff:victim10", "time": 1798194954.9509618}
+{"duration_seconds": 136.5997551633045, "event": "recovered", "service": "bff:victim11", "time": 1798194956.464986}
+{"duration_seconds": 136.50914956908673, "event": "recovered", "service": "bff:victim08", "time": 1798194957.9884696}
+{"duration_seconds": 136.62941937660798, "event": "recovered", "service": "bff:victim12", "time": 1798194958.7507277}
+{"duration_seconds": 136.37314082914963, "event": "recovered", "service": "bff:victim05", "time": 1798194959.6164854}
+{"duration_seconds": 136.52215250069275, "event": "recovered", "service": "bff:victim09", "time": 1798194960.8427913}
+{"duration_seconds": 136.67766891792417, "event": "recovered", "service": "bff:victim01", "time": 1798194961.7886243}
+{"duration_seconds": 136.69440070074052, "event": "recovered", "service": "bff:victim07", "time": 1798194962.5504563}
+{"duration_seconds": 136.55402949405834, "event": "recovered", "service": "bff:victim03", "time": 1798194962.5534506}
+{"event": "start", "outage_started": 1798194959.9538257, "reason": "ServiceUnavailable", "service": "loki", "time": 1798194964.4127564}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194964.4147987}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194966.1515675}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194967.6636236}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194968.0418448}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194969.0712805}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194969.4165366}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194970.0758731}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194970.877584}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194971.1545534}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194971.6356213}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194971.8246505}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194972.666605}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194973.0441816}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194974.0740407}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194975.0782256}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194975.8803964}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194976.63803}
+{"attempt": 2, "delay_seconds": 10, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194976.8271558}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194979.4190571}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194981.1569633}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194982.6691895}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194983.0464647}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194984.07663}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194985.081169}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194985.8824337}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194986.6404731}
+{"attempt": 3, "delay_seconds": 20, "event": "retry", "reason": "URLError", "service": "loki", "time": 1798194986.8309965}
+{"duration_seconds": 40.25285667926073, "event": "recovered", "service": "loki", "time": 1798195000.2066827}
+{"duration_seconds": 205.1504162098281, "event": "recovered", "service": "bff:victim04", "time": 1798195013.5207102}
+{"duration_seconds": 198.87815008405596, "event": "recovered", "service": "bff:victim02", "time": 1798195013.817217}
+{"duration_seconds": 197.73166654398665, "event": "recovered", "service": "bff:victim06", "time": 1798195014.0057795}
+{"event": "start", "outage_started": 1798267668.7660825, "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798267682.2835062}
+{"duration_seconds": 15.041767639108002, "event": "recovered", "service": "bff:victim12", "time": 1798267683.8078506}

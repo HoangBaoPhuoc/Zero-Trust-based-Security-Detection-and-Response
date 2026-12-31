@@ -1,0 +1,6 @@
+{"event": "start", "plan": "eval-results/runs-raw/b2/smoke/plan.json", "t": 1798283289.00819}
+{"event": "unit_start", "unit_id": "B2S001", "t": 1798283708.0002825}
+{"event": "unit", "unit_id": "B2S001", "started": 1798283708.0003939, "ended": 1798284164.330518, "status": "verified", "episode_ids": ["B2S001"], "reset_verified": {"fresh_bff_session": true, "washout_before_measurement": true, "ordinary_user_role_proof": true, "first_contact_attacker_victim": true}, "qa_passed": true, "qa_reasons": [], "t": 1798284164.3305597}
+{"event": "unit_start", "unit_id": "B2S002", "t": 1798284308.0002809}
+{"event": "unit", "unit_id": "B2S002", "started": 1798284308.0003793, "ended": 1798284727.7539535, "status": "verified", "episode_ids": ["B2S002"], "reset_verified": {"fresh_bff_session": true, "washout_before_measurement": true, "ordinary_user_role_proof": true, "first_contact_attacker_victim": false}, "qa_passed": true, "qa_reasons": [], "t": 1798284727.7539845}
+{"event": "done", "t": 1798284727.7540395}

@@ -1,0 +1,6 @@
+{"event": "start", "plan": "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/b1/smoke/plan.json", "t": 1798202427.9128983}
+{"event": "unit_start", "unit_id": "B1S001", "t": 1798202487.0002484}
+{"event": "unit", "unit_id": "B1S001", "started": 1798202487.000359, "ended": 1798203010.726613, "status": "verified", "episode_ids": ["B1S001"], "reset_verified": {"fresh_bff_session": true, "washout_before_measurement": true, "ordinary_user_role_proof": true, "first_contact_attacker_victim": true}, "qa_passed": true, "qa_reasons": [], "t": 1798203010.7266552}
+{"event": "unit_start", "unit_id": "B1S002", "t": 1798203107.000259}
+{"event": "unit", "unit_id": "B1S002", "started": 1798203107.0003603, "ended": 1798203478.2713714, "status": "verified", "episode_ids": ["B1S002"], "reset_verified": {"fresh_bff_session": true, "washout_before_measurement": true, "ordinary_user_role_proof": true, "first_contact_attacker_victim": true}, "qa_passed": true, "qa_reasons": [], "t": 1798203478.2713923}
+{"event": "done", "t": 1798203478.2714412}

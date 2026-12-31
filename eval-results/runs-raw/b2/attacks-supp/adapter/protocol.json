@@ -1,0 +1,35 @@
+{
+  "actors": [
+    "victim01",
+    "victim02",
+    "victim03",
+    "victim04",
+    "victim05",
+    "victim06",
+    "victim07",
+    "victim08",
+    "victim09",
+    "victim10",
+    "victim11",
+    "victim12"
+  ],
+  "actor_emails": {
+    "victim01": "victim01@ztlab.local",
+    "victim02": "victim02@ztlab.local",
+    "victim03": "victim03@ztlab.local",
+    "victim04": "victim04@ztlab.local",
+    "victim05": "victim05@ztlab.local",
+    "victim06": "victim06@ztlab.local",
+    "victim07": "victim07@ztlab.local",
+    "victim08": "victim08@ztlab.local",
+    "victim09": "victim09@ztlab.local",
+    "victim10": "victim10@ztlab.local",
+    "victim11": "victim11@ztlab.local",
+    "victim12": "victim12@ztlab.local"
+  },
+  "requests_per_episode": 4,
+  "gap_seconds": 360,
+  "window_seconds": 300,
+  "step_seconds": 60,
+  "observation_delay_seconds": 5
+}

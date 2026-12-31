@@ -1,0 +1,249 @@
+[n2] bắt đầu khúc tag=n2_20261223055936 DURATION=144000s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223055936.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] bắt đầu khúc tag=n2_20261223071943 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223071943.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 47 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223072818 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223072818.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 48 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223073730 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223073730.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 49 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223074538 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223074538.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 50 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223075434 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223075434.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 51 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223080257 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223080257.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 52 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223081117 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223081117.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 53 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223081947 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223081947.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 54 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223082903 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223082903.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 55 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223083825 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223083825.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 56 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223084749 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223084749.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 57 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223085631 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223085631.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 58 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223090527 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223090527.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 59 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223091449 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223091449.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 60 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223092243 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223092243.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 61 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223093125 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223093125.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 62 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223094009 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223094009.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 63 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223094741 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223094741.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 64 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223095516 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223095516.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 65 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223100351 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223100351.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 66 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223101313 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223101313.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 67 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223102150 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223102150.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 68 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223102936 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223102936.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 69 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223103720 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223103720.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 70 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223104630 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223104630.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 71 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223105449 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223105449.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 72 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223110345 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223110345.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 73 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223111306 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223111306.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 74 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223112205 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223112205.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 75 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223113011 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223113011.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 76 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223113845 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223113845.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 77 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223114618 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223114618.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 78 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223115420 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223115420.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 79 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223120324 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223120324.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 80 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223121150 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223121150.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 81 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223122027 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223122027.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 82 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223122815 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223122815.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 83 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223123720 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223123720.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 84 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223124616 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223124616.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 85 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223125452 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223125452.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 86 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223130327 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223130327.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 87 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223131302 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223131302.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 88 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223132100 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223132100.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 89 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223132926 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223132926.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 90 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223133844 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223133844.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 91 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223134619 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223134619.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 92 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223135503 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223135503.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 93 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223140239 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223140239.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 94 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223141156 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223141156.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 95 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223142117 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223142117.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 96 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223143055 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223143055.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 97 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223143902 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223143902.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 98 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223144723 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223144723.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 99 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223145531 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223145531.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 100 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223150459 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223150459.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   role_mismatch      1
+[n2] runs.jsonl (benign_noise) đã ghi: 101 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223151435 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223151435.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 102 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223152233 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223152233.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 103 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223153127 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223153127.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   posture_degraded   1
+[n2] runs.jsonl (benign_noise) đã ghi: 104 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223153948 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223153948.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 105 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223154757 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223154757.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   session_expired    1
+[n2] runs.jsonl (benign_noise) đã ghi: 106 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223155624 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223155624.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   stepup_abandoned   1
+[n2] runs.jsonl (benign_noise) đã ghi: 107 dòng tổng
+[n2] bắt đầu khúc tag=n2_20261223160426 DURATION=1s loại=role_mismatch session_expired posture_degraded stepup_abandoned client_retry → /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/../eval-results/runs-raw/bg-block1/n2/n2_20261223160426.requests.tsv + /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/runs-raw/bg-block1/n2/runs.jsonl
+[n2] KHÚC XONG — số phiên theo loại:
+   client_retry       1
+[n2] runs.jsonl (benign_noise) đã ghi: 108 dòng tổng

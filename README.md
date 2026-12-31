@@ -35,3 +35,15 @@ Mã băm của từng file: `SHA256SUMS`.
 - H6: dựng lại được 45923/45923 dòng, trùng khớp cả 16 đặc trưng
 - H7: dựng lại được 19129/19129 dòng, trùng khớp cả 16 đặc trưng
 - B2: dựng lại được 22798/22798 dòng, trùng khớp cả 16 đặc trưng
+
+## Log và kết quả bổ sung
+
+Các thư mục đợt thu ở trên (`env1` đến `B2`) là dữ liệu của file CSV. Ngoài ra nhánh này có:
+
+- `eval-results/runs-raw/`: log các đợt đánh giá, gồm B1 và B2
+- `eval-results/*.zip`: các gói kết quả
+- `results/`: log và kết quả các đợt thử. Log H6, H7 trùng với thư mục `H6`, `H7` nên không lặp lại, chỉ có phần thêm như log BFF.
+- `train/`: các mô hình đã thử. Mô hình cuối nằm ở nhánh `master`.
+- `zt-fix-20261223/`: log OPA khi sửa phần Zero Trust
+
+Cookie phiên và chữ ký JWT được thay bằng `REDACTED`. Kiểm tra toàn bộ: `sha256sum -c SHA256SUMS`.

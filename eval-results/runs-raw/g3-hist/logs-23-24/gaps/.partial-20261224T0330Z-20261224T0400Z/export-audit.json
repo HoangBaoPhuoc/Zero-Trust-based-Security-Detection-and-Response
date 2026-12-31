@@ -1,0 +1,8 @@
+{
+  "format": "verified-loki-export-v1",
+  "passed": false,
+  "start_ns": 1798083000000000000,
+  "end_ns": 1798084800000000000,
+  "streams": {},
+  "failure_type": "JSONDecodeError"
+}

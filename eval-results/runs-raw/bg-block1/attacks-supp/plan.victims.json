@@ -1,0 +1,47 @@
+{
+  "D7U001": "victim12",
+  "D7U002": "victim05",
+  "D7U003": [
+    "victim08",
+    "victim06",
+    "victim10",
+    "victim05"
+  ],
+  "D7U004": "victim05",
+  "D7U005": "victim10",
+  "D7U006": "victim01",
+  "D7U007": "victim11",
+  "D7U008": "victim12",
+  "D7U009": "victim07",
+  "D7U010": "victim02",
+  "D7U011": "victim08",
+  "D7U012": "victim04",
+  "D7U013": "victim09",
+  "D7U014": [
+    "victim04",
+    "victim01",
+    "victim02",
+    "victim12"
+  ],
+  "D7U015": "victim02",
+  "D7U016": [
+    "victim09",
+    "victim08",
+    "victim01",
+    "victim12"
+  ],
+  "D7U017": "victim11",
+  "D7U018": "victim12",
+  "D7U019": [
+    "victim04",
+    "victim09",
+    "victim05",
+    "victim07"
+  ],
+  "D7U020": [
+    "victim03",
+    "victim01",
+    "victim04",
+    "victim02"
+  ]
+}

@@ -1,0 +1,4 @@
+1798039894.847122905	posture_degraded	GET	/identity/api/v2/user/dashboard	403
+1798039897.393835306	posture_degraded	POST	/community/api/v2/community/posts	403
+1798039901.578313084	posture_degraded	POST	/community/api/v2/community/posts	403
+1798039906.665836903	posture_degraded	POST	/community/api/v2/community/posts	403

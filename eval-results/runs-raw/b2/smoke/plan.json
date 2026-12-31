@@ -1,0 +1,37 @@
+{
+  "role": "smoke",
+  "units": [
+    {
+      "unit_id": "B2S001",
+      "pair_id": "victim02->victim05",
+      "actor": "victim02",
+      "victim": "victim05",
+      "victims": [
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798283708,
+      "end": 1798285208,
+      "partition": "b2",
+      "object_state": "old_never",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B2S002",
+      "pair_id": "victim02->victim05",
+      "actor": "victim02",
+      "victim": "victim05",
+      "victims": [
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:repeated",
+      "start": 1798284308,
+      "end": 1798285808,
+      "partition": "b2",
+      "object_state": "old_never",
+      "pair_seen_in_env1": false
+    }
+  ]
+}

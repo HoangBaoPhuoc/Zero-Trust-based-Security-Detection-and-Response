@@ -1,0 +1,637 @@
+{
+  "role": "b1_unknown_owner",
+  "start": 1798205400,
+  "end": 1798265400,
+  "seed": 20261224,
+  "min_age_hours": 26.0,
+  "ledgers": [
+    "eval-results/runs-raw/bg-block1/hardbenign",
+    "eval-results/runs-raw/bg-khoi4/hardbenign"
+  ],
+  "units": [
+    {
+      "unit_id": "B1U001",
+      "pair_id": "victim03->victim04",
+      "actor": "victim03",
+      "victim": "victim04",
+      "victims": [
+        "victim04"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798205400,
+      "end": 1798206900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U002",
+      "pair_id": "victim04->victim12",
+      "actor": "victim04",
+      "victim": "victim12",
+      "victims": [
+        "victim12"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798206900,
+      "end": 1798208400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U003",
+      "pair_id": "victim05->victim09",
+      "actor": "victim05",
+      "victim": "victim09",
+      "victims": [
+        "victim09"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798208400,
+      "end": 1798209900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U004",
+      "pair_id": "victim12->victim06",
+      "actor": "victim12",
+      "victim": "victim06",
+      "victims": [
+        "victim06"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798209900,
+      "end": 1798211400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U005",
+      "pair_id": "victim09->victim11",
+      "actor": "victim09",
+      "victim": "victim11",
+      "victims": [
+        "victim11"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798211400,
+      "end": 1798212900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U006",
+      "pair_id": "victim01->victim12",
+      "actor": "victim01",
+      "victim": "victim12",
+      "victims": [
+        "victim12"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798212900,
+      "end": 1798214400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U007",
+      "pair_id": "victim08->victim03",
+      "actor": "victim08",
+      "victim": "victim03",
+      "victims": [
+        "victim03"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798214400,
+      "end": 1798215900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U008",
+      "pair_id": "victim02->victim06",
+      "actor": "victim02",
+      "victim": "victim06",
+      "victims": [
+        "victim06",
+        "victim10",
+        "victim12",
+        "victim11"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798215900,
+      "end": 1798217400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U009",
+      "pair_id": "victim07->victim08",
+      "actor": "victim07",
+      "victim": "victim08",
+      "victims": [
+        "victim08"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798217400,
+      "end": 1798218900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U010",
+      "pair_id": "victim06->victim05",
+      "actor": "victim06",
+      "victim": "victim05",
+      "victims": [
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798218900,
+      "end": 1798220400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U011",
+      "pair_id": "victim10->victim06",
+      "actor": "victim10",
+      "victim": "victim06",
+      "victims": [
+        "victim06"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798220400,
+      "end": 1798221900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U012",
+      "pair_id": "victim11->victim08",
+      "actor": "victim11",
+      "victim": "victim08",
+      "victims": [
+        "victim08"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798221900,
+      "end": 1798223400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U013",
+      "pair_id": "victim03->victim08",
+      "actor": "victim03",
+      "victim": "victim08",
+      "victims": [
+        "victim08"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798223400,
+      "end": 1798224900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U014",
+      "pair_id": "victim04->victim06",
+      "actor": "victim04",
+      "victim": "victim06",
+      "victims": [
+        "victim06",
+        "victim07",
+        "victim03",
+        "victim01"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798224900,
+      "end": 1798226400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U015",
+      "pair_id": "victim05->victim12",
+      "actor": "victim05",
+      "victim": "victim12",
+      "victims": [
+        "victim12"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798226400,
+      "end": 1798227900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U016",
+      "pair_id": "victim12->victim07",
+      "actor": "victim12",
+      "victim": "victim07",
+      "victims": [
+        "victim07"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798227900,
+      "end": 1798229400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U017",
+      "pair_id": "victim09->victim04",
+      "actor": "victim09",
+      "victim": "victim04",
+      "victims": [
+        "victim04"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798229400,
+      "end": 1798230900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U018",
+      "pair_id": "victim01->victim07",
+      "actor": "victim01",
+      "victim": "victim07",
+      "victims": [
+        "victim07"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798230900,
+      "end": 1798232400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U019",
+      "pair_id": "victim08->victim02",
+      "actor": "victim08",
+      "victim": "victim02",
+      "victims": [
+        "victim02",
+        "victim04",
+        "victim10",
+        "victim06"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798232400,
+      "end": 1798233900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U020",
+      "pair_id": "victim02->victim03",
+      "actor": "victim02",
+      "victim": "victim03",
+      "victims": [
+        "victim03",
+        "victim08",
+        "victim07",
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798233900,
+      "end": 1798235400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U021",
+      "pair_id": "victim07->victim03",
+      "actor": "victim07",
+      "victim": "victim03",
+      "victims": [
+        "victim03"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798235400,
+      "end": 1798236900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U022",
+      "pair_id": "victim06->victim01",
+      "actor": "victim06",
+      "victim": "victim01",
+      "victims": [
+        "victim01",
+        "victim07",
+        "victim10",
+        "victim03"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798236900,
+      "end": 1798238400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U023",
+      "pair_id": "victim10->victim05",
+      "actor": "victim10",
+      "victim": "victim05",
+      "victims": [
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798238400,
+      "end": 1798239900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U024",
+      "pair_id": "victim11->victim07",
+      "actor": "victim11",
+      "victim": "victim07",
+      "victims": [
+        "victim07"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798239900,
+      "end": 1798241400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U025",
+      "pair_id": "victim03->victim10",
+      "actor": "victim03",
+      "victim": "victim10",
+      "victims": [
+        "victim10"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798241400,
+      "end": 1798242900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U026",
+      "pair_id": "victim04->victim02",
+      "actor": "victim04",
+      "victim": "victim02",
+      "victims": [
+        "victim02"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798242900,
+      "end": 1798244400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U027",
+      "pair_id": "victim05->victim08",
+      "actor": "victim05",
+      "victim": "victim08",
+      "victims": [
+        "victim08"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798244400,
+      "end": 1798245900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U028",
+      "pair_id": "victim12->victim10",
+      "actor": "victim12",
+      "victim": "victim10",
+      "victims": [
+        "victim10"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798245900,
+      "end": 1798247400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U029",
+      "pair_id": "victim09->victim12",
+      "actor": "victim09",
+      "victim": "victim12",
+      "victims": [
+        "victim12"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798247400,
+      "end": 1798248900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U030",
+      "pair_id": "victim01->victim11",
+      "actor": "victim01",
+      "victim": "victim11",
+      "victims": [
+        "victim11",
+        "victim09",
+        "victim05",
+        "victim06"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798248900,
+      "end": 1798250400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U031",
+      "pair_id": "victim08->victim05",
+      "actor": "victim08",
+      "victim": "victim05",
+      "victims": [
+        "victim05"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798250400,
+      "end": 1798251900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U032",
+      "pair_id": "victim02->victim09",
+      "actor": "victim02",
+      "victim": "victim09",
+      "victims": [
+        "victim09"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798251900,
+      "end": 1798253400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U033",
+      "pair_id": "victim07->victim10",
+      "actor": "victim07",
+      "victim": "victim10",
+      "victims": [
+        "victim10"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:slow",
+      "start": 1798253400,
+      "end": 1798254900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U034",
+      "pair_id": "victim06->victim02",
+      "actor": "victim06",
+      "victim": "victim02",
+      "victims": [
+        "victim02"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798254900,
+      "end": 1798256400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U035",
+      "pair_id": "victim10->victim08",
+      "actor": "victim10",
+      "victim": "victim08",
+      "victims": [
+        "victim08"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798256400,
+      "end": 1798257900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U036",
+      "pair_id": "victim11->victim04",
+      "actor": "victim11",
+      "victim": "victim04",
+      "victims": [
+        "victim04"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:interleave",
+      "start": 1798257900,
+      "end": 1798259400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U037",
+      "pair_id": "victim03->victim11",
+      "actor": "victim03",
+      "victim": "victim11",
+      "victims": [
+        "victim11"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:single",
+      "start": 1798259400,
+      "end": 1798260900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U038",
+      "pair_id": "victim04->victim05",
+      "actor": "victim04",
+      "victim": "victim05",
+      "victims": [
+        "victim05",
+        "victim10",
+        "victim08",
+        "victim11"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798260900,
+      "end": 1798262400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U039",
+      "pair_id": "victim05->victim10",
+      "actor": "victim05",
+      "victim": "victim10",
+      "victims": [
+        "victim10",
+        "victim06",
+        "victim03",
+        "victim01"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "holdout:scan",
+      "start": 1798262400,
+      "end": 1798263900,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    },
+    {
+      "unit_id": "B1U040",
+      "pair_id": "victim12->victim01",
+      "actor": "victim12",
+      "victim": "victim01",
+      "victims": [
+        "victim01"
+      ],
+      "workflow": "mechanic_report",
+      "variant_group": "train:burst",
+      "start": 1798263900,
+      "end": 1798265400,
+      "partition": "b1_unknown_owner",
+      "pair_seen_in_env1": false
+    }
+  ]
+}

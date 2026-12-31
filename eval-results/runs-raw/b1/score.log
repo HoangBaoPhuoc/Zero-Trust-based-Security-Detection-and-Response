@@ -1,0 +1,254 @@
+06:43:19 0000: 226 object requests, 3631 http requests with user
+06:43:21 0001: 270 object requests, 3758 http requests with user
+06:43:23 0002: 226 object requests, 3645 http requests with user
+06:43:25 0003: 234 object requests, 3667 http requests with user
+06:43:26 0004: 236 object requests, 2732 http requests with user
+06:43:27 0005: 253 object requests, 1930 http requests with user
+06:43:28 0006: 252 object requests, 1930 http requests with user
+06:43:29 0007: 252 object requests, 1945 http requests with user
+06:43:30 0008: 247 object requests, 1921 http requests with user
+06:43:31 0009: 240 object requests, 1923 http requests with user
+06:43:32 0010: 268 object requests, 1940 http requests with user
+06:43:33 0011: 251 object requests, 1948 http requests with user
+06:43:34 0012: 241 object requests, 1912 http requests with user
+06:43:35 0013: 250 object requests, 1931 http requests with user
+06:43:36 0014: 240 object requests, 1914 http requests with user
+06:43:37 0015: 250 object requests, 1931 http requests with user
+06:43:38 0016: 244 object requests, 1908 http requests with user
+06:43:39 0017: 258 object requests, 1942 http requests with user
+06:43:40 0018: 260 object requests, 1943 http requests with user
+06:43:41 0019: 246 object requests, 1952 http requests with user
+06:43:42 0020: 69 object requests, 528 http requests with user
+06:43:42 0021: 31 object requests, 354 http requests with user
+06:43:43 0022: 197 object requests, 1570 http requests with user
+06:43:44 0023: 262 object requests, 1944 http requests with user
+06:43:45 0024: 249 object requests, 1945 http requests with user
+06:43:46 0025: 252 object requests, 1924 http requests with user
+06:43:47 0026: 242 object requests, 1920 http requests with user
+06:43:48 0027: 251 object requests, 1926 http requests with user
+06:43:49 0028: 232 object requests, 1917 http requests with user
+06:43:50 0029: 237 object requests, 1903 http requests with user
+06:43:51 0030: 260 object requests, 1907 http requests with user
+06:43:52 0031: 273 object requests, 1928 http requests with user
+06:43:53 0032: 263 object requests, 1920 http requests with user
+06:43:54 0033: 239 object requests, 1900 http requests with user
+06:43:55 0034: 252 object requests, 1915 http requests with user
+06:43:56 0035: 265 object requests, 1916 http requests with user
+06:43:57 0036: 241 object requests, 1901 http requests with user
+06:43:58 0037: 248 object requests, 1907 http requests with user
+06:43:59 0038: 243 object requests, 1892 http requests with user
+06:44:00 0039: 250 object requests, 1907 http requests with user
+06:44:01 0040: 270 object requests, 1941 http requests with user
+06:44:02 0041: 248 object requests, 1917 http requests with user
+06:44:04 0042: 241 object requests, 1917 http requests with user
+06:44:05 0043: 260 object requests, 1939 http requests with user
+06:44:06 0044: 170 object requests, 1437 http requests with user
+06:44:07 0045: 245 object requests, 1927 http requests with user
+06:44:08 0046: 277 object requests, 1936 http requests with user
+06:44:09 0047: 264 object requests, 2091 http requests with user
+06:44:10 0048: 234 object requests, 2068 http requests with user
+06:44:11 0049: 246 object requests, 2118 http requests with user
+06:44:12 0050: 169 object requests, 1581 http requests with user
+06:44:13 0051: 159 object requests, 1339 http requests with user
+06:44:14 0052: 223 object requests, 2187 http requests with user
+06:44:15 0053: 223 object requests, 2182 http requests with user
+06:44:17 0054: 226 object requests, 2168 http requests with user
+06:44:18 0055: 231 object requests, 2169 http requests with user
+06:44:20 0056: 245 object requests, 2147 http requests with user
+06:44:21 0057: 234 object requests, 2125 http requests with user
+06:44:22 0058: 238 object requests, 2153 http requests with user
+06:44:23 0059: 243 object requests, 2146 http requests with user
+06:44:24 0060: 241 object requests, 2131 http requests with user
+06:44:26 0061: 267 object requests, 2190 http requests with user
+06:44:27 0062: 235 object requests, 2139 http requests with user
+06:44:28 0063: 242 object requests, 2144 http requests with user
+06:44:29 0064: 238 object requests, 2137 http requests with user
+06:44:31 0065: 257 object requests, 2170 http requests with user
+06:44:32 0066: 245 object requests, 2108 http requests with user
+06:44:33 0067: 237 object requests, 2119 http requests with user
+06:44:34 0068: 258 object requests, 2138 http requests with user
+06:44:36 0069: 249 object requests, 2139 http requests with user
+06:44:37 0070: 255 object requests, 2164 http requests with user
+06:44:38 0071: 240 object requests, 2155 http requests with user
+06:44:39 0072: 242 object requests, 2153 http requests with user
+06:44:40 0073: 255 object requests, 2138 http requests with user
+06:44:42 0074: 244 object requests, 2159 http requests with user
+06:44:43 0075: 259 object requests, 2167 http requests with user
+06:44:44 0076: 253 object requests, 2143 http requests with user
+06:44:45 0077: 246 object requests, 2117 http requests with user
+06:44:46 0078: 237 object requests, 2141 http requests with user
+06:44:48 0079: 223 object requests, 2147 http requests with user
+06:44:49 0080: 250 object requests, 2140 http requests with user
+06:44:50 0081: 289 object requests, 2190 http requests with user
+06:44:52 0082: 239 object requests, 2145 http requests with user
+06:44:53 0083: 248 object requests, 2142 http requests with user
+06:44:55 0084: 243 object requests, 2156 http requests with user
+06:44:56 0085: 243 object requests, 2132 http requests with user
+06:44:57 0086: 252 object requests, 2143 http requests with user
+06:44:58 0087: 246 object requests, 2140 http requests with user
+06:44:59 0088: 262 object requests, 2164 http requests with user
+06:45:01 0089: 249 object requests, 2125 http requests with user
+06:45:02 0090: 263 object requests, 2166 http requests with user
+06:45:03 0091: 239 object requests, 2140 http requests with user
+06:45:05 0092: 245 object requests, 2147 http requests with user
+06:45:06 0093: 266 object requests, 2165 http requests with user
+06:45:07 0094: 259 object requests, 2145 http requests with user
+06:45:08 0095: 285 object requests, 2201 http requests with user
+06:45:10 0096: 232 object requests, 1904 http requests with user
+06:45:11 0097: 275 object requests, 2176 http requests with user
+06:45:12 0098: 246 object requests, 2156 http requests with user
+06:45:13 0099: 237 object requests, 2139 http requests with user
+06:45:15 0100: 269 object requests, 2182 http requests with user
+06:45:16 0101: 234 object requests, 2150 http requests with user
+06:45:17 0102: 244 object requests, 2174 http requests with user
+06:45:18 0103: 261 object requests, 2177 http requests with user
+06:45:20 0104: 257 object requests, 2178 http requests with user
+06:45:21 0105: 280 object requests, 2207 http requests with user
+06:45:22 0106: 234 object requests, 2136 http requests with user
+06:45:24 0107: 268 object requests, 2167 http requests with user
+06:45:25 0108: 247 object requests, 2151 http requests with user
+06:45:27 0109: 228 object requests, 2139 http requests with user
+06:45:28 0110: 285 object requests, 2202 http requests with user
+06:45:30 0111: 277 object requests, 2191 http requests with user
+06:45:31 0112: 240 object requests, 2177 http requests with user
+06:45:32 0113: 251 object requests, 2126 http requests with user
+06:45:33 0114: 243 object requests, 2172 http requests with user
+06:45:35 0115: 266 object requests, 2170 http requests with user
+06:45:36 0116: 248 object requests, 2156 http requests with user
+06:45:37 0117: 236 object requests, 2119 http requests with user
+06:45:38 0118: 270 object requests, 2155 http requests with user
+06:45:40 0119: 258 object requests, 2156 http requests with user
+06:45:41 0120: 273 object requests, 2181 http requests with user
+06:45:42 0121: 262 object requests, 2163 http requests with user
+06:45:44 0122: 255 object requests, 2170 http requests with user
+06:45:45 0123: 280 object requests, 2188 http requests with user
+06:45:46 0124: 257 object requests, 2157 http requests with user
+06:45:47 0125: 247 object requests, 2156 http requests with user
+06:45:48 0126: 256 object requests, 2156 http requests with user
+06:45:50 0127: 252 object requests, 2156 http requests with user
+06:45:51 0128: 266 object requests, 2148 http requests with user
+06:45:52 0129: 248 object requests, 2145 http requests with user
+06:45:54 0130: 264 object requests, 2133 http requests with user
+06:45:55 0131: 271 object requests, 2152 http requests with user
+06:45:56 0132: 260 object requests, 2147 http requests with user
+06:45:58 0133: 249 object requests, 2119 http requests with user
+06:45:59 0134: 241 object requests, 2124 http requests with user
+06:46:00 0135: 258 object requests, 2162 http requests with user
+{
+ "model_sha256": "9a8082f0292657d31674f44a3c47171add35cd0299f5a3556abadf59cf4b250b",
+ "thr": 0.8345239909291163,
+ "k": 2,
+ "hours": 16.67,
+ "reads_without_user": 0.0002,
+ "units_planned": 40,
+ "units_valid": 40,
+ "invalid": [],
+ "benign_windows": 11376,
+ "benign_windows_unknown": 915,
+ "ways": {
+  "ownership_check": {
+   "caught": 0,
+   "units": 40,
+   "ci95": [
+    0.0,
+    8.8
+   ],
+   "by_kind": {
+    "interleave": [
+     0,
+     8
+    ],
+    "slow": [
+     0,
+     8
+    ],
+    "burst": [
+     0,
+     8
+    ],
+    "single": [
+     0,
+     8
+    ],
+    "scan": [
+     0,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "false_alerts_per_day": 0.0
+  },
+  "ml_alone": {
+   "caught": 40,
+   "units": 40,
+   "ci95": [
+    91.2,
+    100.0
+   ],
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "false_alerts_per_day": 0.0
+  },
+  "ownership_check_then_ml": {
+   "caught": 40,
+   "units": 40,
+   "ci95": [
+    91.2,
+    100.0
+   ],
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "false_alerts_per_day": 0.0
+  }
+ },
+ "ml_when_opened_before": [
+  40,
+  40
+ ],
+ "ml_when_never_opened": [
+  0,
+  0
+ ]
+}

@@ -1,0 +1,5 @@
+06:54:35 chua_stepup
+chua_stepup n 50 matched id 50 CRS hit 0 OPA denied 50 denied by BFF/OPA 50 status {401: 50} rules []
+07:03:46 BFLA
+BFLA n 50 matched id 50 CRS hit 26 OPA denied 50 denied by BFF/OPA 50 status {403: 50} rules [('911100', 26)]
+d8 sau xong

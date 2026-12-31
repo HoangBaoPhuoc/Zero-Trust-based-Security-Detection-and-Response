@@ -1,0 +1,50 @@
+D5a 1 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap None
+D5b 1 crapi-web -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap None
+D5a 2 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap None
+D5b 2 waf -> crapi-community {'403': 10} UF 0 opa 10 {'service_acl': 10} gap None
+D5a 3 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap None
+D5a 4 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 5 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 482
+D5b 3 waf -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5a 6 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap 483
+D5b 4 crapi-workshop -> bff {'403': 10} UF 0 opa 10 {'service_acl': 10} gap None
+D5b 5 crapi-web -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 656
+D5a 7 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 8 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 482
+D5b 6 waf -> crapi-community {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5a 9 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 10 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 11 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 484
+D5b 7 waf -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5a 12 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap 483
+D5b 8 crapi-workshop -> bff {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5b 9 crapi-web -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5a 13 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 14 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 483
+D5b 10 waf -> crapi-community {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5a 15 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 16 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 17 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 482
+D5b 11 waf -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5a 18 crapi-workshop -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5b 12 crapi-workshop -> bff {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5b 13 crapi-web -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5a 19 crapi-web -> crapi-community {'503': 10} UF 10 opa 0 {} gap 482
+D5a 20 crapi-community -> crapi-workshop {'503': 10} UF 10 opa 0 {} gap 482
+d5a done
+D5b 14 waf -> crapi-community {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5b 15 waf -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5b 16 crapi-workshop -> bff {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5b 17 crapi-web -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+D5b 18 waf -> crapi-community {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5b 19 waf -> crapi-workshop {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5b 20 crapi-workshop -> bff {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 999
+d5b done
+D5c 1 crapi-community -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap None
+D5c 2 crapi-workshop -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap None
+D5c 3 crapi-community -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5c 4 crapi-workshop -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5c 5 crapi-community -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+D5c 6 crapi-workshop -> crapi-identity-openstack {'403': 10} UF 0 opa 10 {'service_acl': 10} gap 482
+d5c done
+uid1337 {'000': 10} ['1798095105', 'HTTP/1.1 000 exit 7', '1798095107', 'HTTP/1.1 000 exit 7'] log lines 0

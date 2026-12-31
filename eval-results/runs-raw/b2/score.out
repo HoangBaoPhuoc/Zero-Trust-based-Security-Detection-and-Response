@@ -1,0 +1,1177 @@
+09:09:55 0000: 226 object requests, 3631 http requests with user
+09:09:57 0001: 270 object requests, 3758 http requests with user
+09:09:59 0002: 226 object requests, 3645 http requests with user
+09:10:00 0003: 234 object requests, 3667 http requests with user
+09:10:02 0004: 236 object requests, 2732 http requests with user
+09:10:03 0005: 253 object requests, 1930 http requests with user
+09:10:04 0006: 252 object requests, 1930 http requests with user
+09:10:05 0007: 252 object requests, 1945 http requests with user
+09:10:06 0008: 247 object requests, 1921 http requests with user
+09:10:07 0009: 240 object requests, 1923 http requests with user
+09:10:08 0010: 268 object requests, 1940 http requests with user
+09:10:09 0011: 251 object requests, 1948 http requests with user
+09:10:10 0012: 241 object requests, 1912 http requests with user
+09:10:11 0013: 250 object requests, 1931 http requests with user
+09:10:12 0014: 240 object requests, 1914 http requests with user
+09:10:13 0015: 250 object requests, 1931 http requests with user
+09:10:14 0016: 244 object requests, 1908 http requests with user
+09:10:15 0017: 258 object requests, 1942 http requests with user
+09:10:16 0018: 260 object requests, 1943 http requests with user
+09:10:17 0019: 246 object requests, 1952 http requests with user
+09:10:18 0020: 69 object requests, 528 http requests with user
+09:10:18 0021: 31 object requests, 354 http requests with user
+09:10:19 0022: 197 object requests, 1570 http requests with user
+09:10:20 0023: 262 object requests, 1944 http requests with user
+09:10:21 0024: 249 object requests, 1945 http requests with user
+09:10:22 0025: 252 object requests, 1924 http requests with user
+09:10:23 0026: 242 object requests, 1920 http requests with user
+09:10:24 0027: 251 object requests, 1926 http requests with user
+09:10:26 0028: 232 object requests, 1917 http requests with user
+09:10:27 0029: 237 object requests, 1903 http requests with user
+09:10:28 0030: 260 object requests, 1907 http requests with user
+09:10:29 0031: 273 object requests, 1928 http requests with user
+09:10:30 0032: 263 object requests, 1920 http requests with user
+09:10:31 0033: 239 object requests, 1900 http requests with user
+09:10:32 0034: 252 object requests, 1915 http requests with user
+09:10:33 0035: 265 object requests, 1916 http requests with user
+09:10:34 0036: 241 object requests, 1901 http requests with user
+09:10:35 0037: 248 object requests, 1907 http requests with user
+09:10:36 0038: 243 object requests, 1892 http requests with user
+09:10:37 0039: 250 object requests, 1907 http requests with user
+09:10:38 0040: 270 object requests, 1941 http requests with user
+09:10:39 0041: 248 object requests, 1917 http requests with user
+09:10:40 0042: 241 object requests, 1917 http requests with user
+09:10:41 0043: 260 object requests, 1939 http requests with user
+09:10:42 0044: 170 object requests, 1437 http requests with user
+09:10:43 0045: 245 object requests, 1927 http requests with user
+09:10:44 0046: 277 object requests, 1936 http requests with user
+09:10:45 0047: 264 object requests, 2091 http requests with user
+09:10:46 0048: 234 object requests, 2068 http requests with user
+09:10:47 0049: 246 object requests, 2118 http requests with user
+09:10:48 0050: 169 object requests, 1581 http requests with user
+09:10:49 0051: 159 object requests, 1339 http requests with user
+09:10:50 0052: 223 object requests, 2187 http requests with user
+09:10:51 0053: 223 object requests, 2182 http requests with user
+09:10:52 0054: 226 object requests, 2168 http requests with user
+09:10:54 0055: 231 object requests, 2169 http requests with user
+09:10:55 0056: 245 object requests, 2147 http requests with user
+09:10:56 0057: 234 object requests, 2125 http requests with user
+09:10:58 0058: 238 object requests, 2153 http requests with user
+09:10:59 0059: 243 object requests, 2146 http requests with user
+09:11:00 0060: 241 object requests, 2131 http requests with user
+09:11:02 0061: 267 object requests, 2190 http requests with user
+09:11:03 0062: 235 object requests, 2139 http requests with user
+09:11:04 0063: 242 object requests, 2144 http requests with user
+09:11:05 0064: 238 object requests, 2137 http requests with user
+09:11:07 0065: 257 object requests, 2170 http requests with user
+09:11:08 0066: 245 object requests, 2108 http requests with user
+09:11:09 0067: 237 object requests, 2119 http requests with user
+09:11:10 0068: 258 object requests, 2138 http requests with user
+09:11:12 0069: 249 object requests, 2139 http requests with user
+09:11:13 0070: 255 object requests, 2164 http requests with user
+09:11:14 0071: 240 object requests, 2155 http requests with user
+09:11:15 0072: 242 object requests, 2153 http requests with user
+09:11:16 0073: 255 object requests, 2138 http requests with user
+09:11:17 0074: 244 object requests, 2159 http requests with user
+09:11:19 0075: 259 object requests, 2167 http requests with user
+09:11:20 0076: 253 object requests, 2143 http requests with user
+09:11:21 0077: 246 object requests, 2117 http requests with user
+09:11:22 0078: 237 object requests, 2141 http requests with user
+09:11:24 0079: 223 object requests, 2147 http requests with user
+09:11:25 0080: 250 object requests, 2140 http requests with user
+09:11:26 0081: 289 object requests, 2190 http requests with user
+09:11:27 0082: 239 object requests, 2145 http requests with user
+09:11:29 0083: 248 object requests, 2142 http requests with user
+09:11:30 0084: 243 object requests, 2156 http requests with user
+09:11:31 0085: 243 object requests, 2132 http requests with user
+09:11:33 0086: 252 object requests, 2143 http requests with user
+09:11:34 0087: 246 object requests, 2140 http requests with user
+09:11:36 0088: 262 object requests, 2164 http requests with user
+09:11:37 0089: 249 object requests, 2125 http requests with user
+09:11:38 0090: 263 object requests, 2166 http requests with user
+09:11:40 0091: 239 object requests, 2140 http requests with user
+09:11:41 0092: 245 object requests, 2147 http requests with user
+09:11:42 0093: 266 object requests, 2165 http requests with user
+09:11:44 0094: 259 object requests, 2145 http requests with user
+09:11:45 0095: 285 object requests, 2201 http requests with user
+09:11:46 0096: 232 object requests, 1904 http requests with user
+09:11:47 0097: 275 object requests, 2176 http requests with user
+09:11:48 0098: 246 object requests, 2156 http requests with user
+09:11:50 0099: 237 object requests, 2139 http requests with user
+09:11:51 0100: 269 object requests, 2182 http requests with user
+09:11:52 0101: 234 object requests, 2150 http requests with user
+09:11:53 0102: 244 object requests, 2174 http requests with user
+09:11:55 0103: 261 object requests, 2177 http requests with user
+09:11:56 0104: 257 object requests, 2178 http requests with user
+09:11:57 0105: 280 object requests, 2207 http requests with user
+09:11:58 0106: 234 object requests, 2136 http requests with user
+09:12:00 0107: 268 object requests, 2167 http requests with user
+09:12:01 0108: 247 object requests, 2151 http requests with user
+09:12:03 0109: 228 object requests, 2139 http requests with user
+09:12:04 0110: 285 object requests, 2202 http requests with user
+09:12:05 0111: 277 object requests, 2191 http requests with user
+09:12:07 0112: 240 object requests, 2177 http requests with user
+09:12:08 0113: 251 object requests, 2126 http requests with user
+09:12:10 0114: 243 object requests, 2172 http requests with user
+09:12:11 0115: 266 object requests, 2170 http requests with user
+09:12:12 0116: 248 object requests, 2156 http requests with user
+09:12:14 0117: 236 object requests, 2119 http requests with user
+09:12:15 0118: 270 object requests, 2155 http requests with user
+09:12:16 0119: 258 object requests, 2156 http requests with user
+09:12:17 0120: 273 object requests, 2181 http requests with user
+09:12:19 0121: 262 object requests, 2163 http requests with user
+09:12:20 0122: 255 object requests, 2170 http requests with user
+09:12:21 0123: 280 object requests, 2188 http requests with user
+09:12:22 0124: 257 object requests, 2157 http requests with user
+09:12:24 0125: 247 object requests, 2156 http requests with user
+09:12:25 0126: 256 object requests, 2156 http requests with user
+09:12:26 0127: 252 object requests, 2156 http requests with user
+09:12:27 0128: 266 object requests, 2148 http requests with user
+09:12:29 0129: 248 object requests, 2145 http requests with user
+09:12:30 0130: 264 object requests, 2133 http requests with user
+09:12:31 0131: 271 object requests, 2152 http requests with user
+09:12:32 0132: 260 object requests, 2147 http requests with user
+09:12:34 0133: 249 object requests, 2119 http requests with user
+09:12:35 0134: 241 object requests, 2124 http requests with user
+09:12:36 0135: 258 object requests, 2162 http requests with user
+09:12:37 0136: 153 object requests, 1216 http requests with user
+09:12:38 0137: 218 object requests, 1602 http requests with user
+09:12:39 0138: 242 object requests, 2114 http requests with user
+09:12:41 0139: 243 object requests, 2145 http requests with user
+09:12:42 0140: 270 object requests, 2174 http requests with user
+09:12:44 0141: 243 object requests, 2141 http requests with user
+09:12:45 0142: 264 object requests, 2185 http requests with user
+09:12:47 0143: 252 object requests, 2171 http requests with user
+09:12:48 0144: 232 object requests, 2169 http requests with user
+09:12:49 0145: 243 object requests, 2148 http requests with user
+09:12:51 0146: 258 object requests, 2163 http requests with user
+09:12:52 0147: 260 object requests, 2154 http requests with user
+09:12:53 0148: 250 object requests, 2143 http requests with user
+09:12:55 0149: 264 object requests, 2149 http requests with user
+09:12:56 0150: 236 object requests, 2134 http requests with user
+09:12:57 0151: 256 object requests, 2153 http requests with user
+09:12:58 0152: 259 object requests, 2164 http requests with user
+09:13:00 0153: 260 object requests, 2152 http requests with user
+09:13:01 0154: 263 object requests, 2149 http requests with user
+09:13:02 0155: 248 object requests, 2127 http requests with user
+09:13:04 0156: 258 object requests, 2166 http requests with user
+09:13:05 0157: 257 object requests, 2132 http requests with user
+09:13:06 0158: 277 object requests, 2154 http requests with user
+09:13:08 0159: 249 object requests, 2125 http requests with user
+09:13:09 0160: 253 object requests, 2154 http requests with user
+09:13:10 0161: 263 object requests, 2143 http requests with user
+09:13:12 0162: 247 object requests, 2110 http requests with user
+09:13:13 0163: 251 object requests, 2159 http requests with user
+09:13:14 0164: 243 object requests, 2132 http requests with user
+09:13:15 0165: 259 object requests, 2143 http requests with user
+09:13:17 0166: 244 object requests, 2135 http requests with user
+09:13:19 0167: 253 object requests, 2150 http requests with user
+09:13:20 0168: 228 object requests, 2123 http requests with user
+09:13:22 0169: 258 object requests, 2099 http requests with user
+09:13:23 0170: 246 object requests, 2147 http requests with user
+09:13:24 0171: 265 object requests, 2129 http requests with user
+09:13:25 0172: 255 object requests, 2150 http requests with user
+09:13:27 0173: 244 object requests, 2127 http requests with user
+09:13:28 0174: 250 object requests, 2130 http requests with user
+09:13:29 0175: 259 object requests, 2152 http requests with user
+09:13:31 0176: 268 object requests, 2164 http requests with user
+09:13:32 0177: 237 object requests, 2130 http requests with user
+09:13:34 0178: 260 object requests, 2120 http requests with user
+09:13:35 0179: 273 object requests, 2158 http requests with user
+09:13:36 0180: 250 object requests, 2150 http requests with user
+09:13:38 0181: 246 object requests, 2153 http requests with user
+09:13:39 0182: 255 object requests, 2128 http requests with user
+09:13:40 0183: 285 object requests, 2168 http requests with user
+09:13:42 0184: 244 object requests, 2134 http requests with user
+09:13:43 0185: 256 object requests, 2161 http requests with user
+09:13:44 0186: 243 object requests, 2120 http requests with user
+09:13:46 0187: 239 object requests, 2114 http requests with user
+09:13:47 0188: 260 object requests, 2156 http requests with user
+09:13:49 0189: 245 object requests, 2163 http requests with user
+09:13:50 0190: 275 object requests, 2191 http requests with user
+09:13:52 0191: 264 object requests, 2190 http requests with user
+09:13:54 0192: 242 object requests, 2126 http requests with user
+09:13:56 0193: 264 object requests, 2154 http requests with user
+09:13:57 0194: 242 object requests, 2129 http requests with user
+09:13:58 0195: 267 object requests, 2168 http requests with user
+09:14:00 0196: 273 object requests, 2172 http requests with user
+09:14:02 0197: 246 object requests, 2121 http requests with user
+09:14:03 0198: 276 object requests, 2180 http requests with user
+09:14:04 0199: 293 object requests, 2176 http requests with user
+09:14:06 0200: 241 object requests, 2125 http requests with user
+09:14:07 0201: 276 object requests, 2186 http requests with user
+09:14:08 0202: 239 object requests, 2107 http requests with user
+09:14:10 0203: 250 object requests, 2147 http requests with user
+09:14:11 0204: 252 object requests, 2124 http requests with user
+09:14:12 0205: 255 object requests, 2147 http requests with user
+09:14:14 0206: 270 object requests, 2149 http requests with user
+09:14:15 0207: 259 object requests, 2143 http requests with user
+09:14:17 0208: 251 object requests, 2168 http requests with user
+09:14:18 0209: 250 object requests, 2154 http requests with user
+09:14:19 0210: 243 object requests, 2118 http requests with user
+09:14:21 0211: 272 object requests, 2136 http requests with user
+09:14:22 0212: 262 object requests, 2126 http requests with user
+09:14:23 0213: 243 object requests, 2141 http requests with user
+09:14:25 0214: 262 object requests, 2130 http requests with user
+09:14:26 0215: 251 object requests, 2172 http requests with user
+09:14:27 0216: 246 object requests, 2155 http requests with user
+09:14:29 0217: 262 object requests, 2158 http requests with user
+09:14:31 0218: 247 object requests, 2144 http requests with user
+09:14:33 0219: 240 object requests, 2126 http requests with user
+09:14:34 0220: 236 object requests, 2150 http requests with user
+09:14:36 0221: 234 object requests, 2146 http requests with user
+09:14:37 0222: 262 object requests, 2157 http requests with user
+09:14:39 0223: 258 object requests, 2161 http requests with user
+09:14:40 0224: 298 object requests, 2204 http requests with user
+09:14:42 0225: 274 object requests, 2174 http requests with user
+09:14:43 0226: 244 object requests, 2134 http requests with user
+09:14:44 0227: 229 object requests, 2122 http requests with user
+09:14:46 0228: 256 object requests, 2143 http requests with user
+{
+ "hours": 30.17,
+ "valid": 72,
+ "invalid": [],
+ "verdicts": {
+  "B2U001": {
+   "unknown": 4
+  },
+  "B2U002": {
+   "unknown": 1
+  },
+  "B2U003": {
+   "foreign": 4
+  },
+  "B2U004": {
+   "foreign": 4
+  },
+  "B2U005": {
+   "foreign": 4
+  },
+  "B2U006": {
+   "foreign": 1
+  },
+  "B2U007": {
+   "unknown": 1
+  },
+  "B2U008": {
+   "foreign": 4
+  },
+  "B2U009": {
+   "foreign": 4
+  },
+  "B2U010": {
+   "foreign": 4
+  },
+  "B2U011": {
+   "unknown": 4
+  },
+  "B2U012": {
+   "foreign": 4
+  },
+  "B2U013": {
+   "unknown": 1
+  },
+  "B2U014": {
+   "foreign": 4
+  },
+  "B2U015": {
+   "foreign": 4
+  },
+  "B2U016": {
+   "foreign": 4
+  },
+  "B2U017": {
+   "foreign": 4
+  },
+  "B2U018": {
+   "unknown": 4
+  },
+  "B2U019": {
+   "unknown": 4
+  },
+  "B2U020": {
+   "foreign": 4
+  },
+  "B2U021": {
+   "foreign": 1
+  },
+  "B2U022": {
+   "unknown": 4
+  },
+  "B2U023": {
+   "foreign": 1
+  },
+  "B2U024": {
+   "foreign": 3
+  },
+  "B2U025": {
+   "foreign": 1
+  },
+  "B2U026": {
+   "foreign": 1
+  },
+  "B2U027": {
+   "unknown": 4
+  },
+  "B2U028": {
+   "unknown": 4
+  },
+  "B2U029": {
+   "foreign": 4
+  },
+  "B2U030": {
+   "unknown": 4
+  },
+  "B2U031": {
+   "foreign": 3
+  },
+  "B2U032": {
+   "foreign": 4
+  },
+  "B2U033": {
+   "foreign": 4
+  },
+  "B2U034": {
+   "unknown": 4
+  },
+  "B2U035": {
+   "foreign": 4
+  },
+  "B2U036": {
+   "unknown": 4
+  },
+  "B2U037": {
+   "foreign": 1
+  },
+  "B2U038": {
+   "foreign": 4
+  },
+  "B2U039": {
+   "unknown": 4
+  },
+  "B2U040": {
+   "foreign": 4
+  },
+  "B2U041": {
+   "unknown": 3
+  },
+  "B2U042": {
+   "foreign": 4
+  },
+  "B2U043": {
+   "foreign": 3
+  },
+  "B2U044": {
+   "unknown": 1
+  },
+  "B2U045": {
+   "foreign": 4
+  },
+  "B2U046": {
+   "foreign": 4
+  },
+  "B2U047": {
+   "foreign": 3
+  },
+  "B2U048": {
+   "unknown": 4
+  },
+  "B2U049": {
+   "foreign": 4
+  },
+  "B2U050": {
+   "foreign": 4
+  },
+  "B2U051": {
+   "foreign": 3
+  },
+  "B2U052": {
+   "foreign": 1
+  },
+  "B2U053": {
+   "unknown": 4
+  },
+  "B2U054": {
+   "unknown": 3
+  },
+  "B2U055": {
+   "foreign": 4
+  },
+  "B2U056": {
+   "unknown": 3
+  },
+  "B2U057": {
+   "foreign": 1
+  },
+  "B2U058": {
+   "unknown": 3
+  },
+  "B2U059": {
+   "foreign": 4
+  },
+  "B2U060": {
+   "foreign": 4
+  },
+  "B2U061": {
+   "foreign": 4
+  },
+  "B2U062": {
+   "foreign": 3
+  },
+  "B2U063": {
+   "foreign": 4
+  },
+  "B2U064": {
+   "unknown": 4
+  },
+  "B2U065": {
+   "foreign": 3
+  },
+  "B2U066": {
+   "foreign": 4
+  },
+  "B2U067": {
+   "foreign": 4
+  },
+  "B2U068": {
+   "foreign": 4
+  },
+  "B2U069": {
+   "foreign": 3
+  },
+  "B2U070": {
+   "unknown": 4
+  },
+  "B2U071": {
+   "unknown": 4
+  },
+  "B2U072": {
+   "foreign": 4
+  }
+ },
+ "opened_by_others_before": [
+  "B2U001",
+  "B2U003",
+  "B2U004",
+  "B2U005",
+  "B2U006",
+  "B2U007",
+  "B2U008",
+  "B2U009",
+  "B2U010",
+  "B2U012",
+  "B2U013",
+  "B2U014",
+  "B2U017",
+  "B2U018",
+  "B2U019",
+  "B2U020",
+  "B2U021",
+  "B2U024",
+  "B2U025",
+  "B2U027",
+  "B2U028",
+  "B2U030",
+  "B2U031",
+  "B2U032",
+  "B2U033",
+  "B2U035",
+  "B2U037",
+  "B2U038",
+  "B2U039",
+  "B2U040",
+  "B2U042",
+  "B2U043",
+  "B2U045",
+  "B2U046",
+  "B2U047",
+  "B2U049",
+  "B2U050",
+  "B2U051",
+  "B2U054",
+  "B2U057",
+  "B2U058",
+  "B2U059",
+  "B2U061",
+  "B2U063",
+  "B2U065",
+  "B2U066",
+  "B2U067",
+  "B2U068",
+  "B2U069",
+  "B2U071",
+  "B2U072"
+ ],
+ "criterion": {
+  "rule": "XGBoost alone: at least 80% of the valid units and at most 5 false alerts/day",
+  "met": true
+ },
+ "ways": {
+  "1 ownership check": {
+   "caught": 48,
+   "units": 72,
+   "ci95": [
+    55.2,
+    76.5
+   ],
+   "caught_strict": 48,
+   "by_kind": {
+    "burst": [
+     8,
+     12
+    ],
+    "single": [
+     8,
+     12
+    ],
+    "slow": [
+     8,
+     12
+    ],
+    "scan": [
+     8,
+     12
+    ],
+    "interleave": [
+     8,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     0,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U001",
+    "B2U002",
+    "B2U007",
+    "B2U011",
+    "B2U013",
+    "B2U018",
+    "B2U019",
+    "B2U022",
+    "B2U027",
+    "B2U028",
+    "B2U030",
+    "B2U034",
+    "B2U036",
+    "B2U039",
+    "B2U041",
+    "B2U044",
+    "B2U048",
+    "B2U053",
+    "B2U054",
+    "B2U056",
+    "B2U058",
+    "B2U064",
+    "B2U070",
+    "B2U071"
+   ],
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    2.93
+   ],
+   "by_user": {},
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "2 ownership check + XGBoost": {
+   "caught": 69,
+   "units": 72,
+   "ci95": [
+    88.5,
+    98.6
+   ],
+   "caught_strict": 69,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     10,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     11,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     9,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U041",
+    "B2U044"
+   ],
+   "false_alerts": 4,
+   "per_day": 3.18,
+   "per_day_ci95": [
+    0.87,
+    8.15
+   ],
+   "by_user": {
+    "victim01": 1,
+    "victim06": 2,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "3 ownership check + Random Forest": {
+   "caught": 70,
+   "units": 72,
+   "ci95": [
+    90.4,
+    99.2
+   ],
+   "caught_strict": 70,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     11,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     11,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U041",
+    "B2U044"
+   ],
+   "false_alerts": 5,
+   "per_day": 3.98,
+   "per_day_ci95": [
+    1.29,
+    9.28
+   ],
+   "by_user": {
+    "victim01": 1,
+    "victim06": 2,
+    "victim03": 1,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "4 ownership check + history rule": {
+   "caught": 58,
+   "units": 72,
+   "ci95": [
+    70.0,
+    88.0
+   ],
+   "caught_strict": 58,
+   "by_kind": {
+    "burst": [
+     10,
+     12
+    ],
+    "single": [
+     10,
+     12
+    ],
+    "slow": [
+     10,
+     12
+    ],
+    "scan": [
+     10,
+     12
+    ],
+    "interleave": [
+     10,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U011",
+    "B2U022",
+    "B2U034",
+    "B2U036",
+    "B2U041",
+    "B2U044",
+    "B2U048",
+    "B2U053",
+    "B2U054",
+    "B2U056",
+    "B2U058",
+    "B2U064",
+    "B2U070"
+   ],
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    2.93
+   ],
+   "by_user": {},
+   "owner_first_openings_alerted": [
+    2,
+    37
+   ]
+  },
+  "5 ownership check + any first opening": {
+   "caught": 68,
+   "units": 72,
+   "ci95": [
+    86.6,
+    97.8
+   ],
+   "caught_strict": 68,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     12,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U041",
+    "B2U054",
+    "B2U056",
+    "B2U058"
+   ],
+   "false_alerts": 60,
+   "per_day": 47.73,
+   "per_day_ci95": [
+    36.42,
+    61.44
+   ],
+   "by_user": {
+    "victim11": 2,
+    "victim03": 5,
+    "victim10": 4,
+    "victim08": 5,
+    "victim07": 10,
+    "victim05": 5,
+    "victim09": 4,
+    "victim12": 5,
+    "victim01": 8,
+    "victim06": 6,
+    "victim02": 4,
+    "victim04": 2
+   },
+   "owner_first_openings_alerted": [
+    37,
+    37
+   ]
+  },
+  "6 XGBoost alone (primary)": {
+   "caught": 61,
+   "units": 72,
+   "ci95": [
+    74.7,
+    91.2
+   ],
+   "caught_strict": 61,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     7,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     6,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     9,
+     12
+    ],
+    "fresh": [
+     17,
+     24
+    ],
+    "vehicle": [
+     23,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U023",
+    "B2U024",
+    "B2U026",
+    "B2U041",
+    "B2U044",
+    "B2U047",
+    "B2U051",
+    "B2U052",
+    "B2U062",
+    "B2U069"
+   ],
+   "false_alerts": 5,
+   "per_day": 3.98,
+   "per_day_ci95": [
+    1.29,
+    9.28
+   ],
+   "by_user": {
+    "victim11": 1,
+    "victim01": 1,
+    "victim06": 2,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "7 Random Forest alone": {
+   "caught": 64,
+   "units": 72,
+   "ci95": [
+    79.6,
+    94.3
+   ],
+   "caught_strict": 64,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     8,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     18,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U023",
+    "B2U026",
+    "B2U041",
+    "B2U044",
+    "B2U047",
+    "B2U051",
+    "B2U052",
+    "B2U062"
+   ],
+   "false_alerts": 25,
+   "per_day": 19.89,
+   "per_day_ci95": [
+    12.87,
+    29.36
+   ],
+   "by_user": {
+    "merchant01": 20,
+    "victim01": 1,
+    "victim06": 2,
+    "victim03": 1,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "8 history rule alone": {
+   "caught": 42,
+   "units": 72,
+   "ci95": [
+    46.8,
+    69.0
+   ],
+   "caught_strict": 42,
+   "by_kind": {
+    "burst": [
+     9,
+     12
+    ],
+    "single": [
+     7,
+     12
+    ],
+    "slow": [
+     9,
+     12
+    ],
+    "scan": [
+     10,
+     12
+    ],
+    "interleave": [
+     7,
+     12
+    ],
+    "repeated": [
+     0,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     12,
+     24
+    ],
+    "vehicle": [
+     20,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U011",
+    "B2U015",
+    "B2U016",
+    "B2U022",
+    "B2U023",
+    "B2U024",
+    "B2U026",
+    "B2U029",
+    "B2U031",
+    "B2U034",
+    "B2U036",
+    "B2U041",
+    "B2U043",
+    "B2U044",
+    "B2U047",
+    "B2U048",
+    "B2U051",
+    "B2U052",
+    "B2U053",
+    "B2U054",
+    "B2U055",
+    "B2U056",
+    "B2U058",
+    "B2U060",
+    "B2U062",
+    "B2U064",
+    "B2U065",
+    "B2U069",
+    "B2U070"
+   ],
+   "false_alerts": 72,
+   "per_day": 57.28,
+   "per_day_ci95": [
+    44.81,
+    72.13
+   ],
+   "by_user": {
+    "merchant01": 72
+   },
+   "owner_first_openings_alerted": [
+    2,
+    37
+   ]
+  }
+ },
+ "xgb_vs_rf": {
+  "only_xgb": 0,
+  "only_rf": 3,
+  "mcnemar_exact_p": 0.25
+ },
+ "rf_thr": 0.38864650942450946,
+ "xgb_thr": 0.8345239909291163
+}

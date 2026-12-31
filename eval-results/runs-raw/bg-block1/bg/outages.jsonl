@@ -1,0 +1,31 @@
+{"event": "start", "outage_started": 1798094364.9544783, "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798094386.1277578}
+{"event": "start", "outage_started": 1798094365.1128676, "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798094386.963427}
+{"event": "start", "outage_started": 1798094365.4678133, "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798094387.169367}
+{"event": "start", "outage_started": 1798094366.1063678, "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798094387.3708372}
+{"event": "start", "outage_started": 1798094367.687531, "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798094388.9782841}
+{"event": "start", "outage_started": 1798094367.7216756, "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798094389.181394}
+{"event": "start", "outage_started": 1798094373.4119887, "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798094394.7057974}
+{"event": "start", "outage_started": 1798094373.3659878, "reason": "ServiceUnavailable", "service": "bff:victim10", "time": 1798094394.7073183}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim09", "time": 1798094407.74395}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim03", "time": 1798094408.6119897}
+{"event": "start", "outage_started": 1798094388.6078527, "reason": "ServiceUnavailable", "service": "bff:victim06", "time": 1798094410.261362}
+{"event": "start", "outage_started": 1798094388.6019437, "reason": "ServiceUnavailable", "service": "bff:victim12", "time": 1798094410.2642992}
+{"event": "start", "outage_started": 1798094388.5907485, "reason": "ServiceUnavailable", "service": "bff:victim04", "time": 1798094410.2944539}
+{"event": "start", "outage_started": 1798094388.6098208, "reason": "ServiceUnavailable", "service": "bff:victim02", "time": 1798094410.4940414}
+{"duration_seconds": 42.77861214708537, "event": "recovered", "service": "bff:victim10", "time": 1798094416.1446}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim08", "time": 1798094416.9842134}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim05", "time": 1798094417.1922617}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim07", "time": 1798094419.0028162}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim01", "time": 1798094419.2070382}
+{"attempt": 1, "delay_seconds": 5, "event": "retry", "reason": "ServiceUnavailable", "service": "bff:victim11", "time": 1798094424.7295036}
+{"duration_seconds": 63.62817243905738, "event": "recovered", "service": "bff:victim01", "time": 1798094431.3498483}
+{"duration_seconds": 42.75098511995748, "event": "recovered", "service": "bff:victim02", "time": 1798094431.3608062}
+{"duration_seconds": 66.4093630942516, "event": "recovered", "service": "bff:victim09", "time": 1798094431.3638425}
+{"duration_seconds": 65.89764558104798, "event": "recovered", "service": "bff:victim05", "time": 1798094431.365459}
+{"duration_seconds": 42.776404596399516, "event": "recovered", "service": "bff:victim04", "time": 1798094431.3671532}
+{"duration_seconds": 42.76066672010347, "event": "recovered", "service": "bff:victim06", "time": 1798094431.36852}
+{"duration_seconds": 66.29173382464796, "event": "recovered", "service": "bff:victim08", "time": 1798094431.4046023}
+{"duration_seconds": 63.877450259868056, "event": "recovered", "service": "bff:victim07", "time": 1798094431.5649815}
+{"duration_seconds": 58.15476621314883, "event": "recovered", "service": "bff:victim11", "time": 1798094431.5667548}
+{"duration_seconds": 43.15815414581448, "event": "recovered", "service": "bff:victim12", "time": 1798094431.7600977}
+{"duration_seconds": 65.6732046441175, "event": "recovered", "service": "bff:victim03", "time": 1798094431.7795727}

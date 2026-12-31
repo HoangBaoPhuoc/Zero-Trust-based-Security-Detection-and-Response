@@ -1,0 +1,2 @@
+1798020240.347237764	session_expired	GET	/workshop/api/shop/products	200
+1798020242.854997439	session_expired	GET	/identity/api/v2/user/dashboard	401

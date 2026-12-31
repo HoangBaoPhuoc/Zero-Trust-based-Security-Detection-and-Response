@@ -1,0 +1,163 @@
+2026-12-24T07:22:20Z	khoi 3: load bat dau
+flush HTTP 204
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/scripts/k3/e2.py", line 28, in <module>
+    r = k6(lv, PATHS); r['rep'] = rep; rec('load', r); time.sleep(45 if lv < 200 else 120)
+                                       ^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/eval-results/scripts/k3/e2.py", line 18, in rec
+    def rec(kind, r): append(O/f'{kind}.jsonl', r); log_run('E2' if kind == 'load' else 'K1-YC9', 'aws_security', r['start'], r['end'], r.get('n') or 0, **{k: v for k, v in r.items() if k not in ('start','end')}); print(json.dumps(r), flush=True)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: log_run() got multiple values for argument 'n'
+2026-12-24T07:25:25Z	khoi 3: load xong rc=1
+2026-12-24T07:25:25Z	khoi 3: yc9 bat dau
+2026-12-24T07:26:56Z	khoi 3: load bat dau
+flush HTTP 204
+{"rate": 10, "paths": "/", "warm": 30, "secs": 60, "start": 1798097300.1413825, "end": 1798097394.6392107, "n": 601, "rps": 6.6761396359631595, "p50": 21.23057, "p95": 33.142249, "p99": 82.567785, "max": 358.982589, "failed_rate": 0, "dropped": 0, "status": {"200": 601}, "aborted": [], "rep": 1}
+{"rate": 25, "paths": "/", "warm": 30, "secs": 60, "start": 1798097439.6399827, "end": 1798097534.3900511, "n": 1501, "rps": 16.67383921779479, "p50": 20.192418, "p95": 30.792621, "p99": 90.960361, "max": 126.113389, "failed_rate": 0, "dropped": 0, "status": {"200": 1501}, "aborted": [], "rep": 1}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 60, "start": 1798097579.3907638, "end": 1798097674.2217834, "n": 3001, "rps": 33.33684522352953, "p50": 19.319009, "p95": 232.532425, "p99": 471.11828, "max": 947.00952, "failed_rate": 0, "dropped": 0, "status": {"200": 3001}, "aborted": [], "rep": 1}
+{"rate": 100, "paths": "/", "warm": 30, "secs": 60, "start": 1798097719.2223334, "end": 1798097755.9617474, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration"], "rep": 1}
+{"rate": 200, "paths": "/", "warm": 30, "secs": 60, "start": 1798097800.9623244, "end": 1798097837.7218056, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration", "http_req_failed"], "rep": 1}
+{"rate": 400, "paths": "/", "warm": 30, "secs": 60, "start": 1798097957.7224364, "end": 1798097994.455718, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration"], "rep": 1}
+{"rate": 25, "paths": "/", "warm": 30, "secs": 60, "start": 1798098190.876495, "end": 1798098285.375459, "n": 1501, "rps": 16.67379018768353, "p50": 20.118815, "p95": 31.347896, "p99": 75.100518, "max": 110.360918, "failed_rate": 0, "dropped": 0, "status": {"200": 1501}, "aborted": [], "rep": 2}
+{"rate": 10, "paths": "/", "warm": 30, "secs": 60, "start": 1798098330.3760371, "end": 1798098425.1633227, "n": 601, "rps": 6.676202117450096, "p50": 20.906482, "p95": 28.75863, "p99": 52.56516, "max": 232.692722, "failed_rate": 0, "dropped": 0, "status": {"200": 601}, "aborted": [], "rep": 2}
+{"rate": 100, "paths": "/", "warm": 30, "secs": 60, "start": 1798098470.1639385, "end": 1798098506.9588003, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration"], "rep": 2}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 60, "start": 1798098551.9594536, "end": 1798098646.74426, "n": 3001, "rps": 33.337643855505846, "p50": 18.671417, "p95": 191.133574, "p99": 381.875688, "max": 949.386281, "failed_rate": 0, "dropped": 0, "status": {"200": 3001}, "aborted": [], "rep": 2}
+{"rate": 200, "paths": "/", "warm": 30, "secs": 60, "start": 1798098691.7449543, "end": 1798098728.5103278, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_failed", "http_req_duration"], "rep": 2}
+{"rate": 400, "paths": "/", "warm": 30, "secs": 60, "start": 1798098848.5110745, "end": 1798098885.5006628, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_failed", "http_req_duration"], "rep": 2}
+{"rate": 10, "paths": "/", "warm": 30, "secs": 60, "start": 1798099080.5046916, "end": 1798099175.022033, "n": 600, "rps": 6.666559191806728, "p50": 21.399841000000002, "p95": 28.68665879999998, "p99": 73.67142118, "max": 77.196248, "failed_rate": 0, "dropped": 0, "status": {"200": 600}, "aborted": [], "rep": 3}
+{"rate": 25, "paths": "/", "warm": 30, "secs": 60, "start": 1798099220.0225534, "end": 1798099314.8003044, "n": 1501, "rps": 16.673733267351857, "p50": 20.148877, "p95": 37.208501, "p99": 111.510375, "max": 590.617162, "failed_rate": 0, "dropped": 0, "status": {"200": 1501}, "aborted": [], "rep": 3}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 60, "start": 1798099359.801174, "end": 1798099454.5803487, "n": 3001, "rps": 33.338033931315294, "p50": 18.255331, "p95": 136.294227, "p99": 361.711714, "max": 651.350201, "failed_rate": 0, "dropped": 0, "status": {"200": 3001}, "aborted": [], "rep": 3}
+{"rate": 100, "paths": "/", "warm": 30, "secs": 60, "start": 1798099499.5809782, "end": 1798099536.7388456, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration"], "rep": 3}
+{"rate": 200, "paths": "/", "warm": 30, "secs": 60, "start": 1798099581.7395833, "end": 1798099618.5120027, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration", "http_req_failed"], "rep": 3}
+{"rate": 400, "paths": "/", "warm": 30, "secs": 60, "start": 1798099738.5126004, "end": 1798099775.273531, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration", "http_req_failed"], "rep": 3}
+2026-12-24T08:12:56Z	khoi 3: load xong rc=0
+2026-12-24T08:12:56Z	khoi 3: yc9 bat dau
+2026-12-24T08:14:27Z	khoi 3: them bat dau
+{"rate": 60, "paths": "/", "warm": 30, "secs": 60, "start": 1798100149.4933386, "end": 1798100244.0250487, "n": 3601, "rps": 40.003209998431345, "p50": 18.666624, "p95": 230.219864, "p99": 436.600816, "max": 769.454144, "failed_rate": 0, "dropped": 0, "status": {"200": 3601}, "aborted": [], "rep": 1, "them": true}
+{"rate": 75, "paths": "/", "warm": 30, "secs": 60, "start": 1798100304.0256915, "end": 1798100399.6162524, "n": 4415, "rps": 48.64407733974209, "p50": 810.501032, "p95": 2276.1443238, "p99": 3105.8402437599907, "max": 5351.803245, "failed_rate": 0, "dropped": 0, "status": {"200": 4415}, "aborted": [], "rep": 1, "them": true}
+{"rate": 90, "paths": "/", "warm": 30, "secs": 60, "start": 1798100459.6168113, "end": 1798100496.4130208, "n": 0, "rps": 0, "p50": 0, "p95": 0, "p99": 0, "max": 0, "failed_rate": 0, "dropped": 0, "status": {}, "aborted": ["http_req_duration"], "rep": 1, "them": true}
+{"rate": 75, "paths": "/", "warm": 30, "secs": 60, "start": 1798100556.4136202, "end": 1798100651.9183905, "n": 4438, "rps": 48.929935963782896, "p50": 315.7255245, "p95": 2289.029711999999, "p99": 4070.4706703600145, "max": 10260.53113, "failed_rate": 0, "dropped": 0, "status": {"200": 4438}, "aborted": [], "rep": 2, "them": true}
+{"rate": 60, "paths": "/", "warm": 30, "secs": 60, "start": 1798100711.9188879, "end": 1798100806.722295, "n": 3568, "rps": 39.63606040342637, "p50": 19.2663285, "p95": 1107.4893488499997, "p99": 2150.006963399999, "max": 3638.76053, "failed_rate": 0, "dropped": 0, "status": {"200": 3568}, "aborted": [], "rep": 2, "them": true}
+{"rate": 90, "paths": "/", "warm": 30, "secs": 60, "start": 1798100866.722868, "end": 1798100903.4440043, "n": 27, "rps": 0.8454889726817499, "p50": 570.371338, "p95": 1176.6137582, "p99": 1295.8663990599998, "max": 1336.886019, "failed_rate": 1, "dropped": 0, "status": {"503": 27}, "aborted": ["http_req_duration"], "rep": 2, "them": true}
+{"rate": 60, "paths": "/", "warm": 30, "secs": 60, "start": 1798100963.4445908, "end": 1798101058.247599, "n": 3601, "rps": 40.003295477480265, "p50": 19.091375, "p95": 380.374921, "p99": 607.118575, "max": 1094.240351, "failed_rate": 0, "dropped": 0, "status": {"200": 3601}, "aborted": [], "rep": 3, "them": true}
+{"rate": 75, "paths": "/", "warm": 30, "secs": 60, "start": 1798101118.2482655, "end": 1798101187.1081944, "n": 2227, "rps": 34.83609214767973, "p50": 1082.176623, "p95": 3635.6151136999997, "p99": 5687.985153299965, "max": 10307.633043, "failed_rate": 0, "dropped": 0, "status": {"200": 2227}, "aborted": ["http_req_duration"], "rep": 3, "them": true}
+{"rate": 90, "paths": "/", "warm": 30, "secs": 60, "start": 1798101247.108998, "end": 1798101283.8715231, "n": 16, "rps": 0.5009840103741424, "p50": 1500.4192285, "p95": 1744.1905212499998, "p99": 1774.8044802499999, "max": 1782.45797, "failed_rate": 1, "dropped": 0, "status": {"503": 16}, "aborted": ["http_req_duration"], "rep": 3, "them": true}
+2026-12-24T08:35:50Z	khoi 3: them xong rc=0
+2026-12-24T08:35:50Z	khoi 3: yc9 bat dau
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798101462.3138947, "end": 1798101616.7914455, "n": 5989, "rps": 39.92124787810643, "p50": 18.64903, "p95": 468.2373359999987, "p99": 1164.1640627999998, "max": 2291.179453, "failed_rate": 0, "dropped": 0, "status": {"200": 5989}, "aborted": [], "pair": 1, "detection": "on"}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798101686.7008266, "end": 1798101841.5062933, "n": 6001, "rps": 39.997363145607856, "p50": 17.593055, "p95": 92.681976, "p99": 253.831196, "max": 612.610856, "failed_rate": 0, "dropped": 0, "status": {"200": 6001}, "aborted": [], "pair": 1, "detection": "off"}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798101926.2541714, "end": 1798102081.0299616, "n": 6000, "rps": 39.99651708649357, "p50": 17.526251000000002, "p95": 131.06103020000003, "p99": 332.35108228000024, "max": 931.577418, "failed_rate": 0, "dropped": 0, "status": {"200": 6000}, "aborted": [], "pair": 2, "detection": "off"}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798102156.5391657, "end": 1798102311.3618846, "n": 5987, "rps": 39.90787976219836, "p50": 18.324054, "p95": 218.5712453, "p99": 991.163691320002, "max": 2468.918628, "failed_rate": 0, "dropped": 0, "status": {"200": 5987}, "aborted": [], "pair": 2, "detection": "on"}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798102371.3625932, "end": 1798102526.335143, "n": 6001, "rps": 40.00138835520208, "p50": 18.926785, "p95": 161.951178, "p99": 318.194959, "max": 768.553446, "failed_rate": 0, "dropped": 0, "status": {"200": 6001}, "aborted": [], "pair": 3, "detection": "on"}
+{"rate": 50, "paths": "/", "warm": 30, "secs": 120, "start": 1798102596.2448893, "end": 1798102751.0601134, "n": 6000, "rps": 39.999647650837105, "p50": 17.985605, "p95": 124.37927415000013, "p99": 272.2540486700004, "max": 953.874038, "failed_rate": 0, "dropped": 0, "status": {"200": 6000}, "aborted": [], "pair": 3, "detection": "off"}
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+grafana             1/1     1            1           2d22h
+incident-analyzer   1/1     1            1           2d22h
+NAME       DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+promtail   3         3         3       3            3           <none>          2d22h
+NAME       DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+promtail   3         3         3       3            3           <none>          24d
+2026-12-24T09:00:05Z	khoi 3: yc9 xong rc=0
+2026-12-24T09:00:05Z	khoi 3: e1 bat dau
+2026-12-24T09:00:06Z	khoi 3: E1 muc tai 17 yeu cau/giay
+Entry ID         : 4f137e6f-b837-4206-a7bc-9b9cbcf82abe
+Entry ID         : aed106c8-e203-4f76-b61b-58d6bb436f7e
+Entry ID         : 0f975e38-a937-4334-a718-7c37e9c0e841
+serviceaccount/bench-svc created
+serviceaccount/bench-client created
+serviceaccount/bench-opa created
+deployment.apps/svc0 created
+service/svc0 created
+deployment.apps/svc1 created
+service/svc1 created
+deployment.apps/svc2 created
+service/svc2 created
+deployment.apps/client0 created
+deployment.apps/client1 created
+configmap/opa-policies created
+configmap/opa-config created
+configmap/opa-jwks-data created
+configmap/opa-owners-data created
+deployment.apps/opa created
+service/opa created
+peerauthentication.security.istio.io/svc1-strict created
+peerauthentication.security.istio.io/svc2-strict created
+peerauthentication.security.istio.io/opa-strict created
+destinationrule.networking.istio.io/svc1-san created
+destinationrule.networking.istio.io/svc2-san created
+destinationrule.networking.istio.io/opa-san created
+envoyfilter.networking.istio.io/svc2-opa created
+deployment "svc0" successfully rolled out
+deployment "svc1" successfully rolled out
+deployment "svc2" successfully rolled out
+deployment "client0" successfully rolled out
+deployment "client1" successfully rolled out
+deployment "opa" successfully rolled out
+svc0: 20 yeu cau, ma ['200'], 1 container, quyet dinh OPA moi 0 -> DAT
+svc1: 20 yeu cau, ma ['200'], 2 container, quyet dinh OPA moi 0 -> DAT
+svc2: 20 yeu cau, ma ['200'], 2 container, quyet dinh OPA moi 20 -> DAT
+client0 (khong sidecar) -> svc1: [('0', ''), ('0', ''), ('0', '')] -> DAT, mTLS STRICT
+SVID cua svc1: ['spiffe://ztlab.local/eval/svc']
+{"config": "1-mtls", "run": 1, "rate": 17, "secs": 600, "start": 1798102978.0432918, "end": 1798103612.5645967, "n": 10201, "p50": 2.202981, "p95": 2.703676, "p99": 3.502254, "max": 11.260329, "dropped": 0, "failed_rate": 0}
+{"config": "0-khong-sidecar", "run": 1, "rate": 17, "secs": 600, "start": 1798103622.565314, "end": 1798104257.9834502, "n": 10201, "p50": 0.693888, "p95": 1.011849, "p99": 1.26169, "max": 3.470937, "dropped": 0, "failed_rate": 0}
+{"config": "2-mtls-opa", "run": 1, "rate": 17, "secs": 600, "start": 1798104267.9840293, "end": 1798104902.9119866, "n": 10200, "p50": 4.942019500000001, "p95": 6.587981399999998, "p99": 8.50458034, "max": 16.407941, "dropped": 0, "failed_rate": 0}
+{"config": "1-mtls", "run": 2, "rate": 17, "secs": 600, "start": 1798104912.9127648, "end": 1798105547.968851, "n": 10201, "p50": 2.198729, "p95": 2.67045, "p99": 3.446726, "max": 7.260637, "dropped": 0, "failed_rate": 0}
+{"config": "0-khong-sidecar", "run": 2, "rate": 17, "secs": 600, "start": 1798105557.9693887, "end": 1798106193.2336226, "n": 10201, "p50": 0.698196, "p95": 1.022769, "p99": 1.267854, "max": 3.710639, "dropped": 0, "failed_rate": 0}
+{"config": "2-mtls-opa", "run": 2, "rate": 17, "secs": 600, "start": 1798106203.2342563, "end": 1798106837.9450755, "n": 10201, "p50": 4.887552, "p95": 6.410462, "p99": 8.301266, "max": 18.092326, "dropped": 0, "failed_rate": 0}
+{"config": "1-mtls", "run": 3, "rate": 17, "secs": 600, "start": 1798106847.9457622, "end": 1798107482.6695278, "n": 10201, "p50": 2.182376, "p95": 2.647696, "p99": 3.381902, "max": 11.547754, "dropped": 0, "failed_rate": 0}
+{"config": "2-mtls-opa", "run": 3, "rate": 17, "secs": 600, "start": 1798107492.6701622, "end": 1798108127.4218335, "n": 10200, "p50": 4.834595, "p95": 6.2272364, "p99": 8.027279430000004, "max": 17.522778, "dropped": 0, "failed_rate": 0}
+{"config": "0-khong-sidecar", "run": 3, "rate": 17, "secs": 600, "start": 1798108137.4225187, "end": 1798108771.920819, "n": 10201, "p50": 0.699605, "p95": 1.01387, "p99": 1.260251, "max": 4.226428, "dropped": 0, "failed_rate": 0}
+{"config": "2-mtls-opa", "run": 4, "rate": 17, "secs": 600, "start": 1798108781.9214213, "end": 1798109417.0572786, "n": 10201, "p50": 4.761569, "p95": 6.312319, "p99": 8.10138, "max": 20.173585, "dropped": 0, "failed_rate": 0}
+{"config": "1-mtls", "run": 4, "rate": 17, "secs": 600, "start": 1798109427.057874, "end": 1798110061.5964484, "n": 10201, "p50": 2.131327, "p95": 2.597462, "p99": 3.295367, "max": 6.270988, "dropped": 0, "failed_rate": 0}
+{"config": "0-khong-sidecar", "run": 4, "rate": 17, "secs": 600, "start": 1798110071.5971737, "end": 1798110706.1814427, "n": 10201, "p50": 0.72174, "p95": 0.993873, "p99": 1.23563, "max": 3.158974, "dropped": 0, "failed_rate": 0}
+{"config": "1-mtls", "run": 5, "rate": 17, "secs": 600, "start": 1798110716.1821983, "end": 1798111351.7838306, "n": 10201, "p50": 2.128296, "p95": 2.604305, "p99": 3.429916, "max": 6.04975, "dropped": 0, "failed_rate": 0}
+{"config": "0-khong-sidecar", "run": 5, "rate": 17, "secs": 600, "start": 1798111361.7844505, "end": 1798111996.6694682, "n": 10201, "p50": 0.688187, "p95": 0.974259, "p99": 1.190829, "max": 4.387355, "dropped": 0, "failed_rate": 0}
+{"config": "2-mtls-opa", "run": 5, "rate": 17, "secs": 600, "start": 1798112006.670002, "end": 1798112641.6592822, "n": 10200, "p50": 4.757638999999999, "p95": 6.29837305, "p99": 8.091871340000006, "max": 17.732252, "dropped": 0, "failed_rate": 0}
+24
+Deleted entry with ID: 4f137e6f-b837-4206-a7bc-9b9cbcf82abe
+
+
+Deleted 1 entries successfully, but failed to delete 0 entriesDeleted entry with ID: aed106c8-e203-4f76-b61b-58d6bb436f7e
+
+
+Deleted 1 entries successfully, but failed to delete 0 entriesDeleted entry with ID: 0f975e38-a937-4334-a718-7c37e9c0e841
+
+
+Deleted 1 entries successfully, but failed to delete 0 entries0
+2026-12-24T11:44:56Z	khoi 3: e1 xong rc=0
+2026-12-24T11:44:56Z	khoi 3: e4 bat dau
+cung_cum 1601 21.057302 0
+cung_cum_community 1601 1361.815567 0
+lien_cloud 1601 226.631771 0
+cung_cum {'n': 1701, 'caller_only': 0, 'net_p50': 1.0, 'net_p95': 2.0, 'net_p99': 2.0, 'caller_p50': 4.0, 'callee_p50': 3.0, 'negative': 0}
+cung_cum_community {'n': 1698, 'caller_only': 0, 'net_p50': 1.0, 'net_p95': 2.0, 'net_p99': 2.0, 'caller_p50': 1342.0, 'callee_p50': 1341.0, 'negative': 0}
+lien_cloud {'n': 1702, 'caller_only': 0, 'net_p50': 190.0, 'net_p95': 192.0, 'net_p99': 203.0, 'caller_p50': 207.0, 'callee_p50': 17.0, 'negative': 0}
+== aws_gateway: ping -c 200 -i 0.2 -q 10.200.0.2 || ping -c 200 -i 0.2 -q 192.168.101.1
+PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.
+
+--- 10.200.0.2 ping statistics ---
+200 packets transmitted, 200 received, 0% packet loss, time 39900ms
+rtt min/avg/max/mdev = 187.104/187.773/214.222/2.162 ms
+
+== aws_master: ping -c 200 -i 0.2 -q 192.168.101.11
+PING 192.168.101.11 (192.168.101.11) 56(84) bytes of data.
+
+--- 192.168.101.11 ping statistics ---
+200 packets transmitted, 200 received, 0% packet loss, time 39819ms
+rtt min/avg/max/mdev = 187.643/188.220/195.959/0.660 ms
+
+== aws_master: ping -c 200 -i 0.2 -q 10.10.1.11
+PING 10.10.1.11 (10.10.1.11) 56(84) bytes of data.
+
+--- 10.10.1.11 ping statistics ---
+200 packets transmitted, 200 received, 0% packet loss, time 41385ms
+rtt min/avg/max/mdev = 0.234/0.391/0.748/0.099 ms
+
+2026-12-24T11:58:59Z	khoi 3: e4 xong rc=0
+2026-12-24T11:58:59Z	khoi 3: k3 bat dau
+{"concurrency": 1, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 101, "lost": 0, "wall_s": 110.3, "p50": 1.13, "p95": 1.15, "max": 2.89, "start": 1798113541.2727814, "end": 1798113651.5955346}
+{"concurrency": 5, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 55.0, "p50": 2.27, "p95": 5.5, "max": 5.85, "start": 1798113695.3925002, "end": 1798113750.4217963}
+{"concurrency": 10, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 31.3, "p50": 1.96, "p95": 6.05, "max": 6.15, "start": 1798113794.2232344, "end": 1798113825.5332973}
+{"concurrency": 20, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 24.3, "p50": 4.48, "p95": 7.33, "max": 7.34, "start": 1798113869.2182934, "end": 1798113893.4798472}
+{"concurrency": 50, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 14.6, "p50": 7.2, "p95": 7.27, "max": 7.29, "start": 1798113937.1921833, "end": 1798113951.7810967}
+2026-12-24T12:06:33Z	khoi 3: k3 xong rc=0

@@ -1,0 +1,4 @@
+1798040397.286346064	stepup_abandoned	GET	/workshop/api/shop/products	200
+1798040401.075290028	stepup_abandoned	POST	/workshop/api/shop/orders	401
+1798040406.848351727	stepup_abandoned	GET	/workshop/api/shop/products	200
+1798040411.102549423	stepup_abandoned	GET	/identity/api/v2/user/dashboard	200

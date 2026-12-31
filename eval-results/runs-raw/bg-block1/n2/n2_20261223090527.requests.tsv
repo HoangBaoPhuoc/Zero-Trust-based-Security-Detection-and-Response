@@ -1,0 +1,3 @@
+1798016735.693262864	posture_degraded	GET	/workshop/api/shop/products	200
+1798016738.917865295	posture_degraded	POST	/community/api/v2/community/posts	403
+1798016742.563957092	posture_degraded	POST	/community/api/v2/community/posts	403
