@@ -29,7 +29,7 @@ Mã băm của từng file: `SHA256SUMS`.
 
 - env1: dựng lại được 43801/43801 dòng, trùng khớp cả 16 đặc trưng
 - v1120: dựng lại được 38066/38066 dòng, trùng khớp cả 16 đặc trưng
-- env2: chưa dựng lại được, xem /home/usr_23521231_gm_uit_edu_vn/raw-logs-push/log.env2
+- env2: dựng lại được 108010/108010 dòng, trùng khớp cả 16 đặc trưng
 - H5: dựng lại được 25236/25236 dòng, trùng khớp cả 16 đặc trưng
 - H5b: dựng lại được 12812/12812 dòng, trùng khớp cả 16 đặc trưng
 - H6: dựng lại được 45923/45923 dòng, trùng khớp cả 16 đặc trưng
