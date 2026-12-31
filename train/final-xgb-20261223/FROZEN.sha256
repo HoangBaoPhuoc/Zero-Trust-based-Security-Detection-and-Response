@@ -1,0 +1,14 @@
+{
+ "train/final-xgb-20261223/model.joblib": "9a8082f0292657d31674f44a3c47171add35cd0299f5a3556abadf59cf4b250b",
+ "train/final-xgb-20261223/selection_trace.csv": "38ea38f6d70bb91209ce7b6ae883350eabdd41ba6e6933955e4d010171bcead2",
+ "ml/final_model_xgb_20261223.py": "ed3e2d93e0cac9b116d8e698b06c9a9ed2cc58a732648415e75cfe40755d343a",
+ "ml/posthoc_pooled_blockcv_xgb_20261223.py": "66858b8928804cb09608ceab4822600d42c84993969936f73bf821f84ff49fde",
+ "train/h7.py": "c246e3276ba6823added23a63caee042fbb6509cc32d0b80f0d20e29e394548b",
+ "train/h6.py": "8adbfb8a372e996208a23a1e84b59fa14d6c3be63c5b00635759ba77b2f3ae63",
+ "train/train.py": "08353d0573f294e5dbfed3e43ce1ce999f979d4c6926c2aaa99a4626b391c71b",
+ "ml/uop_v8.py": "ba9022f515fefb35a7fcd66950010315dc6b9e35c6f5e8de8364ed4081df30d0",
+ "ml/h5_v1.py": "37c775a060111e50a7611f40f8e08b5a0d8dd0e575a2aa1c59cf5627249d49aa",
+ "ml/features_v2.py": "f74df22ffcbd0629de9e4b797818cb82877f1330ea46a11ad799a63db4647ff8",
+ "training_windows": "0310a7205298bc4d5faba9895b5ad64816d6cc84ee65eb75601c28ac2851dd83",
+ "frozen_utc": "2026-12-23T08:39:30Z"
+}
