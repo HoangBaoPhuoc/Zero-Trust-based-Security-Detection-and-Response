@@ -1,0 +1,26 @@
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": null}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": false, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": false}}
+{"pod": "opa-server-7fcb48bdd8-rp97v", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-7fcb48bdd8-z5jwd", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-7fcb48bdd8-h4ql8", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-cf9bf7bc4-6cq8j", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-cf9bf7bc4-8m9nm", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-cf9bf7bc4-zc8lv", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}

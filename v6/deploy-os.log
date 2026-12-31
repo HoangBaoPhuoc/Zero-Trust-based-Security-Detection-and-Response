@@ -1,0 +1,4 @@
+[2026-12-16T14:43:04Z] step 0: preflight (backups in /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/v6/backup-os-20261216T144304Z)
+[2026-12-16T14:43:06Z] FAIL: opa-jwks-data already exists on OpenStack: refusing to overwrite it blindly
+[2026-12-16T14:43:06Z] ROLLBACK started (S1=0 S2=0 S3=0)
+[2026-12-16T14:43:07Z] edge /health = 200 after rollback

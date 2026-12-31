@@ -1,0 +1,249 @@
+17:23:14 gap-20261216T1506Z-20261216T1536Z: 222 object requests, 1816 http requests with user
+17:23:15 gap-20261216T1536Z-20261216T1606Z: 217 object requests, 1898 http requests with user
+17:23:16 gap-20261216T1606Z-20261216T1636Z: 221 object requests, 1899 http requests with user
+17:23:18 gap-20261216T1636Z-20261216T1706Z: 226 object requests, 1874 http requests with user
+17:23:19 gap-20261216T1706Z-20261216T1736Z: 228 object requests, 1891 http requests with user
+17:23:20 gap-20261216T1736Z-20261216T1806Z: 243 object requests, 1905 http requests with user
+17:23:21 gap-20261216T1806Z-20261216T1836Z: 244 object requests, 1899 http requests with user
+17:23:22 gap-20261216T1836Z-20261216T1906Z: 243 object requests, 1899 http requests with user
+17:23:23 gap-20261216T1906Z-20261216T1936Z: 237 object requests, 1886 http requests with user
+17:23:24 gap-20261216T1936Z-20261216T2006Z: 233 object requests, 1889 http requests with user
+17:23:25 gap-20261216T2006Z-20261216T2036Z: 263 object requests, 1921 http requests with user
+17:23:27 gap-20261216T2036Z-20261216T2106Z: 242 object requests, 1917 http requests with user
+17:23:28 gap-20261216T2106Z-20261216T2136Z: 236 object requests, 1880 http requests with user
+17:23:29 gap-20261216T2136Z-20261216T2206Z: 238 object requests, 1898 http requests with user
+17:23:30 gap-20261216T2206Z-20261216T2236Z: 236 object requests, 1916 http requests with user
+17:23:31 gap-20261216T2236Z-20261216T2306Z: 246 object requests, 1913 http requests with user
+17:23:32 gap-20261216T2306Z-20261216T2336Z: 236 object requests, 1904 http requests with user
+17:23:33 gap-20261216T2336Z-20261217T0006Z: 251 object requests, 1924 http requests with user
+17:23:34 gap-20261217T0006Z-20261217T0036Z: 250 object requests, 1930 http requests with user
+17:23:35 gap-20261217T0036Z-20261217T0106Z: 233 object requests, 1901 http requests with user
+17:23:36 gap-20261217T0106Z-20261217T0136Z: 251 object requests, 1937 http requests with user
+17:23:37 gap-20261217T0136Z-20261217T0206Z: 227 object requests, 1895 http requests with user
+17:23:38 gap-20261217T0206Z-20261217T0236Z: 256 object requests, 1909 http requests with user
+17:23:39 gap-20261217T0236Z-20261217T0306Z: 243 object requests, 1905 http requests with user
+17:23:40 gap-20261217T0306Z-20261217T0336Z: 243 object requests, 1880 http requests with user
+17:23:41 gap-20261217T0336Z-20261217T0406Z: 234 object requests, 1889 http requests with user
+17:23:42 gap-20261217T0406Z-20261217T0436Z: 246 object requests, 1884 http requests with user
+17:23:43 gap-20261217T0436Z-20261217T0506Z: 240 object requests, 1912 http requests with user
+17:23:44 gap-20261217T0506Z-20261217T0536Z: 230 object requests, 1876 http requests with user
+17:23:45 gap-20261217T0536Z-20261217T0606Z: 249 object requests, 1882 http requests with user
+17:23:46 gap-20261217T0606Z-20261217T0636Z: 262 object requests, 1908 http requests with user
+17:23:47 gap-20261217T0636Z-20261217T0706Z: 258 object requests, 1910 http requests with user
+17:23:48 gap-20261217T0706Z-20261217T0736Z: 241 object requests, 1869 http requests with user
+17:23:49 gap-20261217T0736Z-20261217T0806Z: 247 object requests, 1897 http requests with user
+17:23:50 gap-20261217T0806Z-20261217T0836Z: 252 object requests, 1907 http requests with user
+17:23:51 gap-20261217T0836Z-20261217T0906Z: 233 object requests, 1879 http requests with user
+17:23:52 gap-20261217T0906Z-20261217T0936Z: 259 object requests, 1912 http requests with user
+17:23:53 gap-20261217T0936Z-20261217T1006Z: 231 object requests, 1868 http requests with user
+17:23:54 gap-20261217T1006Z-20261217T1036Z: 248 object requests, 1900 http requests with user
+17:23:55 gap-20261217T1036Z-20261217T1106Z: 248 object requests, 1905 http requests with user
+17:23:56 gap-20261217T1106Z-20261217T1136Z: 233 object requests, 1893 http requests with user
+17:23:57 gap-20261217T1136Z-20261217T1206Z: 248 object requests, 1911 http requests with user
+17:23:58 gap-20261217T1206Z-20261217T1236Z: 262 object requests, 1921 http requests with user
+17:23:59 gap-20261217T1236Z-20261217T1306Z: 264 object requests, 1932 http requests with user
+17:24:00 gap-20261217T1306Z-20261217T1336Z: 242 object requests, 1884 http requests with user
+17:24:02 gap-20261217T1336Z-20261217T1406Z: 282 object requests, 1933 http requests with user
+17:24:03 gap-20261217T1406Z-20261217T1436Z: 257 object requests, 1924 http requests with user
+17:24:04 gap-20261217T1436Z-20261217T1506Z: 244 object requests, 1912 http requests with user
+17:24:05 gap-20261217T1506Z-20261217T1536Z: 251 object requests, 1912 http requests with user
+17:24:06 gap-20261217T1536Z-20261217T1606Z: 245 object requests, 1891 http requests with user
+17:24:07 gap-20261217T1606Z-20261217T1636Z: 236 object requests, 1889 http requests with user
+17:24:08 gap-20261217T1636Z-20261217T1706Z: 265 object requests, 1919 http requests with user
+17:24:09 gap-20261217T1706Z-20261217T1736Z: 239 object requests, 1887 http requests with user
+17:24:10 gap-20261217T1736Z-20261217T1806Z: 252 object requests, 1910 http requests with user
+17:24:11 gap-20261217T1806Z-20261217T1836Z: 251 object requests, 1914 http requests with user
+17:24:12 gap-20261217T1836Z-20261217T1906Z: 266 object requests, 1933 http requests with user
+17:24:13 gap-20261217T1906Z-20261217T1936Z: 243 object requests, 1897 http requests with user
+17:24:14 gap-20261217T1936Z-20261217T2006Z: 231 object requests, 1908 http requests with user
+17:24:15 gap-20261217T2006Z-20261217T2036Z: 260 object requests, 1926 http requests with user
+17:24:16 gap-20261217T2036Z-20261217T2106Z: 265 object requests, 1918 http requests with user
+17:24:17 gap-20261217T2106Z-20261217T2136Z: 250 object requests, 1922 http requests with user
+17:24:18 gap-20261217T2136Z-20261217T2206Z: 248 object requests, 1929 http requests with user
+17:24:19 gap-20261217T2206Z-20261217T2236Z: 254 object requests, 1921 http requests with user
+17:24:20 gap-20261217T2236Z-20261217T2306Z: 242 object requests, 1925 http requests with user
+17:24:21 gap-20261217T2306Z-20261217T2336Z: 250 object requests, 1926 http requests with user
+17:24:22 gap-20261217T2336Z-20261218T0006Z: 279 object requests, 1955 http requests with user
+17:24:23 gap-20261218T0006Z-20261218T0036Z: 234 object requests, 1895 http requests with user
+17:24:24 gap-20261218T0036Z-20261218T0106Z: 252 object requests, 1918 http requests with user
+17:24:25 gap-20261218T0106Z-20261218T0136Z: 244 object requests, 1909 http requests with user
+17:24:26 gap-20261218T0136Z-20261218T0206Z: 258 object requests, 1937 http requests with user
+17:24:27 gap-20261218T0206Z-20261218T0236Z: 242 object requests, 1909 http requests with user
+17:24:29 gap-20261218T0236Z-20261218T0306Z: 231 object requests, 1904 http requests with user
+17:24:30 gap-20261218T0306Z-20261218T0336Z: 249 object requests, 1928 http requests with user
+17:24:31 gap-20261218T0336Z-20261218T0406Z: 274 object requests, 1926 http requests with user
+17:24:32 gap-20261218T0406Z-20261218T0436Z: 265 object requests, 1923 http requests with user
+17:24:33 gap-20261218T0436Z-20261218T0506Z: 246 object requests, 1901 http requests with user
+17:24:34 gap-20261218T0506Z-20261218T0536Z: 261 object requests, 1934 http requests with user
+17:24:35 gap-20261218T0536Z-20261218T0606Z: 229 object requests, 1885 http requests with user
+17:24:36 gap-20261218T0606Z-20261218T0636Z: 253 object requests, 1911 http requests with user
+17:24:37 gap-20261218T0636Z-20261218T0706Z: 250 object requests, 1900 http requests with user
+17:24:38 gap-20261218T0706Z-20261218T0736Z: 259 object requests, 1919 http requests with user
+17:24:39 gap-20261218T0736Z-20261218T0806Z: 299 object requests, 1949 http requests with user
+17:24:40 gap-20261218T0806Z-20261218T0836Z: 243 object requests, 1911 http requests with user
+17:24:41 gap-20261218T0836Z-20261218T0906Z: 240 object requests, 1921 http requests with user
+17:24:42 gap-20261218T0906Z-20261218T0936Z: 222 object requests, 1891 http requests with user
+17:24:43 gap-20261218T0936Z-20261218T1006Z: 267 object requests, 1934 http requests with user
+17:24:44 gap-20261218T1006Z-20261218T1036Z: 240 object requests, 1897 http requests with user
+17:24:45 gap-20261218T1036Z-20261218T1106Z: 258 object requests, 1907 http requests with user
+17:24:46 gap-20261218T1106Z-20261218T1136Z: 260 object requests, 1912 http requests with user
+17:24:47 gap-20261218T1136Z-20261218T1206Z: 246 object requests, 1888 http requests with user
+17:24:48 gap-20261218T1206Z-20261218T1236Z: 232 object requests, 1879 http requests with user
+17:24:49 gap-20261218T1236Z-20261218T1306Z: 247 object requests, 1906 http requests with user
+17:24:50 gap-20261218T1306Z-20261218T1336Z: 250 object requests, 1892 http requests with user
+17:24:51 gap-20261218T1336Z-20261218T1406Z: 239 object requests, 1881 http requests with user
+17:24:52 gap-20261218T1406Z-20261218T1436Z: 256 object requests, 1904 http requests with user
+17:24:53 gap-20261218T1436Z-20261218T1506Z: 243 object requests, 1899 http requests with user
+17:24:54 gap-20261218T1506Z-20261218T1536Z: 259 object requests, 1931 http requests with user
+17:24:55 gap-20261218T1536Z-20261218T1606Z: 238 object requests, 1899 http requests with user
+17:24:56 gap-20261218T1606Z-20261218T1636Z: 272 object requests, 1925 http requests with user
+17:24:57 gap-20261218T1636Z-20261218T1706Z: 229 object requests, 1895 http requests with user
+17:24:58 gap-20261218T1706Z-20261218T1736Z: 259 object requests, 1912 http requests with user
+17:24:59 gap-20261218T1736Z-20261218T1806Z: 242 object requests, 1899 http requests with user
+17:25:01 gap-20261218T1806Z-20261218T1836Z: 272 object requests, 1935 http requests with user
+17:25:02 gap-20261218T1836Z-20261218T1906Z: 254 object requests, 1907 http requests with user
+17:25:03 gap-20261218T1906Z-20261218T1936Z: 260 object requests, 1910 http requests with user
+17:25:04 gap-20261218T1936Z-20261218T2006Z: 239 object requests, 1894 http requests with user
+17:25:05 gap-20261218T2006Z-20261218T2036Z: 270 object requests, 1949 http requests with user
+17:25:07 gap-20261218T2036Z-20261218T2106Z: 246 object requests, 1902 http requests with user
+17:25:08 gap-20261218T2106Z-20261218T2136Z: 273 object requests, 1948 http requests with user
+17:25:09 gap-20261218T2136Z-20261218T2206Z: 239 object requests, 1914 http requests with user
+17:25:10 gap-20261218T2206Z-20261218T2236Z: 251 object requests, 1923 http requests with user
+17:25:11 gap-20261218T2236Z-20261218T2306Z: 234 object requests, 1897 http requests with user
+17:25:12 gap-20261218T2306Z-20261218T2336Z: 234 object requests, 1916 http requests with user
+17:25:13 gap-20261218T2336Z-20261219T0006Z: 281 object requests, 1961 http requests with user
+17:25:14 gap-20261219T0006Z-20261219T0036Z: 249 object requests, 1916 http requests with user
+17:25:15 gap-20261219T0036Z-20261219T0106Z: 247 object requests, 1929 http requests with user
+17:25:16 gap-20261219T0106Z-20261219T0136Z: 241 object requests, 1908 http requests with user
+17:25:17 gap-20261219T0136Z-20261219T0206Z: 252 object requests, 1938 http requests with user
+17:25:19 gap-20261219T0206Z-20261219T0236Z: 240 object requests, 1904 http requests with user
+17:25:20 gap-20261219T0236Z-20261219T0306Z: 236 object requests, 1896 http requests with user
+17:25:21 gap-20261219T0306Z-20261219T0336Z: 273 object requests, 1925 http requests with user
+17:25:22 gap-20261219T0336Z-20261219T0406Z: 249 object requests, 1913 http requests with user
+17:25:23 gap-20261219T0406Z-20261219T0436Z: 246 object requests, 1903 http requests with user
+17:25:24 gap-20261219T0436Z-20261219T0506Z: 246 object requests, 1917 http requests with user
+17:25:25 gap-20261219T0506Z-20261219T0536Z: 241 object requests, 1889 http requests with user
+17:25:26 gap-20261219T0536Z-20261219T0606Z: 247 object requests, 1899 http requests with user
+17:25:27 gap-20261219T0606Z-20261219T0636Z: 257 object requests, 1917 http requests with user
+17:25:28 gap-20261219T0636Z-20261219T0706Z: 240 object requests, 1893 http requests with user
+17:25:29 gap-20261219T0706Z-20261219T0736Z: 272 object requests, 1923 http requests with user
+17:25:30 gap-20261219T0736Z-20261219T0806Z: 242 object requests, 1901 http requests with user
+17:25:31 gap-20261219T0806Z-20261219T0836Z: 243 object requests, 1893 http requests with user
+17:25:32 gap-20261219T0836Z-20261219T0906Z: 237 object requests, 1880 http requests with user
+17:25:32 gap-20261219T0906Z-20261219T0935Z: 0 object requests, 19 http requests with user
+split   test   train   val
+y                         
+0      35264  229353  5714
+1        619    1422    36
+RandomForest     try 1/6 {'min_samples_leaf': 1, 'max_features': 'sqrt'}  PR-AUC=0.838  best rule+ML so far: 6/6 alerts/day=3.0
+RandomForest     try 2/6 {'min_samples_leaf': 1, 'max_features': 0.6}  PR-AUC=0.825  best rule+ML so far: 6/6 alerts/day=3.0
+RandomForest     try 3/6 {'min_samples_leaf': 5, 'max_features': 'sqrt'}  PR-AUC=0.750  best rule+ML so far: 6/6 alerts/day=3.0
+RandomForest     try 4/6 {'min_samples_leaf': 5, 'max_features': 0.6}  PR-AUC=0.802  best rule+ML so far: 6/6 alerts/day=3.0
+RandomForest     try 5/6 {'min_samples_leaf': 20, 'max_features': 'sqrt'}  PR-AUC=0.679  best rule+ML so far: 6/6 alerts/day=3.0
+RandomForest     try 6/6 {'min_samples_leaf': 20, 'max_features': 0.6}  PR-AUC=0.738  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 1/6 {'min_samples_leaf': 1, 'max_features': 'sqrt'}  PR-AUC=0.861  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 2/6 {'min_samples_leaf': 1, 'max_features': 0.6}  PR-AUC=0.860  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 3/6 {'min_samples_leaf': 5, 'max_features': 'sqrt'}  PR-AUC=0.633  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 4/6 {'min_samples_leaf': 5, 'max_features': 0.6}  PR-AUC=0.757  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 5/6 {'min_samples_leaf': 20, 'max_features': 'sqrt'}  PR-AUC=0.504  best rule+ML so far: 6/6 alerts/day=3.0
+ExtraTrees       try 6/6 {'min_samples_leaf': 20, 'max_features': 0.6}  PR-AUC=0.635  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 1/12 {'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.560  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 2/12 {'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.490  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 3/12 {'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.802  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 4/12 {'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.700  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 5/12 {'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.829  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 6/12 {'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.773  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 7/12 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.860  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 8/12 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.808  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 9/12 {'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.859  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 10/12 {'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.837  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 11/12 {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.865  best rule+ML so far: 6/6 alerts/day=3.0
+XGBoost          try 12/12 {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.849  best rule+ML so far: 6/6 alerts/day=3.0
+HistGB           try 1/4 {'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}  PR-AUC=0.311  best rule+ML so far: 5/6 alerts/day=0.0
+HistGB           try 2/4 {'max_depth': 3, 'learning_rate': 0.1, 'max_iter': 200}  PR-AUC=0.652  best rule+ML so far: 6/6 alerts/day=3.0
+HistGB           try 3/4 {'max_depth': 6, 'learning_rate': 0.02, 'max_iter': 200}  PR-AUC=0.612  best rule+ML so far: 6/6 alerts/day=0.0
+HistGB           try 4/4 {'max_depth': 6, 'learning_rate': 0.1, 'max_iter': 200}  PR-AUC=0.717  best rule+ML so far: 6/6 alerts/day=3.0
+LogReg           try 1/4 {'C': 0.01}  PR-AUC=0.201  best rule+ML so far: 5/6 alerts/day=0.0
+LogReg           try 2/4 {'C': 0.1}  PR-AUC=0.197  best rule+ML so far: 5/6 alerts/day=0.0
+LogReg           try 3/4 {'C': 1}  PR-AUC=0.197  best rule+ML so far: 5/6 alerts/day=0.0
+LogReg           try 4/4 {'C': 10}  PR-AUC=0.198  best rule+ML so far: 5/6 alerts/day=0.0
+MLP              try 1/4 {'hidden_layer_sizes': (32, 16), 'alpha': 0.001}  PR-AUC=0.906  best rule+ML so far: 6/6 alerts/day=3.0
+MLP              try 2/4 {'hidden_layer_sizes': (32, 16), 'alpha': 0.01}  PR-AUC=0.857  best rule+ML so far: 6/6 alerts/day=3.0
+MLP              try 3/4 {'hidden_layer_sizes': (64, 32), 'alpha': 0.001}  PR-AUC=0.892  best rule+ML so far: 6/6 alerts/day=3.0
+MLP              try 4/4 {'hidden_layer_sizes': (64, 32), 'alpha': 0.01}  PR-AUC=0.838  best rule+ML so far: 6/6 alerts/day=3.0
+SVM              try 1/4 {'C': 0.3, 'gamma': 'scale'}  PR-AUC=0.380  best rule+ML so far: 6/6 alerts/day=0.0
+SVM              try 2/4 {'C': 0.3, 'gamma': 0.1}  PR-AUC=0.401  best rule+ML so far: 6/6 alerts/day=0.0
+SVM              try 3/4 {'C': 3, 'gamma': 'scale'}  PR-AUC=0.405  best rule+ML so far: 6/6 alerts/day=0.0
+SVM              try 4/4 {'C': 3, 'gamma': 0.1}  PR-AUC=0.350  best rule+ML so far: 6/6 alerts/day=0.0
+IsolationForest  try 1/4 {'max_samples': 256, 'max_features': 0.5}  PR-AUC=0.139  best rule+ML so far: 5/6 alerts/day=0.0
+IsolationForest  try 2/4 {'max_samples': 256, 'max_features': 1.0}  PR-AUC=0.168  best rule+ML so far: 5/6 alerts/day=0.0
+IsolationForest  try 3/4 {'max_samples': 4096, 'max_features': 0.5}  PR-AUC=0.255  best rule+ML so far: 5/6 alerts/day=0.0
+IsolationForest  try 4/4 {'max_samples': 4096, 'max_features': 1.0}  PR-AUC=0.249  best rule+ML so far: 5/6 alerts/day=0.0
+LOF              try 1/3 {'n_neighbors': 20}  PR-AUC=0.118  best rule+ML so far: 6/6 alerts/day=0.0
+LOF              try 2/3 {'n_neighbors': 35}  PR-AUC=0.118  best rule+ML so far: 6/6 alerts/day=0.0
+LOF              try 3/3 {'n_neighbors': 100}  PR-AUC=0.022  best rule+ML so far: 6/6 alerts/day=0.0
+OneClassSVM      try 1/4 {'nu': 0.01, 'gamma': 'scale'}  PR-AUC=0.364  best rule+ML so far: 6/6 alerts/day=3.0
+OneClassSVM      try 2/4 {'nu': 0.01, 'gamma': 0.1}  PR-AUC=0.487  best rule+ML so far: 6/6 alerts/day=0.0
+OneClassSVM      try 3/4 {'nu': 0.05, 'gamma': 'scale'}  PR-AUC=0.287  best rule+ML so far: 6/6 alerts/day=0.0
+OneClassSVM      try 4/4 {'nu': 0.05, 'gamma': 0.1}  PR-AUC=0.313  best rule+ML so far: 6/6 alerts/day=0.0
+specialist: 3447 train windows where the rule is blind, 491 of them attacks
+specialist RandomForest     recovered 1/1 missed units, alerts/day=0.0
+specialist ExtraTrees       recovered 1/1 missed units, alerts/day=3.0
+specialist XGBoost          recovered 1/1 missed units, alerts/day=0.0
+specialist HistGB           recovered 1/1 missed units, alerts/day=3.0
+specialist LogReg           recovered 1/1 missed units, alerts/day=3.0
+specialist MLP              recovered 1/1 missed units, alerts/day=3.0
+specialist SVM              recovered 1/1 missed units, alerts/day=3.0
+
+VALIDATION (rule history: {'rule_missed': 1, 'ml_recovered': 0, 'caught': 5, 'units': 6, 'alerts_day': np.float64(0.0), 'precision': 1.0, 'recall': 0.6944444444444444, 'f1': 0.819672131147541} )
+          model            mode  k                                                                    params  rule_missed  ml_recovered  caught  units  alerts_day  precision  recall    f1  pr_auc
+            MLP        ML alone  1                          {'hidden_layer_sizes': (64, 32), 'alpha': 0.001}            1             1       6      6       2.975      0.966   0.778 0.862   0.892
+     ExtraTrees        ML alone  1                           {'min_samples_leaf': 1, 'max_features': 'sqrt'}            1             1       6      6       2.975      0.958   0.639 0.767   0.861
+        XGBoost        ML alone  1   {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}            1             1       6      6       2.975      0.958   0.639 0.767   0.849
+   RandomForest        ML alone  1                              {'min_samples_leaf': 1, 'max_features': 0.6}            1             1       6      6       2.975      0.957   0.611 0.746   0.825
+         HistGB        ML alone  1                   {'max_depth': 6, 'learning_rate': 0.1, 'max_iter': 200}            1             1       4      6       2.975      0.941   0.444 0.604   0.717
+    OneClassSVM        ML alone  1                                                {'nu': 0.01, 'gamma': 0.1}            1             1       4      6       2.975      0.900   0.250 0.391   0.487
+            SVM        ML alone  2                                                {'C': 3, 'gamma': 'scale'}            1             1       3      6       2.975      0.750   0.083 0.150   0.405
+IsolationForest        ML alone  1                                {'max_samples': 4096, 'max_features': 1.0}            1             0       2      6       2.975      0.667   0.056 0.103   0.249
+         LogReg        ML alone  2                                                               {'C': 0.01}            1             0       1      6       0.000      1.000   0.028 0.054   0.201
+            LOF        ML alone  1                                                       {'n_neighbors': 20}            1             1       1      6       2.975      0.500   0.028 0.053   0.118
+   RandomForest         rule+ML  1                           {'min_samples_leaf': 1, 'max_features': 'sqrt'}            1             1       6      6       2.975      0.967   0.806 0.879   0.838
+     ExtraTrees         rule+ML  2                           {'min_samples_leaf': 1, 'max_features': 'sqrt'}            1             1       6      6       2.975      0.967   0.806 0.879   0.861
+        XGBoost         rule+ML  1 {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}            1             1       6      6       2.975      0.967   0.806 0.879   0.865
+         HistGB         rule+ML  1                   {'max_depth': 6, 'learning_rate': 0.1, 'max_iter': 200}            1             1       6      6       2.975      0.967   0.806 0.879   0.717
+            MLP         rule+ML  1                          {'hidden_layer_sizes': (32, 16), 'alpha': 0.001}            1             1       6      6       2.975      0.967   0.806 0.879   0.906
+            SVM         rule+ML  2                                                    {'C': 3, 'gamma': 0.1}            1             1       6      6       0.000      1.000   0.778 0.875   0.350
+            LOF         rule+ML  1                                                       {'n_neighbors': 20}            1             1       6      6       0.000      1.000   0.722 0.839   0.118
+    OneClassSVM         rule+ML  2                                                {'nu': 0.01, 'gamma': 0.1}            1             1       6      6       0.000      1.000   0.722 0.839   0.487
+         LogReg         rule+ML  2                                                               {'C': 0.01}            1             0       5      6       0.000      1.000   0.694 0.820   0.201
+IsolationForest         rule+ML  2                                {'max_samples': 4096, 'max_features': 0.5}            1             0       5      6       0.000      1.000   0.694 0.820   0.255
+     ExtraTrees rule+specialist  1                           {'min_samples_leaf': 1, 'max_features': 'sqrt'}            1             1       6      6       2.975      0.968   0.833 0.896   0.967
+         LogReg rule+specialist  1                                                               {'C': 0.01}            1             1       6      6       2.975      0.968   0.833 0.896   1.000
+            MLP rule+specialist  1                          {'hidden_layer_sizes': (32, 16), 'alpha': 0.001}            1             1       6      6       2.975      0.968   0.833 0.896   1.000
+            SVM rule+specialist  1                                              {'C': 0.3, 'gamma': 'scale'}            1             1       6      6       2.975      0.968   0.833 0.896   1.000
+   RandomForest rule+specialist  2                             {'min_samples_leaf': 20, 'max_features': 0.6}            1             1       6      6       0.000      1.000   0.806 0.892   0.967
+        XGBoost rule+specialist  2   {'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}            1             1       6      6       0.000      1.000   0.806 0.892   0.967
+         HistGB rule+specialist  1                  {'max_depth': 6, 'learning_rate': 0.02, 'max_iter': 200}            1             1       6      6       2.975      0.967   0.806 0.879   0.891
+mode                             rule                ML alone    rule+ML rule+specialist   ML alone    rule+ML rule+specialist        ML alone         rule+ML  ML alone   rule+ML   ML alone    rule+ML rule+specialist   ML alone   rule+ML rule+specialist    ML alone     rule+ML     ML alone      rule+ML rule+specialist  ML alone   rule+ML rule+specialist   ML alone    rule+ML rule+specialist
+model                    rule history rule any-new ExtraTrees ExtraTrees      ExtraTrees     HistGB     HistGB          HistGB IsolationForest IsolationForest       LOF       LOF     LogReg     LogReg          LogReg        MLP       MLP             MLP OneClassSVM OneClassSVM RandomForest RandomForest    RandomForest       SVM       SVM             SVM    XGBoost    XGBoost         XGBoost
+rule_missed                        25           25         25         25              25         25         25              25              25              25        25        25         25         25              25         25        25              25          25          25           25           25              25        25        25              25         25         25              25
+ml_recovered                        0           25         18         21              25         22         22              22              13               9         3         4          6          6              25         24        23              25          18          14           18           18              25         4         6              24         22         22              25
+caught                             61           86         69         82              86         73         83              83              37              70         9        65         23         67              86         82        84              86          54          75           65           79              86        11        67              85         76         83              86
+units                              86           86         86         86              86         86         86              86              86              86        86        86         86         86              86         86        86              86          86          86           86           86              86        86        86              86         86         86              86
+alerts_day                        0.0   153.874834   9.587217  11.984021        9.107856  12.942743  12.942743        0.958722        22.52996        8.149134  0.479361       0.0  13.901465  13.901465        0.958722  12.463382  9.587217        8.149134   20.612517   12.942743     3.834887     3.834887        0.958722  2.396804       0.0        0.958722  10.545939  13.901465        4.793609
+precision                         1.0     0.222986   0.865079   0.888889        0.946548   0.870722   0.917275        0.989583        0.483871        0.924581  0.966667       1.0   0.547826   0.862069        0.992683   0.885027  0.926606        0.934978    0.714876    0.890244     0.951351     0.967828        0.987374  0.689655       1.0        0.995012   0.891608   0.896714        0.954106
+recall                       0.499192     0.733441   0.352181   0.594507        0.686591   0.369952   0.609047        0.613893        0.121163        0.534733   0.04685  0.518578   0.101777    0.52504        0.657512   0.534733  0.652666        0.673667    0.279483    0.589661      0.28433     0.583199        0.631664   0.03231  0.518578        0.644588   0.411955   0.617124        0.638126
+f1                           0.665948     0.341996   0.500574   0.712488         0.79588   0.519274   0.732039        0.757727        0.193798        0.677584  0.089368  0.682979   0.171662    0.65261        0.791059   0.666667  0.765877        0.783099    0.401858    0.709427     0.437811     0.727823        0.770443  0.061728  0.682979        0.782353   0.563536     0.7311        0.764763
+caught attack:burst             15/22        22/22      22/22      22/22           22/22      20/22      22/22           22/22            6/22           16/22      1/22     15/22       3/22      15/22           22/22      22/22     22/22           22/22       11/22       17/22        20/22        22/22           22/22      1/22     18/22           22/22      22/22      22/22           22/22
+caught attack:interleave        21/30        30/30      26/30      30/30           30/30      27/30      30/30           28/30           16/30           27/30      4/30     24/30      14/30      26/30           30/30      30/30     30/30           30/30       22/30       28/30        25/30        28/30           30/30      7/30     24/30           30/30      29/30      30/30           30/30
+caught attack:scan                3/4          4/4        4/4        4/4             4/4        4/4        4/4             4/4             4/4             3/4       4/4       4/4        4/4        4/4             4/4        4/4       4/4             4/4         4/4         4/4          3/4          4/4             4/4       0/4       3/4             4/4        4/4        4/4             4/4
+caught attack:slow              22/30        30/30      17/30      26/30           30/30      22/30      27/30           29/30           11/30           24/30      0/30     22/30       2/30      22/30           30/30      26/30     28/30           30/30       17/30       26/30        17/30        25/30           30/30      3/30     22/30           29/30      21/30      27/30           30/30
+FPR HB:H1                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0       0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0       0.0       0.0             0.0        0.0        0.0             0.0
+FPR HB:H2                         0.0       0.9062        0.0        0.0          0.0078        0.0        0.0             0.0          0.0859          0.0703       0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0156      0.0156          0.0          0.0          0.0156       0.0       0.0          0.0078        0.0        0.0             0.0
+FPR HB:H3                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0       0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0    0.0025       0.0             0.0        0.0        0.0             0.0
+FPR HB:H4                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0          0.0228             0.0       0.0       0.0        0.0        0.0             0.0      0.001       0.0             0.0      0.0052         0.0          0.0          0.0             0.0       0.0       0.0             0.0        0.0        0.0             0.0
+FPR HB:H5                         0.0          1.0     0.0234     0.0316          0.0158     0.0234     0.0234          0.0027          0.0323          0.0124       0.0       0.0     0.0357     0.0357          0.0021     0.0288     0.022          0.0199      0.0254      0.0295       0.0062       0.0082          0.0021       0.0       0.0          0.0007     0.0213     0.0302          0.0124
+FPR bg:n1_hard_benign             0.0       0.0005        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0       0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0005         0.0          0.0          0.0             0.0       0.0       0.0             0.0        0.0        0.0          0.0001
+FPR bg:n3_benign_anomaly          0.0       0.0001        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0    0.0001       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0015         0.0          0.0          0.0             0.0       0.0       0.0             0.0        0.0        0.0             0.0
+FPR bg:unknown                    0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0       0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0       0.0       0.0             0.0        0.0        0.0             0.0
+pr_auc                            NaN          NaN    0.67389    0.67389         0.19718   0.616081   0.616081        0.268822        0.325831        0.335515  0.263897  0.263897    0.30656    0.30656        0.272449   0.770247  0.754215        0.263387    0.436506    0.436506     0.668687     0.695892         0.33642  0.353395  0.317469         0.25438   0.703692    0.70438        0.248094

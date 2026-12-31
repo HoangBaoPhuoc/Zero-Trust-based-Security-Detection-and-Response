@@ -1,0 +1,9 @@
+{"pod": "opa-server-55c69549bf-pl8z9", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-z244g", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-m6ngq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7dbfd66cd7-ngt6b", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7dbfd66cd7-m6vqg", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-7dbfd66cd7-btf79", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5599f8488c-948nm", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5599f8488c-95kq4", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5599f8488c-tztzg", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}

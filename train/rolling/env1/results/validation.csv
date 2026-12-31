@@ -1,0 +1,21 @@
+model,mode,k,params,rule_missed,ml_recovered,caught,units,alerts_day,precision,recall,f1,pr_auc
+RandomForest,ML alone,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",4,4,8,8,0.0,1.0,1.0,1.0,1.0
+RandomForest,rule+ML,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+ExtraTrees,ML alone,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",4,4,8,8,0.0,1.0,1.0,1.0,1.0
+ExtraTrees,rule+ML,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+XGBoost,ML alone,1,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",4,4,8,8,0.0,1.0,1.0,1.0,1.0
+XGBoost,rule+ML,1,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+HistGB,ML alone,1,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",4,4,8,8,0.0,1.0,1.0,1.0,1.0
+HistGB,rule+ML,1,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+LogReg,ML alone,1,{'C': 0.01},4,4,8,8,1.7142857142857142,0.9761904761904762,1.0,0.9879518072289156,1.0
+LogReg,rule+ML,1,{'C': 0.01},4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+MLP,ML alone,1,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",4,4,8,8,1.7142857142857142,0.9761904761904762,1.0,0.9879518072289156,1.0
+MLP,rule+ML,1,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+SVM,ML alone,1,"{'C': 0.3, 'gamma': 'scale'}",4,4,8,8,1.7142857142857142,0.9761904761904762,1.0,0.9879518072289156,1.0
+SVM,rule+ML,1,"{'C': 0.3, 'gamma': 'scale'}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,1.0
+IsolationForest,ML alone,2,"{'max_samples': 4096, 'max_features': 1.0}",4,0,0,8,0.0,0.0,0.0,0.0,0.5459207525894607
+IsolationForest,rule+ML,1,"{'max_samples': 4096, 'max_features': 1.0}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,0.5459207525894607
+LOF,ML alone,2,{'n_neighbors': 35},4,4,8,8,0.0,1.0,0.7804878048780488,0.8767123287671234,0.9027037591264437
+LOF,rule+ML,1,{'n_neighbors': 35},4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,0.9027037591264437
+OneClassSVM,ML alone,1,"{'nu': 0.01, 'gamma': 0.1}",4,4,8,8,1.7142857142857142,0.9761904761904762,1.0,0.9879518072289156,0.954225785203699
+OneClassSVM,rule+ML,1,"{'nu': 0.01, 'gamma': 0.1}",4,4,8,8,0.0,1.0,0.975609756097561,0.9876543209876543,0.954225785203699

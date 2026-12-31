@@ -1,0 +1,28 @@
+model,mode,k,params,rule_missed,ml_recovered,caught,units,alerts_day,precision,recall,f1,pr_auc
+RandomForest,ML alone,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+RandomForest,rule+ML,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+ExtraTrees,ML alone,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+ExtraTrees,rule+ML,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+XGBoost,ML alone,2,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+XGBoost,rule+ML,2,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+HistGB,ML alone,2,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+HistGB,rule+ML,2,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+LogReg,ML alone,2,{'C': 0.01},0,0,0,0,0.0,0.0,0.0,0.0,0.0
+LogReg,rule+ML,2,{'C': 0.01},0,0,0,0,0.0,0.0,0.0,0.0,0.0
+MLP,ML alone,2,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+MLP,rule+ML,2,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+SVM,ML alone,2,"{'C': 0.3, 'gamma': 'scale'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+SVM,rule+ML,2,"{'C': 0.3, 'gamma': 'scale'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+IsolationForest,ML alone,2,"{'max_samples': 256, 'max_features': 0.5}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+IsolationForest,rule+ML,2,"{'max_samples': 256, 'max_features': 0.5}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+LOF,ML alone,2,{'n_neighbors': 20},0,0,0,0,0.0,0.0,0.0,0.0,0.0
+LOF,rule+ML,2,{'n_neighbors': 20},0,0,0,0,0.0,0.0,0.0,0.0,0.0
+OneClassSVM,ML alone,2,"{'nu': 0.01, 'gamma': 'scale'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+OneClassSVM,rule+ML,2,"{'nu': 0.01, 'gamma': 'scale'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+RandomForest,rule+specialist,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+ExtraTrees,rule+specialist,2,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+XGBoost,rule+specialist,2,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+HistGB,rule+specialist,2,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+LogReg,rule+specialist,2,{'C': 0.01},0,0,0,0,0.0,0.0,0.0,0.0,0.0
+MLP,rule+specialist,2,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",0,0,0,0,0.0,0.0,0.0,0.0,0.0
+SVM,rule+specialist,2,"{'C': 0.3, 'gamma': 'scale'}",0,0,0,0,0.0,0.0,0.0,0.0,0.0

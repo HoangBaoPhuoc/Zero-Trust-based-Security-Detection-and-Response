@@ -1,0 +1,8 @@
+{"pod": "opa-server-55c69549bf-pl8z9", "ok": false, "decision": null}
+{"pod": "opa-server-55c69549bf-pl8z9", "ok": false, "decision": null}
+{"pod": "opa-server-55c69549bf-pl8z9", "ok": false, "decision": null}
+{"pod": "opa-server-55c69549bf-z244g", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-m6ngq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-pl8z9", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-z244g", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-55c69549bf-m6ngq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}

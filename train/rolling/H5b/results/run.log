@@ -1,0 +1,126 @@
+attack units per split: {'test': 32, 'train': 158, 'val': 40}
+split   test   train    val
+y                          
+0      12611  171180  42768
+1        201     904    261
+RandomForest     try 1/6 {'min_samples_leaf': 1, 'max_features': 'sqrt'}  PR-AUC=0.337  best rule+ML so far: 36/40 alerts/day=0.0
+RandomForest     try 2/6 {'min_samples_leaf': 1, 'max_features': 0.6}  PR-AUC=0.274  best rule+ML so far: 36/40 alerts/day=0.0
+RandomForest     try 3/6 {'min_samples_leaf': 5, 'max_features': 'sqrt'}  PR-AUC=0.163  best rule+ML so far: 36/40 alerts/day=0.0
+RandomForest     try 4/6 {'min_samples_leaf': 5, 'max_features': 0.6}  PR-AUC=0.167  best rule+ML so far: 36/40 alerts/day=0.0
+RandomForest     try 5/6 {'min_samples_leaf': 20, 'max_features': 'sqrt'}  PR-AUC=0.118  best rule+ML so far: 36/40 alerts/day=0.0
+RandomForest     try 6/6 {'min_samples_leaf': 20, 'max_features': 0.6}  PR-AUC=0.084  best rule+ML so far: 36/40 alerts/day=0.0
+ExtraTrees       try 1/6 {'min_samples_leaf': 1, 'max_features': 'sqrt'}  PR-AUC=0.232  best rule+ML so far: 35/40 alerts/day=2.2
+ExtraTrees       try 2/6 {'min_samples_leaf': 1, 'max_features': 0.6}  PR-AUC=0.294  best rule+ML so far: 36/40 alerts/day=1.5
+ExtraTrees       try 3/6 {'min_samples_leaf': 5, 'max_features': 'sqrt'}  PR-AUC=0.092  best rule+ML so far: 36/40 alerts/day=1.5
+ExtraTrees       try 4/6 {'min_samples_leaf': 5, 'max_features': 0.6}  PR-AUC=0.089  best rule+ML so far: 36/40 alerts/day=1.5
+ExtraTrees       try 5/6 {'min_samples_leaf': 20, 'max_features': 'sqrt'}  PR-AUC=0.083  best rule+ML so far: 36/40 alerts/day=1.5
+ExtraTrees       try 6/6 {'min_samples_leaf': 20, 'max_features': 0.6}  PR-AUC=0.084  best rule+ML so far: 36/40 alerts/day=1.5
+XGBoost          try 1/12 {'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.554  best rule+ML so far: 40/40 alerts/day=1.5
+XGBoost          try 2/12 {'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.501  best rule+ML so far: 40/40 alerts/day=1.5
+XGBoost          try 3/12 {'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.716  best rule+ML so far: 40/40 alerts/day=1.5
+XGBoost          try 4/12 {'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.707  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 5/12 {'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.646  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 6/12 {'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.674  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 7/12 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.761  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 8/12 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.772  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 9/12 {'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.622  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 10/12 {'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.537  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 11/12 {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}  PR-AUC=0.685  best rule+ML so far: 40/40 alerts/day=0.8
+XGBoost          try 12/12 {'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}  PR-AUC=0.672  best rule+ML so far: 40/40 alerts/day=0.8
+HistGB           try 1/4 {'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}  PR-AUC=0.451  best rule+ML so far: 40/40 alerts/day=0.0
+HistGB           try 2/4 {'max_depth': 3, 'learning_rate': 0.1, 'max_iter': 200}  PR-AUC=0.754  best rule+ML so far: 40/40 alerts/day=0.0
+HistGB           try 3/4 {'max_depth': 6, 'learning_rate': 0.02, 'max_iter': 200}  PR-AUC=0.225  best rule+ML so far: 40/40 alerts/day=0.0
+HistGB           try 4/4 {'max_depth': 6, 'learning_rate': 0.1, 'max_iter': 200}  PR-AUC=0.573  best rule+ML so far: 40/40 alerts/day=0.0
+LogReg           try 1/4 {'C': 0.01}  PR-AUC=0.260  best rule+ML so far: 37/40 alerts/day=1.1
+LogReg           try 2/4 {'C': 0.1}  PR-AUC=0.162  best rule+ML so far: 37/40 alerts/day=1.1
+LogReg           try 3/4 {'C': 1}  PR-AUC=0.260  best rule+ML so far: 37/40 alerts/day=1.1
+LogReg           try 4/4 {'C': 10}  PR-AUC=0.322  best rule+ML so far: 37/40 alerts/day=1.1
+MLP              try 1/4 {'hidden_layer_sizes': (32, 16), 'alpha': 0.001}  PR-AUC=0.512  best rule+ML so far: 36/40 alerts/day=1.5
+MLP              try 2/4 {'hidden_layer_sizes': (32, 16), 'alpha': 0.01}  PR-AUC=0.550  best rule+ML so far: 36/40 alerts/day=0.0
+MLP              try 3/4 {'hidden_layer_sizes': (64, 32), 'alpha': 0.001}  PR-AUC=0.489  best rule+ML so far: 36/40 alerts/day=0.0
+MLP              try 4/4 {'hidden_layer_sizes': (64, 32), 'alpha': 0.01}  PR-AUC=0.620  best rule+ML so far: 37/40 alerts/day=2.6
+SVM              try 1/4 {'C': 0.3, 'gamma': 'scale'}  PR-AUC=0.039  best rule+ML so far: 33/40 alerts/day=0.0
+SVM              try 2/4 {'C': 0.3, 'gamma': 0.1}  PR-AUC=0.043  best rule+ML so far: 33/40 alerts/day=0.0
+SVM              try 3/4 {'C': 3, 'gamma': 'scale'}  PR-AUC=0.030  best rule+ML so far: 33/40 alerts/day=0.0
+SVM              try 4/4 {'C': 3, 'gamma': 0.1}  PR-AUC=0.050  best rule+ML so far: 33/40 alerts/day=0.0
+IsolationForest  try 1/4 {'max_samples': 256, 'max_features': 0.5}  PR-AUC=0.605  best rule+ML so far: 34/40 alerts/day=0.4
+IsolationForest  try 2/4 {'max_samples': 256, 'max_features': 1.0}  PR-AUC=0.601  best rule+ML so far: 35/40 alerts/day=0.0
+IsolationForest  try 3/4 {'max_samples': 4096, 'max_features': 0.5}  PR-AUC=0.905  best rule+ML so far: 40/40 alerts/day=0.4
+IsolationForest  try 4/4 {'max_samples': 4096, 'max_features': 1.0}  PR-AUC=0.899  best rule+ML so far: 40/40 alerts/day=0.4
+LOF              try 1/3 {'n_neighbors': 20}  PR-AUC=0.220  best rule+ML so far: 33/40 alerts/day=0.0
+LOF              try 2/3 {'n_neighbors': 35}  PR-AUC=0.405  best rule+ML so far: 33/40 alerts/day=0.0
+LOF              try 3/3 {'n_neighbors': 100}  PR-AUC=0.066  best rule+ML so far: 33/40 alerts/day=0.0
+OneClassSVM      try 1/4 {'nu': 0.01, 'gamma': 'scale'}  PR-AUC=0.767  best rule+ML so far: 33/40 alerts/day=0.4
+OneClassSVM      try 2/4 {'nu': 0.01, 'gamma': 0.1}  PR-AUC=0.746  best rule+ML so far: 33/40 alerts/day=0.0
+OneClassSVM      try 3/4 {'nu': 0.05, 'gamma': 'scale'}  PR-AUC=0.768  best rule+ML so far: 33/40 alerts/day=0.0
+OneClassSVM      try 4/4 {'nu': 0.05, 'gamma': 0.1}  PR-AUC=0.549  best rule+ML so far: 33/40 alerts/day=0.0
+specialist: 1251 train windows where the rule is blind, 415 of them attacks
+specialist RandomForest     recovered 4/7 missed units, alerts/day=0.8
+specialist ExtraTrees       recovered 3/7 missed units, alerts/day=0.0
+specialist XGBoost          recovered 7/7 missed units, alerts/day=0.0
+specialist HistGB           recovered 7/7 missed units, alerts/day=0.0
+specialist LogReg           recovered 7/7 missed units, alerts/day=0.8
+/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+specialist MLP              recovered 1/7 missed units, alerts/day=0.4
+specialist SVM              recovered 0/7 missed units, alerts/day=0.0
+
+VALIDATION (rule history: {'rule_missed': 7, 'ml_recovered': 0, 'caught': 33, 'units': 40, 'alerts_day': 0.0, 'precision': 1.0, 'recall': 0.6628352490421456, 'f1': 0.7972350230414746} )
+          model            mode  k                                                                  params  rule_missed  ml_recovered  caught  units  alerts_day  precision  recall    f1  pr_auc
+IsolationForest        ML alone  1                              {'max_samples': 4096, 'max_features': 0.5}            7             7      40     40       0.750      0.990   0.759 0.859   0.905
+        XGBoost        ML alone  1 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}            7             7      39     40       4.125      0.893   0.705 0.788   0.772
+         HistGB        ML alone  1                 {'max_depth': 3, 'learning_rate': 0.1, 'max_iter': 200}            7             7      37     40       1.875      0.969   0.598 0.739   0.754
+            MLP        ML alone  1                         {'hidden_layer_sizes': (64, 32), 'alpha': 0.01}            7             4      32     40       2.625      0.877   0.575 0.694   0.620
+    OneClassSVM        ML alone  1                                              {'nu': 0.01, 'gamma': 0.1}            7             0      23     40       0.000      1.000   0.437 0.608   0.746
+         LogReg        ML alone  1                                                               {'C': 10}            7             2      19     40       1.875      0.929   0.249 0.393   0.322
+   RandomForest        ML alone  2                            {'min_samples_leaf': 1, 'max_features': 0.6}            7             2      16     40       0.000      1.000   0.207 0.343   0.274
+            LOF        ML alone  1                                                     {'n_neighbors': 35}            7             0      16     40       0.750      0.773   0.065 0.120   0.405
+     ExtraTrees        ML alone  2                            {'min_samples_leaf': 1, 'max_features': 0.6}            7             3      13     40       1.500      0.875   0.188 0.309   0.294
+            SVM        ML alone  2                                            {'C': 0.3, 'gamma': 'scale'}            7             0       0     40       0.000      0.000   0.000 0.000   0.039
+IsolationForest         rule+ML  1                              {'max_samples': 4096, 'max_features': 0.5}            7             7      40     40       0.375      0.995   0.793 0.883   0.905
+         HistGB         rule+ML  1                {'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}            7             7      40     40       0.000      1.000   0.766 0.868   0.451
+        XGBoost         rule+ML  1 {'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}            7             7      40     40       0.750      0.985   0.774 0.867   0.772
+         LogReg         rule+ML  2                                                             {'C': 0.01}            7             4      37     40       1.125      0.974   0.720 0.828   0.260
+            MLP         rule+ML  1                         {'hidden_layer_sizes': (64, 32), 'alpha': 0.01}            7             4      37     40       2.625      0.900   0.724 0.803   0.620
+   RandomForest         rule+ML  2                         {'min_samples_leaf': 1, 'max_features': 'sqrt'}            7             3      36     40       0.000      1.000   0.709 0.830   0.337
+     ExtraTrees         rule+ML  2                            {'min_samples_leaf': 1, 'max_features': 0.6}            7             3      36     40       1.500      0.964   0.709 0.817   0.294
+            SVM         rule+ML  2                                                  {'C': 3, 'gamma': 0.1}            7             0      33     40       0.000      1.000   0.663 0.797   0.050
+            LOF         rule+ML  1                                                     {'n_neighbors': 20}            7             0      33     40       0.000      1.000   0.663 0.797   0.220
+    OneClassSVM         rule+ML  1                                              {'nu': 0.01, 'gamma': 0.1}            7             0      33     40       0.000      1.000   0.663 0.797   0.746
+         HistGB rule+specialist  1                {'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}            7             7      40     40       0.000      1.000   0.766 0.868   0.768
+         LogReg rule+specialist  1                                                             {'C': 0.01}            7             7      40     40       0.750      0.990   0.766 0.864   0.818
+        XGBoost rule+specialist  2 {'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}            7             7      40     40       0.000      1.000   0.739 0.850   0.736
+   RandomForest rule+specialist  2                            {'min_samples_leaf': 5, 'max_features': 0.6}            7             4      37     40       0.750      0.989   0.720 0.834   0.488
+     ExtraTrees rule+specialist  2                         {'min_samples_leaf': 1, 'max_features': 'sqrt'}            7             3      36     40       0.000      1.000   0.709 0.830   0.398
+            MLP rule+specialist  1                         {'hidden_layer_sizes': (64, 32), 'alpha': 0.01}            7             1      34     40       0.375      0.989   0.670 0.799   0.101
+            SVM rule+specialist  2                                                  {'C': 3, 'gamma': 0.1}            7             0      33     40       0.000      1.000   0.663 0.797   0.020
+attack units per split: {'test': 32, 'train': 158, 'val': 40}
+mode                             rule                ML alone    rule+ML rule+specialist  ML alone   rule+ML rule+specialist        ML alone         rule+ML  ML alone   rule+ML  ML alone   rule+ML rule+specialist  ML alone   rule+ML rule+specialist    ML alone     rule+ML     ML alone      rule+ML rule+specialist ML alone   rule+ML rule+specialist  ML alone   rule+ML rule+specialist
+model                    rule history rule any-new ExtraTrees ExtraTrees      ExtraTrees    HistGB    HistGB          HistGB IsolationForest IsolationForest       LOF       LOF    LogReg    LogReg          LogReg       MLP       MLP             MLP OneClassSVM OneClassSVM RandomForest RandomForest    RandomForest      SVM       SVM             SVM   XGBoost   XGBoost         XGBoost
+rule_missed                         7            7          7          7               7         7         7               7               7               7         7         7         7         7               7         7         7               7           7           7            7            7               7        7         7               7         7         7               7
+ml_recovered                        0            7          2          2               2         6         6               6               0               0         0         0         1         1               6         0         0               0           0           0            2            3               3        0         0               1         6         6               3
+caught                             25           32         21         27              27        28        31              31               0              25         0        25         8        26              31         8        25              25           6          25           21           28              28        0        25              26        31        31              28
+units                              32           32         32         32              32        32        32              32              32              32        32        32        32        32              32        32        32              32          32          32           32           32              32       32        32              32        32        32              32
+alerts_day                        0.0        148.8        2.4        2.4             0.0       3.6       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          1.2          2.4             0.0      0.0       0.0             0.0       9.6       1.2             0.0
+precision                         1.0     0.213642   0.971014   0.985714             1.0  0.974576       1.0             1.0             0.0             1.0       0.0       1.0       1.0       1.0             1.0       1.0       1.0             1.0         1.0         1.0     0.985714     0.985816             1.0      0.0       1.0             1.0  0.925466      0.98             1.0
+recall                       0.651741     0.825871   0.333333   0.686567        0.686567  0.572139  0.726368        0.726368             0.0        0.651741       0.0  0.651741   0.18408  0.671642        0.751244  0.084577  0.651741        0.651741    0.139303    0.651741     0.343284     0.691542        0.696517      0.0  0.651741        0.656716  0.741294  0.731343        0.696517
+f1                           0.789157     0.339468   0.496296   0.809384        0.814159  0.721003  0.841499        0.841499             0.0        0.789157       0.0  0.789157  0.310924  0.803571        0.857955  0.155963  0.789157        0.789157    0.244541    0.789157     0.509225     0.812865        0.821114      0.0  0.789157        0.792793  0.823204  0.837607        0.821114
+caught attack:burst              8/12        12/12      10/12      10/12           10/12     11/12     11/12           11/12            0/12            8/12      0/12      8/12      1/12      9/12           12/12      2/12      8/12            8/12        0/12        8/12        10/12        10/12           10/12     0/12      8/12            9/12     11/12     11/12           10/12
+caught attack:interleave          5/7          7/7        5/7        5/7             5/7       7/7       7/7             7/7             0/7             5/7       0/7       5/7       1/7       5/7             6/7       4/7       5/7             5/7         0/7         5/7          5/7          5/7             5/7      0/7       5/7             5/7       7/7       7/7             5/7
+caught attack:scan                6/6          6/6        0/6        6/6             6/6       3/6       6/6             6/6             0/6             6/6       0/6       6/6       6/6       6/6             6/6       0/6       6/6             6/6         6/6         6/6          0/6          6/6             6/6      0/6       6/6             6/6       6/6       6/6             6/6
+caught attack:slow                6/7          7/7        6/7        6/7             6/7       7/7       7/7             7/7             0/7             6/7       0/7       6/7       0/7       6/7             7/7       2/7       6/7             6/7         0/7         6/7          6/7          7/7             7/7      0/7       6/7             6/7       7/7       7/7             7/7
+FPR HB:H1                         0.0          0.0        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+FPR HB:H2                         0.0       0.9214        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+FPR HB:H3                         0.0          0.0        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+FPR HB:H4                         0.0          0.0        0.0        0.0             0.0    0.0096       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0    0.0048       0.0             0.0
+FPR HB:H5                         0.0          1.0     0.0042     0.0042             0.0    0.0021       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0       0.0021       0.0042             0.0      0.0       0.0             0.0    0.0229    0.0062             0.0
+FPR bg:n1_hard_benign             0.0          0.0        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+FPR bg:n3_benign_anomaly          0.0       0.0003        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+FPR bg:unknown                    0.0          0.0        0.0        0.0             0.0       0.0       0.0             0.0             0.0             0.0       0.0       0.0       0.0       0.0             0.0       0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0      0.0       0.0             0.0       0.0       0.0             0.0
+pr_auc                            NaN          NaN   0.549471   0.549471        0.300486  0.753444  0.562853        0.353284        0.351722        0.351722  0.270794  0.272343  0.375268  0.206048        0.152776  0.481314  0.481314        0.384519    0.473706    0.473706     0.510912     0.591618        0.406869  0.15913  0.192686        0.156161  0.821638  0.821638        0.335184

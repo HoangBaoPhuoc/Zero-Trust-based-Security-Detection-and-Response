@@ -1,0 +1,9 @@
+{"pod": "opa-server-5f4fb6c7f5-dxf74", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5f4fb6c7f5-kbq72", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5f4fb6c7f5-fq8tl", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-5f4fb6c7f5-dxf74", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-5f4fb6c7f5-kbq72", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-5f4fb6c7f5-fq8tl", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-69b8d779b-t6dvl", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-69b8d779b-k4hsm", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}
+{"pod": "opa-server-69b8d779b-447mw", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none", "required_data": "kc_oidc/issuer", "present": true}}

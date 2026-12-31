@@ -1,0 +1,52 @@
+model,step,params,pr_auc
+RandomForest,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.0
+RandomForest,2,"{'min_samples_leaf': 1, 'max_features': 0.6}",0.0
+RandomForest,3,"{'min_samples_leaf': 5, 'max_features': 'sqrt'}",0.0
+RandomForest,4,"{'min_samples_leaf': 5, 'max_features': 0.6}",0.0
+RandomForest,5,"{'min_samples_leaf': 20, 'max_features': 'sqrt'}",0.0
+RandomForest,6,"{'min_samples_leaf': 20, 'max_features': 0.6}",0.0
+ExtraTrees,1,"{'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.0
+ExtraTrees,2,"{'min_samples_leaf': 1, 'max_features': 0.6}",0.0
+ExtraTrees,3,"{'min_samples_leaf': 5, 'max_features': 'sqrt'}",0.0
+ExtraTrees,4,"{'min_samples_leaf': 5, 'max_features': 0.6}",0.0
+ExtraTrees,5,"{'min_samples_leaf': 20, 'max_features': 'sqrt'}",0.0
+ExtraTrees,6,"{'min_samples_leaf': 20, 'max_features': 0.6}",0.0
+XGBoost,1,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,2,"{'max_depth': 2, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}",0.0
+XGBoost,3,"{'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,4,"{'max_depth': 2, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}",0.0
+XGBoost,5,"{'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,6,"{'max_depth': 4, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}",0.0
+XGBoost,7,"{'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,8,"{'max_depth': 4, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}",0.0
+XGBoost,9,"{'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,10,"{'max_depth': 6, 'n_estimators': 300, 'learning_rate': 0.05, 'wpow': 1}",0.0
+XGBoost,11,"{'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 0.5}",0.0
+XGBoost,12,"{'max_depth': 6, 'n_estimators': 800, 'learning_rate': 0.05, 'wpow': 1}",0.0
+HistGB,1,"{'max_depth': 3, 'learning_rate': 0.02, 'max_iter': 200}",0.0
+HistGB,2,"{'max_depth': 3, 'learning_rate': 0.1, 'max_iter': 200}",0.0
+HistGB,3,"{'max_depth': 6, 'learning_rate': 0.02, 'max_iter': 200}",0.0
+HistGB,4,"{'max_depth': 6, 'learning_rate': 0.1, 'max_iter': 200}",0.0
+LogReg,1,{'C': 0.01},0.0
+LogReg,2,{'C': 0.1},0.0
+LogReg,3,{'C': 1},0.0
+LogReg,4,{'C': 10},0.0
+MLP,1,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.001}",0.0
+MLP,2,"{'hidden_layer_sizes': (32, 16), 'alpha': 0.01}",0.0
+MLP,3,"{'hidden_layer_sizes': (64, 32), 'alpha': 0.001}",0.0
+MLP,4,"{'hidden_layer_sizes': (64, 32), 'alpha': 0.01}",0.0
+SVM,1,"{'C': 0.3, 'gamma': 'scale'}",0.0
+SVM,2,"{'C': 0.3, 'gamma': 0.1}",0.0
+SVM,3,"{'C': 3, 'gamma': 'scale'}",0.0
+SVM,4,"{'C': 3, 'gamma': 0.1}",0.0
+IsolationForest,1,"{'max_samples': 256, 'max_features': 0.5}",0.0
+IsolationForest,2,"{'max_samples': 256, 'max_features': 1.0}",0.0
+IsolationForest,3,"{'max_samples': 4096, 'max_features': 0.5}",0.0
+IsolationForest,4,"{'max_samples': 4096, 'max_features': 1.0}",0.0
+LOF,1,{'n_neighbors': 20},0.0
+LOF,2,{'n_neighbors': 35},0.0
+LOF,3,{'n_neighbors': 100},0.0
+OneClassSVM,1,"{'nu': 0.01, 'gamma': 'scale'}",0.0
+OneClassSVM,2,"{'nu': 0.01, 'gamma': 0.1}",0.0
+OneClassSVM,3,"{'nu': 0.05, 'gamma': 'scale'}",0.0
+OneClassSVM,4,"{'nu': 0.05, 'gamma': 0.1}",0.0

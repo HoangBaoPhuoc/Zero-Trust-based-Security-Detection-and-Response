@@ -1,0 +1,116 @@
+ATTACK UNITS caught / total (validation)
+ case                         attack:burst | rule BLIND attack:burst | rule sees attack:interleave | rule sees attack:scan | rule sees attack:slow | rule BLIND attack:slow | rule sees
+detector                                                                                                                                                                              
+ExtraTrees-ML_alone                              15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+ExtraTrees-rule_ML                               15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+ExtraTrees-rule_specialist                       15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+HistGB-ML_alone                                  15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+HistGB-rule_ML                                   15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+HistGB-rule_specialist                           15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+IsolationForest-ML_alone                          1/15                     3/17                           0/6                     1/2                      0/4                     1/2
+IsolationForest-rule_ML                           4/15                    17/17                           6/6                     2/2                      1/4                     2/2
+LOF-ML_alone                                      0/15                     0/17                           0/6                     2/2                      0/4                     0/2
+LOF-rule_ML                                       1/15                    17/17                           6/6                     2/2                      0/4                     2/2
+LogReg-ML_alone                                   5/15                     3/17                           1/6                     2/2                      0/4                     1/2
+LogReg-rule_ML                                    5/15                    17/17                           6/6                     2/2                      0/4                     2/2
+LogReg-rule_specialist                           15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+MLP-ML_alone                                     15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+MLP-rule_ML                                      15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+MLP-rule_specialist                              15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+OneClassSVM-ML_alone                              1/15                     3/17                           0/6                     2/2                      0/4                     1/2
+OneClassSVM-rule_ML                              15/15                    17/17                           6/6                     2/2                      3/4                     2/2
+RandomForest-ML_alone                            15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+RandomForest-rule_ML                             15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+RandomForest-rule_specialist                     15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+SVM-ML_alone                                     14/15                    12/17                           6/6                     0/2                      4/4                     2/2
+SVM-rule_ML                                      14/15                    17/17                           6/6                     2/2                      4/4                     2/2
+SVM-rule_specialist                              15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+XGBoost-ML_alone                                 15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+XGBoost-rule_ML                                  15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+XGBoost-rule_specialist                          15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+any-new rule                                     15/15                    17/17                           6/6                     2/2                      4/4                     2/2
+rule                                              0/15                    17/17                           6/6                     2/2                      0/4                     2/2
+
+LEGITIMATE WINDOWS flagged % (validation)
+ case                          HB:H1  HB:H2  HB:H3  HB:H4   HB:H5  bg:n1_hard_benign  bg:n3_benign_anomaly  bg:unknown
+detector                                                                                                             
+ExtraTrees-ML_alone             0.0   0.00    0.0   0.36    0.00               0.00                  0.00         0.0
+ExtraTrees-rule_ML              0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+ExtraTrees-rule_specialist      0.0   0.00    0.0   0.00    0.00               0.00                  0.01         0.0
+HistGB-ML_alone                 0.0   0.00    0.0   0.29    0.00               0.00                  0.01         0.0
+HistGB-rule_ML                  0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+HistGB-rule_specialist          0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+IsolationForest-ML_alone        0.0   0.00    0.0   0.43    1.75               0.00                  0.09         0.0
+IsolationForest-rule_ML         0.0   6.56    0.0   0.00    2.10               0.00                  0.01         0.0
+LOF-ML_alone                    0.0   0.00    0.0   0.58    0.00               0.04                  0.04         0.0
+LOF-rule_ML                     0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+LogReg-ML_alone                 0.0   0.00    0.0   0.29    1.40               0.00                  0.14         0.0
+LogReg-rule_ML                  0.0   0.00    0.0   0.00    1.40               0.00                  0.13         0.0
+LogReg-rule_specialist          0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+MLP-ML_alone                    0.0   0.39    0.0   0.58    0.70               0.00                  0.09         0.0
+MLP-rule_ML                     0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+MLP-rule_specialist             0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+OneClassSVM-ML_alone            0.0   0.00    0.0   0.00    0.00               0.02                  0.00         0.0
+OneClassSVM-rule_ML             0.0   0.77    0.0   0.00    1.40               0.00                  0.36         0.0
+RandomForest-ML_alone           0.0   0.00    0.0   0.29    0.35               0.00                  0.00         0.0
+RandomForest-rule_ML            0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+RandomForest-rule_specialist    0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+SVM-ML_alone                    0.0   0.00    0.0   0.43    3.15               0.00                  0.00         0.0
+SVM-rule_ML                     0.0   0.39    0.0   0.00    3.50               0.00                  0.00         0.0
+SVM-rule_specialist             0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+XGBoost-ML_alone                0.0   0.00    0.0   0.36    0.00               0.00                  0.00         0.0
+XGBoost-rule_ML                 0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+XGBoost-rule_specialist         0.0   0.00    0.0   0.00    0.35               0.00                  0.00         0.0
+any-new rule                    0.0  92.28    0.0   0.00  100.00               0.07                  0.37         0.0
+rule                            0.0   0.00    0.0   0.00    0.00               0.00                  0.00         0.0
+left out attack:burst RandomForest 32/32
+left out attack:burst ExtraTrees 31/32
+left out attack:burst XGBoost 32/32
+left out attack:burst HistGB 32/32
+left out attack:burst LogReg 18/32
+left out attack:burst MLP 28/32
+left out attack:interleave RandomForest 6/6
+left out attack:interleave ExtraTrees 6/6
+left out attack:interleave XGBoost 6/6
+left out attack:interleave HistGB 6/6
+left out attack:interleave LogReg 6/6
+left out attack:interleave MLP 6/6
+left out attack:scan RandomForest 2/2
+left out attack:scan ExtraTrees 2/2
+left out attack:scan XGBoost 2/2
+left out attack:scan HistGB 2/2
+left out attack:scan LogReg 2/2
+left out attack:scan MLP 2/2
+left out attack:slow RandomForest 6/6
+left out attack:slow ExtraTrees 6/6
+left out attack:slow XGBoost 6/6
+left out attack:slow HistGB 6/6
+left out attack:slow LogReg 6/6
+left out attack:slow MLP 6/6
+
+UNSEEN ATTACK TYPE
+  never_trained_on        model  rule rule_plus_ML
+     attack:burst RandomForest 17/32        32/32
+     attack:burst   ExtraTrees 17/32        31/32
+     attack:burst      XGBoost 17/32        32/32
+     attack:burst       HistGB 17/32        32/32
+     attack:burst       LogReg 17/32        18/32
+     attack:burst          MLP 17/32        28/32
+attack:interleave RandomForest   6/6          6/6
+attack:interleave   ExtraTrees   6/6          6/6
+attack:interleave      XGBoost   6/6          6/6
+attack:interleave       HistGB   6/6          6/6
+attack:interleave       LogReg   6/6          6/6
+attack:interleave          MLP   6/6          6/6
+      attack:scan RandomForest   2/2          2/2
+      attack:scan   ExtraTrees   2/2          2/2
+      attack:scan      XGBoost   2/2          2/2
+      attack:scan       HistGB   2/2          2/2
+      attack:scan       LogReg   2/2          2/2
+      attack:scan          MLP   2/2          2/2
+      attack:slow RandomForest   2/6          6/6
+      attack:slow   ExtraTrees   2/6          6/6
+      attack:slow      XGBoost   2/6          6/6
+      attack:slow       HistGB   2/6          6/6
+      attack:slow       LogReg   2/6          6/6
+      attack:slow          MLP   2/6          6/6

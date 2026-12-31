@@ -1,0 +1,7 @@
+config,caught,units,ci95,false_alerts_day,window_precision,window_recall,attack:burst,attack:interleave,attack:scan,attack:slow,FP HB:H1,FP HB:H2,FP HB:H3,FP HB:H4,FP HB:H5,FP bg:n1_hard_benign,FP bg:n3_benign_anomaly,FP bg:unknown
+A authz rule + ML on unknown,86,86,96-100%,0.0,1.0,1.0,22/22,30/30,4/4,30/30,0,0,0,0,0,0,0,0
+B ML alone,78,86,83-95%,4.44,0.97,0.57,22/22,29/30,3/4,24/30,0,0,0,0,11,0,0,0
+C history rule + ML,79,86,84-96%,4.44,0.97,0.578,22/22,29/30,3/4,25/30,0,0,0,0,11,0,0,0
+D authz rule,86,86,96-100%,0.0,1.0,1.0,22/22,30/30,4/4,30/30,0,0,0,0,0,0,0,0
+E history rule,61,86,61-79%,0.0,1.0,0.499,15/22,21/30,3/4,22/30,0,0,0,0,0,0,0,0
+"F ML alone, no repeat-read feature",75,86,79-93%,7.1,0.937,0.456,18/22,30/30,4/4,23/30,0,0,0,0,19,0,0,0

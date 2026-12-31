@@ -1,0 +1,14 @@
+{"pod": "opa-server-8475457d5f-x7vsq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-8475457d5f-4bfkc", "ok": false, "decision": null}
+{"pod": "opa-server-8475457d5f-4bfkc", "ok": false, "decision": null}
+{"pod": "opa-server-8475457d5f-4bfkc", "ok": false, "decision": null}
+{"pod": "opa-server-8475457d5f-c6g2b", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-8475457d5f-x7vsq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-8475457d5f-4bfkc", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-8475457d5f-c6g2b", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-84cd5b46cc-w8trv", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-84cd5b46cc-rrxrn", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-84cd5b46cc-6z9dl", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-57c66ccc65-dbspc", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-57c66ccc65-xsdp5", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-57c66ccc65-5xqhs", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}

@@ -1,0 +1,17 @@
+{"pod": "opa-server-594d9df9d-276kk", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-276kk", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-276kk", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-62ldc", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-62ldc", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-62ldc", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-594d9df9d-pl9qt", "ok": false, "decision": null}
+{"pod": "opa-server-594d9df9d-pl9qt", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-594d9df9d-276kk", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-594d9df9d-62ldc", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-594d9df9d-pl9qt", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-6685b5d8fd-pqldb", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-6685b5d8fd-rsx54", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-6685b5d8fd-v2wcq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-58b9d498c4-ht5qq", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-58b9d498c4-r5p7f", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
+{"pod": "opa-server-58b9d498c4-j5vpd", "ok": true, "decision": {"allowed": true, "object_kind": "none", "object_shadow_deny": false, "object_verdict": "none"}}
