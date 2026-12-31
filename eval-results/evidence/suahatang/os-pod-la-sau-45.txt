@@ -1,0 +1,5 @@
+# pod la trong eval-bench, OpenStack, 2026-12-24T03:05:25Z
+postgresdb:5432 curl_exit=7 BI_CHAN
+crapi-identity:8080 curl_exit=7 BI_CHAN
+opa-server:9191 curl_exit=7 BI_CHAN
+opa-server:8181 curl_exit=7 BI_CHAN

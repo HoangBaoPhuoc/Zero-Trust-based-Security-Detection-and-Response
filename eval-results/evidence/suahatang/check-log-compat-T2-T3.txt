@@ -1,0 +1,12 @@
+truoc: 16069 quyet dinh, 16069 duoc phep | sau: 16057, 16057
+[DAT ] truong bi mat: []
+[DAT ] hop bi mat: []
+[DAT ] hop moi: []
+[DAT ] gan nguoi dung: 73.5% -> 73.7%
+[DAT ] chu ky token trong log: 4152 -> 0 dong
+[DAT ] tu choi moi: {}
+[GHI ] tu choi chuyen tu BFF sang PDP (dung thiet ke): {}
+
+real	1m10.389s
+user	0m4.602s
+sys	0m0.158s

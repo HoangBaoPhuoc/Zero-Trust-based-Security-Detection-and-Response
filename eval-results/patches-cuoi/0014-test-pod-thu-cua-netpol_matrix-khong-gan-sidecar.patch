@@ -1,0 +1,29 @@
+From 5b6769b8af62798de39b9e5b992db80bf24c3b1d Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Thu, 24 Dec 2026 03:02:09 +0000
+Subject: [PATCH 14/17] test: pod thu cua netpol_matrix khong gan sidecar
+
+Namespace monitoring bat istio-injection nen sidecar cua pod thu nhan ket noi TCP truoc, curl tra 56 va o A2-03 bi doc nham la REACHED.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014rM9D4ZT3JaC8QPfBnkS7e
+---
+ tests/netpol_matrix.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/netpol_matrix.sh b/tests/netpol_matrix.sh
+index b84c8bd3..3e9d3f91 100755
+--- a/tests/netpol_matrix.sh
++++ b/tests/netpol_matrix.sh
+@@ -82,7 +82,7 @@ trap cleanup EXIT
+ start_probes() {
+   for n in "${PROBE_NS[@]}"; do
+     kubectl --context "$AWS" -n "$n" delete pod netpol-probe --ignore-not-found --wait=true >/dev/null 2>&1
+-    kubectl --context "$AWS" -n "$n" run netpol-probe --image=curlimages/curl --restart=Never \
++    kubectl --context "$AWS" -n "$n" run netpol-probe --image=curlimages/curl --restart=Never --labels=run=netpol-probe,sidecar.istio.io/inject=false \
+       --command -- sleep 600 >/dev/null 2>&1
+   done
+   for n in "${PROBE_NS[@]}"; do
+-- 
+2.43.0
+

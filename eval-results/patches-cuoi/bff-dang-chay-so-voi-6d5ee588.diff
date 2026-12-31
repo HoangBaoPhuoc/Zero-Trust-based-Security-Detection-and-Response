@@ -1,0 +1,106 @@
+--- a/services/bff/main.py
++++ b/services/bff/main.py
+@@ -116,6 +116,14 @@
+     ])))
+ ]
+ 
++# ── Nơi ra quyết định (PDP) ──────────────────────────────────────────────────
++# "bff": BFF tự chặn token hết hạn/vai trò/thiết bị/step-up trước khi gọi backend (hành vi cũ) nên OPA không thấy
++#        các request này và không có decision log cho chúng.
++# "pdp": BFF chuyển request kèm tín hiệu cho sidecar, OPA quyết định; BFF chỉ diễn đạt lại lý do từ chối cho
++#        trình duyệt. Chỉ bật SAU khi chính sách có deny_reason đã chạy ở cả hai cụm và user_gate_enforced = true.
++ZT_ENFORCE_AT = os.getenv("ZT_ENFORCE_AT", "bff").strip().lower()
++_PDP_REASON_HEADER = "x-zt-deny-reason"
++
+ # ── Session ────────────────────────────────────────────────────────────────
+ SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_urlsafe(32)
+ SESSION_COOKIE = "ztlab_bff_session"
+@@ -683,6 +691,35 @@
+     return resp
+ 
+ 
++
++
++async def _deny(reason: str, session: dict, method: str, path: str, decided_by: str,
++                live_revoked: bool = False) -> JSONResponse:
++    """Phản hồi + audit cho một lần từ chối. Dùng chung cho cả hai nơi quyết định nên trình duyệt, luật cảnh báo
++    (bff-audit: rbac_denied, step_up_required, device_trust_denied) và bộ trích đặc trưng không thấy khác biệt."""
++    user = session.get("username")
++    if reason == "invalid_token":
++        return JSONResponse({"error": "unauthenticated", "reason": "token_rejected",
++                             "login_url": "/auth/start"}, status_code=401)
++    if reason == "suspicious_device":
++        await _audit("device_trust_denied", username=user, path=path,
++                     reason="revoked" if live_revoked else "suspicious", decided_by=decided_by)
++        return JSONResponse({"error": "forbidden",
++                             "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
++    if reason == "device_posture":
++        await _audit("device_trust_denied", username=user, path=path, reason="posture", decided_by=decided_by)
++        return JSONResponse({"error": "forbidden", "reason": "device_posture"}, status_code=403)
++    if reason == "insufficient_role":
++        await _audit("rbac_denied", username=user, path=path, method=method, roles=session.get("roles"),
++                     decided_by=decided_by)
++        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
++    if reason == "step_up_required":
++        await _audit("step_up_required", username=user, path=path, method=method, acr=session.get("acr", ""),
++                     decided_by=decided_by)
++        return JSONResponse({"error": "step_up_required", "stepup_url": "/auth/start-stepup"}, status_code=401)
++    await _audit("pdp_denied", username=user, path=path, method=method, reason=reason, decided_by=decided_by)
++    return JSONResponse({"error": "forbidden", "reason": "policy"}, status_code=403)
++
+ # ── reverse proxy → crAPI ──────────────────────────────────────────────────
+ async def _proxy(request: Request, base: str, upstream_path: str,
+                  inject: dict[str, str] | None = None) -> Response:
+@@ -737,28 +774,22 @@
+     # nhập tiếp theo.
+     device_id = session.get("device_id")
+     live_revoked = bool(device_id) and device_id in _revoked_device_ids()
+-    if (session.get("device_trust") == "suspicious" or live_revoked) and request.method in ("POST", "PUT", "PATCH", "DELETE"):
+-        await _audit("device_trust_denied", username=session.get("username"), path=full_path,
+-                     reason="revoked" if live_revoked else "suspicious")
+-        return JSONResponse({"error": "forbidden", "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
+-
+-    # RBAC (gương của OPA — cần cho hop cross-cloud bff→identity)
+-    if not _rbac_ok(session.get("roles", []), request.method, full_path):
+-        await _audit("rbac_denied", username=session.get("username"),
+-                     path=full_path, method=request.method, roles=session.get("roles"))
+-        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
+-
+-    # step-up: hành động nhạy cảm cần acr=high (OPA cũng chặn ở Phase 3)
+-    if _is_sensitive(request.method, full_path) and session.get("acr") != "high":
+-        await _audit("step_up_required", username=session.get("username"), path=full_path,
+-                     method=request.method, acr=session.get("acr", ""))
+-        return JSONResponse({"error": "step_up_required",
+-                             "stepup_url": "/auth/start-stepup"}, status_code=401)
++    device_trust = "suspicious" if live_revoked else session.get("device_trust", "suspicious")
++    if ZT_ENFORCE_AT != "pdp":
++        reason = ""
++        if device_trust == "suspicious" and request.method in _WRITE_METHODS:
++            reason = "suspicious_device"
++        elif not _rbac_ok(session.get("roles", []), request.method, full_path):
++            reason = "insufficient_role"
++        elif _is_sensitive(request.method, full_path) and session.get("acr") != "high":
++            reason = "step_up_required"
++        if reason:
++            return await _deny(reason, session, request.method, full_path, "bff", live_revoked)
+ 
+     inject = {
+         "authorization": f"Bearer {session['crapi_token']}",
+         "x-access-token": session["access_token"],
+-        "x-device-trust": session.get("device_trust", "suspicious"),
++        "x-device-trust": device_trust,
+         "x-device-posture": session.get("device_posture", "unknown"),
+         "x-forwarded-for": _client_ip(request),
+     }
+@@ -766,6 +797,11 @@
+     if ref:
+         inject[object_authz.HEADER] = await _object_authz_attr(ref, session.get("username", ""))
+     resp = await _proxy(request, _BACKENDS[svc], full_path, inject)
++    pdp_reason = resp.headers.get(_PDP_REASON_HEADER, "")
++    if pdp_reason:
++        if resp.status_code == 403:
++            return await _deny(pdp_reason, session, request.method, full_path, "pdp", live_revoked)
++        del resp.headers[_PDP_REASON_HEADER]  # tín hiệu nội bộ, không trả ra trình duyệt
+     await _learn_object_grants(session.get("username", ""), request.method, full_path, resp.status_code, resp.body)
+     if _is_sensitive(request.method, full_path) and resp.status_code < 400:
+         await _audit("sensitive_action_ok", username=session.get("username"),

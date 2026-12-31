@@ -1,0 +1,223 @@
+From cd1b781febaecb3e1f0fe06432940ec6942f07b9 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 14:33:21 +0700
+Subject: [PATCH 02/17] netpol: tach baseline theo chieu, siet rule gateway
+
+---
+ docs/GENERATED-SERVICE-GRAPH.md               |  1 +
+ .../network-policies/aws-allow-list.yaml      | 28 +++++------
+ .../aws-pod-segmentation.yaml                 |  2 +-
+ k8s/crapi/network-policies/os-allow-list.yaml | 14 ++++--
+ policy/service-graph-crapi.yaml               | 13 +++---
+ scripts/gen-networkpolicy.py                  | 46 +++++++++++--------
+ 6 files changed, 57 insertions(+), 47 deletions(-)
+
+diff --git a/docs/GENERATED-SERVICE-GRAPH.md b/docs/GENERATED-SERVICE-GRAPH.md
+index 9a6c27c6..ff5079d6 100644
+--- a/docs/GENERATED-SERVICE-GRAPH.md
++++ b/docs/GENERATED-SERVICE-GRAPH.md
+@@ -39,6 +39,7 @@
+ | `spiffe://ztlab.local/aws/crapi-community` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
+ | `spiffe://ztlab.local/aws/crapi-workshop` | `spiffe://ztlab.local/openstack/crapi-identity` _(cross-cloud)_ | POST `/identity/api/auth/verify`; GET `/identity/health_check` |
+ | `spiffe://ztlab.local/openstack/crapi-seed` | `spiffe://ztlab.local/openstack/crapi-identity` | GET `/identity/api/v2/vehicle/vehicles`; POST `/identity/api/v2/vehicle/resend_email, /identity/api/v2/vehicle/add_vehicle` |
++| `spiffe://ztlab.local/aws/crapi-workshop` | `spiffe://ztlab.local/aws/crapi-workshop` | GET `/workshop/api/mechanic/receive_report?` |
+ | `spiffe://ztlab.local/aws/bff` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms, /resources, /js`; POST `/realms` |
+ | `spiffe://ztlab.local/aws/opa` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |
+ | `spiffe://ztlab.local/aws/opa-jwks-fetcher` | `spiffe://ztlab.local/openstack/keycloak` _(cross-cloud)_ | GET `/realms` |
+diff --git a/k8s/crapi/network-policies/aws-allow-list.yaml b/k8s/crapi/network-policies/aws-allow-list.yaml
+index 43da2f2f..8e327673 100644
+--- a/k8s/crapi/network-policies/aws-allow-list.yaml
++++ b/k8s/crapi/network-policies/aws-allow-list.yaml
+@@ -18,31 +18,16 @@
+ # service-graph (_intra_ns_egress_ports) và hợp vào danh sách viết tay.
+ # Chẩn đoán cũ "node thiếu ipset nên rule vô hiệu" là SAI (xem
+ # aws-pod-segmentation.yaml).
+-
+ ---
+ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+-  name: aws-crapi-allow-baseline
++  name: aws-crapi-allow-baseline-ingress
+   namespace: crapi
+ spec:
+   podSelector: {}
+-  policyTypes: [Ingress, Egress]
++  policyTypes: [Ingress]
+   ingress:
+-    # Traefik (kube-system) -> waf :8080 (bien CU, giu song song toi khi bien MOI verify xong - Phan 1.3)
+-    - from:
+-        - namespaceSelector:
+-            matchLabels: { kubernetes.io/metadata.name: kube-system }
+-      ports:
+-        - { port: 8080, protocol: TCP }
+-        - { port: 15006, protocol: TCP }
+-    # Istio IngressGateway (istio-system) -> waf :8080 (bien MOI, Phan 1.3) - xac nhan song 2026-09-13: thieu rule nay lam ECONNREFUSED tu gateway pod, kube-router THAT SU enforce netpol namespace-scoped cho traffic nay (khac mo ta chung 'khong enforce cho sidecar' trong tai lieu - do la ve L7/rule khac, khong phai default-deny theo namespace)
+-    - from:
+-        - namespaceSelector:
+-            matchLabels: { kubernetes.io/metadata.name: istio-system }
+-      ports:
+-        - { port: 8080, protocol: TCP }
+-        - { port: 15006, protocol: TCP }
+     # Prometheus scrape
+     - from:
+         - namespaceSelector:
+@@ -57,6 +42,15 @@ spec:
+             matchLabels: { kubernetes.io/metadata.name: spire }
+       ports:
+         - { port: 8181, protocol: TCP }
++---
++apiVersion: networking.k8s.io/v1
++kind: NetworkPolicy
++metadata:
++  name: aws-crapi-allow-baseline-egress
++  namespace: crapi
++spec:
++  podSelector: {}
++  policyTypes: [Egress]
+   egress:
+     # DNS
+     - to:
+diff --git a/k8s/crapi/network-policies/aws-pod-segmentation.yaml b/k8s/crapi/network-policies/aws-pod-segmentation.yaml
+index 1e3c58bc..9f4b0aed 100644
+--- a/k8s/crapi/network-policies/aws-pod-segmentation.yaml
++++ b/k8s/crapi/network-policies/aws-pod-segmentation.yaml
+@@ -240,7 +240,7 @@ spec:
+             matchLabels: { kubernetes.io/metadata.name: istio-system }
+           podSelector:
+             matchLabels:
+-              app: istio-ingressgateway-service-account
++              app: istio-ingressgateway
+       ports:
+         - port: 8080
+           protocol: TCP
+diff --git a/k8s/crapi/network-policies/os-allow-list.yaml b/k8s/crapi/network-policies/os-allow-list.yaml
+index 00292aa8..b096ef53 100644
+--- a/k8s/crapi/network-policies/os-allow-list.yaml
++++ b/k8s/crapi/network-policies/os-allow-list.yaml
+@@ -18,16 +18,15 @@
+ # service-graph (_intra_ns_egress_ports) và hợp vào danh sách viết tay.
+ # Chẩn đoán cũ "node thiếu ipset nên rule vô hiệu" là SAI (xem
+ # aws-pod-segmentation.yaml).
+-
+ ---
+ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+-  name: os-crapi-allow-baseline
++  name: os-crapi-allow-baseline-ingress
+   namespace: crapi
+ spec:
+   podSelector: {}
+-  policyTypes: [Ingress, Egress]
++  policyTypes: [Ingress]
+   ingress:
+     # cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz
+     - from:
+@@ -55,6 +54,15 @@ spec:
+             matchLabels: { kubernetes.io/metadata.name: spire }
+       ports:
+         - { port: 8181, protocol: TCP }
++---
++apiVersion: networking.k8s.io/v1
++kind: NetworkPolicy
++metadata:
++  name: os-crapi-allow-baseline-egress
++  namespace: crapi
++spec:
++  podSelector: {}
++  policyTypes: [Egress]
+   egress:
+     # DNS
+     - to:
+diff --git a/policy/service-graph-crapi.yaml b/policy/service-graph-crapi.yaml
+index 14fae4c3..72e6cec0 100644
+--- a/policy/service-graph-crapi.yaml
++++ b/policy/service-graph-crapi.yaml
+@@ -25,7 +25,9 @@ workloads:
+   # Phần 1.3 — biên vào mesh thật (Istio IngressGateway, k8s/istio/istio-operator.yaml
+   # components.ingressGateways), thay hop Traefik->waf (không sidecar, đã chứng
+   # minh trong KIEM-KE-HOP.md là KHÔNG hề có source_principal/enforcement).
+-  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account }
++  # app_label: nhãn thật của pod gateway là `app: istio-ingressgateway` (k8s/istio/istio-operator.yaml);
++  # thiếu trường này thì aws-pod-waf chọn nhầm theo tên ServiceAccount và không khớp pod nào.
++  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account, app_label: istio-ingressgateway }
+   aws/bff:              { cluster: aws, namespace: crapi, service_account: bff }
+   aws/crapi-web:        { cluster: aws, namespace: crapi, service_account: crapi-web }
+   aws/crapi-community:  { cluster: aws, namespace: crapi, service_account: crapi-community }
+@@ -260,12 +262,9 @@ edges:
+ netpol_baseline:
+   aws:
+     ingress:
+-      - from_ns: kube-system
+-        ports: [8080, 15006]
+-        comment: "Traefik (kube-system) -> waf :8080 (bien CU, giu song song toi khi bien MOI verify xong - Phan 1.3)"
+-      - from_ns: istio-system
+-        ports: [8080, 15006]
+-        comment: "Istio IngressGateway (istio-system) -> waf :8080 (bien MOI, Phan 1.3) - xac nhan song 2026-09-13: thieu rule nay lam ECONNREFUSED tu gateway pod, kube-router THAT SU enforce netpol namespace-scoped cho traffic nay (khac mo ta chung 'khong enforce cho sidecar' trong tai lieu - do la ve L7/rule khac, khong phai default-deny theo namespace)"
++      # Đã bỏ hai rule `from_ns: kube-system` (Traefik, không còn trên đường crAPI) và
++      # `from_ns: istio-system` :8080/:15006. Baseline chọn MỌI pod nên hai rule này mở
++      # cả bff:8080 cho gateway, bỏ qua WAF. Quyền gateway -> waf nay nằm ở aws-pod-waf.
+       - from_ns: monitoring
+         ports: [8080, 15006, 8181]
+         comment: "Prometheus scrape"
+diff --git a/scripts/gen-networkpolicy.py b/scripts/gen-networkpolicy.py
+index 66207bf4..f1606a8d 100644
+--- a/scripts/gen-networkpolicy.py
++++ b/scripts/gen-networkpolicy.py
+@@ -388,25 +388,33 @@ def gen_baseline(graph: dict, cluster: str) -> str:
+                                           _intra_ns_egress_ports(graph, cluster))
+     egress_rules += _cross_cloud_egress_rules(graph, cluster)
+ 
+-    parts = [BASELINE_HEADER, "---",
+-              "apiVersion: networking.k8s.io/v1",
+-              "kind: NetworkPolicy",
+-              "metadata:",
+-              f"  name: {name}-crapi-allow-baseline",
+-              f"  namespace: {NS}",
+-              "spec:",
+-              "  podSelector: {}",
+-              "  policyTypes: [Ingress, Egress]",
+-              "  ingress:"]
+-    for rule in ingress_rules:
+-        if rule.get("comment"):
+-            parts.append(f"    # {rule['comment']}")
+-        parts.append(_render_peer_rule("ingress", rule))
+-    parts.append("  egress:")
+-    for rule in egress_rules:
+-        if rule.get("comment"):
+-            parts.append(f"    # {rule['comment']}")
+-        parts.append(_render_peer_rule("egress", rule))
++    # MỖI POLICY CHỈ MỘT CHIỀU (sửa H3 / AUDIT-THUC-THI §3.4). kube-router v2.0.1
++    # (nhúng trong k3s v1.29.3) xử lý policy có cả hai chiều khác với policy một
++    # chiều: pkg/controllers/netpol/pod.go::setupPodNetpolRules nhảy vào chain
++    # của policy "Both" mà KHÔNG lọc `-d <podIP>`/`-s <podIP>`, trong khi policy
++    # chỉ Ingress có `-d` và policy chỉ Egress có `-s`. Vì vậy gói đi TỚI pod
++    # đích cũng được xét bằng rule egress "cùng ns :<cổng>" của chính policy đó,
++    # khớp, được đánh dấu cho phép và bỏ qua mọi rule ingress theo pod đích.
++    # Tách làm hai policy cùng podSelector, cùng rule là đủ để đúng đặc tả.
++    def _doc(direction: str, rules: list[dict]) -> list[str]:
++        title = direction.capitalize()
++        out = ["---",
++               "apiVersion: networking.k8s.io/v1",
++               "kind: NetworkPolicy",
++               "metadata:",
++               f"  name: {name}-crapi-allow-baseline-{direction}",
++               f"  namespace: {NS}",
++               "spec:",
++               "  podSelector: {}",
++               f"  policyTypes: [{title}]",
++               f"  {direction}:"]
++        for rule in rules:
++            if rule.get("comment"):
++                out.append(f"    # {rule['comment']}")
++            out.append(_render_peer_rule(direction, rule))
++        return out
++
++    parts = [BASELINE_HEADER.rstrip("\n")] + _doc("ingress", ingress_rules) + _doc("egress", egress_rules)
+     return "\n".join(parts) + "\n"
+ 
+ 
+-- 
+2.43.0
+

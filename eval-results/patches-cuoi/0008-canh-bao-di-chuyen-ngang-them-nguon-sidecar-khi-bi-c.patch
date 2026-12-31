@@ -1,0 +1,36 @@
+From a2b69f9cb3d7445b58b0e090d0e4f9b21438325e Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 14:51:19 +0700
+Subject: [PATCH 08/17] canh bao di chuyen ngang: them nguon sidecar khi bi
+ chan o L4
+
+---
+ .../grafana/alerting/lateral-movement-alert.yml      | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/plg-stack/grafana/alerting/lateral-movement-alert.yml b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+index 7926065b..f95fa7f0 100644
+--- a/plg-stack/grafana/alerting/lateral-movement-alert.yml
++++ b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+@@ -19,9 +19,15 @@ groups:
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              # Dựa vào LÝ DO từ chối của PDP, không dựa vào đường dẫn: gọi ngoài service_acl hoặc không có
+-              # SVID hợp lệ, bất kể workload nào gọi và gọi đường nào.
+-              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [10m]))'
++              # Ba nguồn, cộng lại khác 0 là bắn:
++              # (1) PDP từ chối vì gọi ngoài service_acl hoặc không có SVID hợp lệ. Dựa vào lý do, không dựa vào đường dẫn.
++              # (2)(3) NetworkPolicy chặn ngay ở L4 nên request không tới được OPA. Dấu vết duy nhất là sidecar của pod
++              #     GỌI ghi response_flags có UF (không kết nối được). Bỏ các đích hợp lệ của từng dịch vụ để lúc
++              #     identity, Postgres hoặc MongoDB sập không thành cảnh báo giả.
++              expr: >-
++                (sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [10m])) or vector(0))
++                + (sum(count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-web-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(istio-system|plg-stack).*" [10m])) or vector(0))
++                + (sum(count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-(community|workshop)-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(crapi-identity|postgres|mongodb|istio-system|plg-stack).*" [10m])) or vector(0))
+               instant: true
+               queryType: instant
+               refId: A
+-- 
+2.43.0
+

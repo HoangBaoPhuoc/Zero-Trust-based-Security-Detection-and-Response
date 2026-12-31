@@ -1,0 +1,24 @@
+# Ma trận NetworkPolicy — 2026-12-24T02:57:29Z — 21/22 MATCH, 1 MISMATCH
+# id|dạng-rule|đường-đi|nguồn -> đích|kỳ-vọng|quan-sát|verdict
+A1-01|A1|B2,B3|waf -> bff (10.42.0.49:8080)|allow|curl_exit=56 REACHED|MATCH
+A1-02|A1|B2,B3|crapi-web -> bff (10.42.0.49:8080)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-03|A1|B2,B3|crapi-community -> bff (10.42.0.49:8080)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-04|A1|B2,B3|bff -> crapi-workshop (10.42.2.38:8000)|allow|curl_exit=56 REACHED|MATCH
+A1-05|A1|B1,B3|crapi-web -> crapi-workshop (10.42.2.38:8000)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-06|A1|B2,B3|crapi-web -> opa (10.42.1.16:9191)|allow|curl_exit=56 REACHED|MATCH
+A1-07|A1|B2,B4|bff -> redis (10.42.2.29:6379)|allow|curl_exit=52 REACHED|MATCH
+A1-08|A1|B1,B4|crapi-web -> redis (10.42.2.29:6379)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-09|A1|B2,B4|crapi-community -> redis (10.42.2.29:6379)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-10|A1|B2,B4|crapi-community -> mongodb (10.42.2.9:27017)|allow|curl_exit=0 REACHED|MATCH
+A1-11|A1|B1,B4|crapi-web -> mongodb (10.42.2.9:27017)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A1-12|A1|B2,B4|bff -> mongodb (10.42.2.9:27017)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A2-01|A2|B2,B3|monitoring/probe -> bff (10.42.0.49:8080)|allow|curl_exit=0 REACHED|MATCH
+A2-02|A2|B1,B3|monitoring/probe -> opa (10.42.1.16:8181)|allow|curl_exit=0 REACHED|MATCH
+A2-03|A2|B2,B4|monitoring/probe -> redis (10.42.2.29:6379)|deny|curl_exit=56 REACHED|MISMATCH
+A2-04|A2|B2,B3|default/probe -> bff (10.42.0.49:8080)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A2-05|A2|B2,B3|default/probe -> opa (10.42.1.16:8181)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A3-01|A3|B2,B3|crapi-community -> openstack-node:NodePort identity (192.168.101.12:30090)|allow|curl_exit=56 REACHED|MATCH
+A3-02|A3|B2,B4|crapi-community -> openstack-node:k3s-API (192.168.101.12:6443)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A3-03|A3|B2,B4|crapi-community -> openstack-node:ssh (192.168.101.12:22)|deny|curl_exit=7 BLOCKED_REFUSED|MATCH
+A3-c1|A3-ctl|B2,B4|default/probe(đối chứng) -> openstack-node:ssh (192.168.101.12:22)|allow|curl_exit=1 REACHED|MATCH
+A3-c2|A3-ctl|B2,B4|default/probe(đối chứng) -> openstack-node:NodePort identity (192.168.101.12:30090)|allow|curl_exit=56 REACHED|MATCH

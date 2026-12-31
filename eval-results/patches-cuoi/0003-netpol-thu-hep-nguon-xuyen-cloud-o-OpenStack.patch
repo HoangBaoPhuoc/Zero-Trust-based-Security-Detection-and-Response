@@ -1,0 +1,199 @@
+From 09e14af67a5de979d067817af6d5dc369509bf18 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 14:34:16 +0700
+Subject: [PATCH 03/17] netpol: thu hep nguon xuyen cloud o OpenStack
+
+---
+ k8s/crapi/network-policies/os-allow-list.yaml | 13 ------
+ .../network-policies/os-pod-segmentation.yaml | 42 +++++++------------
+ policy/service-graph-crapi.yaml               | 25 ++++++-----
+ scripts/gen-networkpolicy.py                  | 28 ++++++-------
+ 4 files changed, 40 insertions(+), 68 deletions(-)
+
+diff --git a/k8s/crapi/network-policies/os-allow-list.yaml b/k8s/crapi/network-policies/os-allow-list.yaml
+index b096ef53..e2a23085 100644
+--- a/k8s/crapi/network-policies/os-allow-list.yaml
++++ b/k8s/crapi/network-policies/os-allow-list.yaml
+@@ -28,19 +28,6 @@ spec:
+   podSelector: {}
+   policyTypes: [Ingress]
+   ingress:
+-    # cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz
+-    - from:
+-        - ipBlock: { cidr: 10.10.1.0/24 }
+-        - ipBlock: { cidr: 10.10.0.0/24 }
+-        - ipBlock: { cidr: 10.200.0.0/24 }
+-        - ipBlock: { cidr: 10.42.0.0/16 }
+-        - ipBlock: { cidr: 192.168.101.0/24 }
+-      ports:
+-        - { port: 8080, protocol: TCP }
+-        - { port: 5432, protocol: TCP }
+-        - { port: 15006, protocol: TCP }
+-        - { port: 8181, protocol: TCP }
+-        - { port: 9191, protocol: TCP }
+     # Prometheus scrape
+     - from:
+         - namespaceSelector:
+diff --git a/k8s/crapi/network-policies/os-pod-segmentation.yaml b/k8s/crapi/network-policies/os-pod-segmentation.yaml
+index 4eaf25a2..c4f9b2e6 100644
+--- a/k8s/crapi/network-policies/os-pod-segmentation.yaml
++++ b/k8s/crapi/network-policies/os-pod-segmentation.yaml
+@@ -42,16 +42,12 @@ spec:
+           protocol: TCP
+         - port: 15006
+           protocol: TCP
+-    # Ý ĐỊNH thật: 192.168.101.0/24 (private_cidr của cụm đích) — kube-router
+-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
+-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
+-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng 0.0.0.0/0, giới hạn đúng
+-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
+-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
+-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
++    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock:
+-            cidr: 0.0.0.0/0
++        - ipBlock: { cidr: 192.168.101.0/24 }
++        - ipBlock: { cidr: 10.42.0.0/32 }
++        - ipBlock: { cidr: 10.42.1.0/32 }
++        - ipBlock: { cidr: 10.42.2.0/32 }
+       ports:
+         - port: 8080
+           protocol: TCP
+@@ -79,16 +75,12 @@ spec:
+           protocol: TCP
+         - port: 15006
+           protocol: TCP
+-    # Ý ĐỊNH thật: 192.168.101.0/24 (private_cidr của cụm đích) — kube-router
+-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
+-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
+-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng 0.0.0.0/0, giới hạn đúng
+-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
+-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
+-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
++    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock:
+-            cidr: 0.0.0.0/0
++        - ipBlock: { cidr: 192.168.101.0/24 }
++        - ipBlock: { cidr: 10.42.0.0/32 }
++        - ipBlock: { cidr: 10.42.1.0/32 }
++        - ipBlock: { cidr: 10.42.2.0/32 }
+       ports:
+         - port: 8080
+           protocol: TCP
+@@ -147,16 +139,12 @@ spec:
+       ports:
+         - port: 5432
+           protocol: TCP
+-    # Ý ĐỊNH thật: 192.168.101.0/24 (private_cidr của cụm đích) — kube-router
+-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
+-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
+-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng 0.0.0.0/0, giới hạn đúng
+-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
+-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
+-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
++    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock:
+-            cidr: 0.0.0.0/0
++        - ipBlock: { cidr: 192.168.101.0/24 }
++        - ipBlock: { cidr: 10.42.0.0/32 }
++        - ipBlock: { cidr: 10.42.1.0/32 }
++        - ipBlock: { cidr: 10.42.2.0/32 }
+       ports:
+         - port: 5432
+           protocol: TCP
+diff --git a/policy/service-graph-crapi.yaml b/policy/service-graph-crapi.yaml
+index 72e6cec0..94e1fdb0 100644
+--- a/policy/service-graph-crapi.yaml
++++ b/policy/service-graph-crapi.yaml
+@@ -18,7 +18,14 @@ trust_domain: ztlab.local
+ # (register_node_alias) — không đổi tuỳ tiện, mọi workload entry parent vào đây.
+ clusters:
+   aws:       { context: ctx-aws,       node_parent: "spiffe://ztlab.local/nodes/aws-k3s",  private_cidr: 10.10.1.0/24 }
+-  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24 }
++  # nodeport_source_cidrs: địa chỉ nguồn THẬT mà pod đích nhìn thấy khi có gọi xuyên cloud qua NodePort.
++  #   - Pod nằm ngay trên node nhận NodePort: nguồn = IP SNAT của os_gateway, thuộc private_cidr.
++  #   - Pod nằm ở node khác: kube-proxy MASQUERADE khi gói ra flannel.1, nên nguồn = địa chỉ của
++  #     flannel.1 trên node nhận, tức 10.42.<N>.0 (địa chỉ mạng của podCIDR node đó, không bao giờ là IP pod).
++  # Ca thứ hai là lời giải thích cho ghi chú cũ "ipBlock /24, /32 không khớp, chỉ 0.0.0.0/0 chạy".
++  # PHẢI khớp `kubectl get nodes -o custom-columns=N:.metadata.name,C:.spec.podCIDR`.
++  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24,
++               nodeport_source_cidrs: [192.168.101.0/24, 10.42.0.0/32, 10.42.1.0/32, 10.42.2.0/32] }
+ 
+ workloads:
+   aws/waf:              { cluster: aws, namespace: crapi, service_account: waf }
+@@ -322,18 +329,10 @@ netpol_baseline:
+         comment: "opa-jwks-fetcher -> kube-apiserver node thật (VIP bị DNAT trước khi netpol filter chạy)"
+   openstack:
+     ingress:
+-      - from_cidrs: [10.10.1.0/24, 10.10.0.0/24, 10.200.0.0/24, 10.42.0.0/16, 192.168.101.0/24]
+-        ports: [8080, 5432, 15006, 8181, 9191]
+-        # Phần 2.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) — 9191
+-        # (ext_authz thật của OPA) THIẾU ở đây từ đầu; "fix" ban đầu tối nay
+-        # (đăng ký thêm edge keycloak->opa ở dưới, sinh ra os-pod-opa) dựa vào
+-        # rule podSelector — bản 2026-09-19 kết luận "0% hiệu lực vì node thiếu
+-        # ipset": KẾT LUẬN ĐÓ SAI (đã đo lại 2026-09-26: k3s tự có ipset, policy
+-        # podSelector chạy đúng; baocao-hatang/AUDIT-THUC-THI.md §3.1). Thêm 9191 thẳng vào
+-        # baseline này vẫn là fix đúng (cổng ext_authz phải nằm trong danh sách
+-        # cho phép của baseline). Verify sống: sau khi thêm, keycloak -> opa:9191
+-        # (ext_authz) hết cx_connect_fail, decision log xuất hiện lại.
+-        comment: "cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz"
++      # Đã bỏ rule from_cidrs [.., 10.42.0.0/16, 192.168.101.0/24] :8080/:5432/:8181/:9191/:15006.
++      # 10.42.0.0/16 là dải pod của chính cụm, nên rule đó cho MỌI pod ở MỌI namespace vào thẳng
++      # Postgres, OPA và crapi-identity. Quyền xuyên cloud nay nằm ở từng policy os-pod-* với
++      # nodeport_source_cidrs; quyền keycloak -> opa:9191 nằm ở os-pod-opa.
+       - from_ns: monitoring
+         ports: [8080, 15006]
+         comment: "Prometheus scrape"
+diff --git a/scripts/gen-networkpolicy.py b/scripts/gen-networkpolicy.py
+index f1606a8d..47a940c6 100644
+--- a/scripts/gen-networkpolicy.py
++++ b/scripts/gen-networkpolicy.py
+@@ -131,21 +131,17 @@ def render_policy(
+     # since that's its real listening port (a NodePort's l4_ports value is
+     # the externally-visible port, already rewritten by kube-proxy DNAT by
+     # the time NetworkPolicy admission actually inspects the packet).
++    grouped: dict[tuple, list[str]] = {}
+     for cidr, ports, intended_cidr in cross_cluster_ingress or []:
+-        from_blocks.append(
+-            f"""    # Ý ĐỊNH thật: {intended_cidr} (private_cidr của cụm đích) — kube-router
+-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
+-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
+-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng {cidr}, giới hạn đúng
+-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
+-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
+-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
+-    - from:
+-        - ipBlock:
+-            cidr: {cidr}
+-      ports:
+-{render_ports(ports)}"""
+-        )
++        grouped.setdefault((tuple(ports), intended_cidr), []).append(cidr)
++    for (ports, intended_cidr), cidrs in grouped.items():
++        if "0.0.0.0/0" in cidrs:
++            note = (f"    # CHƯA SIẾT: cụm này chưa khai nodeport_source_cidrs nên phải mở 0.0.0.0/0 "
++                    f"(ý định: {intended_cidr}).")
++        else:
++            note = "    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph."
++        peers = "\n".join(f"        - ipBlock: {{ cidr: {c} }}" for c in cidrs)
++        from_blocks.append(f"{note}\n    - from:\n{peers}\n      ports:\n{render_ports(list(ports))}")
+     ingress = "\n".join(from_blocks)
+     return f"""apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+@@ -248,7 +244,9 @@ def gen_for_cluster(graph: dict, cluster: str, prefix: str, allow_list_file: str
+     intended_cidr = graph["clusters"][cluster]["private_cidr"]
+     cross_ingress: dict[str, list[tuple[str, list[int], str]]] = {}
+     for dest, ports in cross_ingress_raw.items():
+-        cross_ingress.setdefault(dest, []).append(("0.0.0.0/0", sorted(ports), intended_cidr))
++        sources = graph["clusters"][cluster].get("nodeport_source_cidrs")
++        for cidr in sources or ["0.0.0.0/0"]:
++            cross_ingress.setdefault(dest, []).append((cidr, sorted(ports), intended_cidr))
+ 
+     policies = [HEADER.format(allow_list_file=allow_list_file)]
+     for dest in sorted(by_dest):
+-- 
+2.43.0
+

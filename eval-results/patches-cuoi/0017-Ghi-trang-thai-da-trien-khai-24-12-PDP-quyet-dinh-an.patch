@@ -1,0 +1,67 @@
+From 911dc4689968d088710b9033f8d4fecc70d3054c Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Thu, 24 Dec 2026 04:04:12 +0000
+Subject: [PATCH 17/17] Ghi trang thai da trien khai 24/12: PDP quyet dinh, anh
+ BFF va incident-analyzer zt-20261223
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014rM9D4ZT3JaC8QPfBnkS7e
+---
+ k8s/crapi/bff.yaml                     | 6 +++++-
+ k8s/plg-stack/incident-analyzer.yaml   | 2 +-
+ v6/opa/object_authz_v6_crosscloud.rego | 2 +-
+ 3 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/k8s/crapi/bff.yaml b/k8s/crapi/bff.yaml
+index 457207d4..444d0313 100644
+--- a/k8s/crapi/bff.yaml
++++ b/k8s/crapi/bff.yaml
+@@ -51,7 +51,7 @@ spec:
+             optional: true
+       containers:
+         - name: bff
+-          image: ztlab/bff:repair-20261116-2
++          image: ztlab/bff:zt-20261223
+           imagePullPolicy: IfNotPresent
+           command: ["/bin/sh", "-c", "exec python -m uvicorn main:app --host 0.0.0.0 --port 8080"]
+           # Phần 1.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) —
+@@ -75,6 +75,10 @@ spec:
+           env:
+             - name: CLOUD_PROVIDER
+               value: "aws"
++            # Noi quyet dinh: pdp = OPA tu choi, BFF chi dich ly do cho trinh duyet. Bat 24/12/2026 sau 60 phut chi ghi.
++            # Quay lui: dat lai "bff" TRUOC, roi moi tat user_gate_enforced o OpenStack.
++            - name: ZT_ENFORCE_AT
++              value: "pdp"
+             # A1: Keycloak trên OpenStack — BFF proxy /kc/* + token/authorize qua
+             # selectorless Service cross-cloud (k8s/crapi/cross-cloud-aws.yaml).
+             - name: KEYCLOAK_URL
+diff --git a/k8s/plg-stack/incident-analyzer.yaml b/k8s/plg-stack/incident-analyzer.yaml
+index adcdb7da..ae4c2651 100644
+--- a/k8s/plg-stack/incident-analyzer.yaml
++++ b/k8s/plg-stack/incident-analyzer.yaml
+@@ -64,7 +64,7 @@ spec:
+         fsGroup: 1000
+       containers:
+         - name: incident-analyzer
+-          image: ztlab/incident-analyzer:repair-20261116-2
++          image: ztlab/incident-analyzer:zt-20261223
+           imagePullPolicy: IfNotPresent
+           command: ["/bin/sh", "-c", "exec python -m uvicorn main:app --host 0.0.0.0 --port 8080"]
+           securityContext:
+diff --git a/v6/opa/object_authz_v6_crosscloud.rego b/v6/opa/object_authz_v6_crosscloud.rego
+index 989750b3..aa12bcba 100644
+--- a/v6/opa/object_authz_v6_crosscloud.rego
++++ b/v6/opa/object_authz_v6_crosscloud.rego
+@@ -116,7 +116,7 @@ _logged_kind := object_ref[0]
+ #
+ # user_gate_enforced = false: chỉ ghi user_gate vào log, `allowed` không đổi.
+ # user_gate_enforced = true : PDP từ chối thật. Chỉ bật khi log cho thấy lưu lượng hợp lệ 100 % là "pass".
+-user_gate_enforced := false
++user_gate_enforced := true
+ 
+ _from_bff if {
+   source_principal == "spiffe://ztlab.local/aws/bff"
+-- 
+2.43.0
+

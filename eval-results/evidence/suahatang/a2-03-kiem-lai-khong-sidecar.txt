@@ -1,0 +1,4 @@
+# pod trong ns monitoring, KHONG sidecar, 2026-12-24T02:58:06Z
+so container: eval-np
+redis 10.42.2.29:6379 mong doi chan -> curl_exit=7
+opa 10.42.1.16:8181 mong doi cho phep -> curl_exit=0

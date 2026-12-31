@@ -1,0 +1,5 @@
+# ket noi moi toi Postgres tu container istio-proxy (uid 1337, khong qua sidecar) 2026-12-24T03:05:39Z
+aws crapi-community -> 192.168.101.11:30432 curl_exit=52 (52 = toi duoc Postgres)
+aws crapi-workshop -> 192.168.101.11:30432 curl_exit=52 (52 = toi duoc Postgres)
+openstack crapi-identity -> 10.42.0.10:5432 curl_exit=52
+aws crapi-web -> 192.168.101.11:30432 curl_exit=52 

@@ -1,0 +1,83 @@
+[
+ {
+  "loai": "posture",
+  "user": "testuser01",
+  "ma": [
+   403,
+   403,
+   403,
+   403,
+   403
+  ],
+  "than": "{\"error\":\"forbidden\",\"reason\":\"suspicious_device\"}",
+  "opa": 5,
+  "ly_do": {
+   "suspicious_device": 5
+  },
+  "user_log": {
+   "testuser01": 5
+  },
+  "dich": {
+   "crapi-community": 5
+  },
+  "decided_by": {
+   "pdp": 5
+  },
+  "audit": 5,
+  "dat": true
+ },
+ {
+  "loai": "stepup",
+  "user": "victim13",
+  "ma": [
+   401,
+   401,
+   401,
+   401,
+   401
+  ],
+  "than": "{\"error\":\"step_up_required\",\"stepup_url\":\"/auth/start-stepup\"}",
+  "opa": 5,
+  "ly_do": {
+   "step_up_required": 5
+  },
+  "user_log": {
+   "victim13": 5
+  },
+  "dich": {
+   "crapi-workshop": 5
+  },
+  "decided_by": {
+   "pdp": 5
+  },
+  "audit": 5,
+  "dat": true
+ },
+ {
+  "loai": "bfla",
+  "user": "victim15",
+  "ma": [
+   403,
+   403,
+   403,
+   403,
+   403
+  ],
+  "than": "{\"error\":\"forbidden\",\"reason\":\"insufficient_role\"}",
+  "opa": 5,
+  "ly_do": {
+   "insufficient_role": 5
+  },
+  "user_log": {
+   "victim15": 5
+  },
+  "dich": {
+   "crapi-workshop": 5
+  },
+  "decided_by": {
+   "pdp": 5
+  },
+  "audit": 5,
+  "dat": true
+ }
+]

@@ -1,0 +1,123 @@
+From 865792e5c2da8bfd9bd057afef671ec9a99dd7d9 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 16:26:44 +0700
+Subject: [PATCH 10/17] netpol: bit duong vong qua NodePort vao Postgres
+
+---
+ .../network-policies/os-pod-segmentation.yaml | 13 +++--------
+ policy/service-graph-crapi.yaml               | 22 ++++++++++++-------
+ scripts/gen-networkpolicy.py                  |  3 ++-
+ tests/test_service_graph_consistency.py       |  2 +-
+ 4 files changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/k8s/crapi/network-policies/os-pod-segmentation.yaml b/k8s/crapi/network-policies/os-pod-segmentation.yaml
+index c4f9b2e6..eed70a85 100644
+--- a/k8s/crapi/network-policies/os-pod-segmentation.yaml
++++ b/k8s/crapi/network-policies/os-pod-segmentation.yaml
+@@ -44,10 +44,8 @@ spec:
+           protocol: TCP
+     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock: { cidr: 192.168.101.0/24 }
++        - ipBlock: { cidr: 192.168.101.1/32 }
+         - ipBlock: { cidr: 10.42.0.0/32 }
+-        - ipBlock: { cidr: 10.42.1.0/32 }
+-        - ipBlock: { cidr: 10.42.2.0/32 }
+       ports:
+         - port: 8080
+           protocol: TCP
+@@ -77,10 +75,8 @@ spec:
+           protocol: TCP
+     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock: { cidr: 192.168.101.0/24 }
++        - ipBlock: { cidr: 192.168.101.1/32 }
+         - ipBlock: { cidr: 10.42.0.0/32 }
+-        - ipBlock: { cidr: 10.42.1.0/32 }
+-        - ipBlock: { cidr: 10.42.2.0/32 }
+       ports:
+         - port: 8080
+           protocol: TCP
+@@ -141,10 +137,7 @@ spec:
+           protocol: TCP
+     # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph.
+     - from:
+-        - ipBlock: { cidr: 192.168.101.0/24 }
+-        - ipBlock: { cidr: 10.42.0.0/32 }
+-        - ipBlock: { cidr: 10.42.1.0/32 }
+-        - ipBlock: { cidr: 10.42.2.0/32 }
++        - ipBlock: { cidr: 192.168.101.1/32 }
+       ports:
+         - port: 5432
+           protocol: TCP
+diff --git a/policy/service-graph-crapi.yaml b/policy/service-graph-crapi.yaml
+index 94e1fdb0..1da8769a 100644
+--- a/policy/service-graph-crapi.yaml
++++ b/policy/service-graph-crapi.yaml
+@@ -18,14 +18,17 @@ trust_domain: ztlab.local
+ # (register_node_alias) — không đổi tuỳ tiện, mọi workload entry parent vào đây.
+ clusters:
+   aws:       { context: ctx-aws,       node_parent: "spiffe://ztlab.local/nodes/aws-k3s",  private_cidr: 10.10.1.0/24 }
+-  # nodeport_source_cidrs: địa chỉ nguồn THẬT mà pod đích nhìn thấy khi có gọi xuyên cloud qua NodePort.
+-  #   - Pod nằm ngay trên node nhận NodePort: nguồn = IP SNAT của os_gateway, thuộc private_cidr.
+-  #   - Pod nằm ở node khác: kube-proxy MASQUERADE khi gói ra flannel.1, nên nguồn = địa chỉ của
+-  #     flannel.1 trên node nhận, tức 10.42.<N>.0 (địa chỉ mạng của podCIDR node đó, không bao giờ là IP pod).
+-  # Ca thứ hai là lời giải thích cho ghi chú cũ "ipBlock /24, /32 không khớp, chỉ 0.0.0.0/0 chạy".
+-  # PHẢI khớp `kubectl get nodes -o custom-columns=N:.metadata.name,C:.spec.podCIDR`.
++  # nodeport_source_cidrs: địa chỉ nguồn mà NetworkPolicy ở node ĐÍCH nhìn thấy khi có gọi xuyên cloud qua NodePort.
++  # AWS luôn gọi vào 192.168.101.11 (os-k3s-master, xem k8s/crapi/cross-cloud-aws.yaml).
++  #   - Pod đích nằm trên master: kube-router xét ở FORWARD, TRƯỚC khi kube-proxy MASQUERADE ở POSTROUTING, nên nguồn
++  #     là IP SNAT của os_gateway, 192.168.101.1. Địa chỉ 10.42.0.1 mà ứng dụng (pg_stat_activity) hay chiều trả lời của
++  #     conntrack cho thấy là địa chỉ SAU MASQUERADE, không phải địa chỉ được xét.
++  #   - Pod đích nằm ở worker: gói đã MASQUERADE khi ra flannel.1 của master nên nguồn là 10.42.0.0.
++  # KHÔNG khai cả 192.168.101.0/24 hay flannel của worker: pod lạ gọi vòng qua NodePort của node khác sẽ mang đúng các địa
++  # chỉ đó và lọt qua policy. Workload nào không có sidecar (Postgres) thì ghi đè bằng đúng IP gateway.
++  # Đổi podCIDR của master hoặc node mà AWS gọi vào thì phải sửa ở đây.
+   openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24,
+-               nodeport_source_cidrs: [192.168.101.0/24, 10.42.0.0/32, 10.42.1.0/32, 10.42.2.0/32] }
++               nodeport_source_cidrs: [192.168.101.1/32, 10.42.0.0/32] }
+ 
+ workloads:
+   aws/waf:              { cluster: aws, namespace: crapi, service_account: waf }
+@@ -61,7 +64,10 @@ workloads:
+   # PERMISSIVE có chủ đích, giới hạn CHỈ GET /health bằng cùng AuthorizationPolicy.
+   aws/opa:              { cluster: aws, namespace: crapi, service_account: opa }
+   openstack/crapi-identity: { cluster: openstack, namespace: crapi, service_account: crapi-identity }
+-  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false }
++  # Không có sidecar nên L4 là lớp chặn duy nhất: chỉ nhận IP của gateway. Điều kiện: pod nằm trên os-k3s-master (PVC
++  # local-path giữ pod ở đó). Pod chuyển sang node khác thì lưu lượng từ AWS sẽ bị chặn, là hỏng theo hướng đóng.
++  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false,
++                              nodeport_source_cidrs: [192.168.101.1/32] }
+   openstack/opa:            { cluster: openstack, namespace: crapi, service_account: opa }
+   # Phần 1.2 (remediation 2026-09) — Keycloak (ns identity, OpenStack) vào mesh
+   # thật: sidecar + SPIFFE riêng, không còn `spiffe: false`/DestinationRule
+diff --git a/scripts/gen-networkpolicy.py b/scripts/gen-networkpolicy.py
+index 47a940c6..133256f8 100644
+--- a/scripts/gen-networkpolicy.py
++++ b/scripts/gen-networkpolicy.py
+@@ -244,7 +244,8 @@ def gen_for_cluster(graph: dict, cluster: str, prefix: str, allow_list_file: str
+     intended_cidr = graph["clusters"][cluster]["private_cidr"]
+     cross_ingress: dict[str, list[tuple[str, list[int], str]]] = {}
+     for dest, ports in cross_ingress_raw.items():
+-        sources = graph["clusters"][cluster].get("nodeport_source_cidrs")
++        sources = (graph["workloads"][dest].get("nodeport_source_cidrs")
++                   or graph["clusters"][cluster].get("nodeport_source_cidrs"))
+         for cidr in sources or ["0.0.0.0/0"]:
+             cross_ingress.setdefault(dest, []).append((cidr, sorted(ports), intended_cidr))
+ 
+diff --git a/tests/test_service_graph_consistency.py b/tests/test_service_graph_consistency.py
+index 234e0f6c..e7180fd1 100644
+--- a/tests/test_service_graph_consistency.py
++++ b/tests/test_service_graph_consistency.py
+@@ -244,7 +244,7 @@ def test_no_ingress_from_whole_pod_network():
+     for _, d in _all_netpols():
+         for rule in d["spec"].get("ingress") or []:
+             for peer in rule.get("from", []):
+-                if peer.get("ipBlock", {}).get("cidr") in ("0.0.0.0/0", "10.42.0.0/16"):
++                if peer.get("ipBlock", {}).get("cidr") in ("0.0.0.0/0", "10.42.0.0/16", "192.168.101.0/24"):
+                     bad.append((d["metadata"]["name"], peer["ipBlock"]["cidr"]))
+     assert not bad, bad
+ 
+-- 
+2.43.0
+

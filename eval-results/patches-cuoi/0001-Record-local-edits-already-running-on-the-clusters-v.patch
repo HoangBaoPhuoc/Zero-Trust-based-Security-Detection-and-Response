@@ -1,0 +1,146 @@
+From 48480b2b8a03b679b0202661865e43d37a47f8d7 Mon Sep 17 00:00:00 2001
+From: verstecktH0311 <23520414@gm.uit.edu.vn>
+Date: Wed, 23 Dec 2026 08:55:55 +0000
+Subject: [PATCH 01/17] Record local edits already running on the clusters (v6
+ policy wiring, permanent object grants)
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014rM9D4ZT3JaC8QPfBnkS7e
+---
+ k8s/crapi/opa.yaml         |  5 +++++
+ scripts/deploy-all.sh      |  8 ++++++++
+ scripts/deploy-crapi.sh    |  9 ++++++---
+ scripts/sync-app-images.sh | 14 ++++++++++++++
+ services/bff/main.py       |  7 +++++--
+ 5 files changed, 38 insertions(+), 5 deletions(-)
+
+diff --git a/k8s/crapi/opa.yaml b/k8s/crapi/opa.yaml
+index e436a6f7..b05b8804 100644
+--- a/k8s/crapi/opa.yaml
++++ b/k8s/crapi/opa.yaml
+@@ -77,6 +77,7 @@ spec:
+             - "--watch"
+             - "/policies"
+             - "/policies-data"
++            - "/owners-data"
+           ports:
+             - { name: http, containerPort: 8181 }
+             - { name: grpc-authz, containerPort: 9191 }
+@@ -84,6 +85,7 @@ spec:
+             - { name: opa-config, mountPath: /etc/opa, readOnly: true }
+             - { name: opa-policies, mountPath: /policies, readOnly: true }
+             - { name: opa-jwks-data, mountPath: /policies-data, readOnly: true }
++            - { name: opa-owners-data, mountPath: /owners-data, readOnly: true }
+           livenessProbe:
+             httpGet: { path: /health, port: http }
+             initialDelaySeconds: 10
+@@ -105,6 +107,9 @@ spec:
+         # token) nên OPA ở đó vẫn boot; AWS luôn có (deploy-crapi.sh seed trước).
+         - name: opa-jwks-data
+           configMap: { name: opa-jwks-data, optional: true }
++        # v6: dữ liệu sở hữu, do v6/owners_sync_loop.sh ghi (chỉ AWS).
++        - name: opa-owners-data
++          configMap: { name: opa-owners-data, optional: true }
+ ---
+ apiVersion: policy/v1
+ kind: PodDisruptionBudget
+diff --git a/scripts/deploy-all.sh b/scripts/deploy-all.sh
+index 3939d3ca..774427e3 100755
+--- a/scripts/deploy-all.sh
++++ b/scripts/deploy-all.sh
+@@ -335,6 +335,14 @@ if run_step 14; then
+   bash scripts/open-admin-uis.sh
+   ss -lnt | grep -E ':(8180|18081|3000|13100|8091|18082|18092|9090|8025)\b' || true
+   ok "Seed + UI xong"
++
++  # v6: chính sách đã nằm trong deploy-crapi.sh; ở đây chỉ chạy hai vòng đồng bộ dữ liệu sở hữu.
++  # Luôn khởi động lại: vòng lặp còn sót từ cụm trước chỉ ghi khi dữ liệu đổi.
++  tmux kill-session -t =v6-owners 2>/dev/null || true
++  tmux kill-session -t =v6-owners-os 2>/dev/null || true
++  tmux new -d -s v6-owners 'bash v6/owners_sync_loop.sh 2>&1 | tee v6/owners-sync.log'
++  tmux new -d -s v6-owners-os 'bash v6/owners_sync_openstack_loop.sh 2>&1 | tee v6/owners-sync-os.log'
++  bash scripts/check_v6.sh || fail "kiểm tra v6 không đạt"
+ fi
+ 
+ ELAPSED=$(( $(date +%s) - START_TS ))
+diff --git a/scripts/deploy-crapi.sh b/scripts/deploy-crapi.sh
+index 63c6fc0f..be6a3f72 100755
+--- a/scripts/deploy-crapi.sh
++++ b/scripts/deploy-crapi.sh
+@@ -253,10 +253,13 @@ deploy_crapi_opa() {
+   python3 "$REPO_ROOT/scripts/gen-rego-acl.py" --crapi
+   python3 "$REPO_ROOT/scripts/gen-networkpolicy.py" --crapi 2>/dev/null || true
+   # opa-config per-cluster
+-  kaws -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/authz/allow\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kaws apply -f -
+-  kos  -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/crosscloud/allow\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kos apply -f -
++  kaws -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/authz/decision\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kaws apply -f -
++  kos  -n crapi create configmap opa-config --from-literal=opa-config.yaml="$(printf 'plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/crosscloud/decision\ndecision_logs:\n  console: true\n')" --dry-run=client -o yaml | kos apply -f -
+   for k in kaws kos; do
+-    $k -n crapi create configmap opa-policies-crapi --from-file="$REPO_ROOT/opa/crapi-policies" --dry-run=client -o yaml | $k apply -f -
++    # v6 (PDP ghi owner/foreign vào decision log) nằm sẵn trong bộ chính sách, mỗi cụm một file riêng.
++    local v6rego="$REPO_ROOT/v6/opa/object_authz_v6.rego"
++    [[ $k == kos ]] && v6rego="$REPO_ROOT/v6/opa/object_authz_v6_crosscloud.rego"
++    $k -n crapi create configmap opa-policies-crapi --from-file="$REPO_ROOT/opa/crapi-policies" --from-file="$v6rego" --dry-run=client -o yaml | $k apply -f -
+     $k apply -f "$CRAPI_DIR/opa.yaml"
+     # Phần 1.2 remediation (2026-09-18): opa.yaml đổi tên 2 object khi sửa
+     # inbound sang STRICT — object cũ (PERMISSIVE/DISABLE) không tự mất khi
+diff --git a/scripts/sync-app-images.sh b/scripts/sync-app-images.sh
+index 46fa876b..1cc9d753 100755
+--- a/scripts/sync-app-images.sh
++++ b/scripts/sync-app-images.sh
+@@ -269,6 +269,19 @@ verify_quick() {
+   fi
+ }
+ 
++# The manifests pin ztlab images by a repair tag that exists only as a local docker image (it is not rebuilt). A fresh
++# cluster must get it imported too, else bff and incident-analyzer never start (seen on the 15/12 rebuild).
++import_pinned_images() {
++  local refs tar=/tmp/ztlab-pinned-images.tar
++  refs=$(grep -ohE 'ztlab/[a-z-]+:[A-Za-z0-9._-]+' "$REPO_ROOT/k8s/crapi/bff.yaml" "$REPO_ROOT/k8s/plg-stack/incident-analyzer.yaml" | sort -u | grep -v ":${IMAGE_TAG}$" || true)
++  [[ -n "$refs" ]] || return 0
++  log "Importing pinned images: $(echo $refs)"
++  docker save -o "$tar" $refs
++  ansible "$K3S_TARGETS" -i "$INVENTORY_FILE" -m copy -a "src=$tar dest=$tar mode=0644"
++  ansible "$K3S_TARGETS" -i "$INVENTORY_FILE" -m shell -a "sudo -n ctr -n k8s.io images import $tar && rm -f $tar"
++  rm -f "$tar"
++}
++
+ main() {
+   if [[ "${1:-}" == "--print-digests" ]]; then
+     require_cmd curl
+@@ -305,6 +318,7 @@ main() {
+   save_archive
+   copy_archive_to_nodes
+   import_archive_on_nodes
++  import_pinned_images
+ 
+   # Ảnh bên thứ 3 (crAPI/postgres/mongo) KHÔNG sync ở đây: manifest ghim digest,
+   # node K3s tự pull từ Docker Hub. `docker save` gộp nhiều ảnh multi-arch làm
+diff --git a/services/bff/main.py b/services/bff/main.py
+index bdacfc66..169e0643 100644
+--- a/services/bff/main.py
++++ b/services/bff/main.py
+@@ -172,7 +172,7 @@ def _revoked_device_ids() -> set[str]:
+ REDIS_URL = os.getenv("REDIS_URL", "redis://redis.crapi.svc.cluster.local:6379/0")
+ LOKI_URL = os.getenv("LOKI_URL", "http://loki.plg-stack.svc.cluster.local:3100").rstrip("/")
+ 
+-OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "86400"))
++OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "0"))
+ 
+ _signer = URLSafeTimedSerializer(SESSION_SECRET)
+ # Session store: Redis (bff có thể scale + phiên sống qua restart). Fallback
+@@ -461,7 +461,10 @@ async def _learn_object_grants(username: str, method: str, path: str, status: in
+         for ref in refs:
+             key = object_authz.grant_key(ref)
+             await redis_client.sadd(key, username)
+-            await redis_client.expire(key, OBJECT_GRANT_TTL)
++            if OBJECT_GRANT_TTL > 0:          # 0 = giữ chủ sở hữu vĩnh viễn
++                await redis_client.expire(key, OBJECT_GRANT_TTL)
++            else:
++                await redis_client.persist(key)
+     except Exception as exc:
+         await _audit("object_grant_learn_error", error=str(exc)[:200])
+ 
+-- 
+2.43.0
+

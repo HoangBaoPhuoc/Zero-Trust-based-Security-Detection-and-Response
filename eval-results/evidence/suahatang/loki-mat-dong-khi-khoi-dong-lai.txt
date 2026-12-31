@@ -1,0 +1,33 @@
+16:00 truy cap 429 co quyet dinh 429
+16:02 truy cap 589 co quyet dinh 589
+16:04 truy cap 576 co quyet dinh 576
+16:06 truy cap 559 co quyet dinh 559
+16:08 truy cap 576 co quyet dinh 576
+16:10 truy cap 671 co quyet dinh 671
+16:12 truy cap 572 co quyet dinh 567
+16:14 truy cap 535 co quyet dinh 535
+16:16 truy cap 538 co quyet dinh 538
+16:18 truy cap 577 co quyet dinh 577
+16:20 truy cap 555 co quyet dinh 555
+16:22 truy cap 577 co quyet dinh 577
+16:24 truy cap 515 co quyet dinh 515
+16:26 truy cap 445 co quyet dinh 445
+16:28 truy cap 326 co quyet dinh 323
+16:30 truy cap 411 co quyet dinh 407
+16:32 truy cap 560 co quyet dinh 550
+16:34 truy cap 509 co quyet dinh 501
+16:36 truy cap 616 co quyet dinh 616
+16:38 truy cap 533 co quyet dinh 533
+16:40 truy cap 572 co quyet dinh 572
+16:42 truy cap 594 co quyet dinh 594
+16:44 truy cap 535 co quyet dinh 535
+16:46 truy cap 553 co quyet dinh 553
+16:48 truy cap 557 co quyet dinh 557
+16:50 truy cap 592 co quyet dinh 592
+tong truy cap 14072 co quyet dinh 14042 thieu 30
+level=error ts=2026-12-23T16:35:50.890340605Z caller=ingester.go:508 component=ingester msg="Recovered from WAL segments with errors. Some streams and/or entries were likely not recovered due to WAL segment file corruptions (or WAL file deletions while Loki is running). No administrator action is needed and data loss is only a possibility if more than (replication factor / 2 + 1) ingesters suffer from this." elapsed=608.473035ms
+loki_ingester_wal_corruptions_total{type="segment"} 1
+loki_ingester_wal_recovered_bytes_total 1.08034836e+08
+loki_ingester_wal_recovered_chunks_total 4538
+loki_ingester_wal_recovered_entries_total 189734
+loki_ingester_wal_recovered_streams_total 5564

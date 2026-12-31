@@ -1,0 +1,5 @@
+
+D1-D6 lan do truoc khi sua: luat da kich hoat theo dung chu the
+D1,D2: khong co luat nao (khong co log bat tay TLS)
+D3 eval-device 20/20; D4 eval-identity 20/20; D6 eval-app 20/20; D5a eval-network 20/20; D5b eval-network 16/20
+Bon luat eval-* do dot danh gia them qua API o muc F0 (2026-12-23T06:05:07Z), KHONG co trong repo.

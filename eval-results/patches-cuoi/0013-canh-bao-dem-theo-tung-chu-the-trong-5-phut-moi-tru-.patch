@@ -1,0 +1,297 @@
+From b42f3de6173eda2435a1956240058c8aadb0570d Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 16:31:45 +0700
+Subject: [PATCH 13/17] canh bao dem theo tung chu the trong 5 phut, moi tru
+ cot mot luat
+
+---
+ .../grafana/alerting/access-denied-alert.yml  | 15 ++---
+ plg-stack/grafana/alerting/bfla-alert.yml     | 12 ++--
+ .../alerting/device-rejected-alert.yml        |  2 +-
+ .../alerting/lateral-movement-alert.yml       | 11 ++--
+ .../grafana/alerting/pillar-denials-alert.yml | 65 +++++++++++++++++++
+ scripts/deploy-app.sh                         |  1 +
+ services/incident-analyzer/main.py            |  3 +-
+ v6/opa/object_authz_v6.rego                   | 14 +++-
+ v6/opa/object_authz_v6_crosscloud.rego        | 14 +++-
+ 9 files changed, 112 insertions(+), 25 deletions(-)
+ create mode 100644 plg-stack/grafana/alerting/pillar-denials-alert.yml
+
+diff --git a/plg-stack/grafana/alerting/access-denied-alert.yml b/plg-stack/grafana/alerting/access-denied-alert.yml
+index 33bd6af5..57a24a26 100644
+--- a/plg-stack/grafana/alerting/access-denied-alert.yml
++++ b/plg-stack/grafana/alerting/access-denied-alert.yml
+@@ -15,24 +15,23 @@ groups:
+         condition: A
+         data:
+           - refId: A
+-            relativeTimeRange: { from: 600, to: 0 }
++            relativeTimeRange: { from: 300, to: 0 }
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              # step_up_required là bước OTP bình thường của người dùng hợp lệ, không phải dấu hiệu tấn công.
+-              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason!="step_up_required"} [10m]))'
++              # Các lý do đã có luật riêng theo trụ cột (pillar-denials, bfla, lateral-movement) không đếm lại ở đây.
++              # Còn lại: token không hợp lệ hoặc từ chối không rõ lý do.
++              expr: 'sum by (source_principal, deny_reason) (count_over_time({job="opa-decisions", opa_result="false", deny_reason!~"step_up_required|device_posture|suspicious_device|insufficient_role|service_acl|invalid_svid"} [5m])) > 5'
+               instant: true
+               queryType: instant
+               refId: A
+         noDataState: OK
+         execErrState: Alerting
+         annotations:
+-          summary: "Nhiều request bị OPA từ chối trong ns crapi (RBAC / lateral movement / step-up / posture)"
++          summary: "OPA từ chối nhiều request vì token không hợp lệ hoặc không rõ lý do"
+           description: >
+-            OPA trả result.allowed = false. Có thể là:
+-            RBAC (crapi-user cố gọi endpoint admin), lateral movement (crapi-community
+-            gọi crapi-workshop path ngoài service_acl), step-up chưa đạt, hoặc
+-            device-posture/trust non-compliant.
++            OPA trả result.allowed = false hơn 5 lần trong 5 phút, không thuộc các lý do đã có luật riêng.
++            Nhãn deny_reason và source_principal cho biết lý do và bên gọi.
+           recommended_response: |
+             🔎 Đề xuất cho người vận hành: chặn IP nguồn / cô lập workload (thủ công — không tự thực thi)
+             🔧 Bằng chứng: Grafana → ZTLab → Incident Evidence Dashboard
+diff --git a/plg-stack/grafana/alerting/bfla-alert.yml b/plg-stack/grafana/alerting/bfla-alert.yml
+index 82238718..24023469 100644
+--- a/plg-stack/grafana/alerting/bfla-alert.yml
++++ b/plg-stack/grafana/alerting/bfla-alert.yml
+@@ -2,8 +2,8 @@ apiVersion: 1
+ 
+ # crAPI (KE-HOACH-CRAPI.md Phase 7). THAY kịch bản "fraud gate bypass" (đặc thù
+ # ngân hàng, đã bỏ) bằng BFLA — Broken Function Level Authorization: user thường
+-# (crapi-user) cố gọi endpoint admin/management. BFF `_rbac_ok` từ chối → log
+-# audit event="rbac_denied" (job bff-audit), đồng thời OPA cũng deny.
++# (crapi-user) cố gọi endpoint admin/management. PDP từ chối với deny_reason = insufficient_role;
++# đếm theo từng người dùng trong 5 phút. Cần ZT_ENFORCE_AT=pdp thì OPA mới thấy các yêu cầu này.
+ groups:
+   - orgId: 1
+     name: bfla
+@@ -16,22 +16,22 @@ groups:
+         condition: A
+         data:
+           - refId: A
+-            relativeTimeRange: { from: 600, to: 0 }
++            relativeTimeRange: { from: 300, to: 0 }
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              expr: 'sum(count_over_time({job="bff-audit"} | json | event="rbac_denied" [10m]))'
++              expr: 'sum by (user) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"insufficient_role"} | json user="result.user" [5m])) > 5'
+               instant: true
+               queryType: instant
+               refId: A
+         noDataState: OK
+         execErrState: Alerting
+         annotations:
+-          summary: "BFF từ chối RBAC — user thiếu quyền gọi admin/management endpoint (BFLA)"
++          summary: "PDP từ chối theo vai trò — user thiếu quyền gọi admin/management endpoint (BFLA)"
+           description: >
+             OWASP API5:2023 BFLA. crapi-user hoặc soc-analyst cố gọi
+             /identity/api/v2/admin/* hoặc /workshop/api/management/* hoặc ghi dữ liệu
+-            khi chỉ có quyền đọc. BFF `_rbac_ok` (gương OPA zta_crapi.rego) từ chối.
++            khi chỉ có quyền đọc. OPA từ chối, hơn 5 lần trong 5 phút. Nhãn user cho biết người dùng.
+           recommended_response: |
+             🔎 Đề xuất cho người vận hành: chặn IP nguồn + rà soát tài khoản (thủ công — không tự thực thi)
+         labels:
+diff --git a/plg-stack/grafana/alerting/device-rejected-alert.yml b/plg-stack/grafana/alerting/device-rejected-alert.yml
+index d20475d2..107b799f 100644
+--- a/plg-stack/grafana/alerting/device-rejected-alert.yml
++++ b/plg-stack/grafana/alerting/device-rejected-alert.yml
+@@ -18,7 +18,7 @@ groups:
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              expr: 'sum(count_over_time({namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != "" [5m])) > 5'
++              expr: 'sum by (source_ip, tls_failure) (count_over_time({namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != "" [5m])) > 5'
+               instant: true
+               queryType: instant
+               refId: A
+diff --git a/plg-stack/grafana/alerting/lateral-movement-alert.yml b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+index f95fa7f0..972e1bf1 100644
+--- a/plg-stack/grafana/alerting/lateral-movement-alert.yml
++++ b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+@@ -15,19 +15,20 @@ groups:
+         condition: A
+         data:
+           - refId: A
+-            relativeTimeRange: { from: 600, to: 0 }
++            relativeTimeRange: { from: 300, to: 0 }
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              # Ba nguồn, cộng lại khác 0 là bắn:
++              # Ba nguồn, có một lần là bắn:
+               # (1) PDP từ chối vì gọi ngoài service_acl hoặc không có SVID hợp lệ. Dựa vào lý do, không dựa vào đường dẫn.
+               # (2)(3) NetworkPolicy chặn ngay ở L4 nên request không tới được OPA. Dấu vết duy nhất là sidecar của pod
+               #     GỌI ghi response_flags có UF (không kết nối được). Bỏ các đích hợp lệ của từng dịch vụ để lúc
+               #     identity, Postgres hoặc MongoDB sập không thành cảnh báo giả.
++              # Mỗi bên gọi một cảnh báo riêng: (1) theo SPIFFE ID, (2)(3) theo pod.
+               expr: >-
+-                (sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [10m])) or vector(0))
+-                + (sum(count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-web-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(istio-system|plg-stack).*" [10m])) or vector(0))
+-                + (sum(count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-(community|workshop)-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(crapi-identity|postgres|mongodb|istio-system|plg-stack).*" [10m])) or vector(0))
++                sum by (source_principal) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [5m]))
++                or sum by (pod) (count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-web-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(istio-system|plg-stack).*" [5m]))
++                or sum by (pod) (count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-(community|workshop)-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(crapi-identity|postgres|mongodb|istio-system|plg-stack).*" [5m]))
+               instant: true
+               queryType: instant
+               refId: A
+diff --git a/plg-stack/grafana/alerting/pillar-denials-alert.yml b/plg-stack/grafana/alerting/pillar-denials-alert.yml
+new file mode 100644
+index 00000000..a10cfe1a
+--- /dev/null
++++ b/plg-stack/grafana/alerting/pillar-denials-alert.yml
+@@ -0,0 +1,65 @@
++apiVersion: 1
++
++# Cảnh báo khi MỘT CHỦ THỂ liên tục bị từ chối, đúng khuôn của Bảng "Các điều kiện cảnh báo" ở Chương 3:
++# đếm theo từng người dùng trong 5 phút rồi so với ngưỡng, mỗi trụ cột một luật.
++#   Thiết bị  : file này (device posture) và device-rejected-alert.yml (bắt tay TLS)
++#   Danh tính : file này (chưa xác thực tăng cường)
++#   Mạng      : lateral-movement-alert.yml (báo ngay lần đầu)
++#   Ứng dụng  : bfla-alert.yml
++# `sum by (user)` cho mỗi người dùng một cảnh báo riêng: người này đang bị báo không che mất người khác.
++# Chỉ có nghĩa khi PDP là nơi quyết định (ZT_ENFORCE_AT=pdp); ở chế độ bff, OPA không thấy các yêu cầu này.
++# Ngưỡng 5 là GIẢ ĐỊNH: lưu lượng hợp lệ đã thu không có lần từ chối nào để hiệu chỉnh.
++groups:
++  - orgId: 1
++    name: pillar-denials
++    folder: ZTLab
++    interval: 1m
++    rules:
++      - uid: pillar-device-posture
++        title: "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần"
++        for: 0s
++        condition: A
++        data:
++          - refId: A
++            relativeTimeRange: { from: 300, to: 0 }
++            datasourceUid: Loki
++            model:
++              datasource: { type: loki, uid: Loki }
++              expr: 'sum by (user) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"device_posture|suspicious_device"} | json user="result.user" [5m])) > 5'
++              instant: true
++              queryType: instant
++              refId: A
++        noDataState: OK
++        execErrState: Alerting
++        annotations:
++          summary: "Một người dùng liên tục ghi dữ liệu từ thiết bị không đạt trạng thái an toàn"
++          description: "Hơn 5 lần trong 5 phút. Nhãn user cho biết người dùng."
++          recommended_response: "Đề xuất cho người vận hành: kiểm tra thiết bị của người dùng, thu hồi chứng chỉ nếu cần (thủ công, hệ thống không tự thực thi)"
++        labels:
++          severity: high
++          category: security
++          attack_type: device_rejected
++      - uid: pillar-identity-stepup
++        title: "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường"
++        for: 0s
++        condition: A
++        data:
++          - refId: A
++            relativeTimeRange: { from: 300, to: 0 }
++            datasourceUid: Loki
++            model:
++              datasource: { type: loki, uid: Loki }
++              expr: 'sum by (user) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"step_up_required"} | json user="result.user" [5m])) > 5'
++              instant: true
++              queryType: instant
++              refId: A
++        noDataState: OK
++        execErrState: Alerting
++        annotations:
++          summary: "Một người dùng liên tục gọi thao tác nhạy cảm mà không hoàn tất OTP"
++          description: "Giao diện hợp lệ chuyển người dùng sang bước OTP ngay lần đầu, nên hơn 5 lần trong 5 phút là bất thường. Nhãn user cho biết người dùng."
++          recommended_response: "Đề xuất cho người vận hành: nghi mật khẩu bị lộ, buộc đăng xuất và đổi mật khẩu (thủ công, hệ thống không tự thực thi)"
++        labels:
++          severity: high
++          category: security
++          attack_type: access_denied
+diff --git a/scripts/deploy-app.sh b/scripts/deploy-app.sh
+index 09131974..be533d72 100755
+--- a/scripts/deploy-app.sh
++++ b/scripts/deploy-app.sh
+@@ -819,6 +819,7 @@ provision_grafana_configmaps() {
+     --from-file=lateral-movement-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/lateral-movement-alert.yml" \
+     --from-file=access-denied-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/access-denied-alert.yml" \
+     --from-file=device-rejected-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/device-rejected-alert.yml" \
++    --from-file=pillar-denials-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/pillar-denials-alert.yml" \
+     --from-file=privilege-escalation-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/privilege-escalation-alert.yml" \
+     --from-file=incident-analyzer-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/incident-analyzer-alert.yml" \
+     --from-file=security-control-plane-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/security-control-plane-alert.yml" \
+diff --git a/services/incident-analyzer/main.py b/services/incident-analyzer/main.py
+index cbd1249b..5966963e 100644
+--- a/services/incident-analyzer/main.py
++++ b/services/incident-analyzer/main.py
+@@ -287,7 +287,8 @@ def _grafana_to_alert(alert_data: dict) -> GenericAlert | None:
+                                    labels.get("attack_type", ""))
+     source_ip = labels.get("source_ip") or annotations.get("source_ip") or _extract_source_ip(desc)
+     affected = "crapi-identity" if labels.get("gap") == "gap1" else labels.get("affected_service")
+-    evidence = [e for e in [desc, f"fingerprint={alert_data.get('fingerprint', '')}"] if e and e != "fingerprint="]
++    subject = [f"{k}={labels[k]}" for k in ("user", "source_principal", "pod", "source_ip", "tls_failure") if labels.get(k)]
++    evidence = [e for e in [desc, "chủ thể: " + ", ".join(subject) if subject else "", f"fingerprint={alert_data.get('fingerprint', '')}"] if e and e != "fingerprint="]
+     return GenericAlert(
+         severity=severity,  # type: ignore[arg-type]
+         attack_type=attack_type,
+diff --git a/v6/opa/object_authz_v6.rego b/v6/opa/object_authz_v6.rego
+index cf5e432d..9797bdfc 100644
+--- a/v6/opa/object_authz_v6.rego
++++ b/v6/opa/object_authz_v6.rego
+@@ -128,11 +128,21 @@ _deny_headers := {"x-zt-deny-reason": deny_reason} if {
+   source_principal == "spiffe://ztlab.local/aws/bff"
+ }
+ 
+-decision := {
++# Người dùng đứng sau yêu cầu BỊ TỪ CHỐI, để luật cảnh báo đếm theo từng chủ thể. Chỉ lấy từ token đã kiểm chữ ký.
++# Chỉ thêm khi từ chối: decision log của yêu cầu được phép giữ nguyên từng trường, dữ liệu học máy không đổi.
++default _deny_subject := {}
++
++_deny_subject := {"user": lower(jwt_payload.preferred_username)} if {
++  not allow
++  valid_jwt
++  is_string(jwt_payload.preferred_username)
++}
++
++decision := object.union(_deny_subject, {
+   "allowed": allow,
+   "deny_reason": deny_reason,
+   "headers": _deny_headers,
+   "object_kind": _logged_kind,
+   "object_verdict": _logged_verdict,
+   "object_shadow_deny": object_shadow_deny,
+-}
++})
+diff --git a/v6/opa/object_authz_v6_crosscloud.rego b/v6/opa/object_authz_v6_crosscloud.rego
+index a78d3708..989750b3 100644
+--- a/v6/opa/object_authz_v6_crosscloud.rego
++++ b/v6/opa/object_authz_v6_crosscloud.rego
+@@ -211,7 +211,17 @@ default _deny_headers := {}
+ 
+ _deny_headers := {"x-zt-deny-reason": deny_reason} if { not final_allow; _from_bff }
+ 
+-decision := {
++# Người dùng đứng sau yêu cầu BỊ TỪ CHỐI, để luật cảnh báo đếm theo từng chủ thể. Chỉ lấy từ token đã kiểm chữ ký.
++# Chỉ thêm khi từ chối: decision log của yêu cầu được phép giữ nguyên từng trường, dữ liệu học máy không đổi.
++default _deny_subject := {}
++
++_deny_subject := {"user": lower(kc_payload.preferred_username)} if {
++  not final_allow
++  kc_valid
++  is_string(kc_payload.preferred_username)
++}
++
++decision := object.union(_deny_subject, {
+   "allowed": final_allow,
+   "deny_reason": deny_reason,
+   "headers": _deny_headers,
+@@ -219,4 +229,4 @@ decision := {
+   "object_kind": _logged_kind,
+   "object_verdict": _logged_verdict,
+   "object_shadow_deny": object_shadow_deny,
+-}
++})
+-- 
+2.43.0
+

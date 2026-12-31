@@ -1,0 +1,26 @@
+Postgres: 10.42.0.10 trên os-k3s-master
+command terminated with exit code 52
+os-k3s-master            -> pod                              REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-master            -> NodePort-os-k3s-master           REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-master            -> NodePort-os-k3s-worker-2         REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-master            -> NodePort-os-k3s-worker-1         REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-2          -> pod                              REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-2          -> NodePort-os-k3s-master           REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-2          -> NodePort-os-k3s-worker-2         REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-2          -> NodePort-os-k3s-worker-1         REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-1          -> pod                              REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-1          -> NodePort-os-k3s-master           REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-1          -> NodePort-os-k3s-worker-2         REACHED (curl 52)
+command terminated with exit code 52
+os-k3s-worker-1          -> NodePort-os-k3s-worker-1         REACHED (curl 52)
+Lọt: 12/12

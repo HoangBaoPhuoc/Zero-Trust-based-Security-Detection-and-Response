@@ -1,0 +1,10 @@
+Số dòng log trong 60 phút còn cookie phiên có chữ ký / JWT có chữ ký (chỉ đếm, không in giá trị)
+trước, 22/12 11:20-12:20 UTC     opa-decisions   cookie  11799   jwt   4152
+trước, 22/12 11:20-12:20 UTC     waf-audit       cookie      0   jwt      0
+trước, 22/12 11:20-12:20 UTC     envoy-access    cookie      0   jwt      0
+trước, 22/12 11:20-12:20 UTC     bff-audit       cookie      0   jwt      0
+sau, 24/12 04:04-05:04 UTC       opa-decisions   cookie      0   jwt      0
+sau, 24/12 04:04-05:04 UTC       waf-audit       cookie      0   jwt      0
+sau, 24/12 04:04-05:04 UTC       envoy-access    cookie      0   jwt      0
+sau, 24/12 04:04-05:04 UTC       bff-audit       cookie      0   jwt      0
+mã HTTP của các dòng waf-audit có cookie, 06:40-06:50 UTC 24/12: {'502': 2, '401': 21, '503': 6, '403': 30}

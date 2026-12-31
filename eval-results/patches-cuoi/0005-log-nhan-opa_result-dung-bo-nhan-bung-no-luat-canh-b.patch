@@ -1,0 +1,355 @@
+From 79839295d1b11b33d93b6189b4c68fd1f3d426a5 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 14:43:54 +0700
+Subject: [PATCH 05/17] log: nhan opa_result dung, bo nhan bung no, luat canh
+ bao song lai, ghi ket noi TLS bi tu choi
+
+---
+ k8s/istio/edge-gateway-connection-log.yaml    | 41 +++++++++++++++++++
+ k8s/plg-stack/loki-configmap.yaml             |  2 +
+ k8s/plg-stack/promtail-daemonset.yaml         | 15 +++----
+ .../grafana/alerting/access-denied-alert.yml  |  9 ++--
+ .../alerting/device-rejected-alert.yml        | 37 +++++++++++++++++
+ .../alerting/lateral-movement-alert.yml       | 13 ++----
+ .../dashboards/crapi-attack-surface.json      |  4 +-
+ .../grafana/dashboards/opa-decision-log.json  |  2 +-
+ .../dashboards/zta-security-overview.json     |  4 +-
+ scripts/deploy-app.sh                         |  1 +
+ scripts/deploy-crapi.sh                       |  4 ++
+ services/incident-analyzer/main.py            |  6 ++-
+ 12 files changed, 111 insertions(+), 27 deletions(-)
+ create mode 100644 k8s/istio/edge-gateway-connection-log.yaml
+ create mode 100644 plg-stack/grafana/alerting/device-rejected-alert.yml
+
+diff --git a/k8s/istio/edge-gateway-connection-log.yaml b/k8s/istio/edge-gateway-connection-log.yaml
+new file mode 100644
+index 00000000..4b78000f
+--- /dev/null
++++ b/k8s/istio/edge-gateway-connection-log.yaml
+@@ -0,0 +1,41 @@
++# Nhật ký cấp KẾT NỐI ở gateway biên. Bắt tay TLS hỏng (không có chứng chỉ, chứng chỉ của CA khác, hết hạn) kết thúc
++# trước khi có request HTTP nên accessLogFile của Istio không ghi gì: thiết bị lạ bị chặn mà không để lại dấu vết.
++# %DOWNSTREAM_TRANSPORT_FAILURE_REASON% chỉ có giá trị ở access log của LISTENER, không có ở access log của HTTP.
++# https://www.envoyproxy.io/docs/envoy/latest/configuration/advanced/substitution_formatter
++#
++# Mỗi kết nối một dòng, log_type = edge_connection. Bắt tay thành công: tls_failure = null.
++# Promtail job kubernetes-pods đã thu ns istio-system nên không cần job mới:
++#   {namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != ""
++apiVersion: networking.istio.io/v1alpha3
++kind: EnvoyFilter
++metadata:
++  name: edge-gateway-connection-log
++  namespace: istio-system
++spec:
++  workloadSelector:
++    labels:
++      istio: ingressgateway
++  configPatches:
++    - applyTo: LISTENER
++      match:
++        context: GATEWAY
++        listener:
++          portNumber: 8443
++      patch:
++        operation: MERGE
++        value:
++          access_log:
++            - name: envoy.access_loggers.file
++              typed_config:
++                "@type": type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog
++                path: /dev/stdout
++                log_format:
++                  json_format:
++                    log_type: edge_connection
++                    timestamp: "%START_TIME(%Y-%m-%dT%H:%M:%S.%3fZ)%"
++                    tls_failure: "%DOWNSTREAM_TRANSPORT_FAILURE_REASON%"
++                    source_ip: "%DOWNSTREAM_DIRECT_REMOTE_ADDRESS_WITHOUT_PORT%"
++                    peer_subject: "%DOWNSTREAM_PEER_SUBJECT%"
++                    peer_issuer: "%DOWNSTREAM_PEER_ISSUER%"
++                    peer_san: "%DOWNSTREAM_PEER_URI_SAN%"
++                    peer_serial: "%DOWNSTREAM_PEER_SERIAL%"
+diff --git a/k8s/plg-stack/loki-configmap.yaml b/k8s/plg-stack/loki-configmap.yaml
+index bfea8995..9674602d 100644
+--- a/k8s/plg-stack/loki-configmap.yaml
++++ b/k8s/plg-stack/loki-configmap.yaml
+@@ -40,6 +40,8 @@ data:
+       ingestion_rate_mb: 32
+       ingestion_burst_size_mb: 64
+       max_streams_per_user: 10000
++      # Giới hạn có hiệu lực là số NHỎ hơn trong hai khoá; khoá này mặc định 5000 nên chỉ khai khoá trên thì vô ích.
++      max_global_streams_per_user: 10000
+       max_entries_limit_per_query: 50000
+       # Phần 3.6 remediation (2026-09-19): retention THẬT SỰ nằm ở đây —
+       # table_manager (đã xoá khỏi file này, legacy boltdb-shipper era) KHÔNG
+diff --git a/k8s/plg-stack/promtail-daemonset.yaml b/k8s/plg-stack/promtail-daemonset.yaml
+index ed90bf6c..270e3911 100644
+--- a/k8s/plg-stack/promtail-daemonset.yaml
++++ b/k8s/plg-stack/promtail-daemonset.yaml
+@@ -149,11 +149,11 @@ data:
+               # .Value rỗng/thiếu -> chuỗi rỗng -> labels stage bỏ nhãn (không
+               # in "<no value>").
+               template: '{{ if not .Value }}{{ else if eq .Value "InboundPassthrough" }}inbound{{ else }}{{ .Value }}{{ end }}'
++          # KHÔNG đưa path và source_ip vào nhãn: mỗi path (kèm uuid, tham số) là một stream mới, làm Loki chạm
++          # giới hạn stream rồi từ chối nhận log. Cả hai vẫn nằm trong thân JSON, truy vấn bằng `| json`.
+           - labels:
+               method:
+-              path:
+               response_code:
+-              source_ip:
+               direction:
+           - timestamp:
+               source: timestamp
+@@ -202,21 +202,22 @@ data:
+           - json:
+               expressions:
+                 decision_id: decision_id
+-                opa_result: result
++                # result là object {"allowed":…, "deny_reason":…}. Lấy cả object làm nhãn thì mọi luật lọc
++                # opa_result="false" không bao giờ khớp.
++                opa_result: result.allowed
++                deny_reason: result.deny_reason
+                 # A5.1 — thesis feature group B ("số danh tính đích khác nhau").
+                 # OPA logs the full Envoy ext_authz `input` (decision_logs.console:
+                 # true), so source/destination principal are already in the log
+                 # body and queryable via `| json`. Promoting them to first-class
+                 # labels here makes the count directly computable and immune to a
+                 # future `output:` stage rewriting the body. Cardinality is low
+-                # (~a dozen SPIFFE IDs, far below `request_path`).
++                # (~a dozen SPIFFE IDs).
+                 source_principal: input.attributes.source.principal
+                 destination_principal: input.attributes.destination.principal
+-          - regex:
+-              expression: '"[:]?path":"(?P<request_path>[^"]+)"'
+           - labels:
+               opa_result:
+-              request_path:
++              deny_reason:
+               source_principal:
+               destination_principal:
+         relabel_configs:
+diff --git a/plg-stack/grafana/alerting/access-denied-alert.yml b/plg-stack/grafana/alerting/access-denied-alert.yml
+index bdbf37ec..33bd6af5 100644
+--- a/plg-stack/grafana/alerting/access-denied-alert.yml
++++ b/plg-stack/grafana/alerting/access-denied-alert.yml
+@@ -1,8 +1,8 @@
+ apiVersion: 1
+ 
+ # crAPI (KE-HOACH-CRAPI.md Phase 7). Tín hiệu: OPA từ chối (lateral movement,
+-# RBAC, step-up, posture, device-trust) — decision log `zta/crapi/authz/allow`
+-# result:false, scrape bởi promtail job `opa-decisions` (đã có cho ns crapi).
++# RBAC, posture, device-trust, token) — decision log, trường result.allowed = false,
++# promtail job `opa-decisions` đưa vào nhãn opa_result và deny_reason.
+ groups:
+   - orgId: 1
+     name: access-denied
+@@ -19,7 +19,8 @@ groups:
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false"} [10m]))'
++              # step_up_required là bước OTP bình thường của người dùng hợp lệ, không phải dấu hiệu tấn công.
++              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason!="step_up_required"} [10m]))'
+               instant: true
+               queryType: instant
+               refId: A
+@@ -28,7 +29,7 @@ groups:
+         annotations:
+           summary: "Nhiều request bị OPA từ chối trong ns crapi (RBAC / lateral movement / step-up / posture)"
+           description: >
+-            OPA `zta/crapi/authz/allow` trả result:false vượt ngưỡng. Có thể là:
++            OPA trả result.allowed = false. Có thể là:
+             RBAC (crapi-user cố gọi endpoint admin), lateral movement (crapi-community
+             gọi crapi-workshop path ngoài service_acl), step-up chưa đạt, hoặc
+             device-posture/trust non-compliant.
+diff --git a/plg-stack/grafana/alerting/device-rejected-alert.yml b/plg-stack/grafana/alerting/device-rejected-alert.yml
+new file mode 100644
+index 00000000..d20475d2
+--- /dev/null
++++ b/plg-stack/grafana/alerting/device-rejected-alert.yml
+@@ -0,0 +1,37 @@
++apiVersion: 1
++
++# Thiết bị không có chứng chỉ hợp lệ bị gateway biên từ chối ở bước bắt tay TLS.
++# Nguồn: k8s/istio/edge-gateway-connection-log.yaml. Ngưỡng 5 lần trong 5 phút là GIẢ ĐỊNH, chưa hiệu chỉnh theo dữ liệu.
++groups:
++  - orgId: 1
++    name: device-rejected
++    folder: ZTLab
++    interval: 1m
++    rules:
++      - uid: device-rejected-edge
++        title: "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên"
++        for: 0s
++        condition: A
++        data:
++          - refId: A
++            relativeTimeRange: { from: 300, to: 0 }
++            datasourceUid: Loki
++            model:
++              datasource: { type: loki, uid: Loki }
++              expr: 'sum(count_over_time({namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != "" [5m])) > 5'
++              instant: true
++              queryType: instant
++              refId: A
++        noDataState: OK
++        execErrState: Alerting
++        annotations:
++          summary: "Nhiều kết nối tới gateway không trình được chứng chỉ thiết bị do Device CA cấp"
++          description: >
++            Gateway biên từ chối bắt tay TLS hơn 5 lần trong 5 phút: không có chứng chỉ, chứng chỉ do CA khác ký hoặc
++            đã hết hạn. Trường tls_failure, peer_subject và peer_issuer trong log cho biết trường hợp nào.
++          recommended_response: |
++            🔎 Đề xuất cho người vận hành: đối chiếu peer_subject với danh sách thiết bị đã cấp (thủ công — không tự thực thi)
++        labels:
++          severity: medium
++          category: security
++          attack_type: device_rejected
+diff --git a/plg-stack/grafana/alerting/lateral-movement-alert.yml b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+index 795fa959..7926065b 100644
+--- a/plg-stack/grafana/alerting/lateral-movement-alert.yml
++++ b/plg-stack/grafana/alerting/lateral-movement-alert.yml
+@@ -2,7 +2,7 @@ apiVersion: 1
+ 
+ # crAPI (KE-HOACH-CRAPI.md Phase 7). Lateral movement = một crapi backend
+ # (crapi-community/crapi-workshop) gọi backend khác theo đường KHÔNG có trong
+-# service_acl → OPA deny. `request_path` label do promtail parse từ decision log.
++# service_acl → OPA deny với deny_reason = service_acl.
+ groups:
+   - orgId: 1
+     name: lateral-movement
+@@ -19,14 +19,9 @@ groups:
+             datasourceUid: Loki
+             model:
+               datasource: { type: loki, uid: Loki }
+-              # OPA deny + request_path (label promtail parse từ decision log) là
+-              # API nghiệp vụ — loại trừ /verify (đường verify JWT service-to-service
+-              # hợp lệ trong service_acl).
+-              expr: >
+-                sum(count_over_time(
+-                  {job="opa-decisions", opa_result="false",
+-                   request_path=~"/(workshop|community)/api/.*|/identity/api/v2/.*"}
+-                  != "/identity/api/auth/verify" [10m]))
++              # Dựa vào LÝ DO từ chối của PDP, không dựa vào đường dẫn: gọi ngoài service_acl hoặc không có
++              # SVID hợp lệ, bất kể workload nào gọi và gọi đường nào.
++              expr: 'sum(count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [10m]))'
+               instant: true
+               queryType: instant
+               refId: A
+diff --git a/plg-stack/grafana/dashboards/crapi-attack-surface.json b/plg-stack/grafana/dashboards/crapi-attack-surface.json
+index 5348a836..51b6f959 100644
+--- a/plg-stack/grafana/dashboards/crapi-attack-surface.json
++++ b/plg-stack/grafana/dashboards/crapi-attack-surface.json
+@@ -86,7 +86,7 @@
+             "type": "loki",
+             "uid": "Loki"
+           },
+-          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\", opa_result=\"false\", request_path=~\"/(workshop|community|identity)/api/.*\"} [5m]))",
++          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\", opa_result=\"false\"} | json request_path=\"input.attributes.request.http.path\" | request_path=~\"/(workshop|community|identity)/api/.*\" [5m]))",
+           "refId": "A",
+           "legendFormat": "{{request_path}}"
+         }
+@@ -139,7 +139,7 @@
+             "type": "loki",
+             "uid": "Loki"
+           },
+-          "expr": "sum(count_over_time({job=\"opa-decisions\", opa_result=\"false\", request_path=~\"/(workshop|community)/api/.*\"} != \"/identity/api/auth/verify\" [10m]))",
++          "expr": "sum(count_over_time({job=\"opa-decisions\", opa_result=\"false\", deny_reason=~\"service_acl|invalid_svid\"} [10m]))",
+           "refId": "A"
+         }
+       ]
+diff --git a/plg-stack/grafana/dashboards/opa-decision-log.json b/plg-stack/grafana/dashboards/opa-decision-log.json
+index 2021a1a0..d5a62d59 100644
+--- a/plg-stack/grafana/dashboards/opa-decision-log.json
++++ b/plg-stack/grafana/dashboards/opa-decision-log.json
+@@ -63,7 +63,7 @@
+             "type": "loki",
+             "uid": "Loki"
+           },
+-          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} [1h]))",
++          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} | json request_path=\"input.attributes.request.http.path\" [1h]))",
+           "refId": "A"
+         }
+       ],
+diff --git a/plg-stack/grafana/dashboards/zta-security-overview.json b/plg-stack/grafana/dashboards/zta-security-overview.json
+index a02b3a38..58beb073 100644
+--- a/plg-stack/grafana/dashboards/zta-security-overview.json
++++ b/plg-stack/grafana/dashboards/zta-security-overview.json
+@@ -123,7 +123,7 @@
+             "type": "loki",
+             "uid": "Loki"
+           },
+-          "expr": "{job=\"opa-decisions\",opa_result=\"false\",request_path=\"/transactions/execute\"}",
++          "expr": "{job=\"opa-decisions\",opa_result=\"false\"}",
+           "refId": "A"
+         }
+       ],
+@@ -153,7 +153,7 @@
+             "type": "loki",
+             "uid": "Loki"
+           },
+-          "expr": "topk(10, sum by (request_path, method) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} [1h])))",
++          "expr": "topk(10, sum by (request_path, method) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} | json request_path=\"input.attributes.request.http.path\", method=\"input.attributes.request.http.method\" [1h])))",
+           "refId": "A"
+         }
+       ],
+diff --git a/scripts/deploy-app.sh b/scripts/deploy-app.sh
+index 26f879d6..09131974 100755
+--- a/scripts/deploy-app.sh
++++ b/scripts/deploy-app.sh
+@@ -818,6 +818,7 @@ provision_grafana_configmaps() {
+     --from-file=large-response-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/large-response-alert.yml" \
+     --from-file=lateral-movement-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/lateral-movement-alert.yml" \
+     --from-file=access-denied-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/access-denied-alert.yml" \
++    --from-file=device-rejected-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/device-rejected-alert.yml" \
+     --from-file=privilege-escalation-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/privilege-escalation-alert.yml" \
+     --from-file=incident-analyzer-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/incident-analyzer-alert.yml" \
+     --from-file=security-control-plane-alert.yml="$REPO_ROOT/plg-stack/grafana/alerting/security-control-plane-alert.yml" \
+diff --git a/scripts/deploy-crapi.sh b/scripts/deploy-crapi.sh
+index be6a3f72..bf91a1d9 100755
+--- a/scripts/deploy-crapi.sh
++++ b/scripts/deploy-crapi.sh
+@@ -337,6 +337,7 @@ deploy_mesh_policies() {
+   # tồn tại, đọc secret edge-gateway-tls do provision_device_ca tạo).
+   kaws apply -f "$CRAPI_DIR/edge-gateway.yaml"
+   kaws apply -f "$REPO_ROOT/k8s/istio/edge-gateway-cert-header.yaml"
++  kaws apply -f "$REPO_ROOT/k8s/istio/edge-gateway-connection-log.yaml"
+   kaws apply -f "$CRAPI_DIR/waf-strip-forged-cert-header.yaml"
+   ok "istio-policies + edge-gateway"
+ }
+@@ -364,6 +365,9 @@ apply_network_policies() {
+   kos  apply -f "$CRAPI_DIR/network-policies/os-allow-list.yaml"
+   kaws apply -f "$CRAPI_DIR/network-policies/aws-pod-segmentation.yaml"
+   kos  apply -f "$CRAPI_DIR/network-policies/os-pod-segmentation.yaml"
++  # Baseline hai chiều cũ phải bị XOÁ: còn nó thì rule egress của nó vẫn mở thủng ingress (xem gen-networkpolicy.py).
++  kaws -n crapi delete networkpolicy aws-crapi-allow-baseline --ignore-not-found
++  kos  -n crapi delete networkpolicy os-crapi-allow-baseline --ignore-not-found
+   ok "network-policies (baseline + pod-segmentation)"
+ }
+ 
+diff --git a/services/incident-analyzer/main.py b/services/incident-analyzer/main.py
+index 10b47292..cbd1249b 100644
+--- a/services/incident-analyzer/main.py
++++ b/services/incident-analyzer/main.py
+@@ -85,6 +85,7 @@ ATTACK_MITRE: dict[str, str] = {
+     "port_scan": "T1046",
+     "exploit_probe": "T1203",
+     "access_denied": "T1078",
++    "device_rejected": "T1078",
+     "bfla": "T1078",
+     "bola": "T1078",
+ }
+@@ -140,8 +141,9 @@ GRAFANA_ATTACK_KEYWORDS = {
+ # Mirrors the Grafana alert-rule LogQL so the bundle contains exactly what fired.
+ _EXACT_QUERY: dict[str, str] = {
+     "brute_force": '{namespace="identity", app="keycloak"} |~ "(?i)login_error|invalid_user_credentials"',
+-    "access_denied": '{job="opa-decisions", opa_result="false"}',
+-    "lateral_movement": '{job="opa-decisions", opa_result="false", request_path=~"/(workshop|community)/api/.*"} != "/identity/api/auth/verify"',
++    "access_denied": '{job="opa-decisions", opa_result="false", deny_reason!="step_up_required"}',
++    "device_rejected": '{namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != ""',
++    "lateral_movement": '{job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"}',
+     "large_response": '{job="envoy-access", namespace="crapi"} | json | bytes_sent > 1048576',
+ }
+ 
+-- 
+2.43.0
+

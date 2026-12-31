@@ -1,0 +1,49 @@
+2026-12-23T16:08:59Z	images imported on 3 AWS nodes
+2026-12-23T16:09:04Z	namespace eval-bench created on both clusters (eval=true)
+2026-12-23T16:09:23Z	nodeport probe truoc rc=1: Lọt: 12/12
+2026-12-23T16:11:06Z	netpol matrix truoc: # Ma trận NetworkPolicy — 2026-12-23T16:11:04Z — 14/22 MATCH, 8 MISMATCH
+2026-12-23T16:35:10Z	4.1 start
+2026-12-23T16:36:47Z	4.1 applied rc=0
+2026-12-23T16:53:53Z	DUNG sau 4.1: Loki mat mot it dong quyet dinh khi khoi dong lai (WAL segment corruption); chua lam 4.2 tro di
+2026-12-24T02:49:09Z	4.2 applied rc=0 (gate log-only)
+2026-12-24T02:52:48Z	4.3 applied rc=0
+2026-12-24T02:54:31Z	4.4 new policies applied
+2026-12-24T02:54:52Z	4.4 old baseline deleted rc=0
+2026-12-24T02:57:31Z	netpol matrix sau-44: # Ma trận NetworkPolicy — 2026-12-24T02:57:29Z — 21/22 MATCH, 1 MISMATCH
+2026-12-24T03:00:03Z	netpol matrix sau-44b: # Ma trận NetworkPolicy — 2026-12-24T03:00:00Z — 21/22 MATCH, 1 MISMATCH
+2026-12-24T03:00:03Z	4.4 A2-03: pod thu cua ma tran co sidecar (ns monitoring bat injection) nen curl 56 la do sidecar nhan ket noi; pod khong sidecar bi chan (curl 7)
+2026-12-24T03:02:08Z	netpol matrix sau-44c: # Ma trận NetworkPolicy — 2026-12-24T03:02:06Z — 22/22 MATCH, 0 MISMATCH
+2026-12-24T03:02:14Z	4.5 os-pod-keycloak applied
+2026-12-24T03:03:49Z	4.5 remaining policies applied
+2026-12-24T03:04:09Z	4.5 old baseline deleted rc=0
+2026-12-24T03:05:24Z	nodeport probe sau rc=0: Lọt: 0/12
+2026-12-24T03:06:39Z	4.7 device CA import rc=0
+2026-12-24T03:07:15Z	4.7 dat: chung chi eval-vault ky boi vault goi /health 200, chung chi cu van 200; device-ca.key tren dia CHUA xoa (cho nguoi dung cat ban ngoai tuyen)
+2026-12-24T03:53:51Z	4.6 user_gate_enforced=true rc=0
+2026-12-24T03:57:29Z	4.6 BFF image zt-20261223, ZT_ENFORCE_AT=bff rc=0
+2026-12-24T03:59:00Z	4.6 ZT_ENFORCE_AT=pdp rc=0
+2026-12-24T04:02:33Z	Go nhom luat tam eval-refusals (4 luat) khoi Grafana; tu day canh bao chi den tu luat trong repo (ban va 0012)
+2026-12-24T04:04:00Z	T2 = 1798085040; T3 = 1798088640; trong khoang nay chi chay D1, D2
+2026-12-24T05:06:25Z	4.8 check_log_compat T2-T3: 6/6 DAT; step_up_required hop le trong gio: 0
+2026-12-24T05:06:35Z	Bat dau do lai D3, D4, D6, D5a, D5b (dz.py), song song D1, D2
+2026-12-24T05:12:53Z	Bao cao moc 1 (muc 4 xong)
+2026-12-24T07:22:20Z	khoi 3: load bat dau
+2026-12-24T07:25:25Z	khoi 3: load xong rc=1
+2026-12-24T07:25:25Z	khoi 3: yc9 bat dau
+2026-12-24T07:26:56Z	khoi 3: load bat dau
+2026-12-24T08:12:56Z	khoi 3: load xong rc=0
+2026-12-24T08:12:56Z	khoi 3: yc9 bat dau
+2026-12-24T08:14:27Z	khoi 3: them bat dau
+2026-12-24T08:35:50Z	khoi 3: them xong rc=0
+2026-12-24T08:35:50Z	khoi 3: yc9 bat dau
+2026-12-24T09:00:05Z	khoi 3: yc9 xong rc=0
+2026-12-24T09:00:05Z	khoi 3: e1 bat dau
+2026-12-24T09:00:06Z	khoi 3: E1 muc tai 17 yeu cau/giay
+2026-12-24T11:44:56Z	khoi 3: e1 xong rc=0
+2026-12-24T11:44:56Z	khoi 3: e4 bat dau
+2026-12-24T11:58:59Z	khoi 3: e4 xong rc=0
+2026-12-24T11:58:59Z	khoi 3: k3 bat dau
+2026-12-24T12:06:33Z	khoi 3: k3 xong rc=0
+2026-12-24T12:07:38Z	xoa namespace eval-bench tren ca hai cum (toi tao luc 23/12)
+2026-12-24T12:11:31Z	khoi 4: khoi dong lai bo ghi canh bao co nhip tim
+2026-12-24T12:11:31Z	khoi 4: bat luu luong nen (bg_start.sh khoi4 72)

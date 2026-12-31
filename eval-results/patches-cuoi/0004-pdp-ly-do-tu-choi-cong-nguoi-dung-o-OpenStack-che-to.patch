@@ -1,0 +1,571 @@
+From d5cf2ecc5a00bd1cae923b37702ee82da81b4ec8 Mon Sep 17 00:00:00 2001
+From: review <review@local>
+Date: Wed, 23 Dec 2026 14:40:03 +0700
+Subject: [PATCH 04/17] pdp: ly do tu choi, cong nguoi dung o OpenStack, che
+ token trong log, BFF che do pdp
+
+---
+ opa/crapi-policies/decision_log_mask.rego |  49 +++++
+ services/bff/main.py                      |  72 +++++--
+ tests/test_pdp_decides.py                 | 217 ++++++++++++++++++++++
+ v6/opa/object_authz_v6.rego               |  34 ++++
+ v6/opa/object_authz_v6_crosscloud.rego    | 107 ++++++++++-
+ 5 files changed, 460 insertions(+), 19 deletions(-)
+ create mode 100644 opa/crapi-policies/decision_log_mask.rego
+ create mode 100644 tests/test_pdp_decides.py
+
+diff --git a/opa/crapi-policies/decision_log_mask.rego b/opa/crapi-policies/decision_log_mask.rego
+new file mode 100644
+index 00000000..da055612
+--- /dev/null
++++ b/opa/crapi-policies/decision_log_mask.rego
+@@ -0,0 +1,49 @@
++package system.log
++
++# Che bí mật trong decision log TRƯỚC khi OPA ghi ra console (Promtail -> Loki).
++# Trước bản này, log chứa nguyên token Keycloak, token crAPI (hạn 3600 s) và cookie phiên: ai đọc được
++# Loki là dùng lại được phiên của người khác.
++#
++# Giữ header.payload của JWT và phần định danh phiên trong cookie, chỉ bỏ CHỮ KÝ. Token hoặc cookie mất chữ ký thì không
++# dùng lại được, còn bộ trích đặc trưng (ml/features_v2.py::jwt_user, tests/phaseb_gate.py::_decode_sid)
++# vẫn đọc được tên người dùng và sid như cũ.
++# Tài liệu: https://www.openpolicyagent.org/docs/management-decision-logs (mask, upsert)
++
++import future.keywords.contains
++import future.keywords.if
++import future.keywords.in
++
++_hdr := object.get(object.get(object.get(object.get(input.input, "attributes", {}), "request", {}), "http", {}), "headers", {})
++
++_base := "/input/attributes/request/http/headers/"
++
++_jwt_headers := {"x-access-token", "authorization"}
++
++# JWT (có hoặc không có tiền tố Bearer): bỏ đoạn chữ ký
++mask contains {"op": "upsert", "path": concat("", [_base, h]), "value": v} if {
++	some h in _jwt_headers
++	raw := _hdr[h]
++	regex.match(`^(?i:bearer\s+)?[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$`, raw)
++	v := regex.replace(raw, `\.[A-Za-z0-9_-]*$`, ".REDACTED")
++}
++
++# Giá trị khác (Basic, token mờ, ...): bỏ hẳn
++mask contains {"op": "upsert", "path": concat("", [_base, h]), "value": "REDACTED"} if {
++	some h in _jwt_headers
++	raw := _hdr[h]
++	not regex.match(`^(?i:bearer\s+)?[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$`, raw)
++}
++
++# Cookie: chỉ giữ phần định danh của phiên BFF, bỏ chữ ký và mọi cookie khác (Keycloak, PKCE)
++mask contains {"op": "upsert", "path": concat("", [_base, "cookie"]), "value": v} if {
++	raw := _hdr.cookie
++	parts := [sprintf("ztlab_bff_session=%s.REDACTED", [m[1]]) |
++		some m in regex.find_all_string_submatch_n(`(?:^|;\s*)ztlab_bff_session=([A-Za-z0-9_-]+)`, raw, 1)
++	]
++	v := concat("; ", array.concat(parts, ["others=REDACTED"]))
++}
++
++mask contains sprintf("%s%s", [_base, h]) if {
++	some h in {"set-cookie", "proxy-authorization"}
++	_hdr[h]
++}
+diff --git a/services/bff/main.py b/services/bff/main.py
+index 169e0643..154ea05a 100644
+--- a/services/bff/main.py
++++ b/services/bff/main.py
+@@ -116,6 +116,14 @@ SENSITIVE_ACTIONS = [
+     ])))
+ ]
+ 
++# ── Nơi ra quyết định (PDP) ──────────────────────────────────────────────────
++# "bff": BFF tự chặn token hết hạn/vai trò/thiết bị/step-up trước khi gọi backend (hành vi cũ) nên OPA không thấy
++#        các request này và không có decision log cho chúng.
++# "pdp": BFF chuyển request kèm tín hiệu cho sidecar, OPA quyết định; BFF chỉ diễn đạt lại lý do từ chối cho
++#        trình duyệt. Chỉ bật SAU khi chính sách có deny_reason đã chạy ở cả hai cụm và user_gate_enforced = true.
++ZT_ENFORCE_AT = os.getenv("ZT_ENFORCE_AT", "bff").strip().lower()
++_PDP_REASON_HEADER = "x-zt-deny-reason"
++
+ # ── Session ────────────────────────────────────────────────────────────────
+ SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_urlsafe(32)
+ SESSION_COOKIE = "ztlab_bff_session"
+@@ -686,6 +694,35 @@ async def kc_proxy(path: str, request: Request):
+     return resp
+ 
+ 
++
++
++async def _deny(reason: str, session: dict, method: str, path: str, decided_by: str,
++                live_revoked: bool = False) -> JSONResponse:
++    """Phản hồi + audit cho một lần từ chối. Dùng chung cho cả hai nơi quyết định nên trình duyệt, luật cảnh báo
++    (bff-audit: rbac_denied, step_up_required, device_trust_denied) và bộ trích đặc trưng không thấy khác biệt."""
++    user = session.get("username")
++    if reason == "invalid_token":
++        return JSONResponse({"error": "unauthenticated", "reason": "token_rejected",
++                             "login_url": "/auth/start"}, status_code=401)
++    if reason == "suspicious_device":
++        await _audit("device_trust_denied", username=user, path=path,
++                     reason="revoked" if live_revoked else "suspicious", decided_by=decided_by)
++        return JSONResponse({"error": "forbidden",
++                             "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
++    if reason == "device_posture":
++        await _audit("device_trust_denied", username=user, path=path, reason="posture", decided_by=decided_by)
++        return JSONResponse({"error": "forbidden", "reason": "device_posture"}, status_code=403)
++    if reason == "insufficient_role":
++        await _audit("rbac_denied", username=user, path=path, method=method, roles=session.get("roles"),
++                     decided_by=decided_by)
++        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
++    if reason == "step_up_required":
++        await _audit("step_up_required", username=user, path=path, method=method, acr=session.get("acr", ""),
++                     decided_by=decided_by)
++        return JSONResponse({"error": "step_up_required", "stepup_url": "/auth/start-stepup"}, status_code=401)
++    await _audit("pdp_denied", username=user, path=path, method=method, reason=reason, decided_by=decided_by)
++    return JSONResponse({"error": "forbidden", "reason": "policy"}, status_code=403)
++
+ # ── reverse proxy → crAPI ──────────────────────────────────────────────────
+ async def _proxy(request: Request, base: str, upstream_path: str,
+                  inject: dict[str, str] | None = None) -> Response:
+@@ -809,28 +846,22 @@ async def api_proxy(svc: str, path: str, request: Request):
+     # nhập tiếp theo.
+     device_id = session.get("device_id")
+     live_revoked = bool(device_id) and device_id in _revoked_device_ids()
+-    if (session.get("device_trust") == "suspicious" or live_revoked) and request.method in ("POST", "PUT", "PATCH", "DELETE"):
+-        await _audit("device_trust_denied", username=session.get("username"), path=full_path,
+-                     reason="revoked" if live_revoked else "suspicious")
+-        return JSONResponse({"error": "forbidden", "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
+-
+-    # RBAC (gương của OPA — cần cho hop cross-cloud bff→identity)
+-    if not _rbac_ok(session.get("roles", []), request.method, full_path):
+-        await _audit("rbac_denied", username=session.get("username"),
+-                     path=full_path, method=request.method, roles=session.get("roles"))
+-        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
+-
+-    # step-up: hành động nhạy cảm cần acr=high (OPA cũng chặn ở Phase 3)
+-    if _is_sensitive(request.method, full_path) and session.get("acr") != "high":
+-        await _audit("step_up_required", username=session.get("username"), path=full_path,
+-                     method=request.method, acr=session.get("acr", ""))
+-        return JSONResponse({"error": "step_up_required",
+-                             "stepup_url": "/auth/start-stepup"}, status_code=401)
++    device_trust = "suspicious" if live_revoked else session.get("device_trust", "suspicious")
++    if ZT_ENFORCE_AT != "pdp":
++        reason = ""
++        if device_trust == "suspicious" and request.method in _WRITE_METHODS:
++            reason = "suspicious_device"
++        elif not _rbac_ok(session.get("roles", []), request.method, full_path):
++            reason = "insufficient_role"
++        elif _is_sensitive(request.method, full_path) and session.get("acr") != "high":
++            reason = "step_up_required"
++        if reason:
++            return await _deny(reason, session, request.method, full_path, "bff", live_revoked)
+ 
+     inject = {
+         "authorization": f"Bearer {session['crapi_token']}",
+         "x-access-token": session["access_token"],
+-        "x-device-trust": session.get("device_trust", "suspicious"),
++        "x-device-trust": device_trust,
+         "x-device-posture": session.get("device_posture", "unknown"),
+         "x-forwarded-for": _client_ip(request),
+     }
+@@ -838,6 +869,11 @@ async def api_proxy(svc: str, path: str, request: Request):
+     if ref:
+         inject[object_authz.HEADER] = await _object_authz_attr(ref, session.get("username", ""))
+     resp = await _proxy(request, _BACKENDS[svc], full_path, inject)
++    pdp_reason = resp.headers.get(_PDP_REASON_HEADER, "")
++    if pdp_reason:
++        if resp.status_code == 403:
++            return await _deny(pdp_reason, session, request.method, full_path, "pdp", live_revoked)
++        del resp.headers[_PDP_REASON_HEADER]  # tín hiệu nội bộ, không trả ra trình duyệt
+     await _learn_object_grants(session.get("username", ""), request.method, full_path, resp.status_code, resp.body)
+     if _is_sensitive(request.method, full_path) and resp.status_code < 400:
+         await _audit("sensitive_action_ok", username=session.get("username"),
+diff --git a/tests/test_pdp_decides.py b/tests/test_pdp_decides.py
+new file mode 100644
+index 00000000..214fb09b
+--- /dev/null
++++ b/tests/test_pdp_decides.py
+@@ -0,0 +1,217 @@
++"""PDP phải tự quyết định được mọi điều kiện mà trước đây chỉ BFF kiểm.
++
++Dựng OPA thật với đúng chính sách trong repo (AWS + OpenStack), cho services/bff/main.py gọi qua một lớp giả
++đóng vai sidecar: hỏi OPA như Envoy ext_authz, bị từ chối thì trả 403 + header của PDP, được phép thì trả 200.
++So từng request ở hai chế độ ZT_ENFORCE_AT=bff và =pdp: mã trả về, thân phản hồi và sự kiện audit phải giống nhau.
++
++Chạy: OPA_BIN=/duong/dan/opa python3 -m pytest tests/test_pdp_decides.py -q
++"""
++import asyncio
++import base64
++import importlib
++import itertools
++import json
++import os
++import re
++import shutil
++import socket
++import subprocess
++import sys
++import time
++from pathlib import Path
++
++import pytest
++
++ROOT = Path(__file__).resolve().parent.parent
++OPA = os.getenv("OPA_BIN") or shutil.which("opa")
++pytestmark = pytest.mark.skipif(not OPA, reason="can OPA_BIN")
++httpx = pytest.importorskip("httpx")
++pytest.importorskip("fastapi")
++from cryptography.hazmat.primitives import serialization  # noqa: E402
++from cryptography.hazmat.primitives.asymmetric import rsa  # noqa: E402
++from jose import jwt  # noqa: E402
++
++ISS = "http://keycloak.ztlab.local:8180/realms/ztlab"
++BFF_ID, IDENTITY_ID = "spiffe://ztlab.local/aws/bff", "spiffe://ztlab.local/openstack/crapi-identity"
++
++
++def _b64(n):
++    return base64.urlsafe_b64encode(n.to_bytes((n.bit_length() + 7) // 8, "big")).rstrip(b"=").decode()
++
++
++KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
++PEM = KEY.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
++PUB = KEY.public_key().public_numbers()
++JWKS = json.dumps({"keys": [{"kty": "RSA", "use": "sig", "alg": "RS256", "kid": "t", "n": _b64(PUB.n), "e": _b64(PUB.e)}]})
++
++
++def token(roles, acr, exp=600, user="u1", key=PEM):
++    now = int(time.time())
++    return jwt.encode({"iss": ISS, "aud": "crapi-bff", "exp": now + exp, "iat": now, "acr": acr,
++                       "preferred_username": user, "realm_access": {"roles": roles}}, key, algorithm="RS256", headers={"kid": "t"})
++
++
++def _port():
++    with socket.socket() as s:
++        s.bind(("127.0.0.1", 0))
++        return s.getsockname()[1]
++
++
++@pytest.fixture(scope="module")
++def pdp(tmp_path_factory):
++    d = tmp_path_factory.mktemp("pol")
++    for f in list((ROOT / "opa/crapi-policies").glob("*.rego")) + [ROOT / "v6/opa/object_authz_v6.rego"]:
++        shutil.copy(f, d)
++    os_rego = (ROOT / "v6/opa/object_authz_v6_crosscloud.rego").read_text()
++    (d / "x.rego").write_text(re.sub(r"(?m)^user_gate_enforced := \w+$", "user_gate_enforced := true", os_rego))
++    (d / "data.json").write_text(json.dumps({"kc_oidc": {"issuer": ISS, "jwks_raw": JWKS}, "zta_owners": {}}))
++    port, log = _port(), open(d.parent / "opa.log", "w")
++    v = subprocess.run([OPA, "version"], capture_output=True, text=True).stdout
++    flags = ["--v0-compatible"] if re.search(r"Version: 1\.", v) else []
++    p = subprocess.Popen([OPA, "run", "--server", "--disable-telemetry", *flags, "--addr", f"127.0.0.1:{port}", "--set", "decision_logs.console=true", str(d)],
++                         stdout=log, stderr=log)
++    url = f"http://127.0.0.1:{port}"
++    for _ in range(100):
++        try:
++            if httpx.get(url + "/health").status_code == 200:
++                break
++        except Exception:
++            time.sleep(0.1)
++    yield url, d.parent / "opa.log"
++    p.terminate()
++
++
++def ask(url, src, dst, method, path, headers):
++    pkg = "crosscloud" if "/openstack/" in dst else "authz"
++    inp = {"attributes": {"source": {"principal": src}, "destination": {"principal": dst},
++                          "request": {"http": {"method": method, "path": path, "headers": {k.lower(): v for k, v in headers.items()}}}}}
++    r = httpx.post(f"{url}/v1/data/zta/crapi/{pkg}/decision", json={"input": inp})
++    return r.json()["result"]
++
++
++class Sidecar:
++    """Thay cho httpx của BFF: mọi request đi qua PDP thật trước khi "tới" backend."""
++
++    def __init__(self, url):
++        self.url, self.decisions = url, []
++
++    async def request(self, method, target, headers=None, content=None):
++        u = httpx.URL(target)
++        dst = {"crapi-identity-openstack": IDENTITY_ID, "crapi-community": "spiffe://ztlab.local/aws/crapi-community",
++               "crapi-workshop": "spiffe://ztlab.local/aws/crapi-workshop"}[u.host.split(".")[0]]
++        d = ask(self.url, BFF_ID, dst, method, u.raw_path.decode(), headers or {})
++        self.decisions.append(d)
++        return httpx.Response(200, json={"ok": 1}) if d["allowed"] else httpx.Response(403, headers=d.get("headers") or {})
++
++    async def post(self, *a, **k):
++        return httpx.Response(204)
++
++
++def load_bff(mode, url, key_file):
++    key_file.write_text(json.dumps({"keys": [{**json.loads(JWKS)["keys"][0], "d": "khong-dung-trong-bai-kiem"}]}))
++    os.environ.update(ZT_ENFORCE_AT=mode, LOKI_URL="", SESSION_SECRET="t", CRAPI_JWT_KEY_PATH=str(key_file),
++                      CRAPI_IDENTITY_URL="http://crapi-identity-openstack.crapi.svc.cluster.local:30090")
++    sys.path.insert(0, str(ROOT / "services/bff"))
++    sys.modules.pop("main", None)
++    m = importlib.import_module("main")
++    m._http, m.redis_client, m.audits = Sidecar(url), None, []
++
++    async def audit(event, **kw):
++        m.audits.append((event, {k: v for k, v in kw.items() if k != "decided_by"}, kw.get("decided_by")))
++
++    async def nothing(*a, **k):
++        return "unknown"
++    m._audit, m._learn_object_grants, m._object_authz_attr = audit, nothing, nothing
++    return m
++
++
++def call(m, sess, method, path):
++    m._sessions.clear()
++    m._sessions["s1"] = {"created_at": time.time(), "data": sess}
++
++    async def get(sid):
++        return m._sessions.get(sid)
++    m._session_store_get = get
++    m.audits.clear()
++    m._http.decisions.clear()
++
++    async def go():
++        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=m.app), base_url="http://t") as c:
++            return await c.request(method, path, cookies={m.SESSION_COOKIE: m._sign({"sid": "s1"})})
++    r = asyncio.run(go())
++    return r.status_code, (r.json() if r.content else None), list(m.audits), list(m._http.decisions), r.headers
++
++
++ROLES = [[], ["crapi-user"], ["crapi-mechanic"], ["crapi-admin"], ["soc-analyst"]]
++REQS = [("GET", "/identity/api/v2/user/dashboard"), ("GET", "/identity/api/v2/vehicle/vehicles"), ("GET", "/identity/api/v2/admin/videos/1"),
++        ("DELETE", "/identity/api/v2/admin/videos/1"), ("PUT", "/identity/api/v2/user/videos/1"), ("POST", "/identity/api/v2/user/change-email"),
++        ("POST", "/identity/api/v2/user/reset-password"), ("GET", "/community/api/v2/community/posts/recent"),
++        ("POST", "/community/api/v2/community/posts"), ("GET", "/workshop/api/shop/products"), ("POST", "/workshop/api/shop/orders"),
++        ("PUT", "/workshop/api/shop/orders/1"), ("GET", "/workshop/api/management/users/all"), ("GET", "/workshop/api/mechanic/service_requests"),
++        ("PUT", "/workshop/api/mechanic/service_requests/1")]
++DEV = [("trusted", "compliant"), ("suspicious", "non-compliant")]
++
++
++def test_same_answer_whoever_decides(pdp, tmp_path):
++    url, _ = pdp
++    out = {}
++    for mode in ("bff", "pdp"):
++        m = load_bff(mode, url, tmp_path / "k.json")
++        for roles, (method, path), (trust, posture), acr in itertools.product(ROLES, REQS, DEV, ("1", "high")):
++            sess = {"username": "u1", "roles": roles, "acr": acr, "device_trust": trust, "device_posture": posture,
++                    "access_token": token(roles, acr), "crapi_token": "x.y.z", "device_id": "d1"}
++            out[(mode, tuple(roles), method, path, trust, acr)] = call(m, sess, method, path)
++    n = denied = 0
++    for key in [k for k in out if k[0] == "bff"]:
++        a, b = out[key], out[("pdp", *key[1:])]
++        assert a[:2] == b[:2], (key, a[:2], b[:2])
++        assert [x[:2] for x in a[2]] == [x[:2] for x in b[2]], (key, a[2], b[2])
++        assert len(b[3]) == 1, ("PDP khong duoc hoi", key)
++        if a[0] != 200:
++            denied += 1
++            assert b[3][0]["allowed"] is False and b[2][0][2] == "pdp", key
++        n += 1
++    print(f"\n{n} request, {denied} bi tu choi, hai che do giong nhau 100%")
++
++
++def test_pdp_denies_without_bff_help(pdp):
++    """Gọi thẳng PDP với danh tính bff, giả sử BFF bỏ sót mọi kiểm tra."""
++    url, _ = pdp
++    other = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
++        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
++    good = {"x-device-trust": "trusted", "x-device-posture": "compliant"}
++    p = "/identity/api/v2/user/videos/1"
++    cases = [({}, "invalid_token"), ({"x-access-token": token(["crapi-user"], "1", exp=-60)}, "invalid_token"),
++             ({"x-access-token": token(["crapi-user"], "1", key=other)}, "invalid_token"),
++             ({"x-access-token": token(["soc-analyst"], "1")}, "insufficient_role")]
++    for h, why in cases:
++        d = ask(url, BFF_ID, IDENTITY_ID, "PUT", p, {**good, **h})
++        assert (d["allowed"], d["deny_reason"]) == (False, why)
++    d = ask(url, BFF_ID, IDENTITY_ID, "PUT", p, {"x-access-token": token(["crapi-user"], "1")})
++    assert d["allowed"] is False, "thieu header thiet bi thi khong duoc ghi"
++    # Hop dich vu -> dich vu va duong cong khai khong bi anh huong
++    ws = "spiffe://ztlab.local/aws/crapi-workshop"
++    assert ask(url, ws, IDENTITY_ID, "POST", "/identity/api/auth/verify", {})["allowed"] is True
++    assert ask(url, BFF_ID, IDENTITY_ID, "POST", "/identity/api/auth/login", {})["allowed"] is True
++    assert ask(url, BFF_ID, "spiffe://ztlab.local/openstack/keycloak", "GET", "/realms/ztlab/x", {})["allowed"] is True
++    # Goi ngoai service_acl: co ly do trong log, khong lo ly do cho workload
++    d = ask(url, "spiffe://ztlab.local/aws/crapi-community", ws, "POST", "/workshop/api/shop/orders", {})
++    assert (d["allowed"], d["deny_reason"], d["headers"]) == (False, "service_acl", {})
++
++
++def test_no_usable_secret_in_decision_log(pdp):
++    url, log = pdp
++    t = token(["crapi-user"], "1", user="victim01")
++    sid = base64.urlsafe_b64encode(b'{"sid":"abc123"}').rstrip(b"=").decode()
++    h = {"x-access-token": t, "authorization": "Bearer " + t, "cookie": f"a=1; ztlab_bff_session={sid}.ts.MACMAC; KEYCLOAK_IDENTITY=zzz",
++         "x-request-id": "rid-mask"}
++    ask(url, BFF_ID, IDENTITY_ID, "GET", "/identity/api/v2/vehicle/vehicles", h)
++    time.sleep(1.0)
++    line = next(x for x in log.read_text().splitlines() if "rid-mask" in x)
++    got = json.loads(line)["input"]["attributes"]["request"]["http"]["headers"]
++    assert t.split(".")[2] not in line and "MACMAC" not in line and "zzz" not in line
++    sys.path[:0] = [str(ROOT / "ml"), str(ROOT / "tests")]
++    import features_v2 as fv
++    assert fv.jwt_user(got["x-access-token"]) == "victim01" == fv.jwt_user(got["authorization"])
++    assert fv.gate._decode_sid(got["cookie"]) == "abc123"
++    assert got["x-request-id"] == "rid-mask"
+diff --git a/v6/opa/object_authz_v6.rego b/v6/opa/object_authz_v6.rego
+index 123987a5..cf5e432d 100644
+--- a/v6/opa/object_authz_v6.rego
++++ b/v6/opa/object_authz_v6.rego
+@@ -96,8 +96,42 @@ default _logged_kind := "none"
+ 
+ _logged_kind := object_ref[0]
+ 
++# ── Lý do từ chối ───────────────────────────────────────────────────────────
++# Ghi vào decision log để phân biệt "sai quyền" với "gọi ngoài service_acl", và trả cho BFF qua header
++# để BFF chỉ còn việc diễn đạt lại cho trình duyệt (vd. chuyển step_up_required thành luồng OTP).
++# Thứ tự giống thứ tự kiểm tra trước đây của BFF nên phản hồi tới người dùng không đổi.
++default deny_reason := "unspecified"
++
++deny_reason := "none" if {
++  allow
++} else := "invalid_svid" if {
++  not valid_svid
++} else := "service_acl" if {
++  not allowed_by_acl
++} else := "invalid_token" if {
++  not valid_jwt
++} else := "suspicious_device" if {
++  not device_trust_ok
++} else := "insufficient_role" if {
++  not role_permits_action
++} else := "device_posture" if {
++  not posture_ok
++} else := "step_up_required" if {
++  not step_up_ok
++}
++
++# Chỉ trả lý do cho BFF; workload khác bị từ chối thì không được biết vì sao.
++default _deny_headers := {}
++
++_deny_headers := {"x-zt-deny-reason": deny_reason} if {
++  not allow
++  source_principal == "spiffe://ztlab.local/aws/bff"
++}
++
+ decision := {
+   "allowed": allow,
++  "deny_reason": deny_reason,
++  "headers": _deny_headers,
+   "object_kind": _logged_kind,
+   "object_verdict": _logged_verdict,
+   "object_shadow_deny": object_shadow_deny,
+diff --git a/v6/opa/object_authz_v6_crosscloud.rego b/v6/opa/object_authz_v6_crosscloud.rego
+index 675d1ff2..a78d3708 100644
+--- a/v6/opa/object_authz_v6_crosscloud.rego
++++ b/v6/opa/object_authz_v6_crosscloud.rego
+@@ -109,8 +109,113 @@ default _logged_kind := "none"
+ 
+ _logged_kind := object_ref[0]
+ 
++# ── Cổng người dùng cho hop bff -> crapi-identity ───────────────────────────
++# crosscloud_crapi.rego chỉ kiểm SVID, service_acl và posture. Token, vai trò, độ tin cậy thiết bị và step-up
++# trước đây chỉ do BFF kiểm, tức PDP phía OpenStack không quyết định các điều kiện đó. Phần dưới dùng cùng
++# quy tắc với keycloak_gate của AWS (opa/crapi-policies/zta_crapi.rego).
++#
++# user_gate_enforced = false: chỉ ghi user_gate vào log, `allowed` không đổi.
++# user_gate_enforced = true : PDP từ chối thật. Chỉ bật khi log cho thấy lưu lượng hợp lệ 100 % là "pass".
++user_gate_enforced := false
++
++_from_bff if {
++  source_principal == "spiffe://ztlab.local/aws/bff"
++  destination_principal == "spiffe://ztlab.local/openstack/crapi-identity"
++}
++
++user_gate_applies if {
++  _from_bff
++  not public_path
++}
++
++_roles := {r | some r in kc_payload.realm_access.roles} if { kc_valid }
++
++default _roles := set()
++
++_is_read if { method in ["GET", "HEAD", "OPTIONS"] }
++
++_is_write if { method in ["POST", "PUT", "PATCH", "DELETE"] }
++
++_admin_path if { startswith(path, "/identity/api/v2/admin") }
++
++_role_ok if { _is_read; not _admin_path; count(_roles & {"crapi-user", "crapi-mechanic", "crapi-admin", "soc-analyst"}) > 0 }
++
++_role_ok if { _is_write; not _admin_path; count(_roles & {"crapi-user", "crapi-mechanic", "crapi-admin"}) > 0 }
++
++_role_ok if { _admin_path; _is_read; "crapi-admin" in _roles }
++
++_role_ok if { _admin_path; _is_write; "crapi-admin" in _roles }
++
++# Ở hop này header thiết bị PHẢI có mặt khi ghi: BFF luôn đặt, thiếu nghĩa là request không đi đúng đường.
++_device_trust_ok if { not _is_write }
++
++_device_trust_ok if { _is_write; headers["x-device-trust"]; headers["x-device-trust"] != "suspicious" }
++
++_posture_ok if { not _is_write }
++
++_posture_ok if { _is_write; headers["x-device-posture"] == "compliant" }
++
++_sensitive if {
++  method == "POST"
++  some p in ["/identity/api/v2/user/reset-password", "/identity/api/v2/user/change-email"]
++  startswith(path, p)
++}
++
++_step_up_ok if { not _sensitive }
++
++_step_up_ok if { _sensitive; kc_payload.acr == "high" }
++
++_user_gate_reason := "invalid_token" if {
++  not kc_valid
++} else := "suspicious_device" if {
++  not _device_trust_ok
++} else := "insufficient_role" if {
++  not _role_ok
++} else := "device_posture" if {
++  not _posture_ok
++} else := "step_up_required" if {
++  not _step_up_ok
++} else := "none"
++
++default user_gate := "not_applicable"
++
++user_gate := "pass" if { user_gate_applies; _user_gate_reason == "none" }
++
++user_gate := _user_gate_reason if { user_gate_applies; _user_gate_reason != "none" }
++
++_gate_blocks if {
++  user_gate_enforced
++  user_gate_applies
++  _user_gate_reason != "none"
++}
++
++default final_allow := false
++
++final_allow if { allow; not _gate_blocks }
++
++default deny_reason := "unspecified"
++
++deny_reason := "none" if {
++  final_allow
++} else := _user_gate_reason if {
++  _gate_blocks
++} else := "invalid_svid" if {
++  not startswith(source_principal, "spiffe://ztlab.local/")
++} else := "service_acl" if {
++  not allowed_by_acl
++} else := "device_posture" if {
++  not posture_compliant
++}
++
++default _deny_headers := {}
++
++_deny_headers := {"x-zt-deny-reason": deny_reason} if { not final_allow; _from_bff }
++
+ decision := {
+-  "allowed": allow,
++  "allowed": final_allow,
++  "deny_reason": deny_reason,
++  "headers": _deny_headers,
++  "user_gate": user_gate,
+   "object_kind": _logged_kind,
+   "object_verdict": _logged_verdict,
+   "object_shadow_deny": object_shadow_deny,
+-- 
+2.43.0
+

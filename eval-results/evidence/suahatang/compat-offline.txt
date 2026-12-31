@@ -1,0 +1,10 @@
+09:12:03 x: 253 object requests, 1930 http requests with user
+09:12:04 x: 253 object requests, 1930 http requests with user
+sid_map 0 True | trace_user 1930 True | events 38281 38281
+identical events 35450 only before 2831 only after 2831
+[(('envoy', '10.42.1.17', '', 'outbound|30090||crapi-identity-openstack.crapi.svc'), 162), (('envoy', '127.0.0.6', '', 'outbound|8080||bff.crapi.svc.cluster.local'), 61), (('envoy', '10.42.1.17', '', 'outbound|30432||postgresdb-openstack.crapi.svc.clu'), 32), (('envoy', '10.42.0.49', '', 'outbound|30091||keycloak-openstack.crapi.svc.clust'), 24), (('envoy', '10.42.0.49', '', 'outbound|3100||loki.plg-stack.svc.cluster.local'), 24), (('envoy', '127.0.0.6', '', 'outbound|30091||keycloak-openstack.crapi.svc.clust'), 22), (('envoy', '10.42.0.49', '', 'outbound|6379||redis.crapi.svc.cluster.local'), 16), (('envoy', '127.0.0.6', '', 'outbound|80||crapi-web.crapi.svc.cluster.local'), 13)]
+{'dst': 'outbound|8080||bff.crapi.svc.cluster.local', 'entity': '?', 'src': '', 'stream': 'envoy'}
+{'dst': 'outbound|80||crapi-web.crapi.svc.cluster.local', 'entity': '?', 'src': '', 'stream': 'envoy'}
+Counter({'masked': 8209})
+MODEL INPUT object requests 253 253 identical: True with user 253 253
+MODEL INPUT http requests 1930 1930 identical: True with user 1930 1930
