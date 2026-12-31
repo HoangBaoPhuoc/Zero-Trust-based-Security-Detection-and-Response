@@ -1,0 +1,1 @@
+{"mode": "forward", "camp": "env1", "noratio": false, "train": ["v1120"], "days": 2.58, "caught": 50, "units": 50, "fa": 4.66, "prec": 0.822, "recall_win": 1.0, "burst": "45/45", "slow": "5/5", "FP bg:n1_hard_benign": 12, "FP bg:n3_benign_anomaly": 48, "FP bg:unknown": 0}

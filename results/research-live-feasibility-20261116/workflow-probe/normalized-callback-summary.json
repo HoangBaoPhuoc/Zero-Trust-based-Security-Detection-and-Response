@@ -1,0 +1,62 @@
+[
+  {
+    "entity": "victim01",
+    "stream": "envoy",
+    "src": "spiffe://ztlab.local/aws/edge-gateway",
+    "dst": "inbound|8080||",
+    "req_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "method": "POST",
+    "decision": null,
+    "path": "/workshop/api/merchant/contact_mechanic"
+  },
+  {
+    "entity": "victim01",
+    "stream": "opa",
+    "src": "spiffe://ztlab.local/aws/edge-gateway",
+    "dst": "spiffe://ztlab.local/aws/waf",
+    "req_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "method": "POST",
+    "decision": true,
+    "path": "/workshop/api/merchant/contact_mechanic"
+  },
+  {
+    "entity": "victim01",
+    "stream": "opa",
+    "src": "spiffe://ztlab.local/aws/waf",
+    "dst": "spiffe://ztlab.local/aws/bff",
+    "req_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "method": "POST",
+    "decision": true,
+    "path": "/workshop/api/merchant/contact_mechanic"
+  },
+  {
+    "entity": "victim01",
+    "stream": "opa",
+    "src": "spiffe://ztlab.local/aws/bff",
+    "dst": "spiffe://ztlab.local/aws/crapi-workshop",
+    "req_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "method": "POST",
+    "decision": true,
+    "path": "/workshop/api/merchant/contact_mechanic"
+  },
+  {
+    "entity": "victim01",
+    "stream": "envoy",
+    "src": "",
+    "dst": "outbound|8000||crapi-workshop.crapi.svc.cluster.local",
+    "req_id": "1311b2ba-49e9-4b2b-90e2-e9d123f8ba34",
+    "method": "GET",
+    "decision": null,
+    "path": "/workshop/api/mechanic/receive_report"
+  },
+  {
+    "entity": "victim01",
+    "stream": "opa",
+    "src": "spiffe://ztlab.local/aws/crapi-workshop",
+    "dst": "spiffe://ztlab.local/aws/crapi-workshop",
+    "req_id": "1311b2ba-49e9-4b2b-90e2-e9d123f8ba34",
+    "method": "GET",
+    "decision": false,
+    "path": "/workshop/api/mechanic/receive_report"
+  }
+]

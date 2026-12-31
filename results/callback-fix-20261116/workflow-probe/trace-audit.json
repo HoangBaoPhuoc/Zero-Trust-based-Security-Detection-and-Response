@@ -1,0 +1,81 @@
+{
+  "role": "post_fix_live_probe_trace_audit_not_ML_confirmation",
+  "passed": true,
+  "measurements": 8,
+  "HTTP_OPA_coverage": 1.0,
+  "checks": [
+    {
+      "request_id": "bca038b6-512e-43e5-be6f-f8c98d7b108b",
+      "workflow": "vehicle_location",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "07bc8987-d1a4-4557-9c62-649f910d8e09",
+      "workflow": "vehicle_location",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "7076fbe4-b757-4dc8-b8a2-8669994cbec9",
+      "workflow": "vehicle_location",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "3ad1dd8a-bfe1-4d77-9374-41f0f25957f7",
+      "workflow": "vehicle_location",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "abb5442e-e5e4-47f7-99e9-b50881b7a795",
+      "workflow": "mechanic_report",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "cb0e5675-7cfc-4ada-9ef2-6ec66ddfef83",
+      "workflow": "mechanic_report",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "849c7754-21c2-4ab4-8165-34849a6c1a10",
+      "workflow": "mechanic_report",
+      "http": true,
+      "opa": true,
+      "passed": true
+    },
+    {
+      "request_id": "e96e73fd-4d2a-46d0-87f3-beea300350e5",
+      "workflow": "mechanic_report",
+      "http": true,
+      "opa": true,
+      "passed": true
+    }
+  ],
+  "callbacks": [
+    {
+      "entity": "victim01",
+      "src": "spiffe://ztlab.local/aws/crapi-workshop",
+      "dst": "spiffe://ztlab.local/aws/crapi-workshop",
+      "decision": true,
+      "req_id": "e72eb0e2-9d7e-4955-9fcd-871c5722d974"
+    },
+    {
+      "entity": "victim02",
+      "src": "spiffe://ztlab.local/aws/crapi-workshop",
+      "dst": "spiffe://ztlab.local/aws/crapi-workshop",
+      "decision": true,
+      "req_id": "b25c0a35-1533-4860-85ee-0bb2aa2d1bc1"
+    }
+  ],
+  "limits": "Exact root request joins only; internal callback has its own ID, not a proven causal child trace. Probe contains no five-minute model evaluation."
+}

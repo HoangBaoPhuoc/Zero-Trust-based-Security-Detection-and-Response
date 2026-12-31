@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "snapshot": {
+    "ctx-aws": {
+      "policy_sha256": {
+        "opa-config": "c0aca62c2cd5a49bfd0e93d44464919b09189f5457b859d4a0245c119a370f84",
+        "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "service_acl.rego": "1f3d36fd8b311272b418c8aa168a964da868cef35e1db3b971e2701a1605473f",
+        "zta_crapi.rego": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e"
+      },
+      "deployments": {
+        "redis": [
+          "redis:7-alpine"
+        ],
+        "crapi-web": [
+          "crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151"
+        ],
+        "crapi-community": [
+          "crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e"
+        ],
+        "bff": [
+          "ztlab/bff:1.0.0"
+        ],
+        "waf": [
+          "owasp/modsecurity-crs@sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b"
+        ],
+        "crapi-workshop": [
+          "crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815"
+        ],
+        "opa-server": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ]
+      },
+      "running_image_ids": {
+        "redis": [
+          "docker.io/library/redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+        ],
+        "crapi-web": [
+          "docker.io/crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ],
+        "crapi-community": [
+          "docker.io/crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ],
+        "bff": [
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f",
+          "sha256:6404e27394d286d3f082ffb8f6b0cfca0a0f5aa515d4a51a3ad0481f5070f648"
+        ],
+        "waf": [
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f",
+          "docker.io/owasp/modsecurity-crs@sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b"
+        ],
+        "crapi-workshop": [
+          "docker.io/crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ]
+      }
+    },
+    "ctx-openstack": {
+      "policy_sha256": {
+        "opa-config": "976a62c72c946a2372f50d862df08343c63beb3813fc3d6a586db7d537c34644",
+        "crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "service_acl.rego": "1f3d36fd8b311272b418c8aa168a964da868cef35e1db3b971e2701a1605473f",
+        "zta_crapi.rego": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e"
+      },
+      "deployments": {
+        "mailhog": [
+          "crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd"
+        ],
+        "crapi-identity": [
+          "crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260"
+        ],
+        "opa-server": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ]
+      },
+      "running_image_ids": {
+        "mailhog": [
+          "docker.io/crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd"
+        ],
+        "crapi-identity": [
+          "docker.io/crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260",
+          "docker.io/istio/proxyv2@sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f"
+        ]
+      }
+    }
+  },
+  "scope": "ConfigMap policies/config and deployment/image metadata; not proof of every OPA process memory or complete mTLS coverage"
+}

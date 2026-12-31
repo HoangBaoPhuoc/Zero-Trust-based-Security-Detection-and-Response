@@ -1,0 +1,6 @@
+2026-12-19T09:40:57Z export complete
+2026-12-19T09:40:57Z data check passed: {"problems":[],"pieces":133,"units":100}
+2026-12-19T09:41:16Z backup /home/usr_23521231_gm_uit_edu_vn/kltn-backups/h6-20261219.tar.gz
+2026-12-19T09:41:16Z scoring once (train/h6.py score)
+2026-12-19T09:44:24Z SCORED: CLAIM (rule+XGBoost >= 8 more units than rule, <= 5 false alerts/day): True. rule 61/86 @ 0.0/day; rule+XGBoost 85/86 @ 3.4/day. Validity (attacker normal req/min 5.53 during vs 5.25 before): valid
+2026-12-19T09:44:24Z AWS NOT destroyed - waiting for the user.

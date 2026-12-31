@@ -1,0 +1,8 @@
+{
+  "test": "parked extension trusts any SPIFFE URI ending in /bff",
+  "accepted": {
+    "spiffe://ztlab.local/aws/bff": true,
+    "spiffe://untrusted.example/other/bff": true
+  },
+  "scope": "offline extractor only; not evidence of a live mesh bypass"
+}

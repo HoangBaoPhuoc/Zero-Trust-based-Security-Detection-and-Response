@@ -1,0 +1,39 @@
+{
+  "actor": "victim01",
+  "observed_usernames": [
+    "victim01"
+  ],
+  "observed_realm_roles": [
+    "crapi-user",
+    "default-roles-ztlab",
+    "offline_access",
+    "uma_authorization"
+  ],
+  "is_admin": false,
+  "trace": [
+    {
+      "source": "spiffe://ztlab.local/aws/edge-gateway",
+      "destination": "spiffe://ztlab.local/aws/waf",
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "decision": true
+    },
+    {
+      "source": "spiffe://ztlab.local/aws/waf",
+      "destination": "spiffe://ztlab.local/aws/bff",
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "decision": true
+    },
+    {
+      "source": "spiffe://ztlab.local/aws/bff",
+      "destination": "spiffe://ztlab.local/aws/crapi-workshop",
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "decision": true
+    }
+  ],
+  "application_users_returned": 1,
+  "http_code": 200,
+  "limits": "JWT claims decoded for audit from live decision input; no token persisted here. Actual trust comes from deployed OPA JWT validation, not decoding alone."
+}

@@ -1,0 +1,15 @@
+{
+  "raw": "results/final/chunks/c0021-20261106T084456",
+  "table": "results/ab-development-20261114/features/c0021-20261106T084456__features_ab_w300s60.csv.gz",
+  "windows_compared": 3766,
+  "mismatches": {},
+  "examples": [],
+  "columns": [
+    "b_n_dst",
+    "b_n_pair",
+    "b_pdp_deny_count",
+    "b_pdp_deny_rate",
+    "b_xcloud_ratio"
+  ],
+  "passed": true
+}

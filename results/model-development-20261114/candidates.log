@@ -1,0 +1,5 @@
+reference {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 0.9873497786211259, "recall": 0.967741935483871, "fpr": 0.0015860428231562252, "threshold": 0.2251424640417099} feasible True
+object_context {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 1.0, "recall": 1.0, "fpr": 0.0, "threshold": 0.009264240972697735} feasible True
+burst_thinning {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 0.9933829611248964, "recall": 0.967741935483871, "fpr": 0.0031720856463124504, "threshold": 0.5434916019439697} feasible True
+context_and_thinning {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 1.0, "recall": 1.0, "fpr": 0.007137192704203013, "threshold": 0.00540457759052515} feasible True
+SELECTED object_context

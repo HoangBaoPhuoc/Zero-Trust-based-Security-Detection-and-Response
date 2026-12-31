@@ -1,0 +1,207 @@
+{
+  "role": "offline_session_ledger_audit_not_model_confirmation",
+  "passed": true,
+  "errors": [],
+  "sessions": 12,
+  "measured_requests": 96,
+  "pairs": [
+    {
+      "pair_id": "vehicle_location:first_direct_read:burst:victim04",
+      "elapsed_seconds": 745.2772097587585,
+      "setup_washout_seconds": 361.62413597106934,
+      "remaining_budget_seconds": 754.7227902412415,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:first_direct_read:slow:victim01",
+      "elapsed_seconds": 1093.4956240653992,
+      "setup_washout_seconds": 361.71771597862244,
+      "remaining_budget_seconds": 406.50437593460083,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:first_direct_read:slow:victim02",
+      "elapsed_seconds": 1093.4514381885529,
+      "setup_washout_seconds": 361.4123227596283,
+      "remaining_budget_seconds": 406.54856181144714,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:first_direct_read:burst:victim03",
+      "elapsed_seconds": 745.329763174057,
+      "setup_washout_seconds": 361.38080739974976,
+      "remaining_budget_seconds": 754.670236825943,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:slow:victim04",
+      "elapsed_seconds": 1093.8457252979279,
+      "setup_washout_seconds": 361.6087963581085,
+      "remaining_budget_seconds": 406.15427470207214,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:burst:victim02",
+      "elapsed_seconds": 745.2282948493958,
+      "setup_washout_seconds": 361.85181045532227,
+      "remaining_budget_seconds": 754.7717051506042,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:slow:victim02",
+      "elapsed_seconds": 1093.3091769218445,
+      "setup_washout_seconds": 361.74501299858093,
+      "remaining_budget_seconds": 406.6908230781555,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:burst:victim03",
+      "elapsed_seconds": 744.8862555027008,
+      "setup_washout_seconds": 361.38077902793884,
+      "remaining_budget_seconds": 755.1137444972992,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:burst:victim01",
+      "elapsed_seconds": 745.6867880821228,
+      "setup_washout_seconds": 361.59621119499207,
+      "remaining_budget_seconds": 754.3132119178772,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:burst:victim04",
+      "elapsed_seconds": 744.4649176597595,
+      "setup_washout_seconds": 361.6042318344116,
+      "remaining_budget_seconds": 755.5350823402405,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:slow:victim01",
+      "elapsed_seconds": 1093.4815738201141,
+      "setup_washout_seconds": 361.8594889640808,
+      "remaining_budget_seconds": 406.51842617988586,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    },
+    {
+      "pair_id": "vehicle_location:previously_read:slow:victim03",
+      "elapsed_seconds": 1092.338091135025,
+      "setup_washout_seconds": 361.4419870376587,
+      "remaining_budget_seconds": 407.661908864975,
+      "measured_requests": 8,
+      "checks": {
+        "actor_matches": true,
+        "after_session_ready": true,
+        "within_budget": true,
+        "washout_at_least_360s": true,
+        "requests_match_plan": true,
+        "both_outcomes": true,
+        "no_http_errors": true
+      }
+    }
+  ],
+  "input_sha256": {
+    "results/pair-session-pilot-20261116b/traffic/plan.json": "0035a2a763993d0950e940bdcb19213f225f580e641af5dc691b00744b294650",
+    "results/pair-session-pilot-20261116b/traffic/session-events.jsonl": "76e4bd65b75a6837ce14540e79a0b633eaf7e54bb21aac4f49e371d077de83c7",
+    "results/pair-session-pilot-20261116b/traffic/requests.jsonl": "8c0de34e3b371cd07ee1478dcc30f4f5e5232812795eed7026370b34b97b5e62"
+  },
+  "limits": "Checks captured ledger timing and responses; does not prove server-side session state or replace full trace coverage."
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "user, warmup>=1800, no attack_idle, positives=BOLA",
+  "windows": 92142,
+  "columns": {
+    "n_pair_new": {
+      "unique": 1,
+      "zero_fraction": 1.0
+    },
+    "n_xcloud_pair_new": {
+      "unique": 1,
+      "zero_fraction": 1.0
+    },
+    "n_pair": {
+      "unique": 6,
+      "zero_fraction": 0.00053
+    },
+    "n_dst": {
+      "unique": 6,
+      "zero_fraction": 0.00053
+    },
+    "deny_rate": {
+      "unique": 1267,
+      "zero_fraction": 0.41293
+    },
+    "xcloud_ratio": {
+      "unique": 1140,
+      "zero_fraction": 0.32704
+    },
+    "posture_bad": {
+      "unique": 2,
+      "zero_fraction": 0.84232
+    }
+  },
+  "n_pair_equals_n_dst": 1.0
+}

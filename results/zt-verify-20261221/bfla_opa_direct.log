@@ -1,0 +1,9 @@
+[crapi_bfla_opa_direct] Đã lấy JWT Keycloak thật (OIDC PKCE S256) cho testuser01 (crapi-user), gọi trực tiếp qua mesh tới OPA PDP
+[crapi_bfla_opa_direct]   GET http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/management/users/all?limit=1 → HTTP 403
+[crapi_bfla_opa_direct]   HEAD http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/management/users/all?limit=1 → HTTP 403
+[crapi_bfla_opa_direct]   POST http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/management/users/all → HTTP 403
+[crapi_bfla_opa_direct]   PUT http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/management/shop/orders/1 → HTTP 403
+[crapi_bfla_opa_direct]   POST http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/mechanic/service_requests → HTTP 403
+[crapi_bfla_opa_direct]   PUT http://crapi-workshop.crapi.svc.cluster.local:8000/workshop/api/mechanic/mechanic_report?report_id=1 → HTTP 403
+[crapi_bfla_opa_direct] OPA decision log (allowed=false cho management/mechanic) trong 10 phút: 6 dòng vào Loki
+[crapi_bfla_opa_direct] PASS: crapi_bfla_opa_direct — 6/6 BFLA bị OPA PDP chặn trực tiếp (bỏ qua BFF) · 6 dòng opa-decisions trong Loki

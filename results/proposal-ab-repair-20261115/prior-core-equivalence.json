@@ -1,0 +1,12 @@
+{
+  "same-user": {
+    "identical_feature_columns": true,
+    "identical_threshold": true,
+    "identical_booster": true
+  },
+  "user": {
+    "identical_feature_columns": true,
+    "identical_threshold": true,
+    "identical_booster": true
+  }
+}

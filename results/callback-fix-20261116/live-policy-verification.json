@@ -1,0 +1,272 @@
+{
+  "role": "live_in_memory_policy_checks_not_app_enforcement_or_ML",
+  "passed": true,
+  "replicas": 6,
+  "checks": 36,
+  "records": [
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-vp24q",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-9bj6l",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-vz8l6",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-w8t8f",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-h7dls",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-n4cq5",
+      "ACL_matches_source": true,
+      "checks": [
+        {
+          "case": "callback",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "case": "other_path",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "wrong_method",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "suffix",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "other_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "case": "missing_source",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

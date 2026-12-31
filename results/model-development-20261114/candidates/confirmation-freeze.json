@@ -1,0 +1,42 @@
+{
+  "frozen_at_epoch": 1794660891.701643,
+  "candidate_sha256": "be8381591454f37cc86017b21c6d58dfdf13ff4987825d1d56cc19cdc13500fc",
+  "comparators_sha256": "3edbef77305aae7e6b1179fdfa8c3050576f794c7a50a860650ac1fd117564bf",
+  "development_protocol_sha256": "ebe445fdf87361a8f61ed69a68dc3c81f68a4f4cea469db935636eac1aab8ead",
+  "code_sha256": {
+    "ml/confirm_candidate.py": "aeede345f71a9631f78df29d34f328a8df177fac619d1e83b53c6ec07b107ad2",
+    "ml/develop_candidate.py": "6c3d95a304daa3c4e40d208b4f187f900c2cf8698e2da6f1dcab441f7035ce2b",
+    "ml/object_context.py": "59904be4e2d62e910b982f5e30f8dcbe365725278be5063bd5af1f95bdcd8832",
+    "ml/features_v2.py": "f74df22ffcbd0629de9e4b797818cb82877f1330ea46a11ad799a63db4647ff8",
+    "ml/evaluate.py": "820d69fe80fae5630f0758f2f32bd21f2f4d25831ea219575a6b43cb04e367d1",
+    "ml/xuser_extract.py": "203b9d685d0f75cff64253722152b254eff7cbb9b14e905575bfad031eed2203",
+    "tests/phaseb_gate.py": "35ef02c27a3b3d9a20d55d08e0dff3aaa4b42e2b989ba035063caa9b5107dcc3",
+    "tests/collect_chunked.py": "7f5924ed400c8b2c49ac65f8f085e71e9ed2e928c59f0b76c0a78a9aa1581b57",
+    "tests/crapi_bola.sh": "0f7af00dd7a1fa26c4320e16d04e907497f31fcaf4d1d12e9eddbdfcbb23f178",
+    "tests/crapi_run_campaign.sh": "8d9aa34b4bc7d931289a083269af01cd1cede54a9590c3d36f76921f0f636826",
+    "tests/lib/crapi_common.sh": "e2b22b82e6a2e8c42563241c84205cc8b14277137ca40543430ce582fdcf05fb",
+    "tests/candidate_confirmation_workload.sh": "c4ede60a9ac478ea1f1fa63cea1d551edd55d53248396c1cf032a3a2fd7574a8",
+    "scripts/run_candidate_confirmation.sh": "5335c603abf3e1abe075453eb87fb74462f58a3d440c6e6ba9dd6e9d2687907e",
+    "docs/candidate-confirmation-split-2026-11-14.json": "a059935927403a13e359c931d606d892e0fe8b0eb126133b42c9634845132c5e",
+    "policy/variant-split.yaml": "9ad981e3b83d9ac96e488667ce963a9d9b9d559a2f4a62d6b1e13b21ae1bc91a",
+    "k8s/crapi/istio-policies.yaml": "02a4bd7a808e0586a6ca9bba0431dcd1b9d8c57a00cc80339024a7dca2786938",
+    "k8s/crapi/opa.yaml": "58220d049a1ec8902de374ce6f3529a751e503778b86a19df0a95c62116a1479"
+  },
+  "cohort": [
+    "merchant01",
+    "testuser01",
+    "testuser02"
+  ],
+  "baseline_thresholds": {
+    "deny_rate": 0.5714000000000001,
+    "n_obj_new": 5e-324
+  },
+  "training_positive_variants": [
+    "train:bola_burst_hi",
+    "train:bola_burst_hi8",
+    "train:bola_burst_lo",
+    "train:bola_burst_lo3"
+  ],
+  "no_refit_or_threshold_adjustment_on_confirmation": true,
+  "historical_test_not_a_confirmation_set": true
+}

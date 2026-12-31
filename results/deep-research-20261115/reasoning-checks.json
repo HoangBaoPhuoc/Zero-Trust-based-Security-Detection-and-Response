@@ -1,0 +1,157 @@
+{
+  "role": "synthetic_reasoning_and_static_source_checks_not_live_or_model_results",
+  "interaction_counterexample": {
+    "rows": [
+      {
+        "n_req": 1,
+        "pct_4xx": 0.0,
+        "pct_5xx": 0.0,
+        "n_path": 0.0,
+        "path_entropy": 0.0,
+        "rw_ratio": 0.0,
+        "gap_mean": 0.0,
+        "gap_cv": 0.0,
+        "bytes_sum": 0.0,
+        "bytes_max": 0.0,
+        "rt_p95": 0.0,
+        "n_obj": 0.0,
+        "n_obj_new": 0.0,
+        "frac_obj_new": 0.0,
+        "b_n_dst": 1,
+        "b_n_pair": 0.0,
+        "b_pair_new_entity": 0.0,
+        "b_pdp_deny_count": 0.0,
+        "b_pdp_deny_rate": 0.0,
+        "b_xcloud_ratio": 0.0,
+        "b_xcloud_pair_new_entity": 0.0,
+        "run_id": "illustration:benign",
+        "label": "benign",
+        "hist_sec": 2000
+      },
+      {
+        "n_req": 2,
+        "pct_4xx": 0.0,
+        "pct_5xx": 0.0,
+        "n_path": 0.0,
+        "path_entropy": 0.0,
+        "rw_ratio": 0.0,
+        "gap_mean": 0.0,
+        "gap_cv": 0.0,
+        "bytes_sum": 0.0,
+        "bytes_max": 0.0,
+        "rt_p95": 0.0,
+        "n_obj": 0.0,
+        "n_obj_new": 0.0,
+        "frac_obj_new": 0.0,
+        "b_n_dst": 2,
+        "b_n_pair": 0.0,
+        "b_pair_new_entity": 0.0,
+        "b_pdp_deny_count": 0.0,
+        "b_pdp_deny_rate": 0.0,
+        "b_xcloud_ratio": 0.0,
+        "b_xcloud_pair_new_entity": 0.0,
+        "run_id": "illustration:benign",
+        "label": "benign",
+        "hist_sec": 2000
+      },
+      {
+        "n_req": 1,
+        "pct_4xx": 0.0,
+        "pct_5xx": 0.0,
+        "n_path": 0.0,
+        "path_entropy": 0.0,
+        "rw_ratio": 0.0,
+        "gap_mean": 0.0,
+        "gap_cv": 0.0,
+        "bytes_sum": 0.0,
+        "bytes_max": 0.0,
+        "rt_p95": 0.0,
+        "n_obj": 0.0,
+        "n_obj_new": 0.0,
+        "frac_obj_new": 0.0,
+        "b_n_dst": 2,
+        "b_n_pair": 0.0,
+        "b_pair_new_entity": 0.0,
+        "b_pdp_deny_count": 0.0,
+        "b_pdp_deny_rate": 0.0,
+        "b_xcloud_ratio": 0.0,
+        "b_xcloud_pair_new_entity": 0.0,
+        "run_id": "illustration:attack",
+        "label": "attack",
+        "hist_sec": 2000
+      },
+      {
+        "n_req": 2,
+        "pct_4xx": 0.0,
+        "pct_5xx": 0.0,
+        "n_path": 0.0,
+        "path_entropy": 0.0,
+        "rw_ratio": 0.0,
+        "gap_mean": 0.0,
+        "gap_cv": 0.0,
+        "bytes_sum": 0.0,
+        "bytes_max": 0.0,
+        "rt_p95": 0.0,
+        "n_obj": 0.0,
+        "n_obj_new": 0.0,
+        "frac_obj_new": 0.0,
+        "b_n_dst": 1,
+        "b_n_pair": 0.0,
+        "b_pair_new_entity": 0.0,
+        "b_pdp_deny_count": 0.0,
+        "b_pdp_deny_rate": 0.0,
+        "b_xcloud_ratio": 0.0,
+        "b_xcloud_pair_new_entity": 0.0,
+        "run_id": "illustration:attack",
+        "label": "attack",
+        "hist_sec": 2000
+      }
+    ],
+    "gate_status": "NO_PAIRED_B_SEPARATION_OBSERVED",
+    "H_label_given_A_bits": 1.0,
+    "H_label_given_A_B_bits": 0.0,
+    "conditional_information_bits": 1.0,
+    "conclusion": "Equal paired B marginals cannot exclude conditional predictive value or interactions. Gate itself disclaims global independence; do not use its status to reject the thesis hypothesis."
+  },
+  "static_policy_example": {
+    "source": "spiffe://ztlab.local/aws/bff",
+    "destination": "spiffe://ztlab.local/openstack/crapi-identity",
+    "method": "GET",
+    "prefix": "/identity/api",
+    "paths": [
+      "/identity/api/v2/vehicle/own-id/location",
+      "/identity/api/v2/vehicle/foreign-id/location"
+    ],
+    "conclusion": "The source ACL accepts the same path prefix for both IDs. No live policy equivalence or end-to-end authorization decision is asserted."
+  },
+  "base_rate_illustration": [
+    {
+      "prevalence": 0.5,
+      "recall": 0.8,
+      "FPR": 0.01,
+      "precision": 0.9876543209876543
+    },
+    {
+      "prevalence": 0.01,
+      "recall": 0.8,
+      "FPR": 0.01,
+      "precision": 0.446927374301676
+    },
+    {
+      "prevalence": 0.001,
+      "recall": 0.8,
+      "FPR": 0.01,
+      "precision": 0.07414272474513438
+    }
+  ],
+  "zero_error_FPR_bound": {
+    "independent_negative_units": 299,
+    "one_sided_95_upper": 0.009969146792899286,
+    "warning": "IID binomial illustration only; overlapping windows are dependent and cannot be counted as 299 independent trials."
+  },
+  "hashes": {
+    "ml/b_observability_gate.py": "f89c72f5d09b7ae57fcd2198235d535efc8a647b383482da9023c53221ceed80",
+    "opa/crapi-policies/service_acl.rego": "8fc3f36893676666eb3677273a8c01541735c32dc3515c6904bce3df96e0afea",
+    "results/deep-research-20261115/check_reasoning.py": "3169102cae93b537aaaeed19caba2404a77545c1de3ffbdc56aef7ccf6efa23d"
+  }
+}

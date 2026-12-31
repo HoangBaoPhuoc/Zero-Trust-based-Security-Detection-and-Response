@@ -1,0 +1,108 @@
+aws_instance.aws_k3s_worker_1: Destroying... [id=i-0e6eeb2b9f325a9ab]
+aws_instance.aws_security: Destroying... [id=i-0f8e6fdbdb37c8188]
+aws_route_table_association.management: Destroying... [id=rtbassoc-0bc85d15c6cf43b2a]
+aws_route_table_association.restricted_b: Destroying... [id=rtbassoc-01d674e41a03b6aeb]
+aws_eip_association.wg_eip_assoc: Destroying... [id=eipassoc-0a0205c2d2c23d3ab]
+aws_route_table_association.private: Destroying... [id=rtbassoc-087c3a6bea6d5e1d2]
+aws_route_table_association.restricted_a: Destroying... [id=rtbassoc-0390ba78f09ee4fa7]
+aws_instance.aws_bastion: Destroying... [id=i-01c90279110f11e43]
+aws_instance.aws_k3s_worker_2: Destroying... [id=i-01846dc216d895c1b]
+aws_instance.aws_siem: Destroying... [id=i-0c0d9c52e96455d37]
+aws_route_table_association.management: Destruction complete after 2s
+aws_route_table_association.private: Destruction complete after 2s
+aws_instance.aws_k3s_master: Destroying... [id=i-0adb2ede349a3b489]
+aws_route_table_association.dmz: Destroying... [id=rtbassoc-0ff0ed0a8daa55d0b]
+aws_route_table_association.restricted_b: Destruction complete after 2s
+aws_subnet.restricted_b: Destroying... [id=subnet-0b127189f4b79af6a]
+aws_route_table_association.restricted_a: Destruction complete after 2s
+aws_route_table.private_egress: Destroying... [id=rtb-0755f6bb6b707b13b]
+aws_route_table_association.dmz: Destruction complete after 0s
+aws_route_table.public: Destroying... [id=rtb-05ad24053349d12b8]
+aws_eip_association.wg_eip_assoc: Destruction complete after 2s
+aws_eip.wg_gateway: Destroying... [id=eipalloc-0605a519cdd285726]
+aws_subnet.restricted_b: Destruction complete after 0s
+aws_route_table.private_egress: Destruction complete after 1s
+aws_instance.aws_gateway: Destroying... [id=i-0f4911827002e15ec]
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.ztlab: Destroying... [id=igw-03d90df2084591afc]
+aws_eip.wg_gateway: Destruction complete after 2s
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 00m10s elapsed]
+aws_instance.aws_security: Still destroying... [id=i-0f8e6fdbdb37c8188, 00m10s elapsed]
+aws_instance.aws_bastion: Still destroying... [id=i-01c90279110f11e43, 00m10s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 00m10s elapsed]
+aws_instance.aws_siem: Still destroying... [id=i-0c0d9c52e96455d37, 00m10s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 00m10s elapsed]
+aws_instance.aws_gateway: Still destroying... [id=i-0f4911827002e15ec, 00m10s elapsed]
+aws_internet_gateway.ztlab: Still destroying... [id=igw-03d90df2084591afc, 00m10s elapsed]
+aws_instance.aws_security: Still destroying... [id=i-0f8e6fdbdb37c8188, 00m20s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 00m20s elapsed]
+aws_instance.aws_bastion: Still destroying... [id=i-01c90279110f11e43, 00m20s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 00m20s elapsed]
+aws_instance.aws_siem: Still destroying... [id=i-0c0d9c52e96455d37, 00m20s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 00m20s elapsed]
+aws_internet_gateway.ztlab: Destruction complete after 19s
+aws_instance.aws_siem: Destruction complete after 22s
+aws_subnet.restricted_a: Destroying... [id=subnet-0abc3b3597e66137b]
+aws_security_group.sg_restricted: Destroying... [id=sg-0d97a48dc97331207]
+aws_instance.aws_bastion: Destruction complete after 22s
+aws_subnet.management: Destroying... [id=subnet-00d220b4da3350af7]
+aws_security_group.sg_management: Destroying... [id=sg-0e57e15b4ff3a4309]
+aws_instance.aws_gateway: Still destroying... [id=i-0f4911827002e15ec, 00m20s elapsed]
+aws_subnet.restricted_a: Destruction complete after 1s
+aws_subnet.management: Destruction complete after 1s
+aws_security_group.sg_restricted: Destruction complete after 1s
+aws_security_group.sg_management: Destruction complete after 1s
+aws_instance.aws_security: Still destroying... [id=i-0f8e6fdbdb37c8188, 00m30s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 00m30s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 00m30s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 00m30s elapsed]
+aws_instance.aws_security: Destruction complete after 33s
+aws_instance.aws_gateway: Still destroying... [id=i-0f4911827002e15ec, 00m30s elapsed]
+aws_instance.aws_gateway: Destruction complete after 31s
+aws_subnet.dmz: Destroying... [id=subnet-0eae064aaefcd29c1]
+aws_subnet.dmz: Destruction complete after 1s
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 00m40s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 00m40s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 00m40s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 00m50s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 00m50s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 00m50s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m00s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m00s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m00s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m10s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m10s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m10s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m20s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m20s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m20s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m30s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m30s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m30s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m40s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m40s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m40s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0e6eeb2b9f325a9ab, 01m50s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-01846dc216d895c1b, 01m50s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 01m50s elapsed]
+aws_instance.aws_k3s_worker_1: Destruction complete after 1m54s
+aws_instance.aws_k3s_worker_2: Destruction complete after 1m54s
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m00s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m10s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m20s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m30s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m40s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 02m50s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 03m00s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-0adb2ede349a3b489, 03m10s elapsed]
+aws_instance.aws_k3s_master: Destruction complete after 3m15s
+aws_subnet.private: Destroying... [id=subnet-012461e53879df1aa]
+aws_security_group.sg_private: Destroying... [id=sg-02d24195f977ab19b]
+aws_subnet.private: Destruction complete after 1s
+aws_security_group.sg_private: Destruction complete after 1s
+aws_security_group.sg_dmz: Destroying... [id=sg-0e5f46d325fcf6d60]
+aws_security_group.sg_dmz: Destruction complete after 1s
+aws_vpc.ztlab: Destroying... [id=vpc-0701591cb40017139]
+aws_vpc.ztlab: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 27 destroyed.

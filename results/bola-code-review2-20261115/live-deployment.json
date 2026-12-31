@@ -1,0 +1,120 @@
+{
+  "ctx-aws": {
+    "deployments": {
+      "redis": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "redis:7-alpine"
+        ]
+      },
+      "crapi-web": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151"
+        ]
+      },
+      "crapi-community": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e"
+        ]
+      },
+      "opa-server": {
+        "generation": 2,
+        "ready": 3,
+        "images": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ]
+      },
+      "bff": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "ztlab/bff:1.0.0"
+        ]
+      },
+      "waf": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "owasp/modsecurity-crs@sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b"
+        ]
+      },
+      "crapi-workshop": {
+        "generation": 2,
+        "ready": 1,
+        "images": [
+          "crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815"
+        ]
+      }
+    },
+    "rego_sources": [
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "crosscloud_crapi.rego",
+        "sha256": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "matches_local": true
+      },
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "service_acl.rego",
+        "sha256": "8fc3f36893676666eb3677273a8c01541735c32dc3515c6904bce3df96e0afea",
+        "matches_local": true
+      },
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "zta_crapi.rego",
+        "sha256": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e",
+        "matches_local": true
+      }
+    ]
+  },
+  "ctx-openstack": {
+    "deployments": {
+      "mailhog": {
+        "generation": 15,
+        "ready": 1,
+        "images": [
+          "crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd"
+        ]
+      },
+      "crapi-identity": {
+        "generation": 16,
+        "ready": 1,
+        "images": [
+          "crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260"
+        ]
+      },
+      "opa-server": {
+        "generation": 16,
+        "ready": 3,
+        "images": [
+          "openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517"
+        ]
+      }
+    },
+    "rego_sources": [
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "crosscloud_crapi.rego",
+        "sha256": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+        "matches_local": true
+      },
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "service_acl.rego",
+        "sha256": "8fc3f36893676666eb3677273a8c01541735c32dc3515c6904bce3df96e0afea",
+        "matches_local": true
+      },
+      {
+        "configmap": "opa-policies-crapi",
+        "file": "zta_crapi.rego",
+        "sha256": "f6181fc206ec6dbd0b5bbc3a1b7afe8a8f2e824d1ee030ee100fa2aeb9019e5e",
+        "matches_local": true
+      }
+    ]
+  }
+}

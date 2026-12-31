@@ -1,0 +1,9 @@
+[WARNING]: Host 'aws_k3s_worker_1' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_worker_2' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_master' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+aws_k3s_worker_1 | CHANGED | rc=0 >>
+unpacking docker.io/ztlab/bff:repair-20261116-2 (sha256:522b6cf2fdc67c1269eb112720dd5c434bf06e0b4396c923f46ac6d52ac7978c)...done
+aws_k3s_worker_2 | CHANGED | rc=0 >>
+unpacking docker.io/ztlab/bff:repair-20261116-2 (sha256:522b6cf2fdc67c1269eb112720dd5c434bf06e0b4396c923f46ac6d52ac7978c)...done
+aws_k3s_master | CHANGED | rc=0 >>
+unpacking docker.io/ztlab/bff:repair-20261116-2 (sha256:522b6cf2fdc67c1269eb112720dd5c434bf06e0b4396c923f46ac6d52ac7978c)...done

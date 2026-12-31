@@ -1,0 +1,125 @@
+{
+ "rf_thr": 0.38864650942450946,
+ "rf_k": 2,
+ "same_training_windows": true,
+ "XGBoost": {
+  "ml_alone": {
+   "caught": 40,
+   "units": 40,
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "by_user": {}
+  },
+  "ownership_then_ml": {
+   "caught": 40,
+   "units": 40,
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "by_user": {}
+  }
+ },
+ "RandomForest": {
+  "ml_alone": {
+   "caught": 40,
+   "units": 40,
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "by_user": {}
+  },
+  "ownership_then_ml": {
+   "caught": 40,
+   "units": 40,
+   "by_kind": {
+    "interleave": [
+     8,
+     8
+    ],
+    "slow": [
+     8,
+     8
+    ],
+    "burst": [
+     8,
+     8
+    ],
+    "single": [
+     8,
+     8
+    ],
+    "scan": [
+     8,
+     8
+    ]
+   },
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "by_user": {}
+  }
+ }
+}

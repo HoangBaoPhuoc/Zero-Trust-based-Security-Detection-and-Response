@@ -1,0 +1,319 @@
+{
+  "role": "post_hoc_development_timing_sensitivity_not_confirmation",
+  "original_B_reproduced": true,
+  "alignment": {
+    "anchored_opa": 2208
+  },
+  "original": {
+    "role": "development_signal_audit_not_independent_confirmation",
+    "status": "NO_PAIRED_B_SEPARATION_OBSERVED",
+    "errors": [],
+    "complete_pairs": 12,
+    "pairs_with_B_distribution_difference": 0,
+    "pair_differences": [
+      {
+        "pair_id": "vehicle_location:first_direct_read:burst:victim04",
+        "familiarity": "first_direct_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:slow:victim01",
+        "familiarity": "first_direct_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:slow:victim02",
+        "familiarity": "first_direct_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:burst:victim03",
+        "familiarity": "first_direct_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim04",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim02",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim02",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim03",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim01",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim04",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim01",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim03",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      }
+    ],
+    "B_feature_audit": {
+      "b_n_dst": {
+        "unique_nonmissing": 2,
+        "missing_fraction": 0.0
+      },
+      "b_n_pair": {
+        "unique_nonmissing": 2,
+        "missing_fraction": 0.0
+      },
+      "b_pair_new_entity": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_pdp_deny_count": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_pdp_deny_rate": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_xcloud_ratio": {
+        "unique_nonmissing": 4,
+        "missing_fraction": 0.0
+      },
+      "b_xcloud_pair_new_entity": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      }
+    },
+    "A_preserved": [
+      "n_req",
+      "pct_4xx",
+      "pct_5xx",
+      "n_path",
+      "path_entropy",
+      "rw_ratio",
+      "gap_mean",
+      "gap_cv",
+      "bytes_sum",
+      "bytes_max",
+      "rt_p95",
+      "n_obj",
+      "n_obj_new",
+      "frac_obj_new"
+    ],
+    "B_original": [
+      "b_n_dst",
+      "b_n_pair",
+      "b_pair_new_entity",
+      "b_pdp_deny_count",
+      "b_pdp_deny_rate",
+      "b_xcloud_ratio",
+      "b_xcloud_pair_new_entity"
+    ],
+    "proof_AB_exceeds_A": false,
+    "long_confirmation_ready": false,
+    "next_step": "Do not assume more identical traffic or a larger model creates B information; examine new authoritative context",
+    "limits": "Empirical distributions ignore temporal ordering; matching distributions do not prove global information-theoretic independence. Variation can be noise or HTTP redundancy; this audit never establishes model gain."
+  },
+  "HTTP_anchored_counterfactual": {
+    "role": "development_signal_audit_not_independent_confirmation",
+    "status": "NO_PAIRED_B_SEPARATION_OBSERVED",
+    "errors": [],
+    "complete_pairs": 12,
+    "pairs_with_B_distribution_difference": 0,
+    "pair_differences": [
+      {
+        "pair_id": "vehicle_location:first_direct_read:burst:victim04",
+        "familiarity": "first_direct_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:slow:victim01",
+        "familiarity": "first_direct_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:slow:victim02",
+        "familiarity": "first_direct_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:first_direct_read:burst:victim03",
+        "familiarity": "first_direct_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim04",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim02",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim02",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim03",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim01",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:burst:victim04",
+        "familiarity": "previously_read",
+        "pace": "burst",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim01",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      },
+      {
+        "pair_id": "vehicle_location:previously_read:slow:victim03",
+        "familiarity": "previously_read",
+        "pace": "slow",
+        "different_B_columns": [],
+        "joint_B_distribution_differs": false
+      }
+    ],
+    "B_feature_audit": {
+      "b_n_dst": {
+        "unique_nonmissing": 2,
+        "missing_fraction": 0.0
+      },
+      "b_n_pair": {
+        "unique_nonmissing": 2,
+        "missing_fraction": 0.0
+      },
+      "b_pair_new_entity": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_pdp_deny_count": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_pdp_deny_rate": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      },
+      "b_xcloud_ratio": {
+        "unique_nonmissing": 4,
+        "missing_fraction": 0.0
+      },
+      "b_xcloud_pair_new_entity": {
+        "unique_nonmissing": 1,
+        "missing_fraction": 0.0
+      }
+    },
+    "A_preserved": [
+      "n_req",
+      "pct_4xx",
+      "pct_5xx",
+      "n_path",
+      "path_entropy",
+      "rw_ratio",
+      "gap_mean",
+      "gap_cv",
+      "bytes_sum",
+      "bytes_max",
+      "rt_p95",
+      "n_obj",
+      "n_obj_new",
+      "frac_obj_new"
+    ],
+    "B_original": [
+      "b_n_dst",
+      "b_n_pair",
+      "b_pair_new_entity",
+      "b_pdp_deny_count",
+      "b_pdp_deny_rate",
+      "b_xcloud_ratio",
+      "b_xcloud_pair_new_entity"
+    ],
+    "proof_AB_exceeds_A": false,
+    "long_confirmation_ready": false,
+    "next_step": "Do not assume more identical traffic or a larger model creates B information; examine new authoritative context",
+    "limits": "Empirical distributions ignore temporal ordering; matching distributions do not prove global information-theoretic independence. Variation can be noise or HTTP redundancy; this audit never establishes model gain."
+  },
+  "changed_eligible_windows": [],
+  "limits": "Uses only exact entity/request/method/path joins within 5s. No labels used to align. Retrospective OPA anchoring is not a causal online pipeline and is never substituted into the original dataset.",
+  "input_sha256": {
+    "results/pair-session-pilot-20261116b/dataset/features/c0001-matched-v3__features_ab_w300s60.csv.gz": "d8fd3402d4ea9f6d66feb968513091871a89d0f0b65bb00ae5dd10fdb797e058",
+    "results/pair-session-pilot-20261116b/dataset/events/c0001-matched-v3.jsonl.gz": "47cd3ceb079327aed757f1ffb524ae99c2ccecd93d9e945bc1e56a29bd1390bb",
+    "results/pair-session-pilot-20261116b/traffic/plan.json": "0035a2a763993d0950e940bdcb19213f225f580e641af5dc691b00744b294650",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/audit_pilot_timing.py": "60f572e6b80ab08ddf4a94ea0cbe78602705637b72b0abcc091dae58b3207625"
+  }
+}

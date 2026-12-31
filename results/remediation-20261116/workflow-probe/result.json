@@ -1,0 +1,99 @@
+{
+  "role": "bounded_live_feasibility_not_ML_dataset_or_confirmation",
+  "passed": true,
+  "start": 1794849935.29208,
+  "end": 1794849985.8914084,
+  "checks": [
+    {
+      "workflow": "vehicle_location",
+      "actor": "victim01",
+      "owner": "victim01",
+      "request_id": "ce7fd351-de1f-4a7e-9d47-961732180073",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign",
+      "passed": true
+    },
+    {
+      "workflow": "vehicle_location",
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "24b06a5b-fc77-41d6-b5d8-f096ef10542e",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack",
+      "passed": true
+    },
+    {
+      "workflow": "vehicle_location",
+      "actor": "victim02",
+      "owner": "victim01",
+      "request_id": "343e8ca9-10b0-4f00-817f-0e9abae1d681",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack",
+      "passed": true
+    },
+    {
+      "workflow": "vehicle_location",
+      "actor": "victim02",
+      "owner": "victim02",
+      "request_id": "28c450d4-67b8-49fe-bd7a-c1f9bca68a04",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign",
+      "passed": true
+    },
+    {
+      "workflow": "mechanic_report",
+      "actor": "victim01",
+      "owner": "victim01",
+      "request_id": "24d0a321-d26b-4b2a-b4a9-45ef03b8ecf9",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign",
+      "passed": true
+    },
+    {
+      "workflow": "mechanic_report",
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "9d32708c-0c3a-46ab-b8a4-557b9772a0e0",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack",
+      "passed": true
+    },
+    {
+      "workflow": "mechanic_report",
+      "actor": "victim02",
+      "owner": "victim01",
+      "request_id": "31980c9c-9631-4f2a-ab95-06d1310792e4",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack",
+      "passed": true
+    },
+    {
+      "workflow": "mechanic_report",
+      "actor": "victim02",
+      "owner": "victim02",
+      "request_id": "0e8c8117-2020-41c5-86ef-1c76d4919a37",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign",
+      "passed": true
+    }
+  ],
+  "created_reports": [
+    {
+      "owner": "victim01",
+      "report_id": 8
+    },
+    {
+      "owner": "victim02",
+      "report_id": 9
+    }
+  ],
+  "limits": "Eight sequential reads without warmup/matched-window design. Verifies response/workflow feasibility only; no ML gain or complete authorization oracle claim. Two report fixtures intentionally retained as evidence."
+}

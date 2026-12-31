@@ -1,0 +1,47 @@
+{"event": "start", "plan": "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261221T1113Z/attacks-supp/plan.json", "t": 1797851589.6502395}
+{"event": "unit_start", "unit_id": "H7U001", "t": 1797859086.00041}
+{"event": "unit", "unit_id": "H7U001", "started": 1797859086.0005429, "ended": 1797859086.0542703, "status": "aborted", "reason": "RuntimeError", "detail": "Pair setup login failed; no measurement issued", "t": 1797859086.054332}
+{"event": "unit_start", "unit_id": "H7U002", "t": 1797860586.000279}
+{"event": "unit", "unit_id": "H7U002", "started": 1797860586.0003757, "ended": 1797860586.0007262, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797860586.0007489}
+{"event": "unit_start", "unit_id": "H7U003", "t": 1797862086.0002935}
+{"event": "unit", "unit_id": "H7U003", "started": 1797862086.0005004, "ended": 1797862086.0010796, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797862086.0011134}
+{"event": "unit_start", "unit_id": "H7U004", "t": 1797863586.0002804}
+{"event": "unit", "unit_id": "H7U004", "started": 1797863586.0004108, "ended": 1797863586.0008948, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797863586.0009449}
+{"event": "unit_start", "unit_id": "H7U005", "t": 1797865086.000346}
+{"event": "unit", "unit_id": "H7U005", "started": 1797865086.000459, "ended": 1797865086.0008426, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797865086.000867}
+{"event": "unit_start", "unit_id": "H7U006", "t": 1797866586.0003462}
+{"event": "unit", "unit_id": "H7U006", "started": 1797866586.0004437, "ended": 1797866586.0008614, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797866586.0008883}
+{"event": "unit_start", "unit_id": "H7U007", "t": 1797868086.0003355}
+{"event": "unit", "unit_id": "H7U007", "started": 1797868086.000438, "ended": 1797868086.000963, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797868086.001013}
+{"event": "unit_start", "unit_id": "H7U008", "t": 1797869586.0004165}
+{"event": "unit", "unit_id": "H7U008", "started": 1797869586.0005739, "ended": 1797869586.0011659, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797869586.0012095}
+{"event": "unit_start", "unit_id": "H7U009", "t": 1797871086.0003188}
+{"event": "unit", "unit_id": "H7U009", "started": 1797871086.0004377, "ended": 1797871086.0008123, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797871086.0008364}
+{"event": "unit_start", "unit_id": "H7U010", "t": 1797872586.0003417}
+{"event": "unit", "unit_id": "H7U010", "started": 1797872586.0004387, "ended": 1797872586.0008597, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797872586.0008848}
+{"event": "unit_start", "unit_id": "H7U011", "t": 1797874086.0003924}
+{"event": "unit", "unit_id": "H7U011", "started": 1797874086.0005252, "ended": 1797874086.001008, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797874086.0010405}
+{"event": "unit_start", "unit_id": "H7U012", "t": 1797875586.000337}
+{"event": "unit", "unit_id": "H7U012", "started": 1797875586.0004628, "ended": 1797875586.0009882, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797875586.0010414}
+{"event": "unit_start", "unit_id": "H7U013", "t": 1797877086.0003338}
+{"event": "unit", "unit_id": "H7U013", "started": 1797877086.0004513, "ended": 1797877086.0008385, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797877086.0008688}
+{"event": "unit_start", "unit_id": "H7U014", "t": 1797878586.0003467}
+{"event": "unit", "unit_id": "H7U014", "started": 1797878586.000504, "ended": 1797878586.0009975, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797878586.0010412}
+{"event": "unit_start", "unit_id": "H7U015", "t": 1797880086.000413}
+{"event": "unit", "unit_id": "H7U015", "started": 1797880086.000537, "ended": 1797880086.0010905, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797880086.001233}
+{"event": "unit_start", "unit_id": "H7U016", "t": 1797881586.0004811}
+{"event": "unit", "unit_id": "H7U016", "started": 1797881586.0006175, "ended": 1797881586.00161, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797881586.0016723}
+{"event": "unit_start", "unit_id": "H7U017", "t": 1797883086.0003812}
+{"event": "unit", "unit_id": "H7U017", "started": 1797883086.0004919, "ended": 1797883086.0010731, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797883086.0011055}
+{"event": "unit_start", "unit_id": "H7U018", "t": 1797884586.0003874}
+{"event": "unit", "unit_id": "H7U018", "started": 1797884586.0004885, "ended": 1797884586.0008874, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797884586.0009096}
+{"event": "unit_start", "unit_id": "H7U019", "t": 1797895386.0003352}
+{"event": "unit", "unit_id": "H7U019", "started": 1797895386.0004516, "ended": 1797895386.0008917, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797895386.0009582}
+{"event": "unit_start", "unit_id": "H7U020", "t": 1797896886.0005126}
+{"event": "unit", "unit_id": "H7U020", "started": 1797896886.0006797, "ended": 1797896886.001246, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797896886.0012772}
+{"event": "unit_start", "unit_id": "H7U021", "t": 1797898386.0003786}
+{"event": "unit", "unit_id": "H7U021", "started": 1797898386.0004742, "ended": 1797898386.0009007, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797898386.0009465}
+{"event": "unit_start", "unit_id": "H7U022", "t": 1797899886.0004594}
+{"event": "unit", "unit_id": "H7U022", "started": 1797899886.0006201, "ended": 1797899886.001251, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797899886.0013077}
+{"event": "unit_start", "unit_id": "H7U023", "t": 1797901386.000382}
+{"event": "unit", "unit_id": "H7U023", "started": 1797901386.00051, "ended": 1797901386.0012865, "status": "aborted", "reason": "ValueError", "detail": "Preserve previous output; use a new CAMPAIGN_OUT", "t": 1797901386.0013404}

@@ -1,0 +1,17 @@
+== Kịch bản 1/4: cert hợp lệ (Device CA thật) + posture:compliant ==
+  GET /health -> 200
+  PASS: cert hợp lệ + compliant -> 200
+== Kịch bản 2/4: không cert ==
+  GET /health (không cert) -> http=000 curl_exit=56
+  PASS: không cert -> TLS/kết nối fail (không phải 200)
+== Kịch bản 3/4: cert ký bởi CA lạ (không phải Device CA) ==
+  GET /health (cert CA lạ) -> http=000 curl_exit=56
+  PASS: CA lạ -> TLS handshake fail (không phải 200)
+== Kịch bản 4/4: cert hợp lệ + posture:non-compliant, hành động GHI (không phải sensitive_crapi_action) ==
+  POST /community/api/v2/community/posts (cert hợp lệ, posture:non-compliant) -> 403
+  PASS: posture:non-compliant + hành động ghi -> 403
+  bff-audit event=device_trust_denied trong [T0,T1]: 1 dòng
+  PASS: decision log (bff-audit device_trust_denied) xác nhận POSTURE là căn cứ từ chối
+
+== KẾT QUẢ: PASS=5 FAIL=0 ==
+[crapi_cert_scenarios] PASS: crapi_cert_scenarios — 4/4 kịch bản certificate đúng kỳ vọng, kể cả posture:non-compliant có decision log

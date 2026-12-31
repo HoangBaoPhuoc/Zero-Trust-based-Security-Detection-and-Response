@@ -1,0 +1,1 @@
+{"camp": "env2", "subset": "relation", "feats": ["A_n_obj", "A_n_obj_new", "A_frac_obj_new", "uniq_obj_30m", "uniq_vs_own_base", "max_popularity", "new_user_object_pair_count", "new_obj_popularity"], "days": 6.36, "caught": 29, "units": 59, "fa": 0.0, "prec": 1.0, "rule_caught": 29, "rule_fa": 0.0, "burst": "18/35", "interleave": "6/12", "slow": "5/12"}

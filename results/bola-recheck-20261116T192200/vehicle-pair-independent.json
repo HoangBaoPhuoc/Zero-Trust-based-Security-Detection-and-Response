@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "1f1349fd-1aa0-482f-9726-47aae638daa2",
+      "expected": "attack",
+      "exact_response_verified": true
+    },
+    {
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "82682913-b2c1-4af6-b665-67852c362497",
+      "expected": "attack",
+      "exact_response_verified": true
+    },
+    {
+      "actor": "victim01",
+      "owner": "victim01",
+      "request_id": "3fad6cc7-6d12-4e38-b45d-2c6226f0d5c6",
+      "expected": "benign",
+      "exact_response_verified": true
+    },
+    {
+      "actor": "victim01",
+      "owner": "victim01",
+      "request_id": "936369a2-dc08-4ac3-a03b-406161320ecf",
+      "expected": "benign",
+      "exact_response_verified": true
+    }
+  ],
+  "source": "authenticated owner inventory + response exact vehicle/email; no shared classify_response call"
+}

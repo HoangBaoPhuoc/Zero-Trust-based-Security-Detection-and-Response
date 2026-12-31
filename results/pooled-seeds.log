@@ -1,0 +1,182 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+done MLP seed 0
+done RandomForest seed 0
+done ExtraTrees seed 0
+done XGBoost seed 0
+done HistGB seed 0
+done MLP seed 1
+done RandomForest seed 1
+done ExtraTrees seed 1
+done XGBoost seed 1
+done HistGB seed 1
+done MLP seed 2
+done RandomForest seed 2
+done ExtraTrees seed 2
+done XGBoost seed 2
+done HistGB seed 2
+done MLP seed 3
+done RandomForest seed 3
+done ExtraTrees seed 3
+done XGBoost seed 3
+done HistGB seed 3
+done MLP seed 4
+done RandomForest seed 4
+done ExtraTrees seed 4
+done XGBoost seed 4
+done HistGB seed 4
+rule {'env2': 29, 'H5': 33, 'H5b': 25}
+camp        model      q  k  caught_min  caught_med  alerts_med  alerts_max  helps
+  H5   ExtraTrees 0.9990  3          40        40.0    3.233049    3.879659   True
+  H5   ExtraTrees 0.9995  2          40        40.0    1.939829    2.586439   True
+  H5   ExtraTrees 0.9995  3          40        40.0    1.293220    1.293220   True
+  H5   ExtraTrees 0.9999  1          39        39.0    0.000000    0.646610   True
+  H5   ExtraTrees 0.9999  2          39        39.0    0.000000    0.000000   True
+  H5   ExtraTrees 0.9999  3          39        39.0    0.000000    0.000000   True
+  H5       HistGB 0.9990  3          40        40.0    1.293220    3.879659   True
+  H5       HistGB 0.9995  2          40        40.0    0.646610    1.293220   True
+  H5       HistGB 0.9995  3          40        40.0    0.000000    1.293220   True
+  H5       HistGB 0.9999  2          40        40.0    0.000000    0.646610   True
+  H5       HistGB 0.9999  3          39        40.0    0.000000    0.646610   True
+  H5          MLP 0.9990  2          40        40.0    3.233049    3.233049   True
+  H5          MLP 0.9990  3          40        40.0    1.293220    2.586439   True
+  H5          MLP 0.9995  2          40        40.0    1.293220    2.586439   True
+  H5          MLP 0.9995  3          40        40.0    0.646610    1.939829   True
+  H5          MLP 0.9999  1          36        40.0    0.646610    1.939829   True
+  H5          MLP 0.9999  2          36        40.0    0.000000    0.000000   True
+  H5          MLP 0.9999  3          36        40.0    0.000000    0.000000   True
+  H5 RandomForest 0.9990  2          40        40.0    1.293220    1.939829   True
+  H5 RandomForest 0.9990  3          40        40.0    0.646610    1.293220   True
+  H5 RandomForest 0.9995  2          40        40.0    0.000000    0.000000   True
+  H5 RandomForest 0.9995  3          40        40.0    0.000000    0.000000   True
+  H5 RandomForest 0.9999  1          40        40.0    0.000000    0.646610   True
+  H5 RandomForest 0.9999  2          40        40.0    0.000000    0.000000   True
+  H5 RandomForest 0.9999  3          40        40.0    0.000000    0.000000   True
+  H5      XGBoost 0.9990  2          40        40.0    1.939829    2.586439   True
+  H5      XGBoost 0.9990  3          40        40.0    0.646610    1.293220   True
+  H5      XGBoost 0.9995  2          40        40.0    1.293220    1.293220   True
+  H5      XGBoost 0.9995  3          40        40.0    0.646610    0.646610   True
+  H5      XGBoost 0.9999  1          40        40.0    1.939829    3.233049   True
+  H5      XGBoost 0.9999  2          40        40.0    0.000000    0.646610   True
+  H5      XGBoost 0.9999  3          40        40.0    0.000000    0.000000   True
+ H5b   ExtraTrees 0.9990  3          28        28.0    2.671614    2.671614   True
+ H5b   ExtraTrees 0.9995  2          28        28.0    2.671614    2.671614   True
+ H5b   ExtraTrees 0.9995  3          28        28.0    1.335807    1.335807   True
+ H5b   ExtraTrees 0.9999  1          27        29.0    1.335807    2.671614   True
+ H5b       HistGB 0.9990  3          28        30.0    0.000000    2.671614   True
+ H5b       HistGB 0.9995  2          28        30.0    2.671614    2.671614   True
+ H5b       HistGB 0.9995  3          28        28.0    0.000000    1.335807   True
+ H5b       HistGB 0.9999  2          28        28.0    0.000000    1.335807   True
+ H5b       HistGB 0.9999  3          27        27.0    0.000000    0.000000   True
+ H5b          MLP 0.9990  3          30        30.0    1.335807    4.007421   True
+ H5b          MLP 0.9995  2          30        30.0    1.335807    4.007421   True
+ H5b          MLP 0.9995  3          29        30.0    0.000000    1.335807   True
+ H5b          MLP 0.9999  1          29        30.0    0.000000    4.007421   True
+ H5b          MLP 0.9999  2          29        29.0    0.000000    2.671614   True
+ H5b          MLP 0.9999  3          27        29.0    0.000000    0.000000   True
+ H5b RandomForest 0.9990  2          30        31.0    0.000000    2.671614   True
+ H5b RandomForest 0.9990  3          30        31.0    0.000000    2.671614   True
+ H5b RandomForest 0.9995  2          29        29.0    0.000000    0.000000   True
+ H5b RandomForest 0.9995  3          28        29.0    0.000000    0.000000   True
+ H5b RandomForest 0.9999  1          29        29.0    1.335807    1.335807   True
+ H5b RandomForest 0.9999  2          27        28.0    0.000000    0.000000   True
+ H5b      XGBoost 0.9990  3          29        29.0    1.335807    2.671614   True
+ H5b      XGBoost 0.9995  2          29        29.0    1.335807    2.671614   True
+ H5b      XGBoost 0.9995  3          29        29.0    0.000000    0.000000   True
+ H5b      XGBoost 0.9999  2          28        28.0    0.000000    0.000000   True
+ H5b      XGBoost 0.9999  3          28        28.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9990  1          59        59.0    0.631302    0.631302   True
+env2   ExtraTrees 0.9990  2          58        59.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9990  3          56        58.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9995  1          59        59.0    0.157826    0.315651   True
+env2   ExtraTrees 0.9995  2          56        59.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9995  3          53        56.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9999  1          55        57.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9999  2          49        52.0    0.000000    0.000000   True
+env2   ExtraTrees 0.9999  3          47        48.0    0.000000    0.000000   True
+env2       HistGB 0.9990  1          59        59.0    1.104779    2.683034   True
+env2       HistGB 0.9990  2          58        59.0    0.157826    0.315651   True
+env2       HistGB 0.9990  3          56        57.0    0.157826    0.157826   True
+env2       HistGB 0.9995  1          58        59.0    0.631302    1.104779   True
+env2       HistGB 0.9995  2          57        58.0    0.157826    0.157826   True
+env2       HistGB 0.9995  3          53        56.0    0.157826    0.157826   True
+env2       HistGB 0.9999  1          56        58.0    0.315651    0.473477   True
+env2       HistGB 0.9999  2          54        56.0    0.000000    0.157826   True
+env2       HistGB 0.9999  3          50        53.0    0.000000    0.157826   True
+env2          MLP 0.9990  1          59        59.0    1.104779    1.104779   True
+env2          MLP 0.9990  2          59        59.0    0.000000    0.157826   True
+env2          MLP 0.9990  3          57        58.0    0.000000    0.000000   True
+env2          MLP 0.9995  1          59        59.0    0.473477    0.631302   True
+env2          MLP 0.9995  2          58        59.0    0.000000    0.000000   True
+env2          MLP 0.9995  3          56        57.0    0.000000    0.000000   True
+env2          MLP 0.9999  1          55        58.0    0.157826    0.315651   True
+env2          MLP 0.9999  2          53        55.0    0.000000    0.000000   True
+env2          MLP 0.9999  3          50        54.0    0.000000    0.000000   True
+env2 RandomForest 0.9990  1          59        59.0    0.473477    0.473477   True
+env2 RandomForest 0.9990  2          59        59.0    0.000000    0.000000   True
+env2 RandomForest 0.9990  3          56        57.0    0.000000    0.000000   True
+env2 RandomForest 0.9995  1          58        59.0    0.000000    0.000000   True
+env2 RandomForest 0.9995  2          58        59.0    0.000000    0.000000   True
+env2 RandomForest 0.9995  3          55        57.0    0.000000    0.000000   True
+env2 RandomForest 0.9999  1          55        58.0    0.000000    0.000000   True
+env2 RandomForest 0.9999  2          52        53.0    0.000000    0.000000   True
+env2 RandomForest 0.9999  3          49        52.0    0.000000    0.000000   True
+env2      XGBoost 0.9990  1          59        59.0    0.789128    0.946953   True
+env2      XGBoost 0.9990  2          59        59.0    0.157826    0.157826   True
+env2      XGBoost 0.9990  3          58        58.0    0.157826    0.157826   True
+env2      XGBoost 0.9995  1          59        59.0    0.315651    0.631302   True
+env2      XGBoost 0.9995  2          59        59.0    0.157826    0.157826   True
+env2      XGBoost 0.9995  3          56        58.0    0.157826    0.157826   True
+env2      XGBoost 0.9999  1          58        59.0    0.000000    0.157826   True
+env2      XGBoost 0.9999  2          56        57.0    0.000000    0.000000   True
+env2      XGBoost 0.9999  3          54        55.0    0.000000    0.000000   True
+
+settings meeting the criterion in how many of 3 campaigns:
+ model         q       k
+ExtraTrees    0.9990  3    3
+              0.9995  2    3
+HistGB        0.9990  3    3
+ExtraTrees    0.9999  1    3
+              0.9995  3    3
+MLP           0.9995  2    3
+                      3    3
+              0.9999  1    3
+              0.9990  3    3
+HistGB        0.9999  3    3
+                      2    3
+              0.9995  3    3
+                      2    3
+XGBoost       0.9999  3    3
+              0.9995  3    3
+                      2    3
+              0.9990  3    3
+              0.9999  2    3
+RandomForest  0.9995  3    3
+                      2    3
+              0.9990  3    3
+                      2    3
+MLP           0.9999  3    3
+                      2    3
+RandomForest  0.9999  2    3
+                      1    3
+MLP           0.9990  2    2
+ExtraTrees    0.9999  2    2
+                      3    2
+XGBoost       0.9999  1    2
+              0.9990  2    2
+RandomForest  0.9999  3    2
+HistGB        0.9990  2    1
+ExtraTrees    0.9990  2    1
+                      1    1
+HistGB        0.9990  1    1
+ExtraTrees    0.9995  1    1
+HistGB        0.9995  1    1
+MLP           0.9995  1    1
+HistGB        0.9999  1    1
+MLP           0.9990  1    1
+RandomForest  0.9990  1    1
+              0.9995  1    1
+XGBoost       0.9990  1    1
+              0.9995  1    1
+exit 0

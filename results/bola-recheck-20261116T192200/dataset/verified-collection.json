@@ -1,0 +1,31 @@
+{
+  "format": "verified-collection-evidence-v1",
+  "passed": true,
+  "input_sha256": {
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/48f2d0b4-9b8a-4f7a-b2fc-8b2667ccce2c.json": "a6c58c8ab9197fbefe2854f1d8bbed2505104c4a11a83320e7caa78501af3241",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/fd7f673d-02cd-463e-924a-59e307063cc3.json": "e376815a9cb70fb5f35fd060b6e6c453e75cd12f401a3b0e703bce77d19a58db",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/598cf221-db7b-41c9-a040-00abf9d788b6.json": "84043c1a2f56ae2bd8f1ad5cec9545b1a4bdecc62011c4dc31c33782043a50aa",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/d9c28e73-ae32-486f-944e-1e0315349d7a.json": "fa891c1a71fc175e120faa6b718802308d63dcc132bbc419b1b5b69bd5b886c8",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/5da6c011-bded-46b9-be4a-93488079c375.json": "84043c1a2f56ae2bd8f1ad5cec9545b1a4bdecc62011c4dc31c33782043a50aa",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/092ff0f4-59cc-4b75-ae37-9366966be696.json": "dba81f22b8d22905a1913dadd6c843bbbb182e5a5138b66cd06c4aba0af2e399",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/1f1349fd-1aa0-482f-9726-47aae638daa2.json": "336ea15ce2c2f696194268c0a95f398574c4c89a9bb76790b244b0fce9bc5a80",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/82682913-b2c1-4af6-b665-67852c362497.json": "336ea15ce2c2f696194268c0a95f398574c4c89a9bb76790b244b0fce9bc5a80",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/3fad6cc7-6d12-4e38-b45d-2c6226f0d5c6.json": "f82a39770f309e50233dd522b2ff141606f9c06b5d3649cdd29e7b1f587cf4c2",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/936369a2-dc08-4ac3-a03b-406161320ecf.json": "f82a39770f309e50233dd522b2ff141606f9c06b5d3649cdd29e7b1f587cf4c2",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/e7bd1318-d196-49c4-a84d-e521003c2b0b.json": "3c6b532f15a6392224fdf6e3122f070c21ff2fdf6ff488bf457c36026714aba8",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/95df413c-78a8-48e3-8715-706de2c313f0.json": "3c6b532f15a6392224fdf6e3122f070c21ff2fdf6ff488bf457c36026714aba8",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/b90660d6-9967-42ca-a9a7-a98a2e39813d.json": "3665c3ffead7e16c2dc50a6600637d24f596dfc341c1a5db7aa71b0a99fe267f",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence/d2dc966f-c8c2-4de7-8e50-b1774e7ac42a.json": "3665c3ffead7e16c2dc50a6600637d24f596dfc341c1a5db7aa71b0a99fe267f",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/requests.jsonl": "6a106c69f5cad78418e48bd78aa4cb2326b272b585179c1a802e63681b454ebd",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/fixtures-offline.json": "60bda7455c78ee72e3c60f19bf0a0b5013a0baf112dec9724fb036a1e6439a96",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/plan.json": "1ff4a6ec4f8ccbc5af387173da11a828e17eb76a9117f170b40e44d30bce6076",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/protocol.json": "fff35131c6d686525f827a5fe60cf368c777059e043c11a98ddb7c5122a4e313",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/traffic/response-evidence-audit.json": "29f0d6b91d55ae4255583940b18019ef3d1bf4e03643a162a7161c1713a9436a",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/raw/c0001-recheck/export-audit.json": "a99eb5395d8b98937236465246e9750b7850ae18677b351bc0be5e55444e9f4c",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/raw/c0001-recheck/envoy.jsonl.gz": "fffcd3c8c4d9307f0ee9d6e7ba46e0138a8915ee329d54e286cb0c39c7c9c71f",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/raw/c0001-recheck/opa.jsonl.gz": "4a969d82a9b9c5ffee7924cd6a6c196377d3318d9719afe1444126a3f16eaf93",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/raw/c0001-recheck/bff.jsonl.gz": "069c92144ba487ba64f24d131025bd78ff534aa83a9a081820913cbe74d3e33d",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/runtime-before.json": "a0c37b84bccb669c0de49ebdea77d8b96c4c62db5e2127f5775a96e8b4ba376d",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/runtime-after.json": "a0c37b84bccb669c0de49ebdea77d8b96c4c62db5e2127f5775a96e8b4ba376d"
+  }
+}

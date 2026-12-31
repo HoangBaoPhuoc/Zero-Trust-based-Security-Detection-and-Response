@@ -1,0 +1,22 @@
+[
+  {
+    "source": "crapi/mechanic/views.py",
+    "sha256": "037f0ebb9045b21a9ee838e5f32fa1be5da17d978f719a8a738f4bbb15426521"
+  },
+  {
+    "source": "crapi/mechanic/models.py",
+    "sha256": "7ed57802732a97af19418b3a44ab796d01a137ec42b8541c85c9b89ffdb1f194"
+  },
+  {
+    "source": "crapi/merchant/views.py",
+    "sha256": "118fbc0232b24093ece778ab173948026242fb67ee12199ef788ff2162627981"
+  },
+  {
+    "source": "crapi/user/models.py",
+    "sha256": "9306cc7aeaa8c9e47a90b10bae0ba80b8d9ff1eba12fd9ecc096ec4ca5bab28b"
+  },
+  {
+    "source": "crapi/mechanic/urls.py",
+    "sha256": "71827f3da6fb806172edd044349890dbe2d3e37e92d2a0657ce5f4eacf756ff9"
+  }
+]

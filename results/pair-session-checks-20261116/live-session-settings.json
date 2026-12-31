@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "pair_budget_seconds": 1500,
+  "minimum_live_timeout_seconds": 1800,
+  "realm": {
+    "realm": "ztlab",
+    "accessTokenLifespan": 300,
+    "ssoSessionIdleTimeout": 1800,
+    "ssoSessionMaxLifespan": 36000,
+    "clientSessionIdleTimeout": 0,
+    "clientSessionMaxLifespan": 0
+  },
+  "client_timeout_overrides": {
+    "client.session.idle.timeout": null,
+    "client.session.max.lifespan": null
+  }
+}

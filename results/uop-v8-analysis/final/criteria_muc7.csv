@@ -1,0 +1,11 @@
+model,criterion,value,passed
+LOF,recall >= 0.80 at 1% FPR (all test),0.42473118279569894,False
+LOF,"recall >= 0.70 at 1% FPR, unseen attack:interleave",0.45977011494252873,False
+LOF,"recall >= 0.70 at 1% FPR, unseen attack:slow",0.3939393939393939,False
+LOF,ΔPR-AUC (A+UOP_noPDP - A) CI95 excludes 0,"-0.039 [-0.076, -0.000]",True
+LOF,ΔPR-AUC (A+UOP - A) CI95 excludes 0,"0.650 [0.558, 0.751]",True
+XGBoost,recall >= 0.80 at 1% FPR (all test),0.9086021505376344,True
+XGBoost,"recall >= 0.70 at 1% FPR, unseen attack:interleave",0.9540229885057471,True
+XGBoost,"recall >= 0.70 at 1% FPR, unseen attack:slow",0.8686868686868687,True
+XGBoost,ΔPR-AUC (A+UOP_noPDP - A) CI95 excludes 0,"0.171 [0.130, 0.212]",True
+XGBoost,ΔPR-AUC (A+UOP - A) CI95 excludes 0,"0.356 [0.305, 0.416]",True

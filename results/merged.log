@@ -1,0 +1,93 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+split                  test  train
+cls                               
+HB:H1                  2405   5636
+HB:H2                   329    902
+HB:H3                  7230  17088
+HB:H4                  2120   5165
+HB:H5                   485   1081
+attack:burst            256    592
+attack:interleave        49    139
+attack:scan              25     50
+attack:slow              82    173
+bg:n1_hard_benign     33476  79778
+bg:n3_benign_anomaly  19930  47064
+bg:unknown             2813   1057
+split              test  train
+cls                           
+attack:burst         49    112
+attack:interleave     7     19
+attack:scan           4      8
+attack:slow          10     21
+done RandomForest 0
+done RandomForest 1
+done RandomForest 2
+done ExtraTrees 0
+done ExtraTrees 1
+done ExtraTrees 2
+done XGBoost 0
+done XGBoost 1
+done XGBoost 2
+done HistGB 0
+done HistGB 1
+done HistGB 2
+done LogReg 0
+done LogReg 1
+done LogReg 2
+done MLP 0
+done MLP 1
+done MLP 2
+done SVM-RBF 0
+done SVM-RBF 1
+done SVM-RBF 2
+done IForest 0
+done IForest 1
+done IForest 2
+done LOF 0
+done LOF 1
+done LOF 2
+done OCSVM 0
+done OCSVM 1
+done OCSVM 2
+                       caught  units  alerts_day  precision  recall     f1  pr_auc
+mode     model                                                                    
+ML alone ExtraTrees      68.0   70.0       3.556      0.912   0.677  0.777   0.910
+         HistGB          66.0   70.0       0.222      0.992   0.626  0.767   0.883
+         IForest         14.0   70.0       1.333      0.738   0.143  0.240   0.237
+         LOF              1.0   70.0       1.556      0.154   0.010  0.018   0.049
+         LogReg          31.0   70.0       1.778      0.831   0.250  0.384   0.640
+         MLP             68.0   70.0       0.889      0.974   0.721  0.809   0.935
+         OCSVM           15.0   70.0       1.778      0.818   0.175  0.288   0.373
+         RandomForest    69.0   70.0       2.444      0.945   0.716  0.815   0.952
+         SVM-RBF         40.0   70.0       1.556      0.862   0.252  0.386   0.614
+         XGBoost         66.0   70.0       2.000      0.950   0.643  0.767   0.904
+rule     rule any-new    70.0   70.0      36.444      0.308   0.862  0.454     NaN
+         rule history    41.0   70.0       0.000      1.000   0.507  0.673     NaN
+rule+ML  ExtraTrees      68.0   70.0       3.333      0.923   0.757  0.832   0.910
+         HistGB          67.0   70.0       0.222      0.993   0.743  0.847   0.883
+         IForest         43.0   70.0       1.111      0.924   0.529  0.673   0.237
+         LOF             41.0   70.0       1.111      0.925   0.507  0.655   0.049
+         LogReg          55.0   70.0       1.111      0.933   0.607  0.735   0.640
+         MLP             68.0   70.0       0.444      0.987   0.752  0.848   0.935
+         OCSVM           43.0   70.0       0.000      1.000   0.527  0.690   0.373
+         RandomForest    69.0   70.0       1.778      0.966   0.760  0.851   0.952
+         SVM-RBF         61.0   70.0       1.111      0.956   0.631  0.760   0.614
+         XGBoost         68.0   70.0       1.556      0.969   0.748  0.844   0.904
+mode                            rule                  ML alone      rule+ML   ML alone    rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML
+model                   rule history rule any-new RandomForest RandomForest ExtraTrees ExtraTrees  XGBoost XGBoost   HistGB  HistGB   LogReg  LogReg      MLP     MLP  SVM-RBF SVM-RBF  IForest IForest      LOF     LOF    OCSVM   OCSVM
+units|attack:burst             27/49        49/49        49/49        49/49      48/49      48/49    46/49   48/49    47/49   48/49    19/49   36/49    48/49   48/49    33/49   45/49     7/49   27/49     0/49   27/49     7/49   27/49
+units|attack:interleave          3/7          7/7          6/7          6/7        6/7        6/7      6/7     6/7      5/7     5/7      5/7     6/7      6/7     6/7      2/7     4/7      2/7     4/7      0/7     3/7      2/7     4/7
+units|attack:scan                4/4          4/4          4/4          4/4        4/4        4/4      4/4     4/4      4/4     4/4      4/4     4/4      4/4     4/4      1/4     4/4      3/4     4/4      1/4     4/4      4/4     4/4
+units|attack:slow               7/10        10/10        10/10        10/10      10/10      10/10    10/10   10/10    10/10   10/10     3/10    9/10    10/10   10/10     6/10    8/10     2/10    8/10     0/10    7/10     2/10    8/10
+mode                             rule                  ML alone      rule+ML   ML alone    rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML ML alone rule+ML
+model                    rule history rule any-new RandomForest RandomForest ExtraTrees ExtraTrees  XGBoost XGBoost   HistGB  HistGB   LogReg  LogReg      MLP     MLP  SVM-RBF SVM-RBF  IForest IForest      LOF     LOF    OCSVM   OCSVM
+FPR|HB:H1                         0.0         0.00        0.000        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.002   0.000    0.000     0.0
+FPR|HB:H2                         0.0         0.93        0.000        0.000      0.000      0.000    0.009   0.009    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000     0.0
+FPR|HB:H3                         0.0         0.00        0.000        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000     0.0
+FPR|HB:H4                         0.0         0.00        0.001        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.001   0.000    0.002   0.000    0.000   0.000    0.000   0.000    0.000     0.0
+FPR|HB:H5                         0.0         1.00        0.023        0.023      0.054      0.054    0.014   0.014    0.004   0.004    0.037   0.037    0.004   0.004    0.025   0.025    0.037   0.037    0.035   0.035    0.000     0.0
+FPR|bg:n1_hard_benign             0.0         0.00        0.000        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000     0.0
+FPR|bg:n3_benign_anomaly          0.0         0.00        0.000        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.001     0.0
+FPR|bg:unknown                    0.0         0.00        0.000        0.000      0.000      0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000   0.000    0.000     0.0

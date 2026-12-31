@@ -1,0 +1,23 @@
+{
+  "format": "verified-loki-export-v1",
+  "passed": true,
+  "start_ns": 1797635194000000000,
+  "end_ns": 1797636994000000000,
+  "streams": {
+    "envoy": {
+      "rows": 22186,
+      "queries": 126,
+      "sha256": "2f3847a44ac4ab22696347b790e538c18b8ad5c552289eb0c6db496b6c4ed468"
+    },
+    "opa": {
+      "rows": 15007,
+      "queries": 88,
+      "sha256": "47017416ee0c7deedaa9788d8b756b370674509961a62bab5c2e3c6d44a879fe"
+    },
+    "bff": {
+      "rows": 121,
+      "queries": 30,
+      "sha256": "0fa44a9618e7beca2a262726e59bd0064b1e66fcc559e970862c51b3c469cdd7"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "checked_at": "2026-11-15T10:30:09.760674+00:00",
+  "tables": 21,
+  "identical": true,
+  "rows": [
+    {
+      "table": "c0001-20261031T043811__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "77cb183fe8b939d206f69599d7c2903172779853c2a830017170da106f9be5dc"
+    },
+    {
+      "table": "c0002-20261031T113142__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "6c26103fc25aa12ed447e946aecb180b40d641a692c6c47fa0a3e16c3d109a9f"
+    },
+    {
+      "table": "c0003-20261031T182714__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "50e6e561f20a5948d3ffb711f7770770d6af8000a3d057c9f10297d3df8e7b79"
+    },
+    {
+      "table": "c0004-20261101T012459__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "5bc6b5de801e171667bcbe1048851ddd0925dd7dfc1b7ccbc8a2323ecf6fb5e1"
+    },
+    {
+      "table": "c0005-20261101T082103__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "263312c528f05ee3ba599dd69f4dc6eab28acd87478353c289f79cb3a6b8700d"
+    },
+    {
+      "table": "c0006-20261101T151907__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "b36f1bc272ac16b15786e5d103f400a2a880e97b981273fd73e85040c4c052c0"
+    },
+    {
+      "table": "c0007-20261101T221950__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "115df1671c5f48be68e7296d991e6615e214e12ba5262be79da6e739cb748b3a"
+    },
+    {
+      "table": "c0008-20261102T051917__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "2d79c8172f50a68f3ffb54d74bd16059851f158b1609421995adc0b05f89b32c"
+    },
+    {
+      "table": "c0009-20261102T122012__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "8f22ec498ac97032783d78532c310382151e47da358da13e9528ae7862a4d7e2"
+    },
+    {
+      "table": "c0010-20261102T192339__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "a4bedca1c5373a66bbb0b09bd0c5bd77795bc8c4ef41d8244f481aa14af8f857"
+    },
+    {
+      "table": "c0011-20261103T023003__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "a691024e4c7fd314ad7089a2cd1ddd02ec3f755e40720013c57144af47ac9f5f"
+    },
+    {
+      "table": "c0012-20261103T093355__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "00fbb70b0ae6de40eda5e6d5ff59c679deba6614f7e2387ff28cc65efb19b6e7"
+    },
+    {
+      "table": "c0013-20261103T164125__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "f1a8930a7ae8267f0950fe0192f0c5d545c6e6f14887501a7085db216722e25a"
+    },
+    {
+      "table": "c0014-20261103T235038__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "db68c1f626dd8e1f622bb4345803b4f75f397c73ede1b9176faccda41efa3eb6"
+    },
+    {
+      "table": "c0015-20261104T065754__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "d7d4ee692e82510af9227385c840d7986a9e7d522f6ed8a98738b4661fe9b29e"
+    },
+    {
+      "table": "c0016-20261104T140743__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "a826b525aa65d3cb56577b7835d8fc06d03087a5639025de3a862a58afe31505"
+    },
+    {
+      "table": "c0017-20261104T212233__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "2fd5be7c55f27da182d0e0380fb7f022c4bec2a3f73af6966e2bba18217fd54b"
+    },
+    {
+      "table": "c0018-20261105T043355__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "e21c0e0204304af285c9ebafcbd4c128f8d5fce464a1fbd41db53619507a511d"
+    },
+    {
+      "table": "c0020-20261106T013308__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "39ce5a9d57c56789a51a53fb579473524998845f4ab0c24bb9d94461ab59552c"
+    },
+    {
+      "table": "c0021-20261106T084456__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "da834557e9768ec90085c044619ee40ef1c7f58b319540c856957eded9994a75"
+    },
+    {
+      "table": "c0022-20261106T160024__features_ab_w300s60.csv.gz",
+      "identical_uncompressed": true,
+      "sha256_uncompressed": "a914be327933968e1152c5fee3f9cdfe223c894a31e77c04571db9e7b4cf1661"
+    }
+  ],
+  "tests_passed": {
+    "proposal_guards": 3,
+    "source_separation_and_history": 8,
+    "evaluation_boundaries": 4
+  },
+  "campaign_untouched": true
+}

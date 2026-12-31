@@ -1,0 +1,15 @@
+{
+  "raw": "results/final/chunks/c0021-20261106T084456",
+  "windows": 3766,
+  "label_confusion": {
+    "table_other|mine_none": 3672,
+    "table_attack|mine_attack": 94
+  },
+  "a_columns_compared": 3766,
+  "a_mismatches": {
+    "pct_4xx": 22,
+    "n_req": 29
+  },
+  "examples": [],
+  "note": "table_attack = label attack with scenario bola; attack_idle windows are excluded by the pipeline and are expected to appear as table_other with mine_attack when the attacker call falls outside the run."
+}

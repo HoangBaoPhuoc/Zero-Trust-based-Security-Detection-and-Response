@@ -1,0 +1,17 @@
+seed,dev,model,mode,budget,scen,caught,units,fa,sim_fa
+0,plain,ExtraTrees,ML alone,1.0,base,64,86,0.9587217043941411,0.0
+0,plain,ExtraTrees,ML alone,1.0,mechanic,64,86,69.02796271637816,68.06924101198402
+0,plain,ExtraTrees,ML alone,1.0,share,66,86,24.926764314247666,23.968042609853526
+0,plain,ExtraTrees,ML alone,1.0,repeat,0,86,1.4380825565912116,0.0
+0,plain,ExtraTrees,ML alone,5.0,base,71,86,2.8761651131824233,0.0
+0,plain,ExtraTrees,ML alone,5.0,mechanic,71,86,72.38348868175765,69.50732356857523
+0,plain,ExtraTrees,ML alone,5.0,share,73,86,33.075898801597866,30.199733688415446
+0,plain,ExtraTrees,ML alone,5.0,repeat,1,86,3.3555259653794938,0.0
+0,plain,ExtraTrees,ML alone + response time,1.0,base,85,86,0.0,0.0
+0,plain,ExtraTrees,ML alone + response time,1.0,mechanic,85,86,69.50732356857523,69.50732356857523
+0,plain,ExtraTrees,ML alone + response time,1.0,share,85,86,30.679094540612514,30.679094540612514
+0,plain,ExtraTrees,ML alone + response time,1.0,repeat,22,86,0.0,0.0
+0,plain,ExtraTrees,ML alone + response time,5.0,base,86,86,2.396804260985353,0.0
+0,plain,ExtraTrees,ML alone + response time,5.0,mechanic,86,86,71.90412782956058,69.50732356857523
+0,plain,ExtraTrees,ML alone + response time,5.0,share,86,86,32.5965379494008,30.679094540612514
+0,plain,ExtraTrees,ML alone + response time,5.0,repeat,40,86,4.314247669773635,0.0

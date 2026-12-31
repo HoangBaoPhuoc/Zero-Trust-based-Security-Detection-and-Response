@@ -1,0 +1,27 @@
+ZTLab Performance Overhead v2 — bff->crapi-workshop, 3 cấu hình (Phần 2.1)
+  N=20  warmup=5
+
+[a] Overhead mТLS+OPA (áp ngưỡng 20ms p99) — bff -> crapi-workshop, JWT thật
+  [setup] Bật tạm directAccessGrantsEnabled cho client crapi-bff, xin JWT thật testuser01...
+    directAccessGrantsEnabled -> True
+  [setup] Có JWT thật (1517 ký tự) cho testuser01@ztlab.local
+  [setup] Có token crAPI thật (Authorization: Bearer) — request phải đi TRỌN tới 200
+  [(1) full] 25 req từ bff-7f55945b49-2vfvd (bff) -> crapi-workshop.svc, mТLS STRICT + OPA ext_authz + keycloak_gate(JWT RS256) thật
+  [(2) mtls_only] Xoá tạm AuthorizationPolicy crapi-workshop-opa-authz...
+  [(2) mtls_only] 25 req từ bff-7f55945b49-2vfvd -> crapi-workshop.svc, chỉ mТLS STRICT (không ext_authz)
+  [(A0) app_only] 25 req TRONG crapi-workshop-545bd6df7c-zqvtw -> 127.0.0.1:8000 (không Envoy, không mạng)
+  [teardown] Hoàn nguyên toàn bộ thay đổi cấu hình tạm...
+    directAccessGrantsEnabled -> False
+
+Ghi kết quả vào results/verification-20261114/perf-smoke.json
+
+=== TÓM TẮT ===
+  (1) full: mТLS+OPA+JWT             P50=2141.34ms P95=2153.20ms P99=2170.20ms (n=20)
+  (2) mtls_only (bỏ ext_authz)       P50=2131.90ms P95=2154.56ms P99=2163.29ms (n=20)
+  (A0) app_only (loopback trong pod) P50=2125.66ms P95=2141.18ms P99=2151.47ms (n=20)
+  mã HTTP chủ đạo: {'full': '200', 'mtls_only': '200', 'app_only': '200'}
+  CẬN TRÊN overhead (1)-(A0)  P50=+15.68ms P99=+18.73ms  (ngưỡng đề cương: 20ms p99 — ĐẠT)
+  Hoàn nguyên cấu hình: {'keycloak_direct_access_grants_disabled_again': True, 'authorization_policy_restored': True}
+  CFS throttle trong lúc đo full: {'bff-7f55945b49-2vfvd/bff': {'nr_throttled': 1, 'throttled_ms': 57.9}}
+  CFS throttle trong lúc đo mtls_only: {'opa-server-5f6986ff89-vp24q/opa': {'nr_throttled': 4, 'throttled_ms': 641.6}, 'opa-server-5f6986ff89-vz8l6/opa': {'nr_throttled': 5, 'throttled_ms': 531.4}, 'bff-7f55945b49-2vfvd/bff': {'nr_throttled': 1, 'throttled_ms': 8.9}}
+  CFS throttle trong lúc đo app_only: {'bff-7f55945b49-2vfvd/bff': {'nr_throttled': 2, 'throttled_ms': 32.7}}

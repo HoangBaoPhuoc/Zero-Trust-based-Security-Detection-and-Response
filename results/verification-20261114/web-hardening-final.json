@@ -1,0 +1,15 @@
+{
+  "bff_mtls": {
+    "returncode": 0,
+    "result": "[200, 200, 200]"
+  },
+  "plaintext": {
+    "returncode": 56,
+    "http": "000"
+  },
+  "unauthorized_workload": {
+    "returncode": 1,
+    "denied_403": true
+  },
+  "pass": true
+}

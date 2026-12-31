@@ -1,0 +1,1 @@
+{"camp": "env2", "subset": "activity", "feats": ["A_n_req", "A_pct_4xx", "A_pct_5xx", "A_n_path", "A_path_entropy", "A_rw_ratio", "A_gap_mean", "A_gap_cv", "obj_req_ratio"], "days": 6.36, "caught": 42, "units": 59, "fa": 2.52, "prec": 0.781, "rule_caught": 29, "rule_fa": 0.0, "burst": "23/35", "interleave": "11/12", "slow": "8/12"}

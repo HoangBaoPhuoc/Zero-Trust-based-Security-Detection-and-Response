@@ -1,0 +1,42 @@
+{
+  "chunk_id": "c0001-recheck",
+  "schema": 1,
+  "cache_fields": [
+    "ts",
+    "stream",
+    "entity",
+    "entity_type",
+    "req_id",
+    "src",
+    "dst",
+    "method",
+    "path",
+    "code",
+    "decision",
+    "bytes",
+    "rt",
+    "posture",
+    "acr",
+    "objs"
+  ],
+  "counts": {
+    "raw_opa": 5953,
+    "raw_envoy": 636,
+    "raw_bff": 6,
+    "user_raw_bff": 6,
+    "user_raw_envoy": 84,
+    "user_raw_opa": 50,
+    "canonical_bff": 6,
+    "canonical_envoy": 18,
+    "canonical_opa": 50
+  },
+  "ambiguous_user_request_ids": 0,
+  "input_sha256": {
+    "bff.jsonl.gz": "069c92144ba487ba64f24d131025bd78ff534aa83a9a081820913cbe74d3e33d",
+    "envoy.jsonl.gz": "fffcd3c8c4d9307f0ee9d6e7ba46e0138a8915ee329d54e286cb0c39c7c9c71f",
+    "opa.jsonl.gz": "4a969d82a9b9c5ffee7924cd6a6c196377d3318d9719afe1444126a3f16eaf93"
+  },
+  "extractor_sha256": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+  "cache_sha256": "e080d67cdc6da01e93b89f6654d58eea82a1591ff811d01b107c94483bf7578b",
+  "matched_parser_sha256": "09899d98d0041119f3a34d37f9abbd55e493419b5d39ccce7ae14b1dc7aaa5c2"
+}

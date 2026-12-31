@@ -1,0 +1,5 @@
+2026-11-14T12:26:38Z PERF_START n=2000 warmup=50; OPA policy temporarily toggled by benchmark
+2026-11-14T16:17:14Z PERF_FINISHED (budget verdict in JSON; not assumed to pass)
+2026-11-14T16:17:14Z CROSSCLOUD_START
+2026-11-14T16:20:35Z CROSSCLOUD_FINISHED
+2026-11-14T16:20:35Z SHADOW_N1_START duration=24h; first 30min/entity is warmup

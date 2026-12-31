@@ -1,0 +1,29 @@
+y           0    1
+camp              
+H5      24975  261
+H5b     12611  201
+H6       5628   92
+env1    43523  278
+env2   107642  368
+v1120   37808  258
+out-of-fold: 83 / 86 @ 3.04 k 1
+test 54.1 h; windows alert 619 unknown 3162 skipped 34982; attack windows skipped 0
+                                                    0           1                    2             3               4
+config                   A authz rule + ML on unknown  B ML alone  C history rule + ML  D authz rule  E history rule
+caught                                             86          78                   79            86              61
+units                                              86          86                   86            86              86
+false_alerts_day                                  0.0        4.44                 4.44           0.0             0.0
+attack:burst                                    22/22       22/22                22/22         22/22           15/22
+attack:interleave                               30/30       29/30                29/30         30/30           21/30
+attack:scan                                       4/4         3/4                  3/4           4/4             3/4
+attack:slow                                     30/30       24/30                25/30         30/30           22/30
+FP HB:H1                                            0           0                    0             0               0
+FP HB:H2                                            0           0                    0             0               0
+FP HB:H3                                            0           0                    0             0               0
+FP HB:H4                                            0           0                    0             0               0
+FP HB:H5                                            0          11                   11             0               0
+FP bg:n1_hard_benign                                0           0                    0             0               0
+FP bg:n3_benign_anomaly                             0           0                    0             0               0
+FP bg:unknown                                       0           0                    0             0               0
+CLAIM: True (B worse: True, C worse: True)
+163s

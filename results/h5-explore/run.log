@@ -1,0 +1,46 @@
+report creations 352
+base done
+base+pop done
+base+pop+credit done
+
+== create_credit among windows with an unseen new object (train+val / test)
+   count  mean   std  min  25%  50%  75%  max
+y                                            
+0  820.0  0.73  0.93 -1.0  0.0  1.0  1.0  4.0
+1   15.0  1.00  0.85  0.0  0.0  1.0  2.0  2.0
+   count  mean   std  min  25%  50%  75%  max
+y                                            
+0  430.0  0.57  1.21 -3.0  0.0  1.0  1.0  4.0
+1   21.0  0.86  1.39 -2.0 -1.0  1.0  2.0  2.0
+
+== selected on train+val, then read on test
+        model             set     mode pct  unit_recall  units  alerts_day  recall  units_interleave  units_scan  units_slow
+RandomForest            base  rule+ML 999          1.0     20       0.000   0.689                 7           6           7
+         LOF base+pop+credit  rule+ML  99          0.8     20      25.616   0.583                 5           6           5
+  XGBoost d3        base+pop ML alone 999          1.0     20      14.638   0.801                 7           6           7
+     IForest            base ML alone  99          1.0     20      93.316   0.987                 7           6           7
+
+== fixed rules
+                   model set mode pct  unit_recall  units  alerts_day  recall  units_interleave  units_scan  units_slow
+              rule only   - rule   -         0.80     20       0.000   0.583                 5           6           5
+rule + credit<0 (no ML)   - rule   -         0.85     20      23.787   0.623                 6           6           5
+
+== all 99.9 configs ranked on TEST (not a selection)
+        model             set    mode pct  unit_recall  units  alerts_day  recall  units_interleave  units_scan  units_slow
+RandomForest            base rule+ML 999          1.0     20       0.000   0.689                 7           6           7
+  XGBoost d2        base+pop rule+ML 999          1.0     20       0.000   0.662                 7           6           7
+RandomForest        base+pop rule+ML 999          1.0     20       0.000   0.689                 7           6           7
+  XGBoost d2 base+pop+credit rule+ML 999          1.0     20       0.000   0.662                 7           6           7
+RandomForest base+pop+credit rule+ML 999          1.0     20       0.000   0.689                 7           6           7
+         MLP base+pop+credit rule+ML 999          1.0     20       0.000   0.709                 7           6           7
+      HistGB        base+pop rule+ML 999          1.0     20       1.830   0.695                 7           6           7
+         MLP        base+pop rule+ML 999          1.0     20       1.830   0.702                 7           6           7
+  XGBoost d3 base+pop+credit rule+ML 999          1.0     20       1.830   0.709                 7           6           7
+      HistGB base+pop+credit rule+ML 999          1.0     20       1.830   0.695                 7           6           7
+      HistGB            base rule+ML 999          1.0     20       3.659   0.722                 7           6           7
+       OCSVM            base rule+ML 999          1.0     20       3.659   0.709                 7           6           7
+  XGBoost d3        base+pop rule+ML 999          1.0     20       3.659   0.709                 7           6           7
+       OCSVM        base+pop rule+ML 999          1.0     20       3.659   0.709                 7           6           7
+  ExtraTrees base+pop+credit rule+ML 999          1.0     20       3.659   0.709                 7           6           7
+
+configs tried 132 | 20/20 with <18.3 alerts/day: 36

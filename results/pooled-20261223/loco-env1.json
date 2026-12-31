@@ -1,0 +1,1 @@
+{"mode": "loco", "camp": "env1", "noratio": false, "train": ["H5", "H5b", "H6", "H7", "env2", "v1120"], "days": 2.58, "caught": 50, "units": 50, "fa": 0.0, "prec": 1.0, "recall_win": 0.662, "burst": "45/45", "slow": "5/5", "FP bg:n1_hard_benign": 0, "FP bg:n3_benign_anomaly": 0, "FP bg:unknown": 0}

@@ -1,0 +1,10 @@
+[crapi_lateral_movement] Attacker: crapi-community-5657585f4-6clrc (SVID spiffe://ztlab.local/aws/crapi-community) PACE=burst
+[crapi_lateral_movement] Mục tiêu: POST http://crapi-workshop:8000/workshop/api/shop/orders (ngoài service_acl)
+[crapi_lateral_movement]   attempt 1 → HTTP 403
+[crapi_lateral_movement]   attempt 2 → HTTP 403
+[crapi_lateral_movement]   attempt 3 → HTTP 403
+[crapi_lateral_movement]   attempt 4 → HTTP 403
+[crapi_lateral_movement]   attempt 5 → HTTP 403
+[crapi_lateral_movement] OPA chặn 5/5 — lateral movement crapi-community→workshop bị từ chối tại mesh (mТLS SVID + service_acl)
+[crapi_lateral_movement] OPA decision log (deny, /workshop/api/shop/orders) trong 10 phút: 5 dòng vào Loki
+[crapi_lateral_movement] PASS: crapi_lateral_movement — 5/5 bị OPA chặn · decision log → Loki · Grafana 'Lateral Movement' sẽ fire ≤1 phút → incident-analyzer evidence bundle

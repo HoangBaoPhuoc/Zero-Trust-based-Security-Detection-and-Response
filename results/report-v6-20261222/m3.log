@@ -1,0 +1,1 @@
+model-ExtraTrees {"caught": 80, "units": 86, "fa": 10.21, "precision": 0.897, "recall": 0.591, "f1": 0.713, "prauc": 0.75, "recall_fpr1": 0.714, "dev_ok": true}

@@ -1,0 +1,24 @@
+[
+  {
+    "chunk_id": "gate",
+    "n_events": 198692,
+    "n_rows": 3494,
+    "labels": {
+      "benign_noise": 255,
+      "benign": 3125,
+      "attack": 109,
+      "attack_idle": 5
+    },
+    "identity": {
+      "opa_events": 71280,
+      "user_from_none": 38446,
+      "user_from_cookie": 32484,
+      "user_from_jwt": 350
+    },
+    "sid_map": 226,
+    "trace_user": 11410,
+    "window": 300,
+    "step": 60,
+    "table": "results/c4-gate2/features_v2/gate__features_v2_w300s60.csv.gz"
+  }
+]

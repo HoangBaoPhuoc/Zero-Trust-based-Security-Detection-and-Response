@@ -1,0 +1,77 @@
+{
+  "format": "http-opa-separated-v2",
+  "window_seconds": 300,
+  "step_seconds": 60,
+  "A": [
+    "n_req",
+    "pct_4xx",
+    "pct_5xx",
+    "n_path",
+    "path_entropy",
+    "rw_ratio",
+    "gap_mean",
+    "gap_cv",
+    "bytes_sum",
+    "bytes_max",
+    "rt_p95",
+    "n_obj",
+    "n_obj_new",
+    "frac_obj_new"
+  ],
+  "B_original": [
+    "b_n_dst",
+    "b_n_pair",
+    "b_pair_new_entity",
+    "b_pdp_deny_count",
+    "b_pdp_deny_rate",
+    "b_xcloud_ratio",
+    "b_xcloud_pair_new_entity"
+  ],
+  "secondary_B": [
+    "b_pair_rare_30m",
+    "b_pair_rare_2h",
+    "b_xcloud_pair_rare_30m",
+    "b_edge_entropy",
+    "b_transition_new_entity",
+    "b_transition_rare_30m",
+    "b_transition_entropy"
+  ],
+  "collection_quality": {
+    "passed": true,
+    "problems": [],
+    "per_actor": {
+      "victim01": {
+        "attack": 12,
+        "benign": 12
+      },
+      "victim04": {
+        "attack": 12,
+        "benign": 12
+      },
+      "victim03": {
+        "benign": 12,
+        "attack": 12
+      },
+      "victim02": {
+        "attack": 12,
+        "benign": 12
+      }
+    },
+    "measured_requests": 96,
+    "episodes": 24,
+    "timing_tolerance": "max(5 seconds, 25% planned pause), measured end-to-next-start",
+    "matched_pairs": 12,
+    "coverage_cells": 12
+  },
+  "HTTP_unit": "canonical entity/request-id/method/path; earliest duplicate",
+  "PDP_unit": "canonical entity/request-id/source/destination/method/path policy hop",
+  "missing_decision": "NaN; never implicit allow",
+  "object_scope": "UUID, numeric resource IDs, opaque resource IDs and ID query parameters, including public posts",
+  "model_compatibility": "Requires a model trained and frozen with this exact feature schema; no legacy model hot-swap",
+  "source_sha256": {
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/features.py": "15bde72b68011a808cf202abdf7788c915f1250623f540c2fea45681f3a2f1a9",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/feature_contract.py": "c27bb4b780002b626c56f206c38d6f56060342e1d08ca035c6e29dc122bb8175",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/collection_quality.py": "ca54dfcf289217a40a4938560756fcc3808968bdcaff864d3dfdb1f21c34bef3",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/matched_features_v2.py": "09899d98d0041119f3a34d37f9abbd55e493419b5d39ccce7ae14b1dc7aaa5c2"
+  }
+}

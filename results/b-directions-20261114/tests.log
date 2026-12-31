@@ -1,0 +1,27 @@
+....................................[score] 14:16:25 — 2 thực thể, 1 cảnh báo (ngưỡng 0.500); cao nhất: testuser01 risk=0.900
+...../home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+..E
+======================================================================
+ERROR: test_service_graph_consistency (unittest.loader._FailedTest.test_service_graph_consistency)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_service_graph_consistency
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/test_service_graph_consistency.py", line 33, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.088s
+
+FAILED (errors=1)

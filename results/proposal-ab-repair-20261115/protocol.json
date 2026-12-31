@@ -1,0 +1,73 @@
+{
+  "purpose": "Proposal-aligned repair development; separate from all previous frozen experiments",
+  "historical_test_already_inspected": true,
+  "max_development_chunk": "c0022",
+  "fit_chunks": [
+    "c0001",
+    "c0002",
+    "c0003",
+    "c0004",
+    "c0005",
+    "c0006",
+    "c0007",
+    "c0008",
+    "c0009",
+    "c0010",
+    "c0011",
+    "c0012",
+    "c0013"
+  ],
+  "calibration_chunks": [
+    "c0015",
+    "c0016",
+    "c0017",
+    "c0018"
+  ],
+  "selection_chunks": [
+    "c0021",
+    "c0022"
+  ],
+  "buffer_chunks": [
+    "c0014",
+    "c0020"
+  ],
+  "primary_scope": "same-user, cohort determined from fit only",
+  "secondary_scope": "all users, no workload negatives",
+  "positive_variants_for_fitting_and_selection": "train:* only; no holdout positives",
+  "window_seconds": 300,
+  "step_seconds": 60,
+  "minimum_history_seconds": 1800,
+  "complete_valid_chunk_windows_only": true,
+  "HTTP_population": "Windows with at least one canonical HTTP event; omitted positives audited, fail quality if >1%",
+  "shared_identity_resolution": "BFF session/JWT user lookup and unambiguous request-ID joins; same resolver for A and A+B",
+  "A": "HTTP/user-object information from canonical Envoy only; 14 implemented columns are not an exact column count prescribed by the PDF",
+  "B_core": "Original proposal feature families only: verified destination/pair, per-entity pair novelty, explicit OPA deny count/rate, known SPIFFE cross-cloud ratio/novelty",
+  "B_context": "Recent pair rarity 30min/2h, cross-cloud pair rarity, edge/transition entropy and entity-specific transition novelty/rarity",
+  "deduplication": "HTTP: user/request ID/method/path; OPA: user/request ID/source/destination/method/path. Keep earliest; missing ID merges exact records only",
+  "unknown_identity_or_cloud": "Excluded from known-principal/cloud denominators; undefined ratio=NaN, coverage reported separately and never included as QA model features",
+  "experiments": [
+    "A",
+    "A+B_proposal",
+    "A+B_context_secondary"
+  ],
+  "primary_AB_recipe": "A+B_proposal",
+  "baselines": [
+    "n_obj",
+    "n_obj_new",
+    "n_obj/n_req",
+    "b_pdp_deny_rate"
+  ],
+  "hyperparameters_file": "results/final/param_select_clean/chosen.json",
+  "fit_seed": 0,
+  "n_jobs": 2,
+  "calibration_tail_probability": 0.005,
+  "threshold": "strict empirical upper quantile on calibration negatives, maximum of pooled and per-chunk thresholds with >=100 negative windows",
+  "acceptance_on_development": "recall>=0.80, FPR<=0.01, CI95(AB-A)>0; development is not independent confirmation",
+  "negative_control": "shuffle fit labels and evaluate untouched selection labels",
+  "negative_bootstrap_block_seconds": 7200,
+  "positive_bootstrap_unit": "independent run_id",
+  "promotion": "No changes to active model, frozen object-context experiment, policies or running benchmark; no automatic deployment",
+  "confirmation": "Only complete chunks whose window_start is strictly after this repair model freeze; never label already observed data independent confirmation",
+  "pair_novelty_definition": "First observed verified source/destination pair for this entity is inside window; global first-seen becoming zero is a possible topology property, not proof of a bug",
+  "data_acceptance": "Proposal dataset requires 100 independent attack runs and 150 hours; the separate ongoing 40-run campaign does not itself replace these requirements"
+}

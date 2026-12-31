@@ -1,0 +1,18 @@
+{
+  "role": "research_feasibility_evidence_not_ML_confirmation",
+  "runtime_unchanged": true,
+  "candidate_deployed": false,
+  "created_reports_confirmed": 0,
+  "measured_requests": 0,
+  "sha256": {
+    "results/research-live-feasibility-20261116/runtime-before.json": "5b960f7525832180f6cd62efdfcfdb45e4df653724c8b37b1cbe61728263805a",
+    "results/research-live-feasibility-20261116/runtime-after.json": "5b960f7525832180f6cd62efdfcfdb45e4df653724c8b37b1cbe61728263805a",
+    "results/research-live-feasibility-20261116/callback-acl-evaluation.json": "384cda156553acc7bb64cc30a1fc7b5aa04afd6807266c8ad299566d3c709cdb",
+    "results/research-live-feasibility-20261116/callback-decisions-from-loki.json": "940cce20eef342811940a8183dd6827a9e995f4c0127cf97145a9cf46cd02d87",
+    "results/research-live-feasibility-20261116/callback-service-graph.patch": "057b786b10f775620648c8622f7b1154ff7c0a259e51e15f1636aa97f2ac84a8",
+    "results/research-live-feasibility-20261116/source-audit.json": "9c6123abe91e505de49238d2a073adbdde31298fb4733a0332bcd78f9dc244bc",
+    "results/research-live-feasibility-20261116/workflow-probe/failure.json": "b4533ddecf254b28540a1fbdca56a6e1c9453a840aaca06a592c6d227c15cb87",
+    "results/research-live-feasibility-20261116/workflow-probe/raw/export-audit.json": "ce46e9b292d47416297a311ce56b3db371c61b1115e3bdf9418188bb1817e9a3",
+    "docs/KET-LUAN-RESEARCH-LIVE-BOLA-2026-11-16.md": "b1a6d544d469de8ff922231ccad0eb76967b5b62010d3f46c9ac860acc81d0d7"
+  }
+}

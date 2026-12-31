@@ -1,0 +1,38 @@
+{
+  "fit": {
+    "0": {
+      "windows": 8644,
+      "n_obj_zero": 7749,
+      "n_obj_nonzero": 895
+    },
+    "1": {
+      "windows": 207,
+      "n_obj_zero": 0,
+      "n_obj_nonzero": 207
+    }
+  },
+  "calibration": {
+    "0": {
+      "windows": 2576,
+      "n_obj_zero": 2315,
+      "n_obj_nonzero": 261
+    },
+    "1": {
+      "windows": 65,
+      "n_obj_zero": 0,
+      "n_obj_nonzero": 65
+    }
+  },
+  "selection": {
+    "0": {
+      "windows": 1261,
+      "n_obj_zero": 1143,
+      "n_obj_nonzero": 118
+    },
+    "1": {
+      "windows": 31,
+      "n_obj_zero": 0,
+      "n_obj_nonzero": 31
+    }
+  }
+}

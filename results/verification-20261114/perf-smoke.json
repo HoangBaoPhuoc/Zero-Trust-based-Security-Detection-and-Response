@@ -1,0 +1,239 @@
+{
+  "collected_at": "2026-11-14T12:13:36Z",
+  "n": 20,
+  "warmup": 5,
+  "a_mtls_opa_overhead": {
+    "methodology": "Cặp ĐƯỢC PHÉP theo service_acl: bff -> crapi-workshop, GET /workshop/api/shop/products, header X-Access-Token = JWT Keycloak THẬT (testuser01@ztlab.local, kích hoạt keycloak_gate/io.jwt.decode_verify RS256 thật — phần tính toán đắt nhất của policy, KHÔNG bỏ qua như bản cũ). 3 cấu hình trên CÙNG cặp, CÙNG đường mạng thật (config (3) gọi thẳng pod IP thật của crapi-workshop, KHÔNG phải localhost/loopback): (1) full = mТLS STRICT + OPA ext_authz; (2) mtls_only = xoá tạm AuthorizationPolicy crapi-workshop-opa-authz, giữ sidecar/mТLS; (A0) app_only = client chạy TRONG pod crapi-workshop gọi 127.0.0.1:8000 (loopback bỏ qua Envoy; không mạng). KHÔNG đo được 'không mesh' đúng nghĩa trên cùng cặp vì crapi-workshop crash nếu thiếu sidecar (cần mТLS tới identity) — nên báo CẬN TRÊN overhead = (1) - (A0), gồm cả độ trễ mạng. Client đo là python trong container ứng dụng (KHÔNG phải curl trong istio-proxy uid 1337: bị iptables RETURN khỏi Envoy => plaintext vào STRICT mTLS => reset). So với ngưỡng 20ms p99 bằng cận trên (1) - (A0). (2)-(3) và (1)-(2) là XẤP XỈ tách mТLS/OPA (không hoàn toàn sạch vì (2) vẫn còn 2 chặng Envoy L7 proxy). Mọi thay đổi cấu hình đã HOÀN NGUYÊN + xác nhận lại ngay sau khi đo (xem trường 'reverted_ok').",
+    "warmup_requests_discarded": 5,
+    "batch_size": 60,
+    "jwt_refreshes": 1,
+    "http_codes": {
+      "full": "200",
+      "mtls_only": "200",
+      "app_only": "200"
+    },
+    "http_code_counts": {
+      "full": {
+        "200": 25
+      },
+      "mtls_only": {
+        "200": 25
+      },
+      "app_only": {
+        "200": 25
+      }
+    },
+    "full_mtls_opa": {
+      "n": 20,
+      "p50_ms": 2141.34,
+      "p95_ms": 2153.2,
+      "p99_ms": 2170.2,
+      "mean_ms": 2143.73,
+      "min_ms": 2133.21,
+      "max_ms": 2174.46,
+      "stdev_ms": 9.31,
+      "samples_above_p99": 1,
+      "samples_above_20ms": 20
+    },
+    "mtls_only": {
+      "n": 20,
+      "p50_ms": 2131.9,
+      "p95_ms": 2154.56,
+      "p99_ms": 2163.29,
+      "mean_ms": 2135.59,
+      "min_ms": 2127.48,
+      "max_ms": 2165.47,
+      "stdev_ms": 9.64,
+      "samples_above_p99": 1,
+      "samples_above_20ms": 20
+    },
+    "app_only_loopback": {
+      "n": 20,
+      "p50_ms": 2125.66,
+      "p95_ms": 2141.18,
+      "p99_ms": 2151.47,
+      "mean_ms": 2126.01,
+      "min_ms": 2115.05,
+      "max_ms": 2154.04,
+      "stdev_ms": 8.61,
+      "samples_above_p99": 1,
+      "samples_above_20ms": 20
+    },
+    "cfs_throttling_delta": {
+      "full": {
+        "opa-server-5f6986ff89-vp24q/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "opa-server-5f6986ff89-9bj6l/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "opa-server-5f6986ff89-vz8l6/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "bff-7f55945b49-2vfvd/bff": {
+          "nr_throttled": 1,
+          "throttled_ms": 57.9
+        },
+        "crapi-workshop-545bd6df7c-zqvtw/crapi-workshop": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      },
+      "mtls_only": {
+        "opa-server-5f6986ff89-vp24q/opa": {
+          "nr_throttled": 4,
+          "throttled_ms": 641.6
+        },
+        "opa-server-5f6986ff89-9bj6l/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "opa-server-5f6986ff89-vz8l6/opa": {
+          "nr_throttled": 5,
+          "throttled_ms": 531.4
+        },
+        "bff-7f55945b49-2vfvd/bff": {
+          "nr_throttled": 1,
+          "throttled_ms": 8.9
+        },
+        "crapi-workshop-545bd6df7c-zqvtw/crapi-workshop": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      },
+      "app_only": {
+        "opa-server-5f6986ff89-vp24q/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "opa-server-5f6986ff89-9bj6l/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "opa-server-5f6986ff89-vz8l6/opa": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "bff-7f55945b49-2vfvd/bff": {
+          "nr_throttled": 2,
+          "throttled_ms": 32.7
+        },
+        "crapi-workshop-545bd6df7c-zqvtw/crapi-workshop": {
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      }
+    },
+    "histogram": {
+      "full": {
+        "bin_ms": 0.5,
+        "cap_ms": 200.0,
+        "counts": {},
+        "overflow": 20
+      },
+      "mtls_only": {
+        "bin_ms": 0.5,
+        "cap_ms": 200.0,
+        "counts": {},
+        "overflow": 20
+      },
+      "app_only": {
+        "bin_ms": 0.5,
+        "cap_ms": 200.0,
+        "counts": {},
+        "overflow": 20
+      }
+    },
+    "raw_ms": {
+      "full": [
+        2143.922,
+        2144.5,
+        2149.157,
+        2139.707,
+        2152.082,
+        2140.199,
+        2147.333,
+        2151.97,
+        2138.281,
+        2151.048,
+        2137.907,
+        2135.612,
+        2133.211,
+        2138.225,
+        2174.455,
+        2139.668,
+        2144.735,
+        2135.541,
+        2142.48,
+        2134.518
+      ],
+      "mtls_only": [
+        2140.944,
+        2131.224,
+        2133.405,
+        2131.517,
+        2135.508,
+        2129.334,
+        2134.824,
+        2147.317,
+        2130.297,
+        2129.303,
+        2129.426,
+        2134.548,
+        2127.635,
+        2127.484,
+        2131.206,
+        2132.29,
+        2165.47,
+        2153.991,
+        2135.029,
+        2130.955
+      ],
+      "app_only": [
+        2127.251,
+        2126.55,
+        2125.885,
+        2125.837,
+        2125.479,
+        2126.347,
+        2154.04,
+        2127.228,
+        2132.665,
+        2127.344,
+        2124.502,
+        2120.538,
+        2119.499,
+        2115.047,
+        2120.12,
+        2119.884,
+        2140.501,
+        2118.962,
+        2122.011,
+        2120.57
+      ]
+    },
+    "overhead_upper_bound_full_minus_app_only": {
+      "p50_ms": 15.68,
+      "p95_ms": 12.02,
+      "p99_ms": 18.73,
+      "mean_ms": 17.72,
+      "meets_20ms_p99_budget": true,
+      "note": "CẬN TRÊN overhead Zero-Trust: cấu hình đầy đủ (Envoy 2 đầu + mТLS STRICT + OPA ext_authz + JWT RS256 + mạng pod-to-pod) trừ thời gian xử lý app-only (loopback trong pod đích). Bao gồm cả độ trễ mạng nên KHÔNG thuần là chi phí mesh; nếu cận trên đã <= 20ms p99 thì ngưỡng đề cương chắc chắn đạt."
+    },
+    "approx_mtls_l7_component_mtls_minus_app_only": {
+      "p99_ms": 11.82,
+      "note": "xấp xỉ chi phí mТLS+Envoy L7 (không có ext_authz) — vẫn còn 2 chặng proxy, không phải mТLS thuần tuý đơn lẻ"
+    },
+    "approx_opa_component_full_minus_mtls": {
+      "p99_ms": 6.91,
+      "note": "xấp xỉ chi phí riêng vòng OPA ext_authz (full trừ mtls_only, cùng bff->workshop)"
+    },
+    "reverted_ok": {
+      "keycloak_direct_access_grants_disabled_again": true,
+      "authorization_policy_restored": true
+    }
+  }
+}

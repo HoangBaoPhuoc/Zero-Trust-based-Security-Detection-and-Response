@@ -1,0 +1,603 @@
+split,model,k,seed,caught,units,alerts
+A env2->H5,rule,0,0,33,40,0.0
+A env2->H5,RandomForest | rule+ML,1,0,40,40,145.48720251459363
+A env2->H5,RandomForest | ML alone,1,0,40,40,149.36686124831613
+A env2->H5,RandomForest | rule+ML,2,0,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,2,0,40,40,141.60754378087114
+A env2->H5,RandomForest | rule+ML,3,0,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,3,0,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,1,0,40,40,145.48720251459363
+A env2->H5,ExtraTrees | ML alone,1,0,40,40,152.59991019308487
+A env2->H5,ExtraTrees | rule+ML,2,0,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,2,0,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,3,0,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,3,0,40,40,141.60754378087114
+A env2->H5,XGBoost | rule+ML,1,0,40,40,140.31432420296363
+A env2->H5,XGBoost | ML alone,1,0,40,40,155.18634934889988
+A env2->H5,XGBoost | rule+ML,2,0,40,40,133.84822631342612
+A env2->H5,XGBoost | ML alone,2,0,36,40,134.49483610237988
+A env2->H5,XGBoost | rule+ML,3,0,40,40,128.0287382128424
+A env2->H5,XGBoost | ML alone,3,0,36,40,128.0287382128424
+A env2->H5,HistGB | rule+ML,1,0,40,40,145.48720251459363
+A env2->H5,HistGB | ML alone,1,0,40,40,150.01347103726988
+A env2->H5,HistGB | rule+ML,2,0,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,2,0,39,40,141.60754378087114
+A env2->H5,HistGB | rule+ML,3,0,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,3,0,39,40,141.60754378087114
+A env2->H5,LogReg | rule+ML,1,0,38,40,131.9083969465649
+A env2->H5,LogReg | ML alone,1,0,29,40,133.84822631342612
+A env2->H5,LogReg | rule+ML,2,0,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,2,0,29,40,128.0287382128424
+A env2->H5,LogReg | rule+ML,3,0,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,3,0,28,40,127.38212842388864
+A env2->H5,MLP | rule+ML,1,0,38,40,145.48720251459363
+A env2->H5,MLP | ML alone,1,0,36,40,161.65244723843736
+A env2->H5,MLP | rule+ML,2,0,38,40,140.9609339919174
+A env2->H5,MLP | ML alone,2,0,33,40,144.19398293668613
+A env2->H5,MLP | rule+ML,3,0,36,40,140.31432420296363
+A env2->H5,MLP | ML alone,3,0,26,40,142.2541535698249
+A env2->H5,SVM-RBF | rule+ML,1,0,33,40,96.99146834306242
+A env2->H5,SVM-RBF | ML alone,1,0,0,40,176.5244723843736
+A env2->H5,SVM-RBF | rule+ML,2,0,33,40,54.961832061068705
+A env2->H5,SVM-RBF | ML alone,2,0,0,40,98.28468792096992
+A env2->H5,SVM-RBF | rule+ML,3,0,33,40,36.85675797036372
+A env2->H5,SVM-RBF | ML alone,3,0,0,40,54.961832061068705
+A env2->H5,IForest | rule+ML,1,0,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,1,0,40,40,36.85675797036372
+A env2->H5,IForest | rule+ML,2,0,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,2,0,40,40,34.91692860350247
+A env2->H5,IForest | rule+ML,3,0,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,3,0,40,40,31.683879658733723
+A env2->H5,LOF | rule+ML,1,0,34,40,14.872025145936238
+A env2->H5,LOF | ML alone,1,0,25,40,22.631342613381232
+A env2->H5,LOF | rule+ML,2,0,33,40,14.872025145936238
+A env2->H5,LOF | ML alone,2,0,0,40,15.518634934889986
+A env2->H5,LOF | rule+ML,3,0,33,40,14.225415356982488
+A env2->H5,LOF | ML alone,3,0,0,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,1,0,33,40,0.0
+A env2->H5,OCSVM | ML alone,1,0,22,40,0.0
+A env2->H5,OCSVM | rule+ML,2,0,33,40,0.0
+A env2->H5,OCSVM | ML alone,2,0,20,40,0.0
+A env2->H5,OCSVM | rule+ML,3,0,33,40,0.0
+A env2->H5,OCSVM | ML alone,3,0,20,40,0.0
+A env2->H5,RandomForest | rule+ML,1,1,40,40,145.48720251459363
+A env2->H5,RandomForest | ML alone,1,1,40,40,151.3066906151774
+A env2->H5,RandomForest | rule+ML,2,1,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,2,1,40,40,141.60754378087114
+A env2->H5,RandomForest | rule+ML,3,1,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,3,1,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,1,1,40,40,145.48720251459363
+A env2->H5,ExtraTrees | ML alone,1,1,40,40,154.53973955994613
+A env2->H5,ExtraTrees | rule+ML,2,1,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,2,1,40,40,142.2541535698249
+A env2->H5,ExtraTrees | rule+ML,3,1,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,3,1,40,40,141.60754378087114
+A env2->H5,XGBoost | rule+ML,1,1,40,40,143.54737314773237
+A env2->H5,XGBoost | ML alone,1,1,40,40,159.71261787157613
+A env2->H5,XGBoost | rule+ML,2,1,40,40,138.37449483610237
+A env2->H5,XGBoost | ML alone,2,1,37,40,139.02110462505613
+A env2->H5,XGBoost | rule+ML,3,1,40,40,134.49483610237988
+A env2->H5,XGBoost | ML alone,3,1,37,40,134.49483610237988
+A env2->H5,HistGB | rule+ML,1,1,40,40,145.48720251459363
+A env2->H5,HistGB | ML alone,1,1,40,40,149.36686124831613
+A env2->H5,HistGB | rule+ML,2,1,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,2,1,39,40,141.60754378087114
+A env2->H5,HistGB | rule+ML,3,1,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,3,1,39,40,141.60754378087114
+A env2->H5,LogReg | rule+ML,1,1,38,40,131.9083969465649
+A env2->H5,LogReg | ML alone,1,1,29,40,133.84822631342612
+A env2->H5,LogReg | rule+ML,2,1,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,2,1,29,40,128.0287382128424
+A env2->H5,LogReg | rule+ML,3,1,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,3,1,28,40,127.38212842388864
+A env2->H5,MLP | rule+ML,1,1,38,40,143.54737314773237
+A env2->H5,MLP | ML alone,1,1,36,40,165.53210597215985
+A env2->H5,MLP | rule+ML,2,1,38,40,139.02110462505613
+A env2->H5,MLP | ML alone,2,1,33,40,143.54737314773237
+A env2->H5,MLP | rule+ML,3,1,38,40,139.02110462505613
+A env2->H5,MLP | ML alone,3,1,33,40,140.9609339919174
+A env2->H5,SVM-RBF | rule+ML,1,1,33,40,73.0669061517737
+A env2->H5,SVM-RBF | ML alone,1,1,0,40,140.9609339919174
+A env2->H5,SVM-RBF | rule+ML,2,1,33,40,31.683879658733723
+A env2->H5,SVM-RBF | ML alone,2,1,0,40,58.8414907947912
+A env2->H5,SVM-RBF | rule+ML,3,1,33,40,17.458464301751235
+A env2->H5,SVM-RBF | ML alone,3,1,0,40,28.450830713964976
+A env2->H5,IForest | rule+ML,1,1,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,1,1,40,40,36.85675797036372
+A env2->H5,IForest | rule+ML,2,1,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,2,1,40,40,34.91692860350247
+A env2->H5,IForest | rule+ML,3,1,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,3,1,40,40,31.683879658733723
+A env2->H5,LOF | rule+ML,1,1,34,40,14.872025145936238
+A env2->H5,LOF | ML alone,1,1,21,40,14.872025145936238
+A env2->H5,LOF | rule+ML,2,1,33,40,14.872025145936238
+A env2->H5,LOF | ML alone,2,1,0,40,14.872025145936238
+A env2->H5,LOF | rule+ML,3,1,33,40,14.225415356982488
+A env2->H5,LOF | ML alone,3,1,0,40,14.225415356982488
+A env2->H5,OCSVM | rule+ML,1,1,33,40,0.0
+A env2->H5,OCSVM | ML alone,1,1,3,40,0.0
+A env2->H5,OCSVM | rule+ML,2,1,33,40,0.0
+A env2->H5,OCSVM | ML alone,2,1,3,40,0.0
+A env2->H5,OCSVM | rule+ML,3,1,33,40,0.0
+A env2->H5,OCSVM | ML alone,3,1,3,40,0.0
+A env2->H5,RandomForest | rule+ML,1,2,40,40,145.48720251459363
+A env2->H5,RandomForest | ML alone,1,2,40,40,150.01347103726988
+A env2->H5,RandomForest | rule+ML,2,2,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,2,2,40,40,141.60754378087114
+A env2->H5,RandomForest | rule+ML,3,2,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,3,2,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,1,2,40,40,145.48720251459363
+A env2->H5,ExtraTrees | ML alone,1,2,40,40,153.89312977099237
+A env2->H5,ExtraTrees | rule+ML,2,2,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,2,2,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,3,2,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,3,2,40,40,141.60754378087114
+A env2->H5,XGBoost | rule+ML,1,2,40,40,131.26178715761114
+A env2->H5,XGBoost | ML alone,1,2,39,40,146.1338123035474
+A env2->H5,XGBoost | rule+ML,2,2,40,40,124.79568926807364
+A env2->H5,XGBoost | ML alone,2,2,34,40,125.4422990570274
+A env2->H5,XGBoost | rule+ML,3,2,40,40,120.91603053435115
+A env2->H5,XGBoost | ML alone,3,2,34,40,120.91603053435115
+A env2->H5,HistGB | rule+ML,1,2,40,40,145.48720251459363
+A env2->H5,HistGB | ML alone,1,2,40,40,150.01347103726988
+A env2->H5,HistGB | rule+ML,2,2,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,2,2,39,40,141.60754378087114
+A env2->H5,HistGB | rule+ML,3,2,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,3,2,39,40,141.60754378087114
+A env2->H5,LogReg | rule+ML,1,2,38,40,131.9083969465649
+A env2->H5,LogReg | ML alone,1,2,29,40,133.84822631342612
+A env2->H5,LogReg | rule+ML,2,2,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,2,2,29,40,128.0287382128424
+A env2->H5,LogReg | rule+ML,3,2,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,3,2,28,40,127.38212842388864
+A env2->H5,MLP | rule+ML,1,2,39,40,146.1338123035474
+A env2->H5,MLP | ML alone,1,2,38,40,157.77278850471487
+A env2->H5,MLP | rule+ML,2,2,39,40,141.60754378087114
+A env2->H5,MLP | ML alone,2,2,35,40,144.19398293668613
+A env2->H5,MLP | rule+ML,3,2,39,40,141.60754378087114
+A env2->H5,MLP | ML alone,3,2,35,40,143.54737314773237
+A env2->H5,SVM-RBF | rule+ML,1,2,33,40,95.05163897620118
+A env2->H5,SVM-RBF | ML alone,1,2,0,40,161.65244723843736
+A env2->H5,SVM-RBF | rule+ML,2,2,33,40,54.31522227211495
+A env2->H5,SVM-RBF | ML alone,2,2,0,40,91.17198024247867
+A env2->H5,SVM-RBF | rule+ML,3,2,33,40,32.97709923664122
+A env2->H5,SVM-RBF | ML alone,3,2,0,40,47.20251459362371
+A env2->H5,IForest | rule+ML,1,2,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,1,2,40,40,36.85675797036372
+A env2->H5,IForest | rule+ML,2,2,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,2,2,40,40,29.744050291872476
+A env2->H5,IForest | rule+ML,3,2,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,3,2,40,40,28.450830713964976
+A env2->H5,LOF | rule+ML,1,2,34,40,14.872025145936238
+A env2->H5,LOF | ML alone,1,2,25,40,18.105074090704985
+A env2->H5,LOF | rule+ML,2,2,33,40,14.872025145936238
+A env2->H5,LOF | ML alone,2,2,0,40,15.518634934889986
+A env2->H5,LOF | rule+ML,3,2,33,40,14.225415356982488
+A env2->H5,LOF | ML alone,3,2,0,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,1,2,38,40,14.872025145936238
+A env2->H5,OCSVM | ML alone,1,2,36,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,2,2,38,40,14.872025145936238
+A env2->H5,OCSVM | ML alone,2,2,36,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,3,2,38,40,14.872025145936238
+A env2->H5,OCSVM | ML alone,3,2,35,40,14.872025145936238
+A env2->H5,RandomForest | rule+ML,1,3,40,40,145.48720251459363
+A env2->H5,RandomForest | ML alone,1,3,40,40,151.9533004041311
+A env2->H5,RandomForest | rule+ML,2,3,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,2,3,40,40,141.60754378087114
+A env2->H5,RandomForest | rule+ML,3,3,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,3,3,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,1,3,40,40,145.48720251459363
+A env2->H5,ExtraTrees | ML alone,1,3,40,40,155.18634934889988
+A env2->H5,ExtraTrees | rule+ML,2,3,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,2,3,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,3,3,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,3,3,40,40,141.60754378087114
+A env2->H5,XGBoost | rule+ML,1,3,40,40,137.72788504714865
+A env2->H5,XGBoost | ML alone,1,3,40,40,153.24651998203862
+A env2->H5,XGBoost | rule+ML,2,3,40,40,131.26178715761114
+A env2->H5,XGBoost | ML alone,2,3,33,40,131.9083969465649
+A env2->H5,XGBoost | rule+ML,3,3,38,40,126.08890884598115
+A env2->H5,XGBoost | ML alone,3,3,30,40,126.08890884598115
+A env2->H5,HistGB | rule+ML,1,3,40,40,145.48720251459363
+A env2->H5,HistGB | ML alone,1,3,40,40,150.66008082622363
+A env2->H5,HistGB | rule+ML,2,3,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,2,3,39,40,141.60754378087114
+A env2->H5,HistGB | rule+ML,3,3,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,3,3,39,40,141.60754378087114
+A env2->H5,LogReg | rule+ML,1,3,38,40,131.9083969465649
+A env2->H5,LogReg | ML alone,1,3,29,40,133.84822631342612
+A env2->H5,LogReg | rule+ML,2,3,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,2,3,29,40,128.0287382128424
+A env2->H5,LogReg | rule+ML,3,3,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,3,3,28,40,127.38212842388864
+A env2->H5,MLP | rule+ML,1,3,37,40,137.72788504714865
+A env2->H5,MLP | ML alone,1,3,34,40,151.3066906151774
+A env2->H5,MLP | rule+ML,2,3,36,40,131.26178715761114
+A env2->H5,MLP | ML alone,2,3,30,40,134.49483610237988
+A env2->H5,MLP | rule+ML,3,3,36,40,130.61517736865738
+A env2->H5,MLP | ML alone,3,3,30,40,131.9083969465649
+A env2->H5,SVM-RBF | rule+ML,1,3,33,40,76.94656488549619
+A env2->H5,SVM-RBF | ML alone,1,3,0,40,146.78042209250114
+A env2->H5,SVM-RBF | rule+ML,2,3,33,40,33.62370902559497
+A env2->H5,SVM-RBF | ML alone,2,3,0,40,72.42029636281994
+A env2->H5,SVM-RBF | rule+ML,3,3,33,40,18.105074090704985
+A env2->H5,SVM-RBF | ML alone,3,3,0,40,36.21014818140997
+A env2->H5,IForest | rule+ML,1,3,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,1,3,40,40,36.21014818140997
+A env2->H5,IForest | rule+ML,2,3,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,2,3,40,40,30.390660080826226
+A env2->H5,IForest | rule+ML,3,3,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,3,3,40,40,25.86439155814998
+A env2->H5,LOF | rule+ML,1,3,34,40,14.872025145936238
+A env2->H5,LOF | ML alone,1,3,25,40,22.631342613381232
+A env2->H5,LOF | rule+ML,2,3,33,40,14.872025145936238
+A env2->H5,LOF | ML alone,2,3,0,40,15.518634934889986
+A env2->H5,LOF | rule+ML,3,3,33,40,14.225415356982488
+A env2->H5,LOF | ML alone,3,3,0,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,1,3,33,40,0.0
+A env2->H5,OCSVM | ML alone,1,3,0,40,0.0
+A env2->H5,OCSVM | rule+ML,2,3,33,40,0.0
+A env2->H5,OCSVM | ML alone,2,3,0,40,0.0
+A env2->H5,OCSVM | rule+ML,3,3,33,40,0.0
+A env2->H5,OCSVM | ML alone,3,3,0,40,0.0
+A env2->H5,RandomForest | rule+ML,1,4,40,40,145.48720251459363
+A env2->H5,RandomForest | ML alone,1,4,40,40,150.66008082622363
+A env2->H5,RandomForest | rule+ML,2,4,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,2,4,40,40,141.60754378087114
+A env2->H5,RandomForest | rule+ML,3,4,40,40,141.60754378087114
+A env2->H5,RandomForest | ML alone,3,4,40,40,141.60754378087114
+A env2->H5,ExtraTrees | rule+ML,1,4,40,40,145.48720251459363
+A env2->H5,ExtraTrees | ML alone,1,4,40,40,153.89312977099237
+A env2->H5,ExtraTrees | rule+ML,2,4,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,2,4,40,40,142.2541535698249
+A env2->H5,ExtraTrees | rule+ML,3,4,40,40,141.60754378087114
+A env2->H5,ExtraTrees | ML alone,3,4,40,40,141.60754378087114
+A env2->H5,XGBoost | rule+ML,1,4,40,40,144.19398293668613
+A env2->H5,XGBoost | ML alone,1,4,40,40,159.06600808262237
+A env2->H5,XGBoost | rule+ML,2,4,40,40,137.72788504714865
+A env2->H5,XGBoost | ML alone,2,4,34,40,138.37449483610237
+A env2->H5,XGBoost | rule+ML,3,4,40,40,136.43466546924114
+A env2->H5,XGBoost | ML alone,3,4,34,40,136.43466546924114
+A env2->H5,HistGB | rule+ML,1,4,40,40,145.48720251459363
+A env2->H5,HistGB | ML alone,1,4,40,40,149.36686124831613
+A env2->H5,HistGB | rule+ML,2,4,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,2,4,39,40,141.60754378087114
+A env2->H5,HistGB | rule+ML,3,4,40,40,141.60754378087114
+A env2->H5,HistGB | ML alone,3,4,39,40,141.60754378087114
+A env2->H5,LogReg | rule+ML,1,4,38,40,131.9083969465649
+A env2->H5,LogReg | ML alone,1,4,29,40,133.84822631342612
+A env2->H5,LogReg | rule+ML,2,4,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,2,4,29,40,128.0287382128424
+A env2->H5,LogReg | rule+ML,3,4,38,40,127.38212842388864
+A env2->H5,LogReg | ML alone,3,4,28,40,127.38212842388864
+A env2->H5,MLP | rule+ML,1,4,39,40,148.07364167040862
+A env2->H5,MLP | ML alone,1,4,38,40,182.9905702739111
+A env2->H5,MLP | rule+ML,2,4,39,40,142.90076335877862
+A env2->H5,MLP | ML alone,2,4,35,40,149.36686124831613
+A env2->H5,MLP | rule+ML,3,4,39,40,142.2541535698249
+A env2->H5,MLP | ML alone,3,4,35,40,144.84059272563988
+A env2->H5,SVM-RBF | rule+ML,1,4,33,40,74.36012572968119
+A env2->H5,SVM-RBF | ML alone,1,4,0,40,157.77278850471487
+A env2->H5,SVM-RBF | rule+ML,2,4,33,40,35.56353839245622
+A env2->H5,SVM-RBF | ML alone,2,4,0,40,81.47283340817243
+A env2->H5,SVM-RBF | rule+ML,3,4,33,40,16.811854512797485
+A env2->H5,SVM-RBF | ML alone,3,4,0,40,38.79658733722497
+A env2->H5,IForest | rule+ML,1,4,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,1,4,40,40,36.85675797036372
+A env2->H5,IForest | rule+ML,2,4,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,2,4,40,40,36.21014818140997
+A env2->H5,IForest | rule+ML,3,4,40,40,14.872025145936238
+A env2->H5,IForest | ML alone,3,4,40,40,34.27031881454872
+A env2->H5,LOF | rule+ML,1,4,34,40,14.872025145936238
+A env2->H5,LOF | ML alone,1,4,25,40,21.338123035473732
+A env2->H5,LOF | rule+ML,2,4,33,40,14.872025145936238
+A env2->H5,LOF | ML alone,2,4,0,40,15.518634934889986
+A env2->H5,LOF | rule+ML,3,4,33,40,14.225415356982488
+A env2->H5,LOF | ML alone,3,4,0,40,14.872025145936238
+A env2->H5,OCSVM | rule+ML,1,4,33,40,0.0
+A env2->H5,OCSVM | ML alone,1,4,22,40,0.0
+A env2->H5,OCSVM | rule+ML,2,4,33,40,0.0
+A env2->H5,OCSVM | ML alone,2,4,20,40,0.0
+A env2->H5,OCSVM | rule+ML,3,4,33,40,0.0
+A env2->H5,OCSVM | ML alone,3,4,20,40,0.0
+B all->H5b test,rule,0,0,17,20,0.0
+B all->H5b test,RandomForest | rule+ML,1,0,19,20,18.050139275766018
+B all->H5b test,RandomForest | ML alone,1,0,17,20,22.061281337047355
+B all->H5b test,RandomForest | rule+ML,2,0,19,20,0.0
+B all->H5b test,RandomForest | ML alone,2,0,13,20,0.0
+B all->H5b test,RandomForest | rule+ML,3,0,19,20,0.0
+B all->H5b test,RandomForest | ML alone,3,0,12,20,0.0
+B all->H5b test,ExtraTrees | rule+ML,1,0,19,20,18.050139275766018
+B all->H5b test,ExtraTrees | ML alone,1,0,13,20,18.050139275766018
+B all->H5b test,ExtraTrees | rule+ML,2,0,17,20,8.022284122562674
+B all->H5b test,ExtraTrees | ML alone,2,0,11,20,8.022284122562674
+B all->H5b test,ExtraTrees | rule+ML,3,0,17,20,2.0055710306406684
+B all->H5b test,ExtraTrees | ML alone,3,0,10,20,2.0055710306406684
+B all->H5b test,XGBoost | rule+ML,1,0,20,20,54.15041782729805
+B all->H5b test,XGBoost | ML alone,1,0,17,20,58.16155988857939
+B all->H5b test,XGBoost | rule+ML,2,0,18,20,4.011142061281337
+B all->H5b test,XGBoost | ML alone,2,0,13,20,4.011142061281337
+B all->H5b test,XGBoost | rule+ML,3,0,18,20,0.0
+B all->H5b test,XGBoost | ML alone,3,0,13,20,0.0
+B all->H5b test,HistGB | rule+ML,1,0,20,20,60.16713091922006
+B all->H5b test,HistGB | ML alone,1,0,14,20,60.16713091922006
+B all->H5b test,HistGB | rule+ML,2,0,18,20,30.08356545961003
+B all->H5b test,HistGB | ML alone,2,0,12,20,30.08356545961003
+B all->H5b test,HistGB | rule+ML,3,0,18,20,18.050139275766018
+B all->H5b test,HistGB | ML alone,3,0,11,20,18.050139275766018
+B all->H5b test,LogReg | rule+ML,1,0,17,20,0.0
+B all->H5b test,LogReg | ML alone,1,0,7,20,0.0
+B all->H5b test,LogReg | rule+ML,2,0,17,20,0.0
+B all->H5b test,LogReg | ML alone,2,0,7,20,0.0
+B all->H5b test,LogReg | rule+ML,3,0,17,20,0.0
+B all->H5b test,LogReg | ML alone,3,0,7,20,0.0
+B all->H5b test,MLP | rule+ML,1,0,20,20,14.038997214484679
+B all->H5b test,MLP | ML alone,1,0,16,20,26.07242339832869
+B all->H5b test,MLP | rule+ML,2,0,19,20,4.011142061281337
+B all->H5b test,MLP | ML alone,2,0,15,20,4.011142061281337
+B all->H5b test,MLP | rule+ML,3,0,18,20,0.0
+B all->H5b test,MLP | ML alone,3,0,13,20,0.0
+B all->H5b test,SVM-RBF | rule+ML,1,0,19,20,16.044568245125348
+B all->H5b test,SVM-RBF | ML alone,1,0,14,20,56.155988857938716
+B all->H5b test,SVM-RBF | rule+ML,2,0,18,20,4.011142061281337
+B all->H5b test,SVM-RBF | ML alone,2,0,9,20,14.038997214484679
+B all->H5b test,SVM-RBF | rule+ML,3,0,18,20,0.0
+B all->H5b test,SVM-RBF | ML alone,3,0,7,20,2.0055710306406684
+B all->H5b test,IForest | rule+ML,1,0,17,20,0.0
+B all->H5b test,IForest | ML alone,1,0,0,20,0.0
+B all->H5b test,IForest | rule+ML,2,0,17,20,0.0
+B all->H5b test,IForest | ML alone,2,0,0,20,0.0
+B all->H5b test,IForest | rule+ML,3,0,17,20,0.0
+B all->H5b test,IForest | ML alone,3,0,0,20,0.0
+B all->H5b test,LOF | rule+ML,1,0,17,20,0.0
+B all->H5b test,LOF | ML alone,1,0,4,20,0.0
+B all->H5b test,LOF | rule+ML,2,0,17,20,0.0
+B all->H5b test,LOF | ML alone,2,0,4,20,0.0
+B all->H5b test,LOF | rule+ML,3,0,17,20,0.0
+B all->H5b test,LOF | ML alone,3,0,1,20,0.0
+B all->H5b test,OCSVM | rule+ML,1,0,17,20,0.0
+B all->H5b test,OCSVM | ML alone,1,0,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,2,0,17,20,0.0
+B all->H5b test,OCSVM | ML alone,2,0,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,3,0,17,20,0.0
+B all->H5b test,OCSVM | ML alone,3,0,6,20,0.0
+B all->H5b test,RandomForest | rule+ML,1,1,19,20,18.050139275766018
+B all->H5b test,RandomForest | ML alone,1,1,18,20,22.061281337047355
+B all->H5b test,RandomForest | rule+ML,2,1,19,20,0.0
+B all->H5b test,RandomForest | ML alone,2,1,14,20,0.0
+B all->H5b test,RandomForest | rule+ML,3,1,19,20,0.0
+B all->H5b test,RandomForest | ML alone,3,1,12,20,0.0
+B all->H5b test,ExtraTrees | rule+ML,1,1,19,20,24.06685236768802
+B all->H5b test,ExtraTrees | ML alone,1,1,13,20,24.06685236768802
+B all->H5b test,ExtraTrees | rule+ML,2,1,18,20,10.027855153203342
+B all->H5b test,ExtraTrees | ML alone,2,1,12,20,10.027855153203342
+B all->H5b test,ExtraTrees | rule+ML,3,1,17,20,2.0055710306406684
+B all->H5b test,ExtraTrees | ML alone,3,1,10,20,2.0055710306406684
+B all->H5b test,XGBoost | rule+ML,1,1,20,20,54.15041782729805
+B all->H5b test,XGBoost | ML alone,1,1,17,20,58.16155988857939
+B all->H5b test,XGBoost | rule+ML,2,1,18,20,10.027855153203342
+B all->H5b test,XGBoost | ML alone,2,1,14,20,10.027855153203342
+B all->H5b test,XGBoost | rule+ML,3,1,18,20,2.0055710306406684
+B all->H5b test,XGBoost | ML alone,3,1,14,20,2.0055710306406684
+B all->H5b test,HistGB | rule+ML,1,1,20,20,60.16713091922006
+B all->H5b test,HistGB | ML alone,1,1,15,20,60.16713091922006
+B all->H5b test,HistGB | rule+ML,2,1,18,20,30.08356545961003
+B all->H5b test,HistGB | ML alone,2,1,12,20,30.08356545961003
+B all->H5b test,HistGB | rule+ML,3,1,18,20,18.050139275766018
+B all->H5b test,HistGB | ML alone,3,1,11,20,18.050139275766018
+B all->H5b test,LogReg | rule+ML,1,1,17,20,0.0
+B all->H5b test,LogReg | ML alone,1,1,7,20,0.0
+B all->H5b test,LogReg | rule+ML,2,1,17,20,0.0
+B all->H5b test,LogReg | ML alone,2,1,7,20,0.0
+B all->H5b test,LogReg | rule+ML,3,1,17,20,0.0
+B all->H5b test,LogReg | ML alone,3,1,7,20,0.0
+B all->H5b test,MLP | rule+ML,1,1,19,20,14.038997214484679
+B all->H5b test,MLP | ML alone,1,1,16,20,22.061281337047355
+B all->H5b test,MLP | rule+ML,2,1,18,20,6.016713091922005
+B all->H5b test,MLP | ML alone,2,1,15,20,10.027855153203342
+B all->H5b test,MLP | rule+ML,3,1,18,20,2.0055710306406684
+B all->H5b test,MLP | ML alone,3,1,14,20,4.011142061281337
+B all->H5b test,SVM-RBF | rule+ML,1,1,19,20,18.050139275766018
+B all->H5b test,SVM-RBF | ML alone,1,1,16,20,42.116991643454035
+B all->H5b test,SVM-RBF | rule+ML,2,1,19,20,4.011142061281337
+B all->H5b test,SVM-RBF | ML alone,2,1,10,20,8.022284122562674
+B all->H5b test,SVM-RBF | rule+ML,3,1,19,20,2.0055710306406684
+B all->H5b test,SVM-RBF | ML alone,3,1,8,20,4.011142061281337
+B all->H5b test,IForest | rule+ML,1,1,17,20,0.0
+B all->H5b test,IForest | ML alone,1,1,0,20,0.0
+B all->H5b test,IForest | rule+ML,2,1,17,20,0.0
+B all->H5b test,IForest | ML alone,2,1,0,20,0.0
+B all->H5b test,IForest | rule+ML,3,1,17,20,0.0
+B all->H5b test,IForest | ML alone,3,1,0,20,0.0
+B all->H5b test,LOF | rule+ML,1,1,17,20,0.0
+B all->H5b test,LOF | ML alone,1,1,1,20,0.0
+B all->H5b test,LOF | rule+ML,2,1,17,20,0.0
+B all->H5b test,LOF | ML alone,2,1,0,20,0.0
+B all->H5b test,LOF | rule+ML,3,1,17,20,0.0
+B all->H5b test,LOF | ML alone,3,1,0,20,0.0
+B all->H5b test,OCSVM | rule+ML,1,1,17,20,0.0
+B all->H5b test,OCSVM | ML alone,1,1,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,2,1,17,20,0.0
+B all->H5b test,OCSVM | ML alone,2,1,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,3,1,17,20,0.0
+B all->H5b test,OCSVM | ML alone,3,1,6,20,0.0
+B all->H5b test,RandomForest | rule+ML,1,2,19,20,16.044568245125348
+B all->H5b test,RandomForest | ML alone,1,2,18,20,20.055710306406684
+B all->H5b test,RandomForest | rule+ML,2,2,19,20,0.0
+B all->H5b test,RandomForest | ML alone,2,2,13,20,0.0
+B all->H5b test,RandomForest | rule+ML,3,2,19,20,0.0
+B all->H5b test,RandomForest | ML alone,3,2,12,20,0.0
+B all->H5b test,ExtraTrees | rule+ML,1,2,19,20,24.06685236768802
+B all->H5b test,ExtraTrees | ML alone,1,2,13,20,24.06685236768802
+B all->H5b test,ExtraTrees | rule+ML,2,2,17,20,10.027855153203342
+B all->H5b test,ExtraTrees | ML alone,2,2,11,20,10.027855153203342
+B all->H5b test,ExtraTrees | rule+ML,3,2,17,20,2.0055710306406684
+B all->H5b test,ExtraTrees | ML alone,3,2,10,20,2.0055710306406684
+B all->H5b test,XGBoost | rule+ML,1,2,20,20,62.17270194986072
+B all->H5b test,XGBoost | ML alone,1,2,17,20,66.18384401114206
+B all->H5b test,XGBoost | rule+ML,2,2,18,20,10.027855153203342
+B all->H5b test,XGBoost | ML alone,2,2,12,20,10.027855153203342
+B all->H5b test,XGBoost | rule+ML,3,2,18,20,0.0
+B all->H5b test,XGBoost | ML alone,3,2,12,20,0.0
+B all->H5b test,HistGB | rule+ML,1,2,20,20,60.16713091922006
+B all->H5b test,HistGB | ML alone,1,2,16,20,60.16713091922006
+B all->H5b test,HistGB | rule+ML,2,2,19,20,34.09470752089136
+B all->H5b test,HistGB | ML alone,2,2,13,20,34.09470752089136
+B all->H5b test,HistGB | rule+ML,3,2,19,20,22.061281337047355
+B all->H5b test,HistGB | ML alone,3,2,12,20,22.061281337047355
+B all->H5b test,LogReg | rule+ML,1,2,17,20,0.0
+B all->H5b test,LogReg | ML alone,1,2,7,20,0.0
+B all->H5b test,LogReg | rule+ML,2,2,17,20,0.0
+B all->H5b test,LogReg | ML alone,2,2,7,20,0.0
+B all->H5b test,LogReg | rule+ML,3,2,17,20,0.0
+B all->H5b test,LogReg | ML alone,3,2,7,20,0.0
+B all->H5b test,MLP | rule+ML,1,2,20,20,8.022284122562674
+B all->H5b test,MLP | ML alone,1,2,17,20,10.027855153203342
+B all->H5b test,MLP | rule+ML,2,2,19,20,4.011142061281337
+B all->H5b test,MLP | ML alone,2,2,16,20,4.011142061281337
+B all->H5b test,MLP | rule+ML,3,2,19,20,2.0055710306406684
+B all->H5b test,MLP | ML alone,3,2,16,20,2.0055710306406684
+B all->H5b test,SVM-RBF | rule+ML,1,2,19,20,20.055710306406684
+B all->H5b test,SVM-RBF | ML alone,1,2,14,20,38.1058495821727
+B all->H5b test,SVM-RBF | rule+ML,2,2,19,20,6.016713091922005
+B all->H5b test,SVM-RBF | ML alone,2,2,9,20,8.022284122562674
+B all->H5b test,SVM-RBF | rule+ML,3,2,17,20,2.0055710306406684
+B all->H5b test,SVM-RBF | ML alone,3,2,5,20,4.011142061281337
+B all->H5b test,IForest | rule+ML,1,2,17,20,0.0
+B all->H5b test,IForest | ML alone,1,2,0,20,0.0
+B all->H5b test,IForest | rule+ML,2,2,17,20,0.0
+B all->H5b test,IForest | ML alone,2,2,0,20,0.0
+B all->H5b test,IForest | rule+ML,3,2,17,20,0.0
+B all->H5b test,IForest | ML alone,3,2,0,20,0.0
+B all->H5b test,LOF | rule+ML,1,2,17,20,0.0
+B all->H5b test,LOF | ML alone,1,2,0,20,0.0
+B all->H5b test,LOF | rule+ML,2,2,17,20,0.0
+B all->H5b test,LOF | ML alone,2,2,0,20,0.0
+B all->H5b test,LOF | rule+ML,3,2,17,20,0.0
+B all->H5b test,LOF | ML alone,3,2,0,20,0.0
+B all->H5b test,OCSVM | rule+ML,1,2,17,20,0.0
+B all->H5b test,OCSVM | ML alone,1,2,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,2,2,17,20,0.0
+B all->H5b test,OCSVM | ML alone,2,2,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,3,2,17,20,0.0
+B all->H5b test,OCSVM | ML alone,3,2,6,20,0.0
+B all->H5b test,RandomForest | rule+ML,1,3,19,20,16.044568245125348
+B all->H5b test,RandomForest | ML alone,1,3,18,20,20.055710306406684
+B all->H5b test,RandomForest | rule+ML,2,3,19,20,2.0055710306406684
+B all->H5b test,RandomForest | ML alone,2,3,15,20,2.0055710306406684
+B all->H5b test,RandomForest | rule+ML,3,3,19,20,2.0055710306406684
+B all->H5b test,RandomForest | ML alone,3,3,12,20,2.0055710306406684
+B all->H5b test,ExtraTrees | rule+ML,1,3,19,20,18.050139275766018
+B all->H5b test,ExtraTrees | ML alone,1,3,13,20,18.050139275766018
+B all->H5b test,ExtraTrees | rule+ML,2,3,18,20,10.027855153203342
+B all->H5b test,ExtraTrees | ML alone,2,3,12,20,10.027855153203342
+B all->H5b test,ExtraTrees | rule+ML,3,3,17,20,2.0055710306406684
+B all->H5b test,ExtraTrees | ML alone,3,3,10,20,2.0055710306406684
+B all->H5b test,XGBoost | rule+ML,1,3,20,20,64.17827298050139
+B all->H5b test,XGBoost | ML alone,1,3,17,20,68.18941504178272
+B all->H5b test,XGBoost | rule+ML,2,3,18,20,8.022284122562674
+B all->H5b test,XGBoost | ML alone,2,3,15,20,8.022284122562674
+B all->H5b test,XGBoost | rule+ML,3,3,18,20,0.0
+B all->H5b test,XGBoost | ML alone,3,3,15,20,0.0
+B all->H5b test,HistGB | rule+ML,1,3,20,20,60.16713091922006
+B all->H5b test,HistGB | ML alone,1,3,15,20,60.16713091922006
+B all->H5b test,HistGB | rule+ML,2,3,18,20,30.08356545961003
+B all->H5b test,HistGB | ML alone,2,3,12,20,30.08356545961003
+B all->H5b test,HistGB | rule+ML,3,3,18,20,18.050139275766018
+B all->H5b test,HistGB | ML alone,3,3,11,20,18.050139275766018
+B all->H5b test,LogReg | rule+ML,1,3,17,20,0.0
+B all->H5b test,LogReg | ML alone,1,3,7,20,0.0
+B all->H5b test,LogReg | rule+ML,2,3,17,20,0.0
+B all->H5b test,LogReg | ML alone,2,3,7,20,0.0
+B all->H5b test,LogReg | rule+ML,3,3,17,20,0.0
+B all->H5b test,LogReg | ML alone,3,3,7,20,0.0
+B all->H5b test,MLP | rule+ML,1,3,20,20,24.06685236768802
+B all->H5b test,MLP | ML alone,1,3,17,20,36.100278551532035
+B all->H5b test,MLP | rule+ML,2,3,20,20,6.016713091922005
+B all->H5b test,MLP | ML alone,2,3,17,20,6.016713091922005
+B all->H5b test,MLP | rule+ML,3,3,20,20,0.0
+B all->H5b test,MLP | ML alone,3,3,17,20,0.0
+B all->H5b test,SVM-RBF | rule+ML,1,3,18,20,14.038997214484679
+B all->H5b test,SVM-RBF | ML alone,1,3,12,20,32.089136490250695
+B all->H5b test,SVM-RBF | rule+ML,2,3,17,20,4.011142061281337
+B all->H5b test,SVM-RBF | ML alone,2,3,7,20,6.016713091922005
+B all->H5b test,SVM-RBF | rule+ML,3,3,17,20,2.0055710306406684
+B all->H5b test,SVM-RBF | ML alone,3,3,4,20,4.011142061281337
+B all->H5b test,IForest | rule+ML,1,3,17,20,0.0
+B all->H5b test,IForest | ML alone,1,3,0,20,0.0
+B all->H5b test,IForest | rule+ML,2,3,17,20,0.0
+B all->H5b test,IForest | ML alone,2,3,0,20,0.0
+B all->H5b test,IForest | rule+ML,3,3,17,20,0.0
+B all->H5b test,IForest | ML alone,3,3,0,20,0.0
+B all->H5b test,LOF | rule+ML,1,3,17,20,0.0
+B all->H5b test,LOF | ML alone,1,3,6,20,0.0
+B all->H5b test,LOF | rule+ML,2,3,17,20,0.0
+B all->H5b test,LOF | ML alone,2,3,6,20,0.0
+B all->H5b test,LOF | rule+ML,3,3,17,20,0.0
+B all->H5b test,LOF | ML alone,3,3,3,20,0.0
+B all->H5b test,OCSVM | rule+ML,1,3,17,20,0.0
+B all->H5b test,OCSVM | ML alone,1,3,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,2,3,17,20,0.0
+B all->H5b test,OCSVM | ML alone,2,3,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,3,3,17,20,0.0
+B all->H5b test,OCSVM | ML alone,3,3,6,20,0.0
+B all->H5b test,RandomForest | rule+ML,1,4,19,20,16.044568245125348
+B all->H5b test,RandomForest | ML alone,1,4,18,20,20.055710306406684
+B all->H5b test,RandomForest | rule+ML,2,4,19,20,0.0
+B all->H5b test,RandomForest | ML alone,2,4,14,20,0.0
+B all->H5b test,RandomForest | rule+ML,3,4,19,20,0.0
+B all->H5b test,RandomForest | ML alone,3,4,12,20,0.0
+B all->H5b test,ExtraTrees | rule+ML,1,4,19,20,20.055710306406684
+B all->H5b test,ExtraTrees | ML alone,1,4,13,20,20.055710306406684
+B all->H5b test,ExtraTrees | rule+ML,2,4,17,20,10.027855153203342
+B all->H5b test,ExtraTrees | ML alone,2,4,11,20,10.027855153203342
+B all->H5b test,ExtraTrees | rule+ML,3,4,17,20,2.0055710306406684
+B all->H5b test,ExtraTrees | ML alone,3,4,10,20,2.0055710306406684
+B all->H5b test,XGBoost | rule+ML,1,4,20,20,58.16155988857939
+B all->H5b test,XGBoost | ML alone,1,4,17,20,62.17270194986072
+B all->H5b test,XGBoost | rule+ML,2,4,18,20,8.022284122562674
+B all->H5b test,XGBoost | ML alone,2,4,12,20,8.022284122562674
+B all->H5b test,XGBoost | rule+ML,3,4,18,20,2.0055710306406684
+B all->H5b test,XGBoost | ML alone,3,4,12,20,2.0055710306406684
+B all->H5b test,HistGB | rule+ML,1,4,20,20,60.16713091922006
+B all->H5b test,HistGB | ML alone,1,4,15,20,60.16713091922006
+B all->H5b test,HistGB | rule+ML,2,4,18,20,30.08356545961003
+B all->H5b test,HistGB | ML alone,2,4,12,20,30.08356545961003
+B all->H5b test,HistGB | rule+ML,3,4,18,20,18.050139275766018
+B all->H5b test,HistGB | ML alone,3,4,11,20,18.050139275766018
+B all->H5b test,LogReg | rule+ML,1,4,17,20,0.0
+B all->H5b test,LogReg | ML alone,1,4,7,20,0.0
+B all->H5b test,LogReg | rule+ML,2,4,17,20,0.0
+B all->H5b test,LogReg | ML alone,2,4,7,20,0.0
+B all->H5b test,LogReg | rule+ML,3,4,17,20,0.0
+B all->H5b test,LogReg | ML alone,3,4,7,20,0.0
+B all->H5b test,MLP | rule+ML,1,4,20,20,10.027855153203342
+B all->H5b test,MLP | ML alone,1,4,17,20,14.038997214484679
+B all->H5b test,MLP | rule+ML,2,4,19,20,2.0055710306406684
+B all->H5b test,MLP | ML alone,2,4,15,20,2.0055710306406684
+B all->H5b test,MLP | rule+ML,3,4,19,20,0.0
+B all->H5b test,MLP | ML alone,3,4,15,20,0.0
+B all->H5b test,SVM-RBF | rule+ML,1,4,19,20,14.038997214484679
+B all->H5b test,SVM-RBF | ML alone,1,4,14,20,26.07242339832869
+B all->H5b test,SVM-RBF | rule+ML,2,4,18,20,0.0
+B all->H5b test,SVM-RBF | ML alone,2,4,8,20,2.0055710306406684
+B all->H5b test,SVM-RBF | rule+ML,3,4,17,20,0.0
+B all->H5b test,SVM-RBF | ML alone,3,4,5,20,2.0055710306406684
+B all->H5b test,IForest | rule+ML,1,4,17,20,0.0
+B all->H5b test,IForest | ML alone,1,4,0,20,0.0
+B all->H5b test,IForest | rule+ML,2,4,17,20,0.0
+B all->H5b test,IForest | ML alone,2,4,0,20,0.0
+B all->H5b test,IForest | rule+ML,3,4,17,20,0.0
+B all->H5b test,IForest | ML alone,3,4,0,20,0.0
+B all->H5b test,LOF | rule+ML,1,4,17,20,0.0
+B all->H5b test,LOF | ML alone,1,4,1,20,0.0
+B all->H5b test,LOF | rule+ML,2,4,17,20,0.0
+B all->H5b test,LOF | ML alone,2,4,0,20,0.0
+B all->H5b test,LOF | rule+ML,3,4,17,20,0.0
+B all->H5b test,LOF | ML alone,3,4,0,20,0.0
+B all->H5b test,OCSVM | rule+ML,1,4,17,20,0.0
+B all->H5b test,OCSVM | ML alone,1,4,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,2,4,17,20,0.0
+B all->H5b test,OCSVM | ML alone,2,4,6,20,0.0
+B all->H5b test,OCSVM | rule+ML,3,4,17,20,0.0
+B all->H5b test,OCSVM | ML alone,3,4,6,20,0.0

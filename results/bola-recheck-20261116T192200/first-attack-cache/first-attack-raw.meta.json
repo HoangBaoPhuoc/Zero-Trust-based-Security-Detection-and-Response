@@ -1,0 +1,41 @@
+{
+  "chunk_id": "first-attack-raw",
+  "schema": 1,
+  "cache_fields": [
+    "ts",
+    "stream",
+    "entity",
+    "entity_type",
+    "req_id",
+    "src",
+    "dst",
+    "method",
+    "path",
+    "code",
+    "decision",
+    "bytes",
+    "rt",
+    "posture",
+    "acr",
+    "objs"
+  ],
+  "counts": {
+    "raw_opa": 455,
+    "raw_envoy": 24,
+    "user_raw_envoy": 10,
+    "user_raw_opa": 6,
+    "raw_bff": 1,
+    "user_raw_bff": 1,
+    "canonical_envoy": 2,
+    "canonical_opa": 6,
+    "canonical_bff": 1
+  },
+  "ambiguous_user_request_ids": 0,
+  "input_sha256": {
+    "bff.jsonl.gz": "68f5216a3140558a7c04f25d783aba42133b811564845e9696c646928ece7cc9",
+    "envoy.jsonl.gz": "356db0c5dc8881bf272c224451639d13d24b6dbc3f0ddd093b8f1a333af8490d",
+    "opa.jsonl.gz": "5f9fb72a082ed6a67fd534487071d0e6c9a19913a5b3716842c6b61f7b244e4f"
+  },
+  "extractor_sha256": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+  "cache_sha256": "6bee493028f840e969d553d447bb2d8acb23f679332d22bfc81652e733e1938f"
+}

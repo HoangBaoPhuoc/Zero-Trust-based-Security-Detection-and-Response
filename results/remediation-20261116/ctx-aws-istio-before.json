@@ -1,0 +1,24 @@
+{
+  "apiVersion": "v1",
+  "data": {
+    "mesh": "accessLogEncoding: JSON\naccessLogFile: /dev/stdout\naccessLogFormat: |\n  {\n    \"timestamp\": \"%START_TIME%\",\n    \"method\": \"%REQ(:METHOD)%\",\n    \"path\": \"%REQ(:PATH)%\",\n    \"response_code\": \"%RESPONSE_CODE%\",\n    \"response_time\": \"%DURATION%\",\n    \"upstream_service_time\": \"%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%\",\n    \"upstream\": \"%UPSTREAM_HOST%\",\n    \"source_ip\": \"%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%\",\n    \"bytes_sent\": \"%BYTES_SENT%\",\n    \"trace_id\": \"%REQ(X-REQUEST-ID)%\",\n    \"svid\": \"%DOWNSTREAM_PEER_URI_SAN%\",\n    \"upstream_cluster\": \"%UPSTREAM_CLUSTER%\",\n    \"response_flags\": \"%RESPONSE_FLAGS%\",\n    \"transport_failure\": \"%DOWNSTREAM_TRANSPORT_FAILURE_REASON%\"\n  }\ndefaultConfig:\n  discoveryAddress: istiod.istio-system.svc:15012\ndefaultProviders:\n  metrics:\n  - prometheus\nenablePrometheusMerge: true\nextensionProviders:\n- envoyExtAuthzGrpc:\n    port: \"9191\"\n    service: opa-service.crapi.svc.cluster.local\n  name: opa-ext-authz\nrootNamespace: istio-system\ntrustDomain: ztlab.local",
+    "meshNetworks": "networks: {}"
+  },
+  "kind": "ConfigMap",
+  "metadata": {
+    "creationTimestamp": "2026-11-14T11:08:30Z",
+    "labels": {
+      "install.operator.istio.io/owning-resource": "installed-state",
+      "install.operator.istio.io/owning-resource-namespace": "istio-system",
+      "istio.io/rev": "default",
+      "operator.istio.io/component": "Pilot",
+      "operator.istio.io/managed": "Reconcile",
+      "operator.istio.io/version": "1.22.3",
+      "release": "istio"
+    },
+    "name": "istio",
+    "namespace": "istio-system",
+    "resourceVersion": "1940",
+    "uid": "2f242eac-195c-47dc-a46f-797c984b0b52"
+  }
+}

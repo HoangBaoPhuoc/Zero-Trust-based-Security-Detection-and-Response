@@ -1,0 +1,13 @@
+{
+  "tests_passed": 78,
+  "additional_bug_fixed": "Same variant family could be labeled train and holdout. Now rejected within/across development partitions and at frozen-model confirmation.",
+  "live_configmap_rego_matches_source": {
+    "ctx-aws": true,
+    "ctx-openstack": true
+  },
+  "live_scope": "Read-only deployments/ConfigMaps; not proof every OPA process has loaded that revision and not a new BOLA request probe.",
+  "queue_stage": "2026-11-15T16:01:13Z WAITING_FOR_EXISTING_FROZEN_COLLECTION; no live requests until it has ended",
+  "old_benchmark_stage": "2026-11-15T14:01:46Z COLLECT_4H_CHUNK=3/8 (no automatic retries)",
+  "new_live_data_available": false,
+  "old_freeze_snapshot": "snapshot/docs/BOLA-EXPERIMENT-CODE-2026-11-15.sha256"
+}

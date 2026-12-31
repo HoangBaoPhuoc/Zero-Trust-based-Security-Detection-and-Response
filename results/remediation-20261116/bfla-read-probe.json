@@ -1,0 +1,36 @@
+{
+  "role": "bounded_read_only_BFLA_probe_not_ML_data",
+  "start": 1794849369.4353657,
+  "end": 1794849378.8545196,
+  "checks": [
+    {
+      "actor": "victim01",
+      "method": "GET",
+      "path": "/workshop/api/shop/products?limit=1",
+      "http_code": 200,
+      "request_id": "2f5a7744-0766-4f11-8034-7c7d5d240812",
+      "response_sha256": "4fed203ce6caaa94b72e0f33783be0c81a72db4ad00c9d9582dae5f2c31eb8a9",
+      "response_top_level_keys": [
+        "count",
+        "credit",
+        "next_offset",
+        "previous_offset",
+        "products"
+      ],
+      "users_returned": null
+    },
+    {
+      "actor": "victim01",
+      "method": "GET",
+      "path": "/workshop/api/management/users/all?limit=1",
+      "http_code": 403,
+      "request_id": "59a59df9-35e8-4837-a90b-7c98914619ee",
+      "response_sha256": "ae2d7659a1a14e9dcbbc3880ddea381fa339c624b87ca6b1582708887d843e72",
+      "response_top_level_keys": [
+        "error",
+        "reason"
+      ],
+      "users_returned": null
+    }
+  ]
+}

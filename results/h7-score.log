@@ -1,0 +1,61 @@
+05:09:42 gap-20261222T1203Z-20261222T1233Z: 240 object requests, 1917 http requests with user
+05:09:43 gap-20261222T1233Z-20261222T1303Z: 264 object requests, 1943 http requests with user
+05:09:44 gap-20261222T1303Z-20261222T1333Z: 246 object requests, 1929 http requests with user
+05:09:45 gap-20261222T1333Z-20261222T1403Z: 254 object requests, 1909 http requests with user
+05:09:46 gap-20261222T1403Z-20261222T1433Z: 243 object requests, 1917 http requests with user
+05:09:47 gap-20261222T1433Z-20261222T1503Z: 257 object requests, 1919 http requests with user
+05:09:48 gap-20261222T1503Z-20261222T1533Z: 239 object requests, 1908 http requests with user
+05:09:49 gap-20261222T1533Z-20261222T1603Z: 242 object requests, 1906 http requests with user
+05:09:50 gap-20261222T1603Z-20261222T1633Z: 265 object requests, 1908 http requests with user
+05:09:51 gap-20261222T1633Z-20261222T1703Z: 274 object requests, 1928 http requests with user
+05:09:52 gap-20261222T1703Z-20261222T1733Z: 271 object requests, 1932 http requests with user
+05:09:53 gap-20261222T1733Z-20261222T1803Z: 242 object requests, 1900 http requests with user
+05:09:54 gap-20261222T1803Z-20261222T1833Z: 259 object requests, 1927 http requests with user
+05:09:55 gap-20261222T1833Z-20261222T1903Z: 267 object requests, 1917 http requests with user
+05:09:56 gap-20261222T1903Z-20261222T1933Z: 245 object requests, 1904 http requests with user
+05:09:57 gap-20261222T1933Z-20261222T2003Z: 260 object requests, 1933 http requests with user
+05:09:58 gap-20261222T2003Z-20261222T2033Z: 251 object requests, 1903 http requests with user
+05:10:00 gap-20261222T2033Z-20261222T2103Z: 260 object requests, 1916 http requests with user
+05:10:01 gap-20261222T2103Z-20261222T2133Z: 262 object requests, 1928 http requests with user
+05:10:02 gap-20261222T2133Z-20261222T2203Z: 257 object requests, 1928 http requests with user
+05:10:04 gap-20261222T2203Z-20261222T2233Z: 240 object requests, 1906 http requests with user
+05:10:05 gap-20261222T2233Z-20261222T2303Z: 259 object requests, 1921 http requests with user
+05:10:07 gap-20261222T2303Z-20261222T2333Z: 275 object requests, 1939 http requests with user
+05:10:08 gap-20261222T2333Z-20261223T0003Z: 252 object requests, 1908 http requests with user
+05:10:09 gap-20261223T0003Z-20261223T0033Z: 268 object requests, 1923 http requests with user
+05:10:10 gap-20261223T0033Z-20261223T0103Z: 263 object requests, 1936 http requests with user
+05:10:11 gap-20261223T0103Z-20261223T0133Z: 235 object requests, 1896 http requests with user
+05:10:12 gap-20261223T0133Z-20261223T0203Z: 239 object requests, 1913 http requests with user
+05:10:13 gap-20261223T0203Z-20261223T0233Z: 236 object requests, 1879 http requests with user
+05:10:14 gap-20261223T0233Z-20261223T0303Z: 249 object requests, 1929 http requests with user
+05:10:15 gap-20261223T0303Z-20261223T0333Z: 256 object requests, 1914 http requests with user
+05:10:16 gap-20261223T0333Z-20261223T0403Z: 265 object requests, 1931 http requests with user
+05:10:17 gap-20261223T0403Z-20261223T0433Z: 254 object requests, 1922 http requests with user
+05:10:18 gap-20261223T0433Z-20261223T0502Z: 226 object requests, 1601 http requests with user
+test 15.5 h; windows alert 217 unknown 148 skipped 11222; attack windows skipped 0, unknown 0; attack units with an unknown window 0
+                                                    0           1                    2             3               4                                   5
+config                   A authz rule + ML on unknown  B ML alone  C history rule + ML  D authz rule  E history rule  F ML alone, no repeat-read feature
+caught                                             36          33                   27            36              23                                  26
+units                                              36          36                   36            36              36                                  36
+ci95                                          90-100%      78-97%               59-86%       90-100%          48-78%                              56-84%
+false_alerts_day                                  0.0        3.09                 72.7           0.0           71.15                                4.64
+window_precision                                  1.0       0.978                0.268           1.0           0.246                               0.977
+window_recall                                     1.0       0.613                0.613           1.0           0.544                               0.599
+attack:burst                                      6/6         6/6                  6/6           6/6             5/6                                 5/6
+attack:interleave                                 6/6         6/6                  6/6           6/6             4/6                                 6/6
+attack:repeated                                   6/6         6/6                  0/6           6/6             0/6                                 0/6
+attack:scan                                       4/4         4/4                  4/4           4/4             4/4                                 4/4
+attack:single                                     8/8         5/8                  5/8           8/8             5/8                                 5/8
+attack:slow                                       6/6         6/6                  6/6           6/6             5/6                                 6/6
+FP HB:H1                                            0           0                    0             0               0                                   0
+FP HB:H2                                            0           0                    0             0               0                                   0
+FP HB:H3                                            0           0                    0             0               0                                   0
+FP HB:H4                                            0           0                    0             0               0                                   0
+FP HB:H5                                            0           1                    1             0               0                                   1
+FP HB:H6                                            0           0                  362             0             362                                   2
+FP bg:n1_hard_benign                                0           0                    0             0               0                                   0
+FP bg:n3_benign_anomaly                             0           2                    0             0               0                                   0
+FP bg:unknown                                       0           0                    0             0               0                                   0
+CLAIM: True (B worse: True, C worse: True)
+ML adds to the authorization rule: 0 units, +0.00 false alerts/day
+70s

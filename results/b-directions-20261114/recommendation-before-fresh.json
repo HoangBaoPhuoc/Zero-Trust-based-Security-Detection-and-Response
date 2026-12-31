@@ -1,0 +1,9 @@
+{
+  "decided_at_epoch": 1794665512.7416337,
+  "role": "development_recommendation_before_fresh_data",
+  "direction": "workload_object_interaction",
+  "reason": "5 B columns, 31/31 detection and 0/1261 false positives with base A; no numeric gain over strong A; request graph has 2 false positives and fusion misses 1.",
+  "not_proven_B_increment_over_strong_A": true,
+  "no_automatic_deployment": true,
+  "needs": "Report all frozen recipes on new unseen variants; do not choose a winner after confirmation and call it preselected."
+}

@@ -1,0 +1,42 @@
+{
+  "role": "synthetic_counterexamples_proving_code_semantics_not_real_detection_gain",
+  "legacy_A_changes_with_same_HTTP": {
+    "pct_4xx": {
+      "HTTP_only": 0.5,
+      "with_OPA_BFF": 0.6666666666666666
+    },
+    "rw_ratio": {
+      "HTTP_only": 2.0,
+      "with_OPA_BFF": 4.0
+    },
+    "gap_mean": {
+      "HTTP_only": 10,
+      "with_OPA_BFF": 3.3333
+    },
+    "gap_cv": {
+      "HTTP_only": 0.0,
+      "with_OPA_BFF": 1.41
+    }
+  },
+  "one_PDP_denial": {
+    "legacy_deny_count": 3,
+    "legacy_deny_rate": 0.75,
+    "separated_PDP_count": 1,
+    "separated_PDP_rate": 1.0
+  },
+  "same_HTTP_corrected": {
+    "pct_4xx": 0.5,
+    "gap_mean": 10,
+    "n_req": 2
+  },
+  "public_object_count": {
+    "legacy": 0,
+    "corrected": 1
+  },
+  "source_sha256": {
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/proposal-code-audit-20261115/counterexamples.py": "68cf44712c5f674abda31cc26e268fa29e2a33dd1d32e2af326f5ad39c892a8f",
+    "ml/features_v2.py": "f74df22ffcbd0629de9e4b797818cb82877f1330ea46a11ad799a63db4647ff8",
+    "ml/ab_features.py": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+    "ml/matched_features_v2.py": "09899d98d0041119f3a34d37f9abbd55e493419b5d39ccce7ae14b1dc7aaa5c2"
+  }
+}

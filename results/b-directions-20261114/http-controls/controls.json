@@ -1,0 +1,58 @@
+{
+  "role": "post_hoc_HTTP_provenance_control_not_confirmation",
+  "results": {
+    "A_base+HTTP_route_control": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.985923753665689,
+      "recall": 0.967741935483871,
+      "fpr": 0.003965107057890563,
+      "threshold": 0.08168043196201324
+    },
+    "A_base+HTTP_route_control+B_workload_object": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.03364786505699158,
+      "ci_B_increment_over_same_HTTP_control": [
+        -0.0,
+        0.0392
+      ]
+    },
+    "A_strong+HTTP_route_control": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.012423955835402012
+    },
+    "A_strong+HTTP_route_control+B_workload_object": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.0033590823877602816,
+      "ci_B_increment_over_same_HTTP_control": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "new_HTTP_columns": [
+    "hc_identity_object_fraction",
+    "hc_object_route_entropy"
+  ],
+  "no_OPA_fields_used_to_construct_controls": true,
+  "source_sha256": {
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/b_http_controls.py": "f74bee4c1f686a08f2b6c90035c93a642cff419d868ead4053e38f21918392d5",
+    "results/b-directions-20261114/features/features.csv.gz": "1f5e75283d92f1407c721bf64fc15ad38729d9ac5ec34fdddb7a9f5bb2ea20fc"
+  }
+}

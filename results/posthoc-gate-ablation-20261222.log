@@ -1,0 +1,22 @@
+val: windows 5750, benign windows with new object 319/5714; rule alone 5/6 @ 0.0/day; any-new 6 @ 190.4/day
+test: windows 35883, benign windows with new object 1582/35264; rule alone 61/86 @ 0.0/day; any-new 86 @ 153.9/day
+SEED 0 ML alone               caught 77/86 alerts/day  10.5 | ML benign hits: total 34, outside gate 0, on rule windows 0
+SEED 0 gate only (new & ML)   caught 77/86 alerts/day  10.5 | ML benign hits: total 34, outside gate 0, on rule windows 0
+SEED 0 rule | ML (no gate)    caught 80/86 alerts/day   7.7 | ML benign hits: total 28, outside gate 0, on rule windows 0
+SEED 0 rule+ML                caught 81/86 alerts/day   8.1 | ML benign hits: total 18, outside gate 0, on rule windows 0
+SEED 1 ML alone               caught 74/86 alerts/day   8.1 | ML benign hits: total 29, outside gate 0, on rule windows 0
+SEED 1 gate only (new & ML)   caught 74/86 alerts/day   8.1 | ML benign hits: total 29, outside gate 0, on rule windows 0
+SEED 1 rule | ML (no gate)    caught 80/86 alerts/day   7.7 | ML benign hits: total 24, outside gate 0, on rule windows 0
+SEED 1 rule+ML                caught 81/86 alerts/day   8.6 | ML benign hits: total 21, outside gate 0, on rule windows 0
+SEED 2 ML alone               caught 76/86 alerts/day  10.1 | ML benign hits: total 32, outside gate 0, on rule windows 0
+SEED 2 gate only (new & ML)   caught 76/86 alerts/day  10.1 | ML benign hits: total 32, outside gate 0, on rule windows 0
+SEED 2 rule | ML (no gate)    caught 80/86 alerts/day   7.7 | ML benign hits: total 26, outside gate 0, on rule windows 0
+SEED 2 rule+ML                caught 81/86 alerts/day   9.1 | ML benign hits: total 24, outside gate 0, on rule windows 0
+SEED 3 ML alone               caught 75/86 alerts/day   9.6 | ML benign hits: total 30, outside gate 0, on rule windows 0
+SEED 3 gate only (new & ML)   caught 75/86 alerts/day   9.6 | ML benign hits: total 30, outside gate 0, on rule windows 0
+SEED 3 rule | ML (no gate)    caught 79/86 alerts/day   6.7 | ML benign hits: total 22, outside gate 0, on rule windows 0
+SEED 3 rule+ML                caught 81/86 alerts/day   8.1 | ML benign hits: total 21, outside gate 0, on rule windows 0
+SEED 4 ML alone               caught 61/86 alerts/day   5.3 | ML benign hits: total 15, outside gate 0, on rule windows 0
+SEED 4 gate only (new & ML)   caught 61/86 alerts/day   5.3 | ML benign hits: total 15, outside gate 0, on rule windows 0
+SEED 4 rule | ML (no gate)    caught 78/86 alerts/day   5.3 | ML benign hits: total 15, outside gate 0, on rule windows 0
+SEED 4 rule+ML                caught 78/86 alerts/day   5.3 | ML benign hits: total 15, outside gate 0, on rule windows 0

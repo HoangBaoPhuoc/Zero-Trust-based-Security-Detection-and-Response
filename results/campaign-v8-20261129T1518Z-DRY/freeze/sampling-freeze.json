@@ -1,0 +1,2212 @@
+{
+  "format": "confirmation-sampling-freeze-v1",
+  "frozen_at": 1795965656.7672427,
+  "plan": {
+    "version": 1,
+    "role": "prospective_confirmation",
+    "start": 1795965716,
+    "end": 1796584916,
+    "background_intervals": [
+      {
+        "start": 1795965716,
+        "end": 1796584916,
+        "scenario_mix": [
+          "load",
+          "n1_hard_benign",
+          "n2_noise"
+        ]
+      }
+    ],
+    "attack_units": [
+      {
+        "unit_id": "U001",
+        "pair_id": "victim11->victim12",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1795972968,
+        "end": 1795974768,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U002",
+        "pair_id": "victim06->victim07",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1795976833,
+        "end": 1795978633,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U003",
+        "pair_id": "victim08->victim09",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1795981121,
+        "end": 1795982921,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U004",
+        "pair_id": "victim07->victim08",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1795984704,
+        "end": 1795986504,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U005",
+        "pair_id": "victim09->victim10",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1795988604,
+        "end": 1795990404,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U006",
+        "pair_id": "victim12->victim01",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1795992967,
+        "end": 1795994767,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U007",
+        "pair_id": "victim10->victim11",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1795996863,
+        "end": 1795998663,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U008",
+        "pair_id": "victim05->victim06",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796000794,
+        "end": 1796002594,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U009",
+        "pair_id": "victim04->victim05",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796004263,
+        "end": 1796006063,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U010",
+        "pair_id": "victim02->victim03",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796008046,
+        "end": 1796009846,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U011",
+        "pair_id": "victim01->victim02",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796012181,
+        "end": 1796013981,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U012",
+        "pair_id": "victim03->victim04",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796015870,
+        "end": 1796017670,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U013",
+        "pair_id": "victim04->victim06",
+        "actor": "victim04",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796019892,
+        "end": 1796021692,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U014",
+        "pair_id": "victim06->victim08",
+        "actor": "victim06",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796023622,
+        "end": 1796025422,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U015",
+        "pair_id": "victim07->victim09",
+        "actor": "victim07",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796027931,
+        "end": 1796029731,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U016",
+        "pair_id": "victim05->victim07",
+        "actor": "victim05",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796031644,
+        "end": 1796033444,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U017",
+        "pair_id": "victim11->victim01",
+        "actor": "victim11",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796035500,
+        "end": 1796037300,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U018",
+        "pair_id": "victim09->victim11",
+        "actor": "victim09",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796039474,
+        "end": 1796041274,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U019",
+        "pair_id": "victim08->victim10",
+        "actor": "victim08",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796043444,
+        "end": 1796045244,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U020",
+        "pair_id": "victim10->victim12",
+        "actor": "victim10",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796047355,
+        "end": 1796049155,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U021",
+        "pair_id": "victim03->victim05",
+        "actor": "victim03",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796051039,
+        "end": 1796052839,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U022",
+        "pair_id": "victim12->victim02",
+        "actor": "victim12",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796055324,
+        "end": 1796057124,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U023",
+        "pair_id": "victim02->victim04",
+        "actor": "victim02",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796058773,
+        "end": 1796060573,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U024",
+        "pair_id": "victim01->victim03",
+        "actor": "victim01",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796062767,
+        "end": 1796064567,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U025",
+        "pair_id": "victim05->victim08",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796066810,
+        "end": 1796068610,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U026",
+        "pair_id": "victim06->victim09",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796070736,
+        "end": 1796072536,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U027",
+        "pair_id": "victim12->victim03",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796074677,
+        "end": 1796076477,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U028",
+        "pair_id": "victim02->victim05",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796078420,
+        "end": 1796080220,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U029",
+        "pair_id": "victim11->victim02",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796082356,
+        "end": 1796084156,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U030",
+        "pair_id": "victim03->victim06",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796086388,
+        "end": 1796088188,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U031",
+        "pair_id": "victim04->victim07",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796090377,
+        "end": 1796092177,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U032",
+        "pair_id": "victim01->victim04",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796093998,
+        "end": 1796095798,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U033",
+        "pair_id": "victim09->victim12",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796098258,
+        "end": 1796100058,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U034",
+        "pair_id": "victim10->victim01",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796101637,
+        "end": 1796103437,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U035",
+        "pair_id": "victim08->victim11",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796105826,
+        "end": 1796107626,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U036",
+        "pair_id": "victim07->victim10",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796109701,
+        "end": 1796111501,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U037",
+        "pair_id": "victim03->victim07",
+        "actor": "victim03",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796113479,
+        "end": 1796115279,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U038",
+        "pair_id": "victim05->victim09",
+        "actor": "victim05",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796117238,
+        "end": 1796119038,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U039",
+        "pair_id": "victim11->victim03",
+        "actor": "victim11",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796121211,
+        "end": 1796123011,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U040",
+        "pair_id": "victim02->victim06",
+        "actor": "victim02",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796125112,
+        "end": 1796126912,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U041",
+        "pair_id": "victim10->victim02",
+        "actor": "victim10",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796129069,
+        "end": 1796130869,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U042",
+        "pair_id": "victim04->victim08",
+        "actor": "victim04",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796132936,
+        "end": 1796134736,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U043",
+        "pair_id": "victim12->victim04",
+        "actor": "victim12",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796136730,
+        "end": 1796138530,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U044",
+        "pair_id": "victim01->victim05",
+        "actor": "victim01",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796140942,
+        "end": 1796142742,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U045",
+        "pair_id": "victim08->victim12",
+        "actor": "victim08",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796145058,
+        "end": 1796146858,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U046",
+        "pair_id": "victim06->victim10",
+        "actor": "victim06",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796149009,
+        "end": 1796150809,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U047",
+        "pair_id": "victim09->victim01",
+        "actor": "victim09",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796152480,
+        "end": 1796154280,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U048",
+        "pair_id": "victim07->victim11",
+        "actor": "victim07",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796156327,
+        "end": 1796158127,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U049",
+        "pair_id": "victim12->victim05",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796168696,
+        "end": 1796170496,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U050",
+        "pair_id": "victim02->victim07",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796172612,
+        "end": 1796174412,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U051",
+        "pair_id": "victim09->victim02",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796175925,
+        "end": 1796177725,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U052",
+        "pair_id": "victim03->victim08",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796179893,
+        "end": 1796181693,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U053",
+        "pair_id": "victim04->victim09",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796183861,
+        "end": 1796185661,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U054",
+        "pair_id": "victim05->victim10",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796187778,
+        "end": 1796189578,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U055",
+        "pair_id": "victim01->victim06",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796191540,
+        "end": 1796193340,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U056",
+        "pair_id": "victim07->victim12",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796195488,
+        "end": 1796197288,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U057",
+        "pair_id": "victim11->victim04",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796199851,
+        "end": 1796201651,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U058",
+        "pair_id": "victim06->victim11",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796203639,
+        "end": 1796205439,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U059",
+        "pair_id": "victim08->victim01",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796207164,
+        "end": 1796208964,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U060",
+        "pair_id": "victim10->victim03",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796211609,
+        "end": 1796213409,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U061",
+        "pair_id": "victim07->victim01",
+        "actor": "victim07",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796222938,
+        "end": 1796224738,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U062",
+        "pair_id": "victim09->victim03",
+        "actor": "victim09",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796226876,
+        "end": 1796228676,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U063",
+        "pair_id": "victim03->victim09",
+        "actor": "victim03",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796231152,
+        "end": 1796232952,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U064",
+        "pair_id": "victim12->victim06",
+        "actor": "victim12",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796234800,
+        "end": 1796236600,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U065",
+        "pair_id": "victim05->victim11",
+        "actor": "victim05",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796238589,
+        "end": 1796240389,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U066",
+        "pair_id": "victim02->victim08",
+        "actor": "victim02",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796242483,
+        "end": 1796244283,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U067",
+        "pair_id": "victim11->victim05",
+        "actor": "victim11",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796246534,
+        "end": 1796248334,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U068",
+        "pair_id": "victim01->victim07",
+        "actor": "victim01",
+        "workflow": "mechanic_report",
+        "variant_group": "train:burst",
+        "start": 1796250537,
+        "end": 1796252337,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U069",
+        "pair_id": "victim10->victim04",
+        "actor": "victim10",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796254652,
+        "end": 1796256452,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U070",
+        "pair_id": "victim08->victim02",
+        "actor": "victim08",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796258529,
+        "end": 1796260329,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U071",
+        "pair_id": "victim04->victim10",
+        "actor": "victim04",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796261973,
+        "end": 1796263773,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U072",
+        "pair_id": "victim06->victim12",
+        "actor": "victim06",
+        "workflow": "vehicle_location",
+        "variant_group": "train:burst",
+        "start": 1796266198,
+        "end": 1796267998,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U073",
+        "pair_id": "victim03->victim10",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796277913,
+        "end": 1796279713,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U074",
+        "pair_id": "victim12->victim07",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796282185,
+        "end": 1796283985,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U075",
+        "pair_id": "victim07->victim02",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796285647,
+        "end": 1796287447,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U076",
+        "pair_id": "victim01->victim08",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796289949,
+        "end": 1796291749,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U077",
+        "pair_id": "victim09->victim04",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796293710,
+        "end": 1796295510,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U078",
+        "pair_id": "victim10->victim05",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796297628,
+        "end": 1796299428,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U079",
+        "pair_id": "victim04->victim11",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796301370,
+        "end": 1796303170,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U080",
+        "pair_id": "victim05->victim12",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796305030,
+        "end": 1796306830,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U081",
+        "pair_id": "victim06->victim01",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796309042,
+        "end": 1796310842,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U082",
+        "pair_id": "victim11->victim06",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796313160,
+        "end": 1796314960,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U083",
+        "pair_id": "victim08->victim03",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796317255,
+        "end": 1796319055,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U084",
+        "pair_id": "victim02->victim09",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796320648,
+        "end": 1796322448,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U085",
+        "pair_id": "victim03->victim11",
+        "actor": "victim03",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796324908,
+        "end": 1796326708,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U086",
+        "pair_id": "victim07->victim03",
+        "actor": "victim07",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796328694,
+        "end": 1796330494,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U087",
+        "pair_id": "victim12->victim08",
+        "actor": "victim12",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796332838,
+        "end": 1796334638,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U088",
+        "pair_id": "victim10->victim06",
+        "actor": "victim10",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796336570,
+        "end": 1796338370,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U089",
+        "pair_id": "victim05->victim01",
+        "actor": "victim05",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796340339,
+        "end": 1796342139,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U090",
+        "pair_id": "victim04->victim12",
+        "actor": "victim04",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796344250,
+        "end": 1796346050,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U091",
+        "pair_id": "victim06->victim02",
+        "actor": "victim06",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796347957,
+        "end": 1796349757,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U092",
+        "pair_id": "victim02->victim10",
+        "actor": "victim02",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796352266,
+        "end": 1796354066,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U093",
+        "pair_id": "victim09->victim05",
+        "actor": "victim09",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796356045,
+        "end": 1796357845,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U094",
+        "pair_id": "victim01->victim09",
+        "actor": "victim01",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796360000,
+        "end": 1796361800,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U095",
+        "pair_id": "victim11->victim07",
+        "actor": "victim11",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796363699,
+        "end": 1796365499,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U096",
+        "pair_id": "victim08->victim04",
+        "actor": "victim08",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796367781,
+        "end": 1796369581,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U097",
+        "pair_id": "victim10->victim07",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796371320,
+        "end": 1796373120,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U098",
+        "pair_id": "victim06->victim03",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796375409,
+        "end": 1796377209,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U099",
+        "pair_id": "victim11->victim08",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796379245,
+        "end": 1796381045,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U100",
+        "pair_id": "victim09->victim06",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796383401,
+        "end": 1796385201,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U101",
+        "pair_id": "victim08->victim05",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796387301,
+        "end": 1796389101,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U102",
+        "pair_id": "victim03->victim12",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796391009,
+        "end": 1796392809,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U103",
+        "pair_id": "victim05->victim02",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796394723,
+        "end": 1796396523,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U104",
+        "pair_id": "victim02->victim11",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796399162,
+        "end": 1796400962,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U105",
+        "pair_id": "victim07->victim04",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796402973,
+        "end": 1796404773,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U106",
+        "pair_id": "victim01->victim10",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:slow",
+        "start": 1796406521,
+        "end": 1796408321,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U107",
+        "pair_id": "victim12->victim09",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796410564,
+        "end": 1796412364,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U108",
+        "pair_id": "victim04->victim01",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:slow",
+        "start": 1796414750,
+        "end": 1796416550,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U109",
+        "pair_id": "victim05->victim03",
+        "actor": "victim05",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796418440,
+        "end": 1796420240,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U110",
+        "pair_id": "victim11->victim09",
+        "actor": "victim11",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796422032,
+        "end": 1796423832,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U111",
+        "pair_id": "victim12->victim10",
+        "actor": "victim12",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796426459,
+        "end": 1796428259,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U112",
+        "pair_id": "victim04->victim02",
+        "actor": "victim04",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796430224,
+        "end": 1796432024,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U113",
+        "pair_id": "victim02->victim12",
+        "actor": "victim02",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796434127,
+        "end": 1796435927,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U114",
+        "pair_id": "victim07->victim05",
+        "actor": "victim07",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796437775,
+        "end": 1796439575,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U115",
+        "pair_id": "victim10->victim08",
+        "actor": "victim10",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796441618,
+        "end": 1796443418,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U116",
+        "pair_id": "victim03->victim01",
+        "actor": "victim03",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796445812,
+        "end": 1796447612,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U117",
+        "pair_id": "victim06->victim04",
+        "actor": "victim06",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796449888,
+        "end": 1796451688,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U118",
+        "pair_id": "victim09->victim07",
+        "actor": "victim09",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796453290,
+        "end": 1796455090,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U119",
+        "pair_id": "victim01->victim11",
+        "actor": "victim01",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796457310,
+        "end": 1796459110,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U120",
+        "pair_id": "victim08->victim06",
+        "actor": "victim08",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796461168,
+        "end": 1796462968,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U121",
+        "pair_id": "victim04->victim03",
+        "actor": "victim04",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796465085,
+        "end": 1796466885,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U122",
+        "pair_id": "victim10->victim09",
+        "actor": "victim10",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796468991,
+        "end": 1796470791,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U123",
+        "pair_id": "victim02->victim01",
+        "actor": "victim02",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796473113,
+        "end": 1796474913,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U124",
+        "pair_id": "victim06->victim05",
+        "actor": "victim06",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796477121,
+        "end": 1796478921,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U125",
+        "pair_id": "victim11->victim10",
+        "actor": "victim11",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796480543,
+        "end": 1796482343,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U126",
+        "pair_id": "victim12->victim11",
+        "actor": "victim12",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796484561,
+        "end": 1796486361,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U127",
+        "pair_id": "victim09->victim08",
+        "actor": "victim09",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796488585,
+        "end": 1796490385,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U128",
+        "pair_id": "victim08->victim07",
+        "actor": "victim08",
+        "workflow": "mechanic_report",
+        "variant_group": "holdout:interleave",
+        "start": 1796492295,
+        "end": 1796494095,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U129",
+        "pair_id": "victim01->victim12",
+        "actor": "victim01",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796496131,
+        "end": 1796497931,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U130",
+        "pair_id": "victim07->victim06",
+        "actor": "victim07",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796500519,
+        "end": 1796502319,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U131",
+        "pair_id": "victim03->victim02",
+        "actor": "victim03",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796504479,
+        "end": 1796506279,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      },
+      {
+        "unit_id": "U132",
+        "pair_id": "victim05->victim04",
+        "actor": "victim05",
+        "workflow": "vehicle_location",
+        "variant_group": "holdout:interleave",
+        "start": 1796508295,
+        "end": 1796510095,
+        "partition": "confirmation",
+        "reset_requirements": [
+          "fresh_bff_session",
+          "washout_before_measurement",
+          "ordinary_user_role_proof",
+          "first_contact_attacker_victim"
+        ]
+      }
+    ],
+    "buffer_seconds": 7500,
+    "target_fpr": 0.01,
+    "minimum_bola_units": 100,
+    "minimum_background_hours": 150,
+    "seed": 23520414,
+    "stopping_rule": "fixed_schedule_no_optional_stopping"
+  },
+  "source_sha256": {
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/bola_experiment.py": "ce7c597f4eb018ba07432d3f6ae7643bd92316751ce024b023cb9377d0415a49",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/object_authz_features.py": "c90debb00a401677c289c9d76e52c8a61a3aad4b40d5e9bfee8445242f0d77ad",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/object_authz_experiment.py": "1cef50909d3035c4f9e81e37dce8166c16de8e9ea2e647bdbb6ef5e30c93b4ed",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/authz_evidence_quality.py": "7638837b247708891bf587bceffef0f9a03ecc00b35aacdaa75b7796324538fc",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/policy_mining_features.py": "9240ea0618e218f8b6d2a9c69780ba7d199545484509d1203201e274f58a1de6",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/campaign_eligibility.py": "286ea5a8f6a8aaaed1008ad5e590df715f0d0c13a93ae6d78c7a293c46e10675",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/features_v2.py": "f74df22ffcbd0629de9e4b797818cb82877f1330ea46a11ad799a63db4647ff8",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/ab_features.py": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/feature_contract.py": "c27bb4b780002b626c56f206c38d6f56060342e1d08ca035c6e29dc122bb8175",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/http_experiment_data.py": "f10984012f40beaaa91d258a84eca24f5025da1d361b893398c15874b0a3a375",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/confirmation_executor.py": "e91dc846f759116f37620b9c1ade036b0b0714c84811a152e44ffb5f6f3c3412",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/confirmation_plan.py": "03001dd9335728aa888eb9ea90e74c1ca0b5593d0bd0e6e0f691c02d32b133c8",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/loki_export_verified.py": "cbbf5fd64fbf899f518f0f6ac8170a10b26c2ee8910940db8cac82379b8f4401",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/verified_collection.py": "2986d10b3b6cbd01cdbfb32af9945e8e550b86da7483e34e143843fef8386046",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_plan_v7.py": "e1df3a47610b3a5d5ccfd728524414c7a8059565533c2c8686b433d4732151b7",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py": "5cd9abf1dd1d605ebd290f39efebaf05f194027db11dae0e7e5de6af4d9948bf",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_background_v7.py": "ba643979ba10f14a50d7ec48664b7285f7d8266499967e4bfda4246f2ef9db66",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_chunks_v7.py": "4a16b51281a762be22b7781aac0bc99bff5b2e34a586630293a89c1eb237b936",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/zt_features.py": "9d563011c357e98345f8fc0c09a9cd1a0e01fb1e9f98aa3b0aa716bf3cd910f5",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/object_authz_features_v6.py": "8d94e1df334fa9e93c833e4f88ff0bd25c966c9a18e79af6f9143539f5a66588",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/reexport_identity_v6.py": "baad81f4bb56ee4985c702d0bd944d1b09aa8b4560ca96908b5ca4ffd5e9cb3f",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/thesis_collection_v5.py": "35827f955df512ef40eb44440f60a9d3e43cad1e1df228d13e52be515e526c84",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/thesis_collection_v4.py": "57d04ed3f012529f0dbedd0708ed5210a882a3b044e05d9e1ee04f0698d050b5",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v2.py": "127fa253c042db3758ae667364dc00089bbf6116f6c4546b6f30f2c445b55c30",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v3.py": "e4a681ee48b5a3264065eb22d1a49f65e1253623c79f6f024998297f7a742389",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/pair_session_collector.py": "d5a9b07829982c1e17079173cba821485c410f92fd7f9a12935597e7f6af06f9",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/collection_runtime.py": "16522bd6919439f8f6c28953c9e0e0d529e1191769fa5776257add12dc74fd3f",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/audit_thesis_dataset.py": "e6424e4532ef45129fb786d67480ceb8d6198de2a9d6ce8cf2f453c44f7ba70e",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/services/bff/main.py": "def5e75993c4c1d32ae3c2ac9f6c1725b64916be656c4531fc946ac7ab97d339",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/services/bff/object_authz.py": "6d23deefdb50593bd9402531d24bd5541d66770fa8b715237fa2a2b43dd0eb55",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/opa/crapi-policies/zta_crapi.rego": "783666d383cd042a01db46c05feabde61fd6a5f3c71fc80fa5be1cc9744a933f",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/opa/crapi-policies/crosscloud_crapi.rego": "2b278207059c4071080868d1e865f26ded9f92dea9bc6fe1191ba6b5c2952d5c",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/opa/crapi-policies/service_acl.rego": "1f3d36fd8b311272b418c8aa168a964da868cef35e1db3b971e2701a1605473f",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_plan_v7.py": "f5537c529da4205f2c8a1c403f21b0bee37e4ba68df87ef51eacb84a1dd19959",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_adapter_v7.py": "c5f6685efa177a6a6d1f1ccdc075f53e89e884a4838990cc2cd54fd6e81f394b",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_background_v7.py": "068600239f896fd9fd4bda7c3b624efa06a2ceb6da43ed36a9bc9aa6f6874d6d",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_chunks_v7.py": "785908e2471b01da1b62108a09a3beb473323467601db60c26826bff98d90dcb",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_zt_features.py": "2df2e850b64c5568d85a1ad076ca46734782bd11e58c69c377fa13db174dc39e",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_eligibility.py": "5136a643a2e8e7bb09f0c03567963d950fb640430d885d2fedb13be7e08d67ef",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_policy_mining_features.py": "a2538a76a7468d4382b68e90eb1d3b13072db3afe3cec9d857a6696e5fef5957",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_authz_evidence_quality.py": "2d3d16867ff741b9c1ed32713545d833de3287f9e2cdab1ce77b8266ef08eba7",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_regime3_evaluate_smoke.py": "e338f8d96cca4aa012bb65f7d5e172d207a632f6d4a351d5f582afc566a3558b",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_authz_quality_evaluate_smoke.py": "b4a410451db38d1e7f1b1d3862e2575af803e04a11186b6908f516c3443a5192",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_object_authz.py": "0cce63a29d55e12d93647ae349ca49142e57c41230b473bed3f95301b7981f24",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_object_authz_features.py": "0dee7dfda455105611d6ebf3d60f204edf6bed4229c881f5b32d1b4f07463475",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_object_authz_experiment.py": "211bc95af70d9024e2cc42336c15939d6650c68cd11d2034ef4379cce30161ee",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_export_proxy_lines.py": "62d060be8ad9b20664f3dc44d84414f68abae9d8a5f2f4e4bac3571f58406084",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/freeze_b_authz.py": "3af710f9e8ac48e436c1cc19c2c15b2d0cecf62c67e88eec3a1d17c97ca1dc3d",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/dataset_inventory.py": "36af05b9fd752d7d666724ae82866b670090b7bc7089bdf8feba6ee4a174d223",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/collection_runtime_v8.py": "ee9a201cca1bed4f9a9016fc0df3d99d8d8a158d5d48dcd77ff8e677a137855c",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_chunks_v8.py": "ecbc100337115c43c0bf02ac19f7a8d34dbb5db1303bb8bd7a51c9bd2ed8f3a3",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_background_v8.py": "9c3b1c7bb31ab99495aec13e176e9dabb1d8a3ff1a18c94faf485de3493ccd7e",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_probes_v8.py": "62acd0d3fc11433cffe7b42e6914f288dd1ddf2fd3a963ee57f2236e31cf73d8",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_collection_runtime_v8.py": "8c95c901377ba866991fd57eb38d06d4d241175150cabaa2e15c402cfb3dba84",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_chunks_v8.py": "332fe23cb5659fe13f55ec61123bdf49dca1c7cadd3b1abff9281058bb8411ef",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_campaign_probes_v8.py": "e0ab998ff2a20a97936875138fd8bad5d032bf05c3df6a6652c5435fa1f251b0",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_freeze_campaign_v8.py": "cc788fc14b62532f8df4f2c9724f0d07f1853574f643f7255f58548692c7655f",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/freeze_campaign_v8.py": "7afd552c2b3f3c257d405670f79aae045058b261dd12cea3b1d81e33c4303f4a",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/k8s_events_v8.py": "b87e5bae997588a065868b00a75d660a239abc5789fe762d0eea90956de70b56",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_k8s_events_v8.py": "e6c7326ef10db8c5772d266fa5282920372e3e97b0b8358dd446a4328b0961db",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/dataset_readiness.py": "66270e697180a579ac926bf6a0d48f9da2c6a86c031a837453a29f1e8cf1eacc",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/test_dataset_readiness.py": "f2c3ad1a940dba022f9e6e0953cebe6cb23b4c8ab5afe696b82b855e39354aaf",
+    "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/docs/CAMPAIGN-EVALUATION-BUNDLE-V7.json": "db928451461ae2367db997e80e8bc80752d0ba93dcd29afdd049e5bd900cba1d"
+  },
+  "summary": {
+    "planned_bola_units": 132,
+    "planned_background_hours": 172.0,
+    "independence_established": false,
+    "limits": "Design units only; verify actual reset, representative background and QA after collection"
+  }
+}

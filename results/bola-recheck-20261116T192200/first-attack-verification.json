@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "1f1349fd-1aa0-482f-9726-47aae638daa2",
+      "response_object_verified": true,
+      "http_trace": true,
+      "opa_allow": true
+    },
+    {
+      "actor": "victim01",
+      "owner": "victim02",
+      "request_id": "82682913-b2c1-4af6-b665-67852c362497",
+      "response_object_verified": true,
+      "http_trace": true,
+      "opa_allow": true
+    }
+  ],
+  "limits": "First vehicle attack pair only; remaining controls/report/windows not yet verified"
+}

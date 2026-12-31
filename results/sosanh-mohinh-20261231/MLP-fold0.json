@@ -1,0 +1,1 @@
+{"model": "MLP", "fold": 0, "k": 2, "thr": 0.4886113760863676, "inner": "176/187 @0.93", "budget_ok": true, "caught": 78, "units": 84, "fa": 1.43}

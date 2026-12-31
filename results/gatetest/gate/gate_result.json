@@ -1,0 +1,36 @@
+{
+  "n_events": 20384,
+  "n_runs": 26,
+  "n_windows": 235,
+  "label_counts": {
+    "benign": 213,
+    "benign_noise": 22
+  },
+  "window_s": 300,
+  "step_s": 60,
+  "attack_idle_total": 6,
+  "attack_idle_by_variant": {
+    "train:bola_burst_lo": 1,
+    "train:bola_burst_lo3": 2,
+    "train:bola_burst_hi8": 2,
+    "train:bola_burst_hi": 1
+  },
+  "attack_idle_by_group": {
+    "train": 6,
+    "holdout": 0,
+    "other": 0
+  },
+  "attack_windows_by_group": {
+    "train": 0,
+    "holdout": 0,
+    "other": 0
+  },
+  "attack_idle_by_scenario": {
+    "bola": 6
+  },
+  "attack_windows_by_scenario": {},
+  "unknown_scenario_runs": 0,
+  "unknown_scenario_names": {},
+  "verdict": "INSUFFICIENT_DATA",
+  "note": "quá ít cửa sổ attack hoặc non-attack để huấn luyện/kiểm tra"
+}

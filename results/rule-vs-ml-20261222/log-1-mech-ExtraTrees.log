@@ -1,0 +1,7 @@
+features 16 17 ['A_n_req', 'A_pct_4xx', 'A_pct_5xx', 'A_n_path', 'A_path_entropy', 'A_rw_ratio', 'A_gap_mean', 'A_gap_cv', 'A_n_obj', 'A_n_obj_new', 'A_frac_obj_new', 'uniq_obj_30m', 'uniq_vs_own_base', 'max_popularity', 'obj_req_ratio', 'new_user_object_pair_count', 'new_obj_popularity']
+base: rule 61/86 @ 0.0/day; days 2.09; injected benign windows 0
+mechanic: rule 61/86 @ 73.8/day; days 2.09; injected benign windows 1220
+share: rule 63/86 @ 30.7/day; days 2.09; injected benign windows 347
+repeat: rule 0/86 @ 0.0/day; days 2.09; injected benign windows 0
+done seed 1 mech
+ALLDONE

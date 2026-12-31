@@ -1,0 +1,5 @@
+{
+  "opa_replicas_restored": 3,
+  "legitimate_request_http_after_restore": 200,
+  "restored": true
+}

@@ -1,0 +1,147 @@
+{
+  "role": "thesis_acceptance_audit_not_a_pass_verdict",
+  "issues": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "title": "BFLA GET admin allowed for non-admin",
+      "evidence_type": "live",
+      "evidence_file": "bfla-read-evidence.json",
+      "status": "open"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "title": "Verified collector and replay reject report workflow",
+      "evidence_type": "source",
+      "evidence_file": "../callback-fix-20261116/workflow-probe/result.json",
+      "status": "open"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "title": "Main dataset needs attack-origin separate from exploit outcome",
+      "evidence_type": "source",
+      "evidence_file": null,
+      "status": "open"
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "title": "Internal/background requests need label and trace contract",
+      "evidence_type": "source_and_live",
+      "evidence_file": null,
+      "status": "open"
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "title": "Volume gate counts other families and overlapping elapsed time",
+      "evidence_type": "offline_counterexample",
+      "evidence_file": "counterexamples.json",
+      "status": "open"
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "title": "Incremental BOLA value of original B not established",
+      "evidence_type": "pilot_audit",
+      "evidence_file": "../b-research-20261116/constant-b-audit.json",
+      "status": "open"
+    },
+    {
+      "id": "A07",
+      "priority": "P0",
+      "title": "Prospective campaign sampling and confirmation freeze incomplete",
+      "evidence_type": "source",
+      "evidence_file": null,
+      "status": "open"
+    },
+    {
+      "id": "A08",
+      "priority": "P1",
+      "title": "Difference of p99 is not a proved p99 overhead upper bound",
+      "evidence_type": "offline_counterexample",
+      "evidence_file": "counterexamples.json",
+      "status": "open"
+    },
+    {
+      "id": "A09",
+      "priority": "P1",
+      "title": "Explicit PDP timeout budget missing; active default 600s",
+      "evidence_type": "live_config",
+      "evidence_file": "active-proxy-state.json",
+      "status": "open"
+    },
+    {
+      "id": "A10",
+      "priority": "P1",
+      "title": "Chaos checker rejects secure 403 fail-closed outcome",
+      "evidence_type": "live",
+      "evidence_file": "chaos-opa-failover.log",
+      "status": "open"
+    },
+    {
+      "id": "A11",
+      "priority": "P1",
+      "title": "Deny gate can pass timeouts and allowed bad-device writes",
+      "evidence_type": "offline_counterexample",
+      "evidence_file": "weak-deny-gate-counterexample.json",
+      "status": "open"
+    },
+    {
+      "id": "A12",
+      "priority": "P1",
+      "title": "New-schema online shadow absent; legacy observed shadow has zero eligible rows",
+      "evidence_type": "source_and_artifact",
+      "evidence_file": "shadow-artifact-audit.json",
+      "status": "open"
+    },
+    {
+      "id": "A13",
+      "priority": "P1",
+      "title": "Arrival-time and equal observation deadline unverified",
+      "evidence_type": "source",
+      "evidence_file": null,
+      "status": "open"
+    },
+    {
+      "id": "A14",
+      "priority": "P1",
+      "title": "Incident bundle anchored to receipt time rather than scored interval",
+      "evidence_type": "offline_counterexample",
+      "evidence_file": "incident-window-audit.json",
+      "status": "open"
+    },
+    {
+      "id": "A15",
+      "priority": "P2",
+      "title": "Full unit suite has one stale FakeClient fixture error",
+      "evidence_type": "test",
+      "evidence_file": "unit-tests.log",
+      "status": "open"
+    },
+    {
+      "id": "A16",
+      "priority": "P2",
+      "title": "Define 100 percent mTLS/PDP scope and infrastructure exceptions",
+      "evidence_type": "live_config",
+      "evidence_file": "runtime-inventory.json",
+      "status": "open"
+    },
+    {
+      "id": "A17",
+      "priority": "P2",
+      "title": "Release entrypoint/docs need new collection protocol after policy change",
+      "evidence_type": "freeze_check",
+      "evidence_file": "old-collection-freeze-check.log",
+      "status": "open"
+    }
+  ],
+  "unit_tests": {
+    "run": 139,
+    "passed": 138,
+    "errors": 1
+  },
+  "live_changes_during_audit": "OPA replicas temporarily scaled down by existing chaos script, restored to 3; no permanent policy or model changes"
+}

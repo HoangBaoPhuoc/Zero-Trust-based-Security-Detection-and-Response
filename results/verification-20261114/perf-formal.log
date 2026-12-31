@@ -1,0 +1,27 @@
+ZTLab Performance Overhead v2 — bff->crapi-workshop, 3 cấu hình (Phần 2.1)
+  N=2000  warmup=50
+
+[a] Overhead mТLS+OPA (áp ngưỡng 20ms p99) — bff -> crapi-workshop, JWT thật
+  [setup] Bật tạm directAccessGrantsEnabled cho client crapi-bff, xin JWT thật testuser01...
+    directAccessGrantsEnabled -> True
+  [setup] Có JWT thật (1517 ký tự) cho testuser01@ztlab.local
+  [setup] Có token crAPI thật (Authorization: Bearer) — request phải đi TRỌN tới 200
+  [(1) full] 2050 req từ bff-7f55945b49-2vfvd (bff) -> crapi-workshop.svc, mТLS STRICT + OPA ext_authz + keycloak_gate(JWT RS256) thật
+  [(2) mtls_only] Xoá tạm AuthorizationPolicy crapi-workshop-opa-authz...
+  [(2) mtls_only] 2050 req từ bff-7f55945b49-2vfvd -> crapi-workshop.svc, chỉ mТLS STRICT (không ext_authz)
+  [(A0) app_only] 2050 req TRONG crapi-workshop-545bd6df7c-zqvtw -> 127.0.0.1:8000 (không Envoy, không mạng)
+  [teardown] Hoàn nguyên toàn bộ thay đổi cấu hình tạm...
+    directAccessGrantsEnabled -> False
+
+Ghi kết quả vào results/verification-20261114/perf-formal.json
+
+=== TÓM TẮT ===
+  (1) full: mТLS+OPA+JWT             P50=2139.56ms P95=2170.24ms P99=2193.22ms (n=2000)
+  (2) mtls_only (bỏ ext_authz)       P50=2132.13ms P95=2161.00ms P99=2176.25ms (n=2000)
+  (A0) app_only (loopback trong pod) P50=2133.90ms P95=2161.70ms P99=2187.81ms (n=2000)
+  mã HTTP chủ đạo: {'full': '200', 'mtls_only': '200', 'app_only': '200'}
+  CẬN TRÊN overhead (1)-(A0)  P50=+5.66ms P99=+5.41ms  (ngưỡng đề cương: 20ms p99 — ĐẠT)
+  Hoàn nguyên cấu hình: {'keycloak_direct_access_grants_disabled_again': True, 'authorization_policy_restored': True}
+  CFS throttle trong lúc đo full: {'opa-server-5f6986ff89-vp24q/opa': {'nr_throttled': 66, 'throttled_ms': 7345.8}, 'opa-server-5f6986ff89-9bj6l/opa': {'nr_throttled': 66, 'throttled_ms': 7290.3}, 'opa-server-5f6986ff89-vz8l6/opa': {'nr_throttled': 73, 'throttled_ms': 7441.6}, 'bff-7f55945b49-2vfvd/bff': {'nr_throttled': 22, 'throttled_ms': 714.1}}
+  CFS throttle trong lúc đo mtls_only: {'opa-server-5f6986ff89-vp24q/opa': {'nr_throttled': 70, 'throttled_ms': 6340.0}, 'opa-server-5f6986ff89-9bj6l/opa': {'nr_throttled': 61, 'throttled_ms': 6357.2}, 'opa-server-5f6986ff89-vz8l6/opa': {'nr_throttled': 74, 'throttled_ms': 8278.0}, 'bff-7f55945b49-2vfvd/bff': {'nr_throttled': 24, 'throttled_ms': 871.9}}
+  CFS throttle trong lúc đo app_only: {'opa-server-5f6986ff89-vp24q/opa': {'nr_throttled': 72, 'throttled_ms': 6206.1}, 'opa-server-5f6986ff89-9bj6l/opa': {'nr_throttled': 69, 'throttled_ms': 6612.1}, 'opa-server-5f6986ff89-vz8l6/opa': {'nr_throttled': 79, 'throttled_ms': 8790.8}}

@@ -1,0 +1,12 @@
+docs/MATCHED-BOLA-V2-2026-11-15.json: OK
+docs/MATCHED-BOLA-V2-DESIGN-2026-11-15.md: OK
+tests/matched_bola_v2.py: OK
+ml/matched_features_v2.py: OK
+scripts/run_matched_bola_v2.sh: OK
+tests/test_matched_bola_v2.py: OK
+tests/b_directions_pilot.py: OK
+tests/lib/crapi_common.sh: OK
+ml/ab_features.py: OK
+ml/features_v2.py: OK
+tests/phaseb_gate.py: OK
+results/matched-bola-v2-final-plan-20261115/plan.json: OK

@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "groups": {
+    "arm:attack": {
+      "total": 48,
+      "http": 48,
+      "opa": 48,
+      "both": 48,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim04:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "arm:benign": {
+      "total": 48,
+      "http": 48,
+      "opa": 48,
+      "both": 48,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim04:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:slow:victim01:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:slow:victim01:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:slow:victim02:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:slow:victim02:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim03:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim03:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim04:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim04:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim02:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim02:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim02:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim02:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim03:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim03:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim01:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim01:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim04:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:burst:victim04:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim01:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim01:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim03:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:previously_read:slow:victim03:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    }
+  },
+  "missing": []
+}

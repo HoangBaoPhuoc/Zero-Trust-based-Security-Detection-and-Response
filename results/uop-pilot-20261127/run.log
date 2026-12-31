@@ -1,0 +1,48 @@
+object requests 18080 | users None 0 | attack req 138 of 220
+verdict | attack: {'foreign': 87, 'unknown': 51} | benign: {'unknown': 17942}
+cross (fixture owner) | attack: 138 | benign: 1
+bytes | attack: {'mean': 298.0, 'min': 176.0, 'max': 369.0} | benign: {'mean': 176.0, 'min': 176.0, 'max': 176.0}
+numeric report ids: 87 | kinds: {'vehicle': 17993, 'report': 87}
+windows: train benign 3479 | test 2630 (attack 17); test benign scen: {'n1_hard_benign': 1692, 'n3_benign_anomaly': 919, '': 2}
+
+feature means (test) attack vs benign:
+y                                0        1
+unique_object_count           1.00     2.00
+resp_bytes_sum              514.46  1547.53
+resp_bytes_mean             176.00   237.81
+new_user_owner_pair_count     0.00     0.41
+cross_owner_object_count      0.00     1.00
+object_id_sequential_ratio    0.00     0.00
+n_obj_req                     2.92     6.47
+obj_req_ratio                 0.44     0.32
+new_user_object_pair_count    0.00     0.94
+n_distinct_owners             0.00     1.00
+cross_owner_ok_count          0.00     3.76
+cross_owner_bytes             0.00  1071.29
+err4_count                    0.00     0.00
+pdp_deny_count                0.00     0.00
+n_kinds                       1.00     1.53
+max_popularity                0.87     1.41
+uniq_obj_30m                  1.03     2.00
+uniq_vs_own_base              1.00     2.00
+
+                           method   ROC  PR_AUC  R_at_1pct_oracle  R_deploy  FPR_deploy  FPR_n1_hard_benign  FPR_n3_benign_anomaly
+                 RULE pdp_foreign 0.765   0.532             0.529     0.529       0.000               0.000                  0.000
+               RULE cross_owner>0 1.000   1.000             1.000     1.000       0.000               0.000                  0.000
+       single unique_object_count 1.000   1.000             1.000     1.000       1.000               1.000                  1.000
+            single resp_bytes_sum 0.972   0.719             0.706     0.941       0.117               0.000                  0.333
+           single resp_bytes_mean 0.765   0.532             0.529     1.000       1.000               1.000                  1.000
+ single new_user_owner_pair_count 0.706   0.416             0.412     0.412       0.000               0.000                  0.000
+  single cross_owner_object_count 1.000   1.000             1.000     1.000       0.000               0.000                  0.000
+single object_id_sequential_ratio 0.500   0.006             0.000     0.000       0.000               0.000                  0.000
+              single uniq_obj_30m 0.987   0.195             0.000     1.000       0.027               0.027                  0.027
+single new_user_object_pair_count 0.971   0.942             0.941     0.941       0.000               0.000                  0.000
+                      SUP IForest 0.823   0.026             0.000     0.000       0.101               0.154                  0.000
+                          SUP LOF 1.000   1.000             1.000     1.000       1.000               1.000                  1.000
+                        SUP OCSVM 1.000   1.000             1.000     1.000       0.000               0.000                  0.000
+                   SUP+AI IForest 1.000   0.957             1.000     1.000       0.018               0.016                  0.023
+                       SUP+AI LOF 0.997   0.846             0.765     1.000       0.018               0.016                  0.023
+                     SUP+AI OCSVM 1.000   1.000             1.000     1.000       0.007               0.004                  0.011
+                 NO_OWNER IForest 0.999   0.900             1.000     1.000       0.015               0.016                  0.012
+                     NO_OWNER LOF 0.996   0.824             0.765     0.765       0.018               0.016                  0.023
+                   NO_OWNER OCSVM 1.000   1.000             1.000     1.000       0.007               0.004                  0.011

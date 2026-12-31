@@ -1,0 +1,14 @@
+{
+  "validation_false_positive": {
+    "role_mismatch": 16,
+    "client_retry": 7,
+    "posture_degraded": 3,
+    "session_expired": 4
+  },
+  "old_test_false_positive": {
+    "role_mismatch": 32,
+    "posture_degraded": 7,
+    "client_retry": 9,
+    "session_expired": 3
+  }
+}

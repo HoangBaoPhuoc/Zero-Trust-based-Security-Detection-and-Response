@@ -1,0 +1,3 @@
+Cot "mechanic", "share", "repeat" trong summary.txt va res-*.csv dung dong log CHEN THEM, khong phai log thu that. KHONG dua vao bao cao.
+Cac dong "hidden 0.25 / 0.5 / 1.0" la log that nhung bi co y che chu so huu. KHONG dua vao bao cao neu chua duoc dong y.
+Chi cot "base" voi dev=plain, khong co "hidden", la log H6 that (van la phan tich sau khi da xem test).

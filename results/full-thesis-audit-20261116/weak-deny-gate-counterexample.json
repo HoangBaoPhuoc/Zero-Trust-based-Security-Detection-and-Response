@@ -1,0 +1,6 @@
+{
+  "timeouts_counted_as_denied": 9,
+  "bad_device_writes_allowed_200": 5,
+  "total": 14,
+  "gate_would_pass": true
+}

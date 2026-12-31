@@ -1,0 +1,25 @@
+{
+  "role": "full_thesis_audit_evidence",
+  "source_pdf_sha256": "ccd3952bcb9816916b78e25d8dcc3aa00b238591ba2752f3fea704a37e82231a",
+  "sha256": {
+    "results/full-thesis-audit-20261116/active-proxy-state.json": "d8b0516d91da3c8f2b852df30a1937913288bbcd68a582cb65332149e359d355",
+    "results/full-thesis-audit-20261116/runtime-versions.json": "7b4bb358f15fd1cfed748202026134b1ed3f666eca07d834fea9c7c6569ab233",
+    "results/full-thesis-audit-20261116/weak-deny-gate-counterexample.json": "daa50b3467299dfd06e4f50e686e6320bd8bf240feb130b869bf353a5577350f",
+    "results/full-thesis-audit-20261116/mesh-provider-config.json": "0e7e107b9bd44dd5a8e7f4020db060e00d76a0424c0f79cb322050f2ecd97b77",
+    "results/full-thesis-audit-20261116/chaos-restoration.json": "7e589ba0594aa383a2222c5ecbffa38e103276aedbd271b56b98d32e2aed37ac",
+    "results/full-thesis-audit-20261116/historical-volume-recheck.json": "16239ae53efbe4b8b22bf8829a07372a83c87a139631dda81c2212be1c2a3b47",
+    "results/full-thesis-audit-20261116/bfla-read-probe.json": "0c3dd7cdd1c8537e433b13b66dc2e1a3ced5b25190e5de85e16877aa1106abe7",
+    "results/full-thesis-audit-20261116/runtime-after-chaos.json": "badb3ef23da339e22c9b0f968cc43b6deb051183bcea2328adda7c0708794759",
+    "results/full-thesis-audit-20261116/runtime-inventory.json": "871986859e80e629a7fe18f671a3392e241c5ebea95ee558ba9b60c734fa3f59",
+    "results/full-thesis-audit-20261116/incident-window-audit.json": "6b2d110d850976ed178d7dedf7fba9cf42c11d48ba32ea3cfb6b84455604658a",
+    "results/full-thesis-audit-20261116/counterexamples.json": "3dfc91dae5f8e9b24cf60da3d04873f3e295c1255f7f9a3d92264d5eff6777dd",
+    "results/full-thesis-audit-20261116/shadow-artifact-audit.json": "e2171067e421d519c4a95f90118a119be681c6264cc3364418fc2fa356ce381e",
+    "results/full-thesis-audit-20261116/runtime-before-chaos.json": "28cca770c72dc7a2b3f2c8726267430509dd4c24b0603c4c7275b733c024c431",
+    "results/full-thesis-audit-20261116/bfla-read-evidence.json": "ffd8a9aca8b071c6b813760de578bb92815b611ac38b5b1d85d18a556fb74054",
+    "results/full-thesis-audit-20261116/findings.json": "ae157b6a034fbc12086d83ce0c856c4072805b018e1e2ff3ba953bae945d0702",
+    "results/full-thesis-audit-20261116/unit-tests.log": "06ba99c5e0bda13d9b1461e36d2a96e5428ad76c9b51f7d2a365b911e6bab630",
+    "results/full-thesis-audit-20261116/chaos-opa-failover.log": "c75a52f57032aac4fd438a46f6d048919d5df54db3f12eca9882d28df7e6bcd5",
+    "results/full-thesis-audit-20261116/reproduce_findings.py": "3e8bdb16e90e6dd707bbea9ce1fd785a9b2e5fdf446426a8c0e828f9ca897787",
+    "docs/AUDIT-TOAN-BO-THEO-DE-CUONG-2026-11-16.md": "846d8efcaf22545e99c45ff20ef9bd68851fccff319837ebe8ce45c4e1e01f6e"
+  }
+}

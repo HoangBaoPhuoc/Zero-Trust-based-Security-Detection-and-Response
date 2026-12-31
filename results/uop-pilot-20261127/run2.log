@@ -1,0 +1,47 @@
+units 6129 | missing A 0
+train: 3499 windows (20 attack) | test: 2630 (17 attack)
+
+A feature means (test) benign vs attack:
+y                      0         1
+A_n_req            25.55     28.88
+A_pct_4xx           0.00      0.00
+A_pct_5xx           0.00      0.00
+A_n_path           11.13     11.53
+A_path_entropy      3.13      3.16
+A_rw_ratio         15.49     17.85
+A_gap_mean         12.01     10.57
+A_gap_cv            0.48      0.60
+A_bytes_sum     24259.75  25014.76
+A_bytes_max      3590.85   3591.59
+A_rt_p95         2060.79   2475.59
+A_n_obj             1.00      2.00
+A_n_obj_new         0.00      0.94
+A_frac_obj_new      0.00      0.47
+
+XGBoost A+UOP_log top importances:
+A_n_obj                       0.353
+uniq_vs_own_base              0.352
+new_user_object_pair_count    0.195
+uniq_obj_30m                  0.061
+A_n_obj_new                   0.012
+A_frac_obj_new                0.011
+A_gap_cv                      0.006
+A_rw_ratio                    0.005
+
+     features        model   ROC  PR_AUC  R_at_1pct  R_deploy  FPR_deploy  FPR_n1_hard_benign  FPR_n3_benign_anomaly
+            A      IForest 0.998   0.805      0.941     0.882       0.005               0.007                  0.002
+            A          LOF 0.998   0.688      1.000     1.000       0.013               0.016                  0.007
+            A        OCSVM 0.999   0.880      1.000     1.000       0.015               0.009                  0.026
+            A XGBoost(sup) 1.000   0.994      1.000     1.000       0.008               0.004                  0.017
+    A+UOP_log      IForest 1.000   0.985      1.000     1.000       0.010               0.011                  0.008
+    A+UOP_log          LOF 0.996   0.578      1.000     0.588       0.007               0.004                  0.012
+    A+UOP_log        OCSVM 1.000   1.000      1.000     1.000       0.021               0.014                  0.033
+    A+UOP_log XGBoost(sup) 1.000   1.000      1.000     1.000       0.006               0.003                  0.011
+A+UOP_log+own      IForest 1.000   0.981      1.000     1.000       0.007               0.009                  0.004
+A+UOP_log+own          LOF 0.999   0.837      1.000     1.000       0.007               0.004                  0.012
+A+UOP_log+own        OCSVM 1.000   1.000      1.000     1.000       0.018               0.014                  0.027
+A+UOP_log+own XGBoost(sup) 1.000   1.000      1.000     1.000       0.000               0.000                  0.000
+ UOP_log only      IForest 0.999   0.870      1.000     1.000       0.013               0.008                  0.023
+ UOP_log only          LOF 0.996   0.830      0.765     1.000       0.016               0.016                  0.016
+ UOP_log only        OCSVM 1.000   1.000      1.000     1.000       0.007               0.004                  0.011
+ UOP_log only XGBoost(sup) 1.000   1.000      1.000     1.000       0.004               0.002                  0.008

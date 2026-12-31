@@ -1,0 +1,21 @@
+attack requests 147 {'burst': 147} per chunk {'c0001-campaign-v7': 16, 'c0002-campaign-v7': 23, 'c0004-campaign-v7': 20, 'c0005-campaign-v7': 24, 'c0006-campaign-v7': 24, 'c0007-campaign-v7': 16, 'c0008-campaign-v7': 24}
+  level                 method     n  pos   roc    pr  rec@1%FPR  roc_burst  rec_burst  roc_slow
+request       RULE pdp_foreign 18001  147 1.000 0.993        1.0      1.000        1.0       NaN
+request behaviour_only IForest 18001  147 0.997 0.598        1.0      0.997        1.0       NaN
+request     behaviour_only LOF 18001  147 0.638 0.039        0.0      0.638        0.0       NaN
+request     single newpair_30m 18001  147 0.977 0.152        0.0      0.977        0.0       NaN
+request    single uniq_obj_30m 18001  147 0.983 0.192        0.0      0.983        0.0       NaN
+request     single uniq_obj_5m 18001  147 0.997 0.583        1.0      0.997        1.0       NaN
+request       with_pdp IForest 18001  147 0.998 0.723        1.0      0.998        1.0       NaN
+request           with_pdp LOF 18001  147 0.842 0.114        0.0      0.842        0.0       NaN
+ window       RULE pdp_foreign  6131   40 1.000 1.000        1.0      1.000        1.0       NaN
+ window behaviour_only IForest  6131   40 0.998 0.606        1.0      0.998        1.0       NaN
+ window     behaviour_only LOF  6131   40 0.748 0.054        0.0      0.748        0.0       NaN
+ window     single newpair_30m  6131   40 0.977 0.125        0.0      0.977        0.0       NaN
+ window    single uniq_obj_30m  6131   40 0.984 0.169        0.0      0.984        0.0       NaN
+ window     single uniq_obj_5m  6131   40 0.998 0.571        1.0      0.998        1.0       NaN
+ window       with_pdp IForest  6131   40 0.998 0.760        1.0      0.998        1.0       NaN
+ window           with_pdp LOF  6131   40 0.933 0.130        0.0      0.933        0.0       NaN
+
+verdict among attack requests: {'foreign': 147} | among benign: {'owner': 17853, 'foreign': 1}
+ALL_DONE

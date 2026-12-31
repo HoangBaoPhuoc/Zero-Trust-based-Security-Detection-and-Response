@@ -1,0 +1,6 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Replaced waiting collector with wrapper that preserves reviewed collection and additionally prepares HTTP controls. EXIT=0 is cancellation, not a completed pilot.",
+  "replacement": "results/bola-experiment-pilot-20261115",
+  "timestamp": "2026-11-15T14:04:09.953524+00:00"
+}

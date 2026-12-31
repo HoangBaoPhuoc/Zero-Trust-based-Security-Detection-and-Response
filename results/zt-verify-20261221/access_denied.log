@@ -1,0 +1,12 @@
+[crapi_access_denied] PACE=burst
+[crapi_access_denied] 1) crapi-web (SVID web, không phải PEP) → gọi API nghiệp vụ workshop/community
+[crapi_access_denied]    → 9/9 bị từ chối HTTP 403
+[crapi_access_denied] 2) Thiết bị posture=non-compliant (cert Device CA) cố GHI đơn hàng
+[crapi_access_denied]    POST orders (posture=non-compliant) attempt 1 → 403
+[crapi_access_denied]    POST orders (posture=non-compliant) attempt 2 → 403
+[crapi_access_denied]    POST orders (posture=non-compliant) attempt 3 → 403
+[crapi_access_denied]    POST orders (posture=non-compliant) attempt 4 → 403
+[crapi_access_denied]    POST orders (posture=non-compliant) attempt 5 → 403
+[crapi_access_denied] Tổng 14/14 request bị từ chối tại điểm enforcement (OPA / BFF)
+[crapi_access_denied] OPA deny trong 10 phút: 0 dòng → Loki
+[crapi_access_denied] PASS: crapi_access_denied — 14/14 bị từ chối; OPA audit được truy vấn riêng; chưa xác minh delivery Grafana/evidence trong test này

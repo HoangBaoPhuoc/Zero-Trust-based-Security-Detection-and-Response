@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-15T10:27:53.586299+00:00",
+  "old_manifests": {
+    "results/ab-development-20261114/evaluation/ab-freeze.json": {
+      "valid": false,
+      "mismatches": [
+        "tests/candidate_confirmation_workload.sh"
+      ]
+    },
+    "results/b-directions-20261114/evaluation/freeze.json": {
+      "valid": true,
+      "mismatches": []
+    },
+    "results/proposal-ab-repair-20261115/ab-freeze.json": {
+      "valid": true,
+      "mismatches": []
+    }
+  }
+}

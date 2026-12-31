@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "problems": [],
+  "parents": 2,
+  "verified_callbacks": 2,
+  "ambiguous": [],
+  "unmatched": [],
+  "parent_of": {
+    "47ee6a53-ca59-4524-add4-94839782ccbc": "d9c28e73-ae32-486f-944e-1e0315349d7a",
+    "4c4c5ced-265d-446a-92af-143ae8b0bb28": "092ff0f4-59cc-4b75-ae37-9366966be696"
+  },
+  "tolerance_seconds": 2.0,
+  "method": "same entity + exact creation payload + inside parent interval + unique parent",
+  "limits": "Content and interval join, not distributed tracing; the workshop does not propagate trace headers. Unmatched callbacks stay unknown and are never attributed by timestamp proximity."
+}

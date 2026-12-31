@@ -1,0 +1,41 @@
+{
+  "chunk_id": "raw",
+  "schema": 1,
+  "cache_fields": [
+    "ts",
+    "stream",
+    "entity",
+    "entity_type",
+    "req_id",
+    "src",
+    "dst",
+    "method",
+    "path",
+    "code",
+    "decision",
+    "bytes",
+    "rt",
+    "posture",
+    "acr",
+    "objs"
+  ],
+  "counts": {
+    "raw_envoy": 230,
+    "raw_opa": 302,
+    "raw_bff": 2,
+    "user_raw_bff": 2,
+    "user_raw_envoy": 84,
+    "user_raw_opa": 50,
+    "canonical_bff": 2,
+    "canonical_envoy": 18,
+    "canonical_opa": 50
+  },
+  "ambiguous_user_request_ids": 0,
+  "input_sha256": {
+    "bff.jsonl.gz": "28e0d5250fba0ee3252a0780456e2c3a4950f65f4065f3b654c3e05725dfae7a",
+    "envoy.jsonl.gz": "1eecaba78067550472b153bf8ae31cff0eb281b29478d10f2ae23740067a992a",
+    "opa.jsonl.gz": "6c113eb973319a1ae883c89996ab15845ddf24e58f3cc2c368c6d18e97e4c1bd"
+  },
+  "extractor_sha256": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+  "cache_sha256": "8db7a6aace4bf46958b17ddaecda87d0224feabfbee854baa341d2edb65cba8d"
+}

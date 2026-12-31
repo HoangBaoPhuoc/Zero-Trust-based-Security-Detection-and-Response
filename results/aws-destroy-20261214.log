@@ -1,0 +1,1552 @@
+data.aws_availability_zones.available: Reading...
+aws_vpc.ztlab: Refreshing state... [id=vpc-002577c4a34cd04a8]
+data.aws_ami.ubuntu22: Reading...
+aws_eip.wg_gateway: Refreshing state... [id=eipalloc-0a8de67639c579ce8]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+data.aws_ami.ubuntu22: Read complete after 1s [id=ami-03edc27ca9ef3dc2c]
+aws_internet_gateway.ztlab: Refreshing state... [id=igw-036bb622639ad2b4d]
+aws_subnet.management: Refreshing state... [id=subnet-04ba69f1a84946de9]
+aws_subnet.restricted_a: Refreshing state... [id=subnet-027b00f917c4cdad3]
+aws_subnet.dmz: Refreshing state... [id=subnet-06a29a691a11e4fc5]
+aws_subnet.restricted_b: Refreshing state... [id=subnet-0c6b7cf2e162705fe]
+aws_subnet.private: Refreshing state... [id=subnet-0abe02b7ce646ec81]
+aws_security_group.sg_management: Refreshing state... [id=sg-0da02893c87ed0599]
+aws_security_group.sg_dmz: Refreshing state... [id=sg-0eca62f48a95a02a3]
+aws_security_group.sg_restricted: Refreshing state... [id=sg-0d821701dd0422ad8]
+aws_route_table.public: Refreshing state... [id=rtb-084dda08576a1c8f7]
+aws_route_table_association.dmz: Refreshing state... [id=rtbassoc-09b1b1d4403e5a4bd]
+aws_route_table_association.management: Refreshing state... [id=rtbassoc-0af8d95d96743d74c]
+aws_instance.aws_bastion: Refreshing state... [id=i-0fca6f8300409077e]
+aws_instance.aws_siem: Refreshing state... [id=i-0aeb8d47c46b0e29f]
+aws_instance.aws_gateway: Refreshing state... [id=i-0e989ece89d4199a3]
+aws_security_group.sg_private: Refreshing state... [id=sg-06ed4f3462973b7dd]
+aws_instance.aws_k3s_worker_2: Refreshing state... [id=i-041b5168c945f03e1]
+aws_instance.aws_k3s_master: Refreshing state... [id=i-05637e1ca4cc9f786]
+aws_instance.aws_k3s_worker_1: Refreshing state... [id=i-0fcb12f5ef495dd4e]
+aws_instance.aws_security: Refreshing state... [id=i-0927e99cfe189988c]
+aws_eip_association.wg_eip_assoc: Refreshing state... [id=eipassoc-024c5aa62dd416705]
+aws_route_table.private_egress: Refreshing state... [id=rtb-0d6089c86ba4008f6]
+aws_route_table_association.restricted_b: Refreshing state... [id=rtbassoc-0825e56a6bcc7089b]
+aws_route_table_association.private: Refreshing state... [id=rtbassoc-068180e52408079f7]
+aws_route_table_association.restricted_a: Refreshing state... [id=rtbassoc-0210db961c8c8cdc9]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_eip.wg_gateway will be destroyed
+  - resource "aws_eip" "wg_gateway" {
+      - allocation_id            = "eipalloc-0a8de67639c579ce8" -> null
+      - arn                      = "arn:aws:ec2:ap-southeast-2:895600395328:elastic-ip/eipalloc-0a8de67639c579ce8" -> null
+      - association_id           = "eipassoc-024c5aa62dd416705" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0a8de67639c579ce8" -> null
+      - instance                 = "i-0e989ece89d4199a3" -> null
+      - network_border_group     = "ap-southeast-2" -> null
+      - network_interface        = "eni-03c78501574ce0134" -> null
+      - private_dns              = "ip-10-10-0-10.ap-southeast-2.compute.internal" -> null
+      - private_ip               = "10.10.0.10" -> null
+      - public_dns               = "ec2-13-211-43-50.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                = "13.211.43.50" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name" = "ztlab-wg-gateway-eip"
+        } -> null
+      - tags_all                 = {
+          - "Name" = "ztlab-wg-gateway-eip"
+        } -> null
+      - vpc                      = true -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_eip_association.wg_eip_assoc will be destroyed
+  - resource "aws_eip_association" "wg_eip_assoc" {
+      - allocation_id        = "eipalloc-0a8de67639c579ce8" -> null
+      - id                   = "eipassoc-024c5aa62dd416705" -> null
+      - instance_id          = "i-0e989ece89d4199a3" -> null
+      - network_interface_id = "eni-03c78501574ce0134" -> null
+      - private_ip_address   = "10.10.0.10" -> null
+      - public_ip            = "13.211.43.50" -> null
+    }
+
+  # aws_instance.aws_bastion will be destroyed
+  - resource "aws_instance" "aws_bastion" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-0fca6f8300409077e" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0fca6f8300409077e" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0288f7be6030b6931" -> null
+      - private_dns                          = "ip-10-10-4-10.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.4.10" -> null
+      - public_dns                           = "ec2-13-211-158-202.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                            = "13.211.158.202" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-04ba69f1a84946de9" -> null
+      - tags                                 = {
+          - "Name" = "aws-bastion"
+          - "Role" = "bastion"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-bastion"
+          - "Role" = "bastion"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0da02893c87ed0599",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 100 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0879a6bfb79bdc5bb" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_gateway will be destroyed
+  - resource "aws_instance" "aws_gateway" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-0e989ece89d4199a3" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0e989ece89d4199a3" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-03c78501574ce0134" -> null
+      - private_dns                          = "ip-10-10-0-10.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.0.10" -> null
+      - public_dns                           = "ec2-13-211-43-50.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                            = "13.211.43.50" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = false -> null
+      - subnet_id                            = "subnet-06a29a691a11e4fc5" -> null
+      - tags                                 = {
+          - "Name" = "aws-gateway"
+          - "Role" = "wg-server"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-gateway"
+          - "Role" = "wg-server"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0eca62f48a95a02a3",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 100 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0a19b142215fb4b45" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_k3s_master will be destroyed
+  - resource "aws_instance" "aws_k3s_master" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-05637e1ca4cc9f786" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-05637e1ca4cc9f786" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "c7i-flex.large" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0121ad586d68d56d9" -> null
+      - private_dns                          = "ip-10-10-1-10.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.1.10" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0abe02b7ce646ec81" -> null
+      - tags                                 = {
+          - "Name" = "aws-k3s-master"
+          - "Role" = "k3s-master"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-k3s-master"
+          - "Role" = "k3s-master"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-06ed4f3462973b7dd",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 300 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-050ca4a486a5a5a86" -> null
+          - volume_size           = 100 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_k3s_worker_1 will be destroyed
+  - resource "aws_instance" "aws_k3s_worker_1" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-0fcb12f5ef495dd4e" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0fcb12f5ef495dd4e" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "m7i-flex.large" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0935b447e455aea4a" -> null
+      - private_dns                          = "ip-10-10-1-11.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.1.11" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0abe02b7ce646ec81" -> null
+      - tags                                 = {
+          - "Name" = "aws-k3s-worker-1"
+          - "Role" = "k3s-worker"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-k3s-worker-1"
+          - "Role" = "k3s-worker"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-06ed4f3462973b7dd",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 300 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0820f0b70406c040e" -> null
+          - volume_size           = 100 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_k3s_worker_2 will be destroyed
+  - resource "aws_instance" "aws_k3s_worker_2" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-041b5168c945f03e1" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-041b5168c945f03e1" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "m7i-flex.large" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-076d3a07a53e49745" -> null
+      - private_dns                          = "ip-10-10-1-12.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.1.12" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0abe02b7ce646ec81" -> null
+      - tags                                 = {
+          - "Name" = "aws-k3s-worker-2"
+          - "Role" = "k3s-worker"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-k3s-worker-2"
+          - "Role" = "k3s-worker"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-06ed4f3462973b7dd",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 300 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0c91f6a283fe2beb2" -> null
+          - volume_size           = 100 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_security will be destroyed
+  - resource "aws_instance" "aws_security" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-0927e99cfe189988c" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0927e99cfe189988c" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-00b305bcca6f8553b" -> null
+      - private_dns                          = "ip-10-10-1-20.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.1.20" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0abe02b7ce646ec81" -> null
+      - tags                                 = {
+          - "Name" = "aws-security"
+          - "Role" = "spire-keycloak"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-security"
+          - "Role" = "spire-keycloak"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-06ed4f3462973b7dd",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 100 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0d3c196f07474b5e2" -> null
+          - volume_size           = 30 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.aws_siem will be destroyed
+  - resource "aws_instance" "aws_siem" {
+      - ami                                  = "ami-0f40b90b00456ec76" -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:instance/i-0aeb8d47c46b0e29f" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0aeb8d47c46b0e29f" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - key_name                             = "ztlab-key" -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-029be33d9eac1a008" -> null
+      - private_dns                          = "ip-10-10-2-10.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.10.2.10" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-027b00f917c4cdad3" -> null
+      - tags                                 = {
+          - "Name" = "aws-siem"
+          - "Role" = "siem"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "aws-siem"
+          - "Role" = "siem"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0d821701dd0422ad8",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "optional" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 150 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 0 -> null
+          - volume_id             = "vol-0490d4744194ee5d1" -> null
+          - volume_size           = 50 -> null
+          - volume_type           = "gp2" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_internet_gateway.ztlab will be destroyed
+  - resource "aws_internet_gateway" "ztlab" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:895600395328:internet-gateway/igw-036bb622639ad2b4d" -> null
+      - id       = "igw-036bb622639ad2b4d" -> null
+      - owner_id = "895600395328" -> null
+      - tags     = {
+          - "Name" = "ztlab-igw"
+        } -> null
+      - tags_all = {
+          - "Name" = "ztlab-igw"
+        } -> null
+      - vpc_id   = "vpc-002577c4a34cd04a8" -> null
+    }
+
+  # aws_route_table.private_egress will be destroyed
+  - resource "aws_route_table" "private_egress" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:895600395328:route-table/rtb-0d6089c86ba4008f6" -> null
+      - id               = "rtb-0d6089c86ba4008f6" -> null
+      - owner_id         = "895600395328" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - network_interface_id       = "eni-03c78501574ce0134"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ztlab-private-egress-rt"
+        } -> null
+      - tags_all         = {
+          - "Name" = "ztlab-private-egress-rt"
+        } -> null
+      - vpc_id           = "vpc-002577c4a34cd04a8" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:895600395328:route-table/rtb-084dda08576a1c8f7" -> null
+      - id               = "rtb-084dda08576a1c8f7" -> null
+      - owner_id         = "895600395328" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-036bb622639ad2b4d"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ztlab-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Name" = "ztlab-public-rt"
+        } -> null
+      - vpc_id           = "vpc-002577c4a34cd04a8" -> null
+    }
+
+  # aws_route_table_association.dmz will be destroyed
+  - resource "aws_route_table_association" "dmz" {
+      - id             = "rtbassoc-09b1b1d4403e5a4bd" -> null
+      - route_table_id = "rtb-084dda08576a1c8f7" -> null
+      - subnet_id      = "subnet-06a29a691a11e4fc5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.management will be destroyed
+  - resource "aws_route_table_association" "management" {
+      - id             = "rtbassoc-0af8d95d96743d74c" -> null
+      - route_table_id = "rtb-084dda08576a1c8f7" -> null
+      - subnet_id      = "subnet-04ba69f1a84946de9" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-068180e52408079f7" -> null
+      - route_table_id = "rtb-0d6089c86ba4008f6" -> null
+      - subnet_id      = "subnet-0abe02b7ce646ec81" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.restricted_a will be destroyed
+  - resource "aws_route_table_association" "restricted_a" {
+      - id             = "rtbassoc-0210db961c8c8cdc9" -> null
+      - route_table_id = "rtb-0d6089c86ba4008f6" -> null
+      - subnet_id      = "subnet-027b00f917c4cdad3" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.restricted_b will be destroyed
+  - resource "aws_route_table_association" "restricted_b" {
+      - id             = "rtbassoc-0825e56a6bcc7089b" -> null
+      - route_table_id = "rtb-0d6089c86ba4008f6" -> null
+      - subnet_id      = "subnet-0c6b7cf2e162705fe" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.sg_dmz will be destroyed
+  - resource "aws_security_group" "sg_dmz" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:895600395328:security-group/sg-0eca62f48a95a02a3" -> null
+      - description            = "DMZ zone security group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0eca62f48a95a02a3" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "SSH admin"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "WireGuard"
+              - from_port        = 51820
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 51820
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.0.0/16",
+                ]
+              - description      = "Forwarded traffic from internal subnets"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - name                   = "ztlab-sg-dmz" -> null
+      - owner_id               = "895600395328" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "sg-dmz"
+        } -> null
+      - tags_all               = {
+          - "Name" = "sg-dmz"
+        } -> null
+      - vpc_id                 = "vpc-002577c4a34cd04a8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.sg_management will be destroyed
+  - resource "aws_security_group" "sg_management" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:895600395328:security-group/sg-0da02893c87ed0599" -> null
+      - description            = "Management zone security group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0da02893c87ed0599" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "SSH admin"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - name                   = "ztlab-sg-management" -> null
+      - owner_id               = "895600395328" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "sg-management"
+        } -> null
+      - tags_all               = {
+          - "Name" = "sg-management"
+        } -> null
+      - vpc_id                 = "vpc-002577c4a34cd04a8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.sg_private will be destroyed
+  - resource "aws_security_group" "sg_private" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:895600395328:security-group/sg-06ed4f3462973b7dd" -> null
+      - description            = "Private zone security group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-06ed4f3462973b7dd" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.10.1.0/24",
+                  - "10.10.4.0/24",
+                ]
+              - description      = "SPIRE Server"
+              - from_port        = 8081
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 8081
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.1.0/24",
+                  - "10.44.0.0/16",
+                ]
+              - description      = "Intra-zone and cross-cloud pods"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.1.0/24",
+                ]
+              - description      = "K3s API"
+              - from_port        = 6443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 6443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.2.0/24",
+                ]
+              - description      = "Prometheus scrape"
+              - from_port        = 9090
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 9090
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.4.10/32",
+                ]
+              - description      = "SSH from bastion"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = [
+                  - "192.168.101.0/24",
+                  - "10.200.0.0/24",
+                  - "10.10.0.10/32",
+                ]
+              - description      = "crAPI OpenStack to AWS NodePort cross-cloud"
+              - from_port        = 30000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 32767
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "App traffic from DMZ"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0eca62f48a95a02a3",
+                ]
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "App traffic from DMZ"
+              - from_port        = 8080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0eca62f48a95a02a3",
+                ]
+              - self             = false
+              - to_port          = 8080
+            },
+        ] -> null
+      - name                   = "ztlab-sg-private" -> null
+      - owner_id               = "895600395328" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "sg-private"
+        } -> null
+      - tags_all               = {
+          - "Name" = "sg-private"
+        } -> null
+      - vpc_id                 = "vpc-002577c4a34cd04a8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.sg_restricted will be destroyed
+  - resource "aws_security_group" "sg_restricted" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:895600395328:security-group/sg-0d821701dd0422ad8" -> null
+      - description            = "Restricted zone security group for PLG Stack (Loki + Grafana)" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0d821701dd0422ad8" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.10.1.0/24",
+                  - "10.10.4.0/24",
+                ]
+              - description      = "Loki - log collection from all nodes"
+              - from_port        = 3100
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3100
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.4.0/24",
+                ]
+              - description      = "SSH from management"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.10.4.10/32",
+                ]
+              - description      = "Grafana web UI - from bastion only"
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3000
+            },
+        ] -> null
+      - name                   = "ztlab-sg-restricted" -> null
+      - owner_id               = "895600395328" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "sg-restricted"
+        } -> null
+      - tags_all               = {
+          - "Name" = "sg-restricted"
+        } -> null
+      - vpc_id                 = "vpc-002577c4a34cd04a8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.dmz will be destroyed
+  - resource "aws_subnet" "dmz" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:895600395328:subnet/subnet-06a29a691a11e4fc5" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.10.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-06a29a691a11e4fc5" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "895600395328" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ztlab-dmz"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "ztlab-dmz"
+        } -> null
+      - vpc_id                                         = "vpc-002577c4a34cd04a8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.management will be destroyed
+  - resource "aws_subnet" "management" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:895600395328:subnet/subnet-04ba69f1a84946de9" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.10.4.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04ba69f1a84946de9" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "895600395328" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ztlab-management"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "ztlab-management"
+        } -> null
+      - vpc_id                                         = "vpc-002577c4a34cd04a8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:895600395328:subnet/subnet-0abe02b7ce646ec81" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.10.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0abe02b7ce646ec81" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "895600395328" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ztlab-private"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "ztlab-private"
+        } -> null
+      - vpc_id                                         = "vpc-002577c4a34cd04a8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.restricted_a will be destroyed
+  - resource "aws_subnet" "restricted_a" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:895600395328:subnet/subnet-027b00f917c4cdad3" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.10.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-027b00f917c4cdad3" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "895600395328" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ztlab-restricted-a"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "ztlab-restricted-a"
+        } -> null
+      - vpc_id                                         = "vpc-002577c4a34cd04a8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.restricted_b will be destroyed
+  - resource "aws_subnet" "restricted_b" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:895600395328:subnet/subnet-0c6b7cf2e162705fe" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.10.3.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0c6b7cf2e162705fe" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "895600395328" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ztlab-restricted-b"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "ztlab-restricted-b"
+        } -> null
+      - vpc_id                                         = "vpc-002577c4a34cd04a8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.ztlab will be destroyed
+  - resource "aws_vpc" "ztlab" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:895600395328:vpc/vpc-002577c4a34cd04a8" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.10.0.0/16" -> null
+      - default_network_acl_id               = "acl-02cd32b9298b1d16d" -> null
+      - default_route_table_id               = "rtb-0b15dfdad36131181" -> null
+      - default_security_group_id            = "sg-00738c0dadf580a91" -> null
+      - dhcp_options_id                      = "dopt-0bcbcebb0f0ac60b6" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-002577c4a34cd04a8" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0b15dfdad36131181" -> null
+      - owner_id                             = "895600395328" -> null
+      - tags                                 = {
+          - "Name"    = "ztlab-vpc"
+          - "Project" = "ztlab"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "ztlab-vpc"
+          - "Project" = "ztlab"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 27 to destroy.
+
+Changes to Outputs:
+  - aws_apply_context       = {
+      - availability_zone = "ap-southeast-2a"
+      - key_pair_mode     = "pre-existing"
+      - key_pair_name     = "ztlab-key"
+      - region            = "ap-southeast-2"
+    } -> null
+  - aws_bastion_pip         = "13.211.158.202" -> null
+  - aws_gateway_eip         = "13.211.43.50" -> null
+  - aws_gateway_private_ip  = "10.10.0.10" -> null
+  - aws_instances           = {
+      - aws_bastion      = {
+          - id         = "i-0fca6f8300409077e"
+          - private_ip = "10.10.4.10"
+          - public_ip  = "13.211.158.202"
+          - role       = "bastion"
+          - subnet_id  = "subnet-04ba69f1a84946de9"
+        }
+      - aws_gateway      = {
+          - elastic_ip = "13.211.43.50"
+          - id         = "i-0e989ece89d4199a3"
+          - private_ip = "10.10.0.10"
+          - public_ip  = "13.239.222.147"
+          - role       = "wg-server"
+          - subnet_id  = "subnet-06a29a691a11e4fc5"
+        }
+      - aws_k3s_master   = {
+          - id         = "i-05637e1ca4cc9f786"
+          - private_ip = "10.10.1.10"
+          - role       = "k3s-master"
+          - subnet_id  = "subnet-0abe02b7ce646ec81"
+        }
+      - aws_k3s_worker_1 = {
+          - id         = "i-0fcb12f5ef495dd4e"
+          - private_ip = "10.10.1.11"
+          - role       = "k3s-worker"
+          - subnet_id  = "subnet-0abe02b7ce646ec81"
+        }
+      - aws_k3s_worker_2 = {
+          - id         = "i-041b5168c945f03e1"
+          - private_ip = "10.10.1.12"
+          - role       = "k3s-worker"
+          - subnet_id  = "subnet-0abe02b7ce646ec81"
+        }
+      - aws_security     = {
+          - id         = "i-0927e99cfe189988c"
+          - private_ip = "10.10.1.20"
+          - role       = "spire-keycloak"
+          - subnet_id  = "subnet-0abe02b7ce646ec81"
+        }
+      - aws_siem         = {
+          - id         = "i-0aeb8d47c46b0e29f"
+          - private_ip = "10.10.2.10"
+          - role       = "siem"
+          - subnet_id  = "subnet-027b00f917c4cdad3"
+        }
+    } -> null
+  - aws_k3s_api_tunnel      = {
+      - api_server_port    = 6443
+      - bastion_public_ip  = "13.211.158.202"
+      - k3s_master_private = "10.10.1.10"
+      - local_port         = 6444
+    } -> null
+  - aws_management_nodes    = {
+      - bastion = "10.10.4.10"
+    } -> null
+  - aws_network_topology    = {
+      - internet_gateway_id = "igw-036bb622639ad2b4d"
+      - public_route_table  = "rtb-084dda08576a1c8f7"
+      - region              = "ap-southeast-2"
+      - subnets             = {
+          - dmz          = {
+              - az   = "ap-southeast-2a"
+              - cidr = "10.10.0.0/24"
+              - id   = "subnet-06a29a691a11e4fc5"
+            }
+          - management   = {
+              - az   = "ap-southeast-2a"
+              - cidr = "10.10.4.0/24"
+              - id   = "subnet-04ba69f1a84946de9"
+            }
+          - private      = {
+              - az   = "ap-southeast-2a"
+              - cidr = "10.10.1.0/24"
+              - id   = "subnet-0abe02b7ce646ec81"
+            }
+          - restricted_a = {
+              - az   = "ap-southeast-2a"
+              - cidr = "10.10.2.0/24"
+              - id   = "subnet-027b00f917c4cdad3"
+            }
+          - restricted_b = {
+              - az   = "ap-southeast-2a"
+              - cidr = "10.10.3.0/24"
+              - id   = "subnet-0c6b7cf2e162705fe"
+            }
+        }
+      - vpc                 = {
+          - cidr = "10.10.0.0/16"
+          - id   = "vpc-002577c4a34cd04a8"
+        }
+    } -> null
+  - aws_private_nodes       = {
+      - k3s_master   = "10.10.1.10"
+      - k3s_worker_1 = "10.10.1.11"
+      - k3s_worker_2 = "10.10.1.12"
+      - security     = "10.10.1.20"
+    } -> null
+  - aws_restricted_nodes    = {
+      - siem = "10.10.2.10"
+    } -> null
+  - aws_security_groups     = {
+      - dmz        = "sg-0eca62f48a95a02a3"
+      - management = "sg-0da02893c87ed0599"
+      - private    = "sg-06ed4f3462973b7dd"
+      - restricted = "sg-0d821701dd0422ad8"
+    } -> null
+  - aws_vpc_id              = "vpc-002577c4a34cd04a8" -> null
+  - aws_wireguard_bootstrap = {
+      - eip_allocation_id   = "eipalloc-0a8de67639c579ce8"
+      - gateway_instance_id = "i-0e989ece89d4199a3"
+      - gateway_private_ip  = "10.10.0.10"
+      - gateway_public_ip   = "13.211.43.50"
+    } -> null
+aws_instance.aws_bastion: Destroying... [id=i-0fca6f8300409077e]
+aws_route_table_association.restricted_b: Destroying... [id=rtbassoc-0825e56a6bcc7089b]
+aws_instance.aws_k3s_worker_1: Destroying... [id=i-0fcb12f5ef495dd4e]
+aws_route_table_association.dmz: Destroying... [id=rtbassoc-09b1b1d4403e5a4bd]
+aws_eip_association.wg_eip_assoc: Destroying... [id=eipassoc-024c5aa62dd416705]
+aws_instance.aws_siem: Destroying... [id=i-0aeb8d47c46b0e29f]
+aws_instance.aws_k3s_worker_2: Destroying... [id=i-041b5168c945f03e1]
+aws_instance.aws_security: Destroying... [id=i-0927e99cfe189988c]
+aws_route_table_association.private: Destroying... [id=rtbassoc-068180e52408079f7]
+aws_instance.aws_k3s_master: Destroying... [id=i-05637e1ca4cc9f786]
+aws_route_table_association.restricted_b: Destruction complete after 1s
+aws_route_table_association.private: Destruction complete after 1s
+aws_route_table_association.dmz: Destruction complete after 1s
+aws_route_table_association.management: Destroying... [id=rtbassoc-0af8d95d96743d74c]
+aws_route_table_association.restricted_a: Destroying... [id=rtbassoc-0210db961c8c8cdc9]
+aws_subnet.restricted_b: Destroying... [id=subnet-0c6b7cf2e162705fe]
+aws_route_table_association.restricted_a: Destruction complete after 1s
+aws_route_table.private_egress: Destroying... [id=rtb-0d6089c86ba4008f6]
+aws_route_table_association.management: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-084dda08576a1c8f7]
+aws_eip_association.wg_eip_assoc: Destruction complete after 2s
+aws_eip.wg_gateway: Destroying... [id=eipalloc-0a8de67639c579ce8]
+aws_subnet.restricted_b: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.ztlab: Destroying... [id=igw-036bb622639ad2b4d]
+aws_route_table.private_egress: Destruction complete after 1s
+aws_instance.aws_gateway: Destroying... [id=i-0e989ece89d4199a3]
+aws_eip.wg_gateway: Destruction complete after 1s
+aws_instance.aws_bastion: Still destroying... [id=i-0fca6f8300409077e, 00m10s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 00m10s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0fcb12f5ef495dd4e, 00m10s elapsed]
+aws_instance.aws_security: Still destroying... [id=i-0927e99cfe189988c, 00m10s elapsed]
+aws_instance.aws_siem: Still destroying... [id=i-0aeb8d47c46b0e29f, 00m10s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-05637e1ca4cc9f786, 00m10s elapsed]
+aws_internet_gateway.ztlab: Still destroying... [id=igw-036bb622639ad2b4d, 00m10s elapsed]
+aws_instance.aws_gateway: Still destroying... [id=i-0e989ece89d4199a3, 00m10s elapsed]
+aws_instance.aws_bastion: Still destroying... [id=i-0fca6f8300409077e, 00m20s elapsed]
+aws_instance.aws_siem: Still destroying... [id=i-0aeb8d47c46b0e29f, 00m20s elapsed]
+aws_instance.aws_k3s_worker_1: Still destroying... [id=i-0fcb12f5ef495dd4e, 00m20s elapsed]
+aws_instance.aws_security: Still destroying... [id=i-0927e99cfe189988c, 00m20s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 00m20s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-05637e1ca4cc9f786, 00m20s elapsed]
+aws_internet_gateway.ztlab: Destruction complete after 19s
+aws_instance.aws_k3s_worker_1: Destruction complete after 22s
+aws_instance.aws_siem: Destruction complete after 22s
+aws_instance.aws_bastion: Destruction complete after 22s
+aws_security_group.sg_management: Destroying... [id=sg-0da02893c87ed0599]
+aws_subnet.management: Destroying... [id=subnet-04ba69f1a84946de9]
+aws_subnet.restricted_a: Destroying... [id=subnet-027b00f917c4cdad3]
+aws_security_group.sg_restricted: Destroying... [id=sg-0d821701dd0422ad8]
+aws_subnet.management: Destruction complete after 1s
+aws_subnet.restricted_a: Destruction complete after 1s
+aws_security_group.sg_management: Destruction complete after 1s
+aws_security_group.sg_restricted: Destruction complete after 1s
+aws_instance.aws_gateway: Still destroying... [id=i-0e989ece89d4199a3, 00m20s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 00m30s elapsed]
+aws_instance.aws_security: Still destroying... [id=i-0927e99cfe189988c, 00m30s elapsed]
+aws_instance.aws_k3s_master: Still destroying... [id=i-05637e1ca4cc9f786, 00m30s elapsed]
+aws_instance.aws_security: Destruction complete after 32s
+aws_instance.aws_k3s_master: Destruction complete after 32s
+aws_instance.aws_gateway: Still destroying... [id=i-0e989ece89d4199a3, 00m30s elapsed]
+aws_instance.aws_gateway: Destruction complete after 31s
+aws_subnet.dmz: Destroying... [id=subnet-06a29a691a11e4fc5]
+aws_subnet.dmz: Destruction complete after 1s
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 00m40s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 00m50s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 01m00s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 01m10s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 01m20s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 01m30s elapsed]
+aws_instance.aws_k3s_worker_2: Still destroying... [id=i-041b5168c945f03e1, 01m40s elapsed]
+aws_instance.aws_k3s_worker_2: Destruction complete after 1m44s
+aws_subnet.private: Destroying... [id=subnet-0abe02b7ce646ec81]
+aws_security_group.sg_private: Destroying... [id=sg-06ed4f3462973b7dd]
+aws_subnet.private: Destruction complete after 1s
+aws_security_group.sg_private: Destruction complete after 2s
+aws_security_group.sg_dmz: Destroying... [id=sg-0eca62f48a95a02a3]
+aws_security_group.sg_dmz: Destruction complete after 1s
+aws_vpc.ztlab: Destroying... [id=vpc-002577c4a34cd04a8]
+aws_vpc.ztlab: Destruction complete after 1s
+
+Destroy complete! Resources: 27 destroyed.

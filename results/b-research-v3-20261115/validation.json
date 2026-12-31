@@ -1,0 +1,65 @@
+{
+  "role": "implementation_and_offline_validation_not_acceptance",
+  "tests_passed": 27,
+  "planned_episodes": 24,
+  "planned_BOLA_episodes": 12,
+  "measured_requests_planned": 96,
+  "cells": [
+    {
+      "familiarity": "first_direct_read",
+      "pace": "burst",
+      "label": "attack",
+      "episodes": 2
+    },
+    {
+      "familiarity": "first_direct_read",
+      "pace": "burst",
+      "label": "benign",
+      "episodes": 2
+    },
+    {
+      "familiarity": "first_direct_read",
+      "pace": "slow",
+      "label": "attack",
+      "episodes": 2
+    },
+    {
+      "familiarity": "first_direct_read",
+      "pace": "slow",
+      "label": "benign",
+      "episodes": 2
+    },
+    {
+      "familiarity": "previously_read",
+      "pace": "burst",
+      "label": "attack",
+      "episodes": 4
+    },
+    {
+      "familiarity": "previously_read",
+      "pace": "burst",
+      "label": "benign",
+      "episodes": 4
+    },
+    {
+      "familiarity": "previously_read",
+      "pace": "slow",
+      "label": "attack",
+      "episodes": 4
+    },
+    {
+      "familiarity": "previously_read",
+      "pace": "slow",
+      "label": "benign",
+      "episodes": 4
+    }
+  ],
+  "historical_result": "results/http-object-fix-v3-20261115/result.json",
+  "new_live_pilot_complete": false,
+  "authenticated_authorization_exporter_connected": false,
+  "guarantee_AB_exceeds_A": false,
+  "queue": "matched-bola-v3",
+  "queue_state": "WAITING_FOR_EXISTING_FROZEN_COLLECTION",
+  "superseded_v2_before_traffic": true,
+  "old_frozen_campaign_unchanged": true
+}

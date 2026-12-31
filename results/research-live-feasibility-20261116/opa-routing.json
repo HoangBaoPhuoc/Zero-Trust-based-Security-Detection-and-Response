@@ -1,0 +1,24 @@
+{
+  "ctx-aws": {
+    "opa-config.yaml": {
+      "sha256": "7976cc4e12ef7325265cec08b003ff373a3692dcdb645f3bc94578073805a256",
+      "routing_lines": [
+        "envoy_ext_authz_grpc:",
+        "addr: :9191",
+        "path: zta/crapi/authz/allow",
+        "console: true"
+      ]
+    }
+  },
+  "ctx-openstack": {
+    "opa-config.yaml": {
+      "sha256": "571f8fa56633de1f56a9b90763a542a1726a4cc4dbd5bfdf819a9e367ddd2430",
+      "routing_lines": [
+        "envoy_ext_authz_grpc:",
+        "addr: :9191",
+        "path: zta/crapi/crosscloud/allow",
+        "console: true"
+      ]
+    }
+  }
+}

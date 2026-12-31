@@ -1,0 +1,5 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Legacy campaign intentionally stopped by user; replacing all-eight-chunks wait with explicit stopped-by-user release guard",
+  "replacement": "results/verified-bola-after-stop-20261115"
+}

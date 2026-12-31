@@ -1,0 +1,50 @@
+slow_unseen_variants positives 193 runs 9 base 0.0178 neg-control PR-AUC 0.014
+  A                            PR-AUC 0.636  recall 0.684  FPR 0.0080
+  A+B_CORE                     PR-AUC 0.614  recall 0.653  FPR 0.0075
+  A+B_CORE+B_CONTEXT           PR-AUC 0.621  recall 0.560  FPR 0.0063
+  A+B_REQUEST_GRAPH            PR-AUC 0.512  recall 0.487  FPR 0.0116
+  A+B_WORKLOAD_OBJECT          PR-AUC 0.887  recall 0.917  FPR 0.0168
+  A+B_PLUS                     PR-AUC 0.891  recall 0.922  FPR 0.0149
+  A_strong                     PR-AUC 0.964  recall 1.000  FPR 0.0150
+  A_strong+B_CORE              PR-AUC 0.976  recall 1.000  FPR 0.0139
+  A_strong+B_WORKLOAD_OBJECT   PR-AUC 0.978  recall 0.995  FPR 0.0127
+  A_strong+B_PLUS              PR-AUC 0.978  recall 1.000  FPR 0.0142
+  rule_n_obj                   PR-AUC 0.080  recall 0.026  FPR 0.0023
+  rule_n_obj_new               PR-AUC 0.018  recall 0.000  FPR 0.0000
+  d A+B_CORE minus A [-0.047492890831255644, -0.00046796168393992805]
+  d A+B_CORE+B_CONTEXT minus A [-0.04831600697339775, 0.01674776870681356]
+  d A+B_REQUEST_GRAPH minus A [-0.22822390655297428, -0.025018141014333535]
+  d A+B_WORKLOAD_OBJECT minus A [0.13979366584941927, 0.4071516298228778]
+  d A+B_PLUS minus A [0.13573687792824576, 0.409771778353376]
+  d A_strong+B_CORE minus A_strong [0.002986067531960379, 0.02836144139149499]
+  d A_strong+B_WORKLOAD_OBJECT minus A_strong [0.0034525569504207016, 0.02571353191059646]
+  d A_strong+B_PLUS minus A_strong [0.0017743676628870053, 0.030506811322047918]
+  d A_strong+B_PLUS minus A_strong+B_CORE [-0.006086345899883308, 0.005519643941319023]
+  d A minus rule_n_obj [0.3814040147349913, 0.6701992070142347]
+burst_seen_variants positives 46 runs 9 base 0.0043 neg-control PR-AUC 0.003
+  A                            PR-AUC 0.979  recall 0.978  FPR 0.0080
+  A+B_CORE                     PR-AUC 0.979  recall 0.978  FPR 0.0075
+  A+B_CORE+B_CONTEXT           PR-AUC 0.979  recall 0.978  FPR 0.0063
+  A+B_REQUEST_GRAPH            PR-AUC 0.987  recall 1.000  FPR 0.0116
+  A+B_WORKLOAD_OBJECT          PR-AUC 0.997  recall 1.000  FPR 0.0168
+  A+B_PLUS                     PR-AUC 0.996  recall 1.000  FPR 0.0149
+  A_strong                     PR-AUC 1.000  recall 1.000  FPR 0.0150
+  A_strong+B_CORE              PR-AUC 1.000  recall 1.000  FPR 0.0139
+  A_strong+B_WORKLOAD_OBJECT   PR-AUC 1.000  recall 1.000  FPR 0.0127
+  A_strong+B_PLUS              PR-AUC 1.000  recall 1.000  FPR 0.0142
+  rule_n_obj                   PR-AUC 0.677  recall 0.739  FPR 0.0023
+  rule_n_obj_new               PR-AUC 0.004  recall 0.000  FPR 0.0000
+  d A+B_CORE minus A [-1.1102230246251565e-16, 0.0014291821020999736]
+  d A+B_CORE+B_CONTEXT minus A [-0.000733907085650265, 2.220446049250313e-16]
+  d A+B_REQUEST_GRAPH minus A [-1.1102230246251565e-16, 0.019077120788081606]
+  d A+B_WORKLOAD_OBJECT minus A [-1.1102230246251565e-16, 0.06773644747393734]
+  d A+B_PLUS minus A [-1.1102230246251565e-16, 0.06190400445060764]
+  d A_strong+B_CORE minus A_strong [-2.220446049250313e-16, 2.220446049250313e-16]
+  d A_strong+B_WORKLOAD_OBJECT minus A_strong [-2.220446049250313e-16, 2.220446049250313e-16]
+  d A_strong+B_PLUS minus A_strong [-2.220446049250313e-16, 2.220446049250313e-16]
+  d A_strong+B_PLUS minus A_strong+B_CORE [-2.220446049250313e-16, 2.220446049250313e-16]
+  d A minus rule_n_obj [0.04530138364508077, 0.6234850404894647]
+
+real	8m47.269s
+user	9m34.012s
+sys	0m1.636s

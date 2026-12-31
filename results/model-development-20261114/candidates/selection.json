@@ -1,0 +1,291 @@
+{
+  "status": "EXPLORATORY_REQUIRES_INDEPENDENT_CONFIRMATION",
+  "experiments": [
+    {
+      "name": "reference",
+      "recipe": {
+        "name": "reference",
+        "object_context": false,
+        "augmentation": false
+      },
+      "metrics": {
+        "A": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9873497786211257,
+          "recall": 0.967741935483871,
+          "fpr": 0.0015860428231562252,
+          "threshold": 0.5136920809745789
+        },
+        "A+B": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9873497786211259,
+          "recall": 0.967741935483871,
+          "fpr": 0.0015860428231562252,
+          "threshold": 0.2251424640417099
+        }
+      },
+      "calibration_thresholds": {
+        "A": {
+          "pooled": 0.09122788161039352,
+          "c0015": 0.5136920809745789,
+          "c0016": 0.004616979975253344,
+          "c0017": 0.08201490342617035,
+          "c0018": 0.0875677838921547
+        },
+        "A+B": {
+          "pooled": 0.04355933144688606,
+          "c0015": 0.2251424640417099,
+          "c0016": 0.005367479752749205,
+          "c0017": 0.03509614244103432,
+          "c0018": 0.06262023746967316
+        }
+      },
+      "feasible_on_development": true
+    },
+    {
+      "name": "object_context",
+      "recipe": {
+        "name": "object_context",
+        "object_context": true,
+        "augmentation": false
+      },
+      "metrics": {
+        "A": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "threshold": 0.012451548129320145
+        },
+        "A+B": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "threshold": 0.009264240972697735
+        }
+      },
+      "calibration_thresholds": {
+        "A": {
+          "pooled": 0.01099446415901184,
+          "c0015": 0.012451548129320145,
+          "c0016": 0.0015681702643632889,
+          "c0017": 0.012451548129320145,
+          "c0018": 0.01099446415901184
+        },
+        "A+B": {
+          "pooled": 0.008360909298062325,
+          "c0015": 0.009264240972697735,
+          "c0016": 0.0014057224616408348,
+          "c0017": 0.009264240972697735,
+          "c0018": 0.008360909298062325
+        }
+      },
+      "feasible_on_development": true,
+      "development_ci_AB_minus_A": [
+        0.0,
+        0.0
+      ],
+      "development_negative_control_pr_auc": 0.029433173688323516,
+      "development_base_rate": 0.023993808049535603
+    },
+    {
+      "name": "burst_thinning",
+      "recipe": {
+        "name": "burst_thinning",
+        "object_context": false,
+        "augmentation": true
+      },
+      "metrics": {
+        "A": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9836149513568869,
+          "recall": 0.967741935483871,
+          "fpr": 0.004758128469468675,
+          "threshold": 0.4085443615913391
+        },
+        "A+B": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9933829611248964,
+          "recall": 0.967741935483871,
+          "fpr": 0.0031720856463124504,
+          "threshold": 0.5434916019439697
+        }
+      },
+      "calibration_thresholds": {
+        "A": {
+          "pooled": 0.3041627109050751,
+          "c0015": 0.4085443615913391,
+          "c0016": 0.019371559843420982,
+          "c0017": 0.15167087316513062,
+          "c0018": 0.06475550681352615
+        },
+        "A+B": {
+          "pooled": 0.16549810767173767,
+          "c0015": 0.5434916019439697,
+          "c0016": 0.02734469249844551,
+          "c0017": 0.08912619948387146,
+          "c0018": 0.16549810767173767
+        }
+      },
+      "feasible_on_development": true
+    },
+    {
+      "name": "context_and_thinning",
+      "recipe": {
+        "name": "context_and_thinning",
+        "object_context": true,
+        "augmentation": true
+      },
+      "metrics": {
+        "A": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9999999999999999,
+          "recall": 1.0,
+          "fpr": 0.0007930214115781126,
+          "threshold": 0.00816830899566412
+        },
+        "A+B": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 1.0,
+          "recall": 1.0,
+          "fpr": 0.007137192704203013,
+          "threshold": 0.00540457759052515
+        }
+      },
+      "calibration_thresholds": {
+        "A": {
+          "pooled": 0.006958769168704748,
+          "c0015": 0.006986380089074373,
+          "c0016": 0.0033265359234064817,
+          "c0017": 0.00816830899566412,
+          "c0018": 0.006403469946235418
+        },
+        "A+B": {
+          "pooled": 0.005325399339199066,
+          "c0015": 0.00540457759052515,
+          "c0016": 0.0033164331689476967,
+          "c0017": 0.005325399339199066,
+          "c0018": 0.004017953760921955
+        }
+      },
+      "feasible_on_development": true
+    }
+  ],
+  "selected": "object_context",
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "max_depth": 4,
+    "min_child_weight": 10
+  },
+  "source_sha256": {
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py": "6c3d95a304daa3c4e40d208b4f187f900c2cf8698e2da6f1dcab441f7035ce2b",
+    "ml/object_context.py": "59904be4e2d62e910b982f5e30f8dcbe365725278be5063bd5af1f95bdcd8832",
+    "docs/MODEL-DEVELOPMENT-PROTOCOL-2026-11-14.json": "e7e6bd89704bb4975b466590bf555f7ffe1e05bf5d68a356e2c912020565d7c8",
+    "results/final/param_select_clean/chosen.json": "b3393524f505a9478e0f99cfd0ce1b0c057fb038f2e11a3268c75e7292bc7c73",
+    "results/final/features_v2/c0001-20261031T043811__features_v2_w300s60.csv.gz": "a8d99d9f24c60f80908e7d233a1d5f4a551dcb3bb14db338945f93362034872d",
+    "results/final/features_v2/c0002-20261031T113142__features_v2_w300s60.csv.gz": "8645a9509bce966ffb79466aef120cff8912bebc766ed24adf14ee1f821fee48",
+    "results/final/features_v2/c0003-20261031T182714__features_v2_w300s60.csv.gz": "9a1aa728d5671d76791df490602848a7eb2c9bb02e8e61adcff01bdca81d9517",
+    "results/final/features_v2/c0004-20261101T012459__features_v2_w300s60.csv.gz": "5715802b4ead18e2944d1fd6e7298b4b121f86bb68976b193aebd08b9917ae3b",
+    "results/final/features_v2/c0005-20261101T082103__features_v2_w300s60.csv.gz": "6c43ef3d74455ddf154e1a4a7a8106fa145578f20fbda37a35e5363b4f11b12b",
+    "results/final/features_v2/c0006-20261101T151907__features_v2_w300s60.csv.gz": "066927f0e4f6663198c1f89686217c4ec7d85ac055430696994a67d80b2fbd14",
+    "results/final/features_v2/c0007-20261101T221950__features_v2_w300s60.csv.gz": "49ac5e3a9098a030995e78f314240c68f71000a4f1e51d09fa3a6b9c790f8a13",
+    "results/final/features_v2/c0008-20261102T051917__features_v2_w300s60.csv.gz": "7e2360106b3d9d9cbd4c8f955f37e6554fbfa3eef93bc9799f5538eeca33cdfe",
+    "results/final/features_v2/c0009-20261102T122012__features_v2_w300s60.csv.gz": "3b38fbd996122c7d6b744830a217abe336f13cca736807ee96228604d1ca3b16",
+    "results/final/features_v2/c0010-20261102T192339__features_v2_w300s60.csv.gz": "2c06b7ce631a53ed80268a41198fdacdeeb4a0ec335de428e75dd5988d329027",
+    "results/final/features_v2/c0011-20261103T023003__features_v2_w300s60.csv.gz": "014b583f7aff131a9f02cb009cbfdc12948892f71683f1364acdb507f26f6059",
+    "results/final/features_v2/c0012-20261103T093355__features_v2_w300s60.csv.gz": "6b1741400ee06a165407e9bc85c2e5f140aaa025cff80a0fb4aa16f5ebc89d48",
+    "results/final/features_v2/c0013-20261103T164125__features_v2_w300s60.csv.gz": "d9f57302a649537ee40ed314cdadcf837a2707cf855ee51961798ce2950eff07",
+    "results/final/features_v2/c0014-20261103T235038__features_v2_w300s60.csv.gz": "c87ccb14fb2331666e9ed356b2e80d74dfb26ff99034a3ed3862b25aca075397",
+    "results/final/features_v2/c0015-20261104T065754__features_v2_w300s60.csv.gz": "f9e90bde47cbe3d873f48977dca013f80f5391bd0615b8fe3f3d6f3b809b9d83",
+    "results/final/features_v2/c0016-20261104T140743__features_v2_w300s60.csv.gz": "1e5d17751b477bdf859ad99d8a28972fc803377c424f9dd57d100fa4cfe3c56d",
+    "results/final/features_v2/c0017-20261104T212233__features_v2_w300s60.csv.gz": "d00dcb341e1ee698c2910c7d2413ef4de375c2150695743fb639291b461c5c40",
+    "results/final/features_v2/c0018-20261105T043355__features_v2_w300s60.csv.gz": "039a314f31189da7db8c179d52b0bc4bb33cb40597562416b3095978add4ad59",
+    "results/final/features_v2/c0020-20261106T013308__features_v2_w300s60.csv.gz": "58ddb10303b6233b34248b5c5b5fa471683cea0e05941e3c83a21bca76044d45",
+    "results/final/features_v2/c0021-20261106T084456__features_v2_w300s60.csv.gz": "2cf22f3473dbd34112fed821afe3a4a4a3fa09b84ba347797edbcdb744e7a921",
+    "results/final/features_v2/c0022-20261106T160024__features_v2_w300s60.csv.gz": "f4030791c7a2094731ac9566aeb4ff01c932eb78fec192026bcef7ec811aa042",
+    "results/final/xuser/c0001-20261031T043811.pkl.gz": "63e8cc3b5e10f4240bcdec296fba49be3ef48a34d13d33651eed483cdb53b13a",
+    "results/final/xuser/c0002-20261031T113142.pkl.gz": "2eb678e2c2a78cb5aafda2018cde3450de04624abda302b9f913cb26aa6d3ca9",
+    "results/final/xuser/c0003-20261031T182714.pkl.gz": "382b15a1a62f8e8301322bde876e61e21855f5f468775ea9882639ad5dad08df",
+    "results/final/xuser/c0004-20261101T012459.pkl.gz": "4ba873b05484a6e89cade1a31d49d512c928a4de701492441ddce5de95442a52",
+    "results/final/xuser/c0005-20261101T082103.pkl.gz": "99d6831cbd609b47d5c87880f10b1f01091b582b88c316664fff995ac571a99d",
+    "results/final/xuser/c0006-20261101T151907.pkl.gz": "a1f12baeb39cfbad52fd884cf757d8a4ef8712db666874de3b50296ee4c7c2a9",
+    "results/final/xuser/c0007-20261101T221950.pkl.gz": "f3ffaf6113727cff57310069a802502cd154a29a9230c7d03e629b2ca35acfa9",
+    "results/final/xuser/c0008-20261102T051917.pkl.gz": "0e8aa225b05590be8f1ad7aaa756fa925f3763add8125fb29c870dd882643ede",
+    "results/final/xuser/c0009-20261102T122012.pkl.gz": "6cdcf44d4a6da328d2714cedd39767e130b2099b13359c47e44afa28e5cb65f3",
+    "results/final/xuser/c0010-20261102T192339.pkl.gz": "6f9f8d86baf8ef150a0e5ea0e370b5eeb4e890981ff8cf329af20b22c05a16df",
+    "results/final/xuser/c0011-20261103T023003.pkl.gz": "b69b352648dc2b8456dba79de78eba7cfd233b2e14f77844eb48003b72ea3975",
+    "results/final/xuser/c0012-20261103T093355.pkl.gz": "8d22ddf03e88db147fe9fb2cc465f7a267edb1f9699654a8e2789e61eeef445e",
+    "results/final/xuser/c0013-20261103T164125.pkl.gz": "0903cbe94be47176d6d83d91d28f60b313554c0b103f5df1609c47462705e549",
+    "results/final/xuser/c0014-20261103T235038.pkl.gz": "6891a029932049e92003eb00d7f477b01031daceefaf2bb167ad2a8218105693",
+    "results/final/xuser/c0015-20261104T065754.pkl.gz": "9c5f315c06a6b312a391e236b65b0d10484a804d18f84931c88c83b94e078163",
+    "results/final/xuser/c0016-20261104T140743.pkl.gz": "cc8e64c703338ae8162aa45ae79ae218bdf6c4ae8f12e5de156bb0340341d063",
+    "results/final/xuser/c0017-20261104T212233.pkl.gz": "fdb15953a2acdf42d4f1faa1c69e357cff2225bc66c6cc967f116b5fb1179779",
+    "results/final/xuser/c0018-20261105T043355.pkl.gz": "0ab48db54cba8b19af306a61aa7677f484198ccc65c8adc9315d874bde497cf8",
+    "results/final/xuser/c0020-20261106T013308.pkl.gz": "6e177f2cfb43c9cd07f97047a78ab5ca4848efb68a8b8a0c152fe37cd0f01b30",
+    "results/final/xuser/c0021-20261106T084456.pkl.gz": "473d3aa5a78db0efb6e4acdd25b7f0e36e1866b18922bc53a88ec8575026986a",
+    "results/final/xuser/c0022-20261106T160024.pkl.gz": "35671d12f9d4124526dd20e12bcc7f84d341332cbbb2643215f627a337af066e"
+  },
+  "partitions": {
+    "fit": {
+      "windows": 8852,
+      "positive_windows": 207,
+      "positive_runs": 42,
+      "chunks": [
+        "c0001",
+        "c0002",
+        "c0003",
+        "c0004",
+        "c0005",
+        "c0006",
+        "c0007",
+        "c0008",
+        "c0009",
+        "c0010",
+        "c0011",
+        "c0012",
+        "c0013"
+      ]
+    },
+    "calibration": {
+      "windows": 2642,
+      "positive_windows": 65,
+      "positive_runs": 14,
+      "chunks": [
+        "c0015",
+        "c0016",
+        "c0017",
+        "c0018"
+      ]
+    },
+    "selection": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "positive_runs": 6,
+      "chunks": [
+        "c0021",
+        "c0022"
+      ]
+    }
+  },
+  "confirmation_complete": false
+}

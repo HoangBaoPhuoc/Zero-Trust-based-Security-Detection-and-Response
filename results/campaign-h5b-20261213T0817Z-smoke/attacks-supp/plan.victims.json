@@ -1,0 +1,64 @@
+{
+  "H5U001": "victim05",
+  "H5U002": "victim04",
+  "H5U003": "victim01",
+  "H5U004": "victim07",
+  "H5U005": "victim01",
+  "H5U006": "victim11",
+  "H5U007": "victim08",
+  "H5U008": "victim06",
+  "H5U009": "victim07",
+  "H5U010": "victim12",
+  "H5U011": "victim02",
+  "H5U012": "victim05",
+  "H5U013": "victim06",
+  "H5U014": "victim10",
+  "H5U015": "victim11",
+  "H5U016": "victim10",
+  "H5U017": [
+    "victim06",
+    "victim02",
+    "victim04",
+    "victim03"
+  ],
+  "H5U018": "victim05",
+  "H5U019": "victim09",
+  "H5U020": "victim12",
+  "H5U021": "victim11",
+  "H5U022": "victim03",
+  "H5U023": "victim09",
+  "H5U024": [
+    "victim09",
+    "victim01",
+    "victim03",
+    "victim06"
+  ],
+  "H5U025": "victim08",
+  "H5U026": "victim12",
+  "H5U027": [
+    "victim02",
+    "victim07",
+    "victim08",
+    "victim10"
+  ],
+  "H5U028": [
+    "victim06",
+    "victim03",
+    "victim08",
+    "victim11"
+  ],
+  "H5U029": [
+    "victim07",
+    "victim10",
+    "victim12",
+    "victim09"
+  ],
+  "H5U030": [
+    "victim09",
+    "victim02",
+    "victim08",
+    "victim03"
+  ],
+  "H5U031": "victim12",
+  "H5U032": "victim07"
+}

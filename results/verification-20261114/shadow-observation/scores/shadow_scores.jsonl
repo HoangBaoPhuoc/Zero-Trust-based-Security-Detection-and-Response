@@ -1,0 +1,2 @@
+{"ts": "2026-11-14T16:20:46.924656+00:00", "entity": "admin", "window_start": 1794673020.0, "window_end": 1794673320.0, "risk": 0.998, "alert": false, "model_scope": "same-user", "threshold": 0.32905226945877075, "warmup": true}
+{"ts": "2026-11-14T16:20:46.924817+00:00", "entity": "testuser01", "window_start": 1794673200.0, "window_end": 1794673500.0, "risk": 0.0002, "alert": false, "model_scope": "same-user", "threshold": 0.32905226945877075, "warmup": true}

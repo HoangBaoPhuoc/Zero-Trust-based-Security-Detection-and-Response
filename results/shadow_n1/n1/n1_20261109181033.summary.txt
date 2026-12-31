@@ -1,0 +1,3 @@
+[n1] KHÚC XONG: requests=36496 codes={'200': 36480, '400': 16} non200=16 (0.04%) ngưỡng=1.0%
+[n1] theo hồ sơ: {'viewer': 6844, 'ultra_long': 88, 'long': 15316, 'buyer': 9695, 'mechanic': 4553}
+[n1] KẾT LUẬN: OK (<1.0%)

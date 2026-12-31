@@ -1,0 +1,11 @@
+2026-11-16T10:05:47Z WAITING_FOR_EXPLICIT_STOP_RELEASE_AND_NO_OTHER_GENERATORS
+2026-11-16T10:05:47Z VERIFY_LIVE_POLICY_AND_IMAGE_SNAPSHOT
+2026-11-16T10:06:17Z PAIR_SESSION_PILOT_START; counterbalanced first-read/known-object and burst/slow; same actors with both rights outcomes; no model training
+2026-11-16T14:59:20Z EXPORT_START
+2026-11-16T15:14:07Z VERIFY_TRACE_AND_BUILD_VERSIONED_FEATURES
+2026-11-16T15:14:14Z AUDIT_ORIGINAL_B_OBSERVABILITY
+2026-11-16T15:14:15Z PILOT_FINISHED; paired outcomes and per-episode traces verified; not ML confirmation; no automatic long campaign or deployment
+2026-11-16T15:14:15Z EXIT=0
+2026-11-16T15:14:16Z HTTP_CONTROLS_PREPARED; development data only; no automatic training or deployment
+2026-11-16T15:14:18Z TIMING_AUDIT_FINISHED; inspect B observability and timing control before any long campaign
+2026-11-16T15:14:18Z EXPERIMENT_EXIT=0

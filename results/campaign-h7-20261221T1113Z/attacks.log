@@ -1,0 +1,237 @@
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 190, in _build_real
+    code, body, row = client.request(actor, 'GET', '/identity/api/v2/vehicle/vehicles')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 183, in request
+    self.login(user)
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 150, in login
+    v5.sessions.PairSessionClient.login(self, actor)
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/pair_session_collector.py", line 54, in login
+    raise RuntimeError('Pair setup login failed; no measurement issued')
+RuntimeError: Pair setup login failed; no measurement issued
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_attacks_env2.py", line 98, in cmd_run
+    result = adapter.run_unit(frozen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_h7.py", line 101, in run_unit
+    _RUNNER = v7._build_real()
+              ^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_adapter_v7.py", line 137, in _build_real
+    raise ValueError('Preserve previous output; use a new CAMPAIGN_OUT')
+ValueError: Preserve previous output; use a new CAMPAIGN_OUT

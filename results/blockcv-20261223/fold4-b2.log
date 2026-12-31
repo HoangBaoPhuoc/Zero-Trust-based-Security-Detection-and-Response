@@ -1,0 +1,1 @@
+{'fold': 4, 'budget': 2.0, 'model': 'XGB', 'k': 2, 'inner': '200/207 @1.89', 'days': np.float64(3.64), 'caught': 73, 'units': 74, 'fa': np.float64(1.37), 'prec': 0.98}

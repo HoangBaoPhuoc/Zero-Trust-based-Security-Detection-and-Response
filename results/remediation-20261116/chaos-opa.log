@@ -1,0 +1,9 @@
+[chaos_opa_failover] Baseline — bff → crapi-web (qua mesh + OPA)
+[chaos_opa_failover] Scale opa-server → 0 (cả 3 replica)
+[chaos_opa_failover]   attempt 1 (OPA down) → 403
+[chaos_opa_failover]   attempt 2 (OPA down) → 403
+[chaos_opa_failover]   attempt 3 (OPA down) → 403
+[chaos_opa_failover] 3/3 request → 403/503 khi OPA down — xác nhận **fail-closed** thật
+[chaos_opa_failover] khôi phục opa-server → 3 replica
+[chaos_opa_failover] PASS: chaos_opa_failover — 3/3 fail-closed khi OPA down; phục hồi OK
+[chaos_opa_failover] khôi phục opa-server → 3 replica

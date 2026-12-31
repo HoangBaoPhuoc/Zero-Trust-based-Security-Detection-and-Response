@@ -1,0 +1,22 @@
+built 01:48:34
+done 0 mech XGBoost 0 01:49:30
+done 0 plain XGBoost 0 01:49:53
+done 1 mech XGBoost 0 01:50:42
+done 1 plain XGBoost 0 01:50:43
+done 0 mech ExtraTrees 0 01:51:07
+done 0 plain ExtraTrees 0 01:51:31
+done 2 plain XGBoost 0 01:52:17
+done 2 mech XGBoost 0 01:52:19
+done 1 mech ExtraTrees 0 01:52:56
+done 1 plain ExtraTrees 0 01:53:24
+done 3 plain XGBoost 0 01:54:10
+done 3 mech XGBoost 0 01:54:12
+done 2 mech ExtraTrees 0 01:54:41
+done 2 plain ExtraTrees 0 01:55:05
+done 4 plain XGBoost 0 01:55:53
+done 4 mech XGBoost 0 01:55:53
+done 3 mech ExtraTrees 0 01:56:33
+done 3 plain ExtraTrees 0 01:56:54
+done 4 mech ExtraTrees 0 01:58:01
+done 4 plain ExtraTrees 0 01:58:21
+FINISHED

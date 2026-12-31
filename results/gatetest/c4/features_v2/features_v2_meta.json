@@ -1,0 +1,128 @@
+[
+  {
+    "chunk_id": "c0001-gate",
+    "n_events": 3698,
+    "n_rows": 144,
+    "labels": {
+      "benign": 125,
+      "benign_noise": 3,
+      "attack": 10,
+      "attack_idle": 6
+    },
+    "identity": {
+      "opa_events": 1296,
+      "user_from_cookie": 413,
+      "user_from_none": 814,
+      "user_from_jwt": 69
+    },
+    "sid_map": 8,
+    "trace_user": 210,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0001-gate__features_v2_w300s60.csv.gz"
+  },
+  {
+    "chunk_id": "c0002-gate",
+    "n_events": 3670,
+    "n_rows": 132,
+    "labels": {
+      "attack_idle": 5,
+      "benign": 114,
+      "attack": 10,
+      "benign_noise": 3
+    },
+    "identity": {
+      "opa_events": 1300,
+      "user_from_cookie": 143,
+      "user_from_none": 992,
+      "user_from_jwt": 165
+    },
+    "sid_map": 6,
+    "trace_user": 218,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0002-gate__features_v2_w300s60.csv.gz"
+  },
+  {
+    "chunk_id": "c0003-gate",
+    "n_events": 3307,
+    "n_rows": 137,
+    "labels": {
+      "benign": 118,
+      "attack_idle": 11,
+      "benign_noise": 8
+    },
+    "identity": {
+      "opa_events": 1182,
+      "user_from_none": 894,
+      "user_from_cookie": 164,
+      "user_from_jwt": 124
+    },
+    "sid_map": 4,
+    "trace_user": 181,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0003-gate__features_v2_w300s60.csv.gz"
+  },
+  {
+    "chunk_id": "c0004-gate",
+    "n_events": 3078,
+    "n_rows": 123,
+    "labels": {
+      "attack_idle": 4,
+      "benign": 104,
+      "benign_noise": 15
+    },
+    "identity": {
+      "opa_events": 1151,
+      "user_from_none": 803,
+      "user_from_cookie": 259,
+      "user_from_jwt": 89
+    },
+    "sid_map": 8,
+    "trace_user": 178,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0004-gate__features_v2_w300s60.csv.gz"
+  },
+  {
+    "chunk_id": "c0005-gate",
+    "n_events": 3323,
+    "n_rows": 118,
+    "labels": {
+      "benign": 104,
+      "benign_noise": 14
+    },
+    "identity": {
+      "opa_events": 1200,
+      "user_from_none": 822,
+      "user_from_cookie": 275,
+      "user_from_jwt": 103
+    },
+    "sid_map": 7,
+    "trace_user": 199,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0005-gate__features_v2_w300s60.csv.gz"
+  },
+  {
+    "chunk_id": "c0006-gate",
+    "n_events": 3308,
+    "n_rows": 128,
+    "labels": {
+      "benign": 116,
+      "benign_noise": 12
+    },
+    "identity": {
+      "opa_events": 1192,
+      "user_from_none": 790,
+      "user_from_cookie": 329,
+      "user_from_jwt": 73
+    },
+    "sid_map": 8,
+    "trace_user": 186,
+    "window": 300,
+    "step": 60,
+    "table": "results/gatetest/c4/features_v2/c0006-gate__features_v2_w300s60.csv.gz"
+  }
+]

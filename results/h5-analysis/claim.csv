@@ -1,0 +1,5 @@
+pct,ml,against,ml_unit_recall,other_unit_recall,ml_alerts_per_day,other_alerts_per_day,ml_beats
+99,XGBoost base,single A_frac_obj_new,1.0,0.75,146.3786531130877,27.445997458703943,False
+99,XGBoost base,rule new_obj AND popularity>=1,1.0,0.8,146.3786531130877,0.0,False
+999,XGBoost base,single A_frac_obj_new,1.0,0.0,18.29733163913596,0.0,False
+999,XGBoost base,rule new_obj AND popularity>=1,1.0,0.8,18.29733163913596,0.0,False

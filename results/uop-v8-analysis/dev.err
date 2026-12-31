@@ -1,0 +1,39 @@
+01:17:07 train 31039 windows (131 attack) | val 17096 (51 attack)
+01:17:20 A IForest done
+01:17:52 A LOF done
+01:18:03 A OCSVM done
+01:18:06 A XGBoost done
+01:18:13 UOP IForest done
+01:18:26 UOP LOF done
+01:18:35 UOP OCSVM done
+01:18:37 UOP XGBoost done
+01:18:44 UOP_noPDP IForest done
+01:18:53 UOP_noPDP LOF done
+01:19:02 UOP_noPDP OCSVM done
+01:19:04 UOP_noPDP XGBoost done
+01:19:13 A+UOP IForest done
+01:19:22 A+UOP LOF done
+01:19:34 A+UOP OCSVM done
+01:19:36 A+UOP XGBoost done
+01:19:44 A+UOP_noPDP IForest done
+01:19:52 A+UOP_noPDP LOF done
+01:20:04 A+UOP_noPDP OCSVM done
+01:20:06 A+UOP_noPDP XGBoost done
+01:20:15 A+UOP_rec IForest done
+01:20:23 A+UOP_rec LOF done
+01:20:35 A+UOP_rec OCSVM done
+01:20:37 A+UOP_rec XGBoost done
+01:20:45 A+UOP+owner(upper) IForest done
+01:20:54 A+UOP+owner(upper) LOF done
+01:21:08 A+UOP+owner(upper) OCSVM done
+01:21:10 A+UOP+owner(upper) XGBoost done
+01:23:38 thinning 0.0 done
+01:25:18 thinning 0.25 done
+01:26:58 thinning 0.5 done
+01:28:37 thinning 0.75 done
+01:30:18 thinning 0.9 done
+01:30:59 thinning 1.0 done
+
+real	15m27.664s
+user	24m35.098s
+sys	0m10.548s

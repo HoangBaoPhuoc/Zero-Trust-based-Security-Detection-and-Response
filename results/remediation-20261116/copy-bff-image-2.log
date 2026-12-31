@@ -1,0 +1,54 @@
+[WARNING]: Host 'aws_k3s_worker_2' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_master' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_worker_1' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+aws_k3s_worker_2 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "d3514d307b352af974afe716b4724057cf8fd513",
+    "dest": "/tmp/ztlab-bff-repair-20261116-2.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "0144d692ed3ac296269417866ba808e8",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74557440,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849598.6828532-3633400-163060617336487/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_master | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "d3514d307b352af974afe716b4724057cf8fd513",
+    "dest": "/tmp/ztlab-bff-repair-20261116-2.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "0144d692ed3ac296269417866ba808e8",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74557440,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849598.3451407-3633398-193406813504035/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_worker_1 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "d3514d307b352af974afe716b4724057cf8fd513",
+    "dest": "/tmp/ztlab-bff-repair-20261116-2.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "0144d692ed3ac296269417866ba808e8",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74557440,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849598.506036-3633399-19998618638888/.source.tar",
+    "state": "file",
+    "uid": 1000
+}

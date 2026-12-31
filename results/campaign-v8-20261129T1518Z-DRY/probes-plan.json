@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "start": 1795965716,
+  "end": 1796570516.0,
+  "seed": 23520414,
+  "min_gap": 1200,
+  "guard": 300,
+  "probes": [
+    {
+      "family": "bfla",
+      "t": 1795974789.2,
+      "variant": 0,
+      "probe_id": "P001"
+    },
+    {
+      "family": "step_up",
+      "t": 1795976222.6,
+      "variant": 0,
+      "probe_id": "P002"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1795978530.3,
+      "variant": 0,
+      "probe_id": "P003"
+    },
+    {
+      "family": "bfla",
+      "t": 1795979767.7,
+      "variant": 1,
+      "probe_id": "P004"
+    },
+    {
+      "family": "step_up",
+      "t": 1795983864.5,
+      "variant": 0,
+      "probe_id": "P005"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1795987002.4,
+      "variant": 0,
+      "probe_id": "P006"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1795996134.2,
+      "variant": 0,
+      "probe_id": "P007"
+    },
+    {
+      "family": "bfla",
+      "t": 1796003260.2,
+      "variant": 1,
+      "probe_id": "P008"
+    },
+    {
+      "family": "bfla",
+      "t": 1796005804.2,
+      "variant": 1,
+      "probe_id": "P009"
+    },
+    {
+      "family": "step_up",
+      "t": 1796007144.6,
+      "variant": 0,
+      "probe_id": "P010"
+    },
+    {
+      "family": "bfla",
+      "t": 1796010280.5,
+      "variant": 1,
+      "probe_id": "P011"
+    },
+    {
+      "family": "step_up",
+      "t": 1796013992.1,
+      "variant": 0,
+      "probe_id": "P012"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796019544.4,
+      "variant": 0,
+      "probe_id": "P013"
+    },
+    {
+      "family": "step_up",
+      "t": 1796026908.0,
+      "variant": 0,
+      "probe_id": "P014"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796038322.5,
+      "variant": 0,
+      "probe_id": "P015"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796046482.0,
+      "variant": 0,
+      "probe_id": "P016"
+    },
+    {
+      "family": "step_up",
+      "t": 1796056854.9,
+      "variant": 0,
+      "probe_id": "P017"
+    },
+    {
+      "family": "bfla",
+      "t": 1796058355.7,
+      "variant": 0,
+      "probe_id": "P018"
+    },
+    {
+      "family": "bfla",
+      "t": 1796065718.9,
+      "variant": 0,
+      "probe_id": "P019"
+    },
+    {
+      "family": "bfla",
+      "t": 1796072497.7,
+      "variant": 0,
+      "probe_id": "P020"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796074291.0,
+      "variant": 1,
+      "probe_id": "P021"
+    },
+    {
+      "family": "step_up",
+      "t": 1796081143.8,
+      "variant": 0,
+      "probe_id": "P022"
+    },
+    {
+      "family": "bfla",
+      "t": 1796089373.9,
+      "variant": 0,
+      "probe_id": "P023"
+    },
+    {
+      "family": "bfla",
+      "t": 1796095993.2,
+      "variant": 1,
+      "probe_id": "P024"
+    },
+    {
+      "family": "step_up",
+      "t": 1796105419.4,
+      "variant": 0,
+      "probe_id": "P025"
+    },
+    {
+      "family": "step_up",
+      "t": 1796113131.2,
+      "variant": 0,
+      "probe_id": "P026"
+    },
+    {
+      "family": "bfla",
+      "t": 1796115743.0,
+      "variant": 1,
+      "probe_id": "P027"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796119320.8,
+      "variant": 0,
+      "probe_id": "P028"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796123549.3,
+      "variant": 1,
+      "probe_id": "P029"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796131501.9,
+      "variant": 0,
+      "probe_id": "P030"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796135302.7,
+      "variant": 0,
+      "probe_id": "P031"
+    },
+    {
+      "family": "bfla",
+      "t": 1796138958.0,
+      "variant": 1,
+      "probe_id": "P032"
+    },
+    {
+      "family": "step_up",
+      "t": 1796142476.5,
+      "variant": 0,
+      "probe_id": "P033"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796151929.7,
+      "variant": 0,
+      "probe_id": "P034"
+    },
+    {
+      "family": "step_up",
+      "t": 1796158176.9,
+      "variant": 0,
+      "probe_id": "P035"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796159472.1,
+      "variant": 0,
+      "probe_id": "P036"
+    },
+    {
+      "family": "step_up",
+      "t": 1796160813.4,
+      "variant": 0,
+      "probe_id": "P037"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796165845.7,
+      "variant": 1,
+      "probe_id": "P038"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796167101.8,
+      "variant": 0,
+      "probe_id": "P039"
+    },
+    {
+      "family": "bfla",
+      "t": 1796171769.4,
+      "variant": 0,
+      "probe_id": "P040"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796182898.3,
+      "variant": 0,
+      "probe_id": "P041"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796186101.2,
+      "variant": 0,
+      "probe_id": "P042"
+    },
+    {
+      "family": "step_up",
+      "t": 1796193556.0,
+      "variant": 0,
+      "probe_id": "P043"
+    },
+    {
+      "family": "step_up",
+      "t": 1796197744.9,
+      "variant": 0,
+      "probe_id": "P044"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796205447.7,
+      "variant": 0,
+      "probe_id": "P045"
+    },
+    {
+      "family": "step_up",
+      "t": 1796209882.2,
+      "variant": 0,
+      "probe_id": "P046"
+    },
+    {
+      "family": "bfla",
+      "t": 1796214044.9,
+      "variant": 1,
+      "probe_id": "P047"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796216623.2,
+      "variant": 0,
+      "probe_id": "P048"
+    },
+    {
+      "family": "bfla",
+      "t": 1796220421.5,
+      "variant": 0,
+      "probe_id": "P049"
+    },
+    {
+      "family": "bfla",
+      "t": 1796229194.4,
+      "variant": 1,
+      "probe_id": "P050"
+    },
+    {
+      "family": "bfla",
+      "t": 1796234260.1,
+      "variant": 1,
+      "probe_id": "P051"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796237686.3,
+      "variant": 1,
+      "probe_id": "P052"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796240400.4,
+      "variant": 1,
+      "probe_id": "P053"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796243994.7,
+      "variant": 1,
+      "probe_id": "P054"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796249983.4,
+      "variant": 1,
+      "probe_id": "P055"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796252653.1,
+      "variant": 0,
+      "probe_id": "P056"
+    },
+    {
+      "family": "bfla",
+      "t": 1796265720.8,
+      "variant": 0,
+      "probe_id": "P057"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796268465.1,
+      "variant": 0,
+      "probe_id": "P058"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796271212.8,
+      "variant": 0,
+      "probe_id": "P059"
+    },
+    {
+      "family": "bfla",
+      "t": 1796279679.4,
+      "variant": 0,
+      "probe_id": "P060"
+    },
+    {
+      "family": "step_up",
+      "t": 1796280921.5,
+      "variant": 0,
+      "probe_id": "P061"
+    },
+    {
+      "family": "step_up",
+      "t": 1796284358.5,
+      "variant": 0,
+      "probe_id": "P062"
+    },
+    {
+      "family": "bfla",
+      "t": 1796288535.9,
+      "variant": 0,
+      "probe_id": "P063"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796307423.3,
+      "variant": 0,
+      "probe_id": "P064"
+    },
+    {
+      "family": "bfla",
+      "t": 1796310635.6,
+      "variant": 1,
+      "probe_id": "P065"
+    },
+    {
+      "family": "bfla",
+      "t": 1796312275.0,
+      "variant": 1,
+      "probe_id": "P066"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796315702.5,
+      "variant": 0,
+      "probe_id": "P067"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796330885.4,
+      "variant": 0,
+      "probe_id": "P068"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796338598.9,
+      "variant": 0,
+      "probe_id": "P069"
+    },
+    {
+      "family": "bfla",
+      "t": 1796346280.7,
+      "variant": 0,
+      "probe_id": "P070"
+    },
+    {
+      "family": "step_up",
+      "t": 1796366151.0,
+      "variant": 0,
+      "probe_id": "P071"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796370150.6,
+      "variant": 1,
+      "probe_id": "P072"
+    },
+    {
+      "family": "step_up",
+      "t": 1796374652.1,
+      "variant": 0,
+      "probe_id": "P073"
+    },
+    {
+      "family": "step_up",
+      "t": 1796377014.7,
+      "variant": 0,
+      "probe_id": "P074"
+    },
+    {
+      "family": "step_up",
+      "t": 1796386747.7,
+      "variant": 0,
+      "probe_id": "P075"
+    },
+    {
+      "family": "step_up",
+      "t": 1796400773.1,
+      "variant": 0,
+      "probe_id": "P076"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796409522.2,
+      "variant": 1,
+      "probe_id": "P077"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796413614.8,
+      "variant": 1,
+      "probe_id": "P078"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796420144.8,
+      "variant": 0,
+      "probe_id": "P079"
+    },
+    {
+      "family": "bfla",
+      "t": 1796424360.1,
+      "variant": 0,
+      "probe_id": "P080"
+    },
+    {
+      "family": "step_up",
+      "t": 1796431957.5,
+      "variant": 0,
+      "probe_id": "P081"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796436288.6,
+      "variant": 0,
+      "probe_id": "P082"
+    },
+    {
+      "family": "bfla",
+      "t": 1796440986.8,
+      "variant": 0,
+      "probe_id": "P083"
+    },
+    {
+      "family": "bfla",
+      "t": 1796444031.7,
+      "variant": 0,
+      "probe_id": "P084"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796447699.1,
+      "variant": 1,
+      "probe_id": "P085"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796451573.3,
+      "variant": 0,
+      "probe_id": "P086"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796456451.3,
+      "variant": 0,
+      "probe_id": "P087"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796467047.7,
+      "variant": 0,
+      "probe_id": "P088"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796472298.2,
+      "variant": 0,
+      "probe_id": "P089"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796482725.6,
+      "variant": 0,
+      "probe_id": "P090"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796495377.2,
+      "variant": 1,
+      "probe_id": "P091"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796512022.1,
+      "variant": 0,
+      "probe_id": "P092"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796513394.2,
+      "variant": 1,
+      "probe_id": "P093"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796517973.6,
+      "variant": 0,
+      "probe_id": "P094"
+    },
+    {
+      "family": "step_up",
+      "t": 1796521596.7,
+      "variant": 0,
+      "probe_id": "P095"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796523763.3,
+      "variant": 1,
+      "probe_id": "P096"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796525636.7,
+      "variant": 0,
+      "probe_id": "P097"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796529402.7,
+      "variant": 0,
+      "probe_id": "P098"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796530824.8,
+      "variant": 0,
+      "probe_id": "P099"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796532755.5,
+      "variant": 0,
+      "probe_id": "P100"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796535024.4,
+      "variant": 0,
+      "probe_id": "P101"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796538194.6,
+      "variant": 0,
+      "probe_id": "P102"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796540550.9,
+      "variant": 0,
+      "probe_id": "P103"
+    },
+    {
+      "family": "step_up",
+      "t": 1796543750.0,
+      "variant": 0,
+      "probe_id": "P104"
+    },
+    {
+      "family": "step_up",
+      "t": 1796546742.8,
+      "variant": 0,
+      "probe_id": "P105"
+    },
+    {
+      "family": "lateral_movement",
+      "t": 1796547987.3,
+      "variant": 0,
+      "probe_id": "P106"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796552799.1,
+      "variant": 0,
+      "probe_id": "P107"
+    },
+    {
+      "family": "step_up",
+      "t": 1796554308.9,
+      "variant": 0,
+      "probe_id": "P108"
+    },
+    {
+      "family": "bfla",
+      "t": 1796556806.8,
+      "variant": 1,
+      "probe_id": "P109"
+    },
+    {
+      "family": "bfla",
+      "t": 1796561678.4,
+      "variant": 1,
+      "probe_id": "P110"
+    },
+    {
+      "family": "sqli_waf",
+      "t": 1796566247.9,
+      "variant": 0,
+      "probe_id": "P111"
+    },
+    {
+      "family": "step_up",
+      "t": 1796568376.1,
+      "variant": 0,
+      "probe_id": "P112"
+    }
+  ]
+}

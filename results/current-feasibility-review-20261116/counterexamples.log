@@ -1,0 +1,4 @@
+{"test": "scheduled units omitted without terminal statuses or end event", "planned": 110, "verified": 100, "not_run": ["100", "101", "102", "103", "104", "105", "106", "107", "108", "109"], "accepted": true, "end_event_present": false}
+{"observation_times": [10020.1, 10200.1], "selected_window_ends": [9960, 10140], "skipped_window_ends": [10020, 10080], "cause": "Only latest window end is scored; no pending-grid cursor"}
+{"test": "parked extension trusts any SPIFFE URI ending in /bff", "accepted": {"spiffe://ztlab.local/aws/bff": true, "spiffe://untrusted.example/other/bff": true}, "scope": "offline extractor only; not evidence of a live mesh bypass"}
+{"test": "same synthetic rows used for fit/calibration/test", "accepted": true, "rows_per_partition": 280, "role": "B_authz_extension_development_not_confirmation", "scope": "parked experimental evaluator; not the main bola_experiment pipeline"}

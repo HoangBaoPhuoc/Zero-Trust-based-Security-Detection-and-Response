@@ -1,0 +1,6 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Review found invalid OPA label fallback and missing actual timing/familiarity checks; superseded before live traffic. EXIT=0 is not successful pilot.",
+  "replacement": "results/bola-collection-reviewed-20261115",
+  "timestamp": "2026-11-15T12:55:15.315883+00:00"
+}

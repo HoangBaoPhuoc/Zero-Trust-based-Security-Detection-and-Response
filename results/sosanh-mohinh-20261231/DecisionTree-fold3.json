@@ -1,0 +1,1 @@
+{"model": "DecisionTree", "fold": 3, "k": 1, "thr": 0.9957978221270827, "inner": "116/197 @0.77", "budget_ok": true, "caught": 55, "units": 75, "fa": 0.0}

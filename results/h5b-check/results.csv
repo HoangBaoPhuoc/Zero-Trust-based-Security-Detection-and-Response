@@ -1,0 +1,5 @@
+detector,unit_recall,units,alerts_day,recall,FPR,units_interleave,units_scan,units_slow
+rule,0.8,20,0.0,0.5827814569536424,0.0,5,6,5
+PRIMARY rule+RF,1.0,20,0.0,0.6887417218543046,0.0,7,6,7
+XGBoost alone,1.0,20,18.29733163913596,0.8079470198675497,0.0017626321974148062,7,6,7
+reference foreign rule,1.0,20,0.0,1.0,0.0,7,6,7

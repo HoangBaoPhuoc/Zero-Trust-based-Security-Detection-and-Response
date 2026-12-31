@@ -1,0 +1,1194 @@
+{
+  "ctx-aws": {
+    "crapi": [
+      {
+        "kind": "Pod",
+        "name": "mongodb-0",
+        "phase": "Running",
+        "containers": [
+          "mongodb"
+        ],
+        "service_account": "default",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "redis-6dd9cf8d4c-dfcq9",
+        "phase": "Running",
+        "containers": [
+          "redis"
+        ],
+        "service_account": "default",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "crapi-web-84f5c5fb74-7fbr6",
+        "phase": "Running",
+        "containers": [
+          "crapi-web",
+          "istio-proxy"
+        ],
+        "service_account": "crapi-web",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "crapi-community-5657585f4-6clrc",
+        "phase": "Running",
+        "containers": [
+          "crapi-community",
+          "istio-proxy"
+        ],
+        "service_account": "crapi-community",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-5f6986ff89-vp24q",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-5f6986ff89-9bj6l",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-5f6986ff89-vz8l6",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "bff-7f55945b49-2vfvd",
+        "phase": "Running",
+        "containers": [
+          "bff",
+          "istio-proxy"
+        ],
+        "service_account": "bff",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "waf-57b6f48dfc-4r2z4",
+        "phase": "Running",
+        "containers": [
+          "waf",
+          "istio-proxy"
+        ],
+        "service_account": "waf",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "crapi-workshop-545bd6df7c-zqvtw",
+        "phase": "Running",
+        "containers": [
+          "crapi-workshop",
+          "istio-proxy"
+        ],
+        "service_account": "crapi-workshop",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-jwks-fetcher-29914100-s6967",
+        "phase": "Succeeded",
+        "containers": [
+          "fetcher",
+          "istio-proxy"
+        ],
+        "service_account": "opa-jwks-fetcher",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true",
+          "traffic.sidecar.istio.io/excludeOutboundIPRanges": "10.43.0.1/32"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "posture-agent-29914104-t272f",
+        "phase": "Succeeded",
+        "containers": [
+          "posture-agent"
+        ],
+        "service_account": "posture-agent",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-jwks-fetcher-29914105-svgxj",
+        "phase": "Succeeded",
+        "containers": [
+          "fetcher",
+          "istio-proxy"
+        ],
+        "service_account": "opa-jwks-fetcher",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true",
+          "traffic.sidecar.istio.io/excludeOutboundIPRanges": "10.43.0.1/32"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "posture-agent-29914106-s97wx",
+        "phase": "Succeeded",
+        "containers": [
+          "posture-agent"
+        ],
+        "service_account": "posture-agent",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Deployment",
+        "name": "redis",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "crapi-web",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "crapi-community",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "opa-server",
+        "desired": 3,
+        "ready": 3
+      },
+      {
+        "kind": "Deployment",
+        "name": "bff",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "waf",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "crapi-workshop",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "StatefulSet",
+        "name": "mongodb",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "opa-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "portLevelMtls": {
+            "8181": {
+              "mode": "PERMISSIVE"
+            }
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "bff-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "waf-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "waf"
+            }
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "default",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "crapi-web-permissive",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-web"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "waf-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "waf"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "bff-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-community-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-community"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-identity-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-identity"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-web-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-web"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "opa-inbound-allow",
+        "spec": {
+          "action": "ALLOW",
+          "rules": [
+            {
+              "from": [
+                {
+                  "source": {
+                    "principals": [
+                      "ztlab.local/aws/waf",
+                      "ztlab.local/aws/bff",
+                      "ztlab.local/aws/crapi-web",
+                      "ztlab.local/aws/crapi-community",
+                      "ztlab.local/aws/crapi-workshop",
+                      "ztlab.local/openstack/crapi-identity",
+                      "ztlab.local/openstack/keycloak"
+                    ]
+                  }
+                }
+              ],
+              "to": [
+                {
+                  "operation": {
+                    "ports": [
+                      "9191"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "operation": {
+                    "methods": [
+                      "GET"
+                    ],
+                    "paths": [
+                      "/health"
+                    ],
+                    "ports": [
+                      "8181"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-workshop-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-workshop"
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-identity-openstack-mtls",
+        "spec": {
+          "host": "crapi-identity-openstack.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/openstack/crapi-identity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "postgresdb-openstack-plaintext",
+        "spec": {
+          "host": "postgresdb-openstack.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "DISABLE"
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "keycloak-openstack-mtls",
+        "spec": {
+          "host": "keycloak-openstack.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/openstack/keycloak"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "opa-service-mtls",
+        "spec": {
+          "host": "opa-service.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "portLevelSettings": [
+              {
+                "port": {
+                  "number": 8181
+                },
+                "tls": {
+                  "mode": "DISABLE"
+                }
+              }
+            ],
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/opa",
+                "spiffe://ztlab.local/openstack/opa"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "bff-custom-san",
+        "spec": {
+          "host": "bff.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/bff"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "waf-custom-san",
+        "spec": {
+          "host": "waf.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/waf"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-web-custom-san",
+        "spec": {
+          "host": "crapi-web.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-web"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-community-custom-san",
+        "spec": {
+          "host": "crapi-community.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-community"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-workshop-custom-san",
+        "spec": {
+          "host": "crapi-workshop.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-workshop"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-identity-custom-san",
+        "spec": {
+          "host": "crapi-identity.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/openstack/crapi-identity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "mailhog-plaintext",
+        "spec": {
+          "host": "mailhog.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "DISABLE"
+            }
+          }
+        }
+      }
+    ],
+    "identity": [],
+    "istio-system": [
+      {
+        "kind": "Pod",
+        "name": "istiod-68659fc5b5-nxt5q",
+        "phase": "Running",
+        "containers": [
+          "discovery"
+        ],
+        "service_account": "istiod",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "istio-ingressgateway-74d5cf7c8f-cpmhs",
+        "phase": "Running",
+        "containers": [
+          "istio-proxy"
+        ],
+        "service_account": "istio-ingressgateway-service-account",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Deployment",
+        "name": "istiod",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "istio-ingressgateway",
+        "desired": 1,
+        "ready": 1
+      }
+    ]
+  },
+  "ctx-openstack": {
+    "crapi": [
+      {
+        "kind": "Pod",
+        "name": "postgresdb-0",
+        "phase": "Running",
+        "containers": [
+          "postgres"
+        ],
+        "service_account": "default",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "mailhog-b496d9b5-zxv99",
+        "phase": "Running",
+        "containers": [
+          "mailhog"
+        ],
+        "service_account": "default",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "crapi-identity-577df87d6d-qmd7s",
+        "phase": "Running",
+        "containers": [
+          "crapi-identity",
+          "istio-proxy"
+        ],
+        "service_account": "crapi-identity",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "true",
+          "traffic.sidecar.istio.io/excludeOutboundPorts": "1025"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-6d7cf77f57-w8t8f",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-6d7cf77f57-h7dls",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "opa-server-6d7cf77f57-n4cq5",
+        "phase": "Running",
+        "containers": [
+          "opa",
+          "istio-proxy"
+        ],
+        "service_account": "opa",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Pod",
+        "name": "posture-agent-29914104-jnwpq",
+        "phase": "Succeeded",
+        "containers": [
+          "posture-agent"
+        ],
+        "service_account": "posture-agent",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "posture-agent-29914106-7b5m8",
+        "phase": "Succeeded",
+        "containers": [
+          "posture-agent"
+        ],
+        "service_account": "posture-agent",
+        "ready": false,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Deployment",
+        "name": "mailhog",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "crapi-identity",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "opa-server",
+        "desired": 3,
+        "ready": 3
+      },
+      {
+        "kind": "StatefulSet",
+        "name": "postgresdb",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "opa-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "portLevelMtls": {
+            "8181": {
+              "mode": "PERMISSIVE"
+            }
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "default",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          }
+        }
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "crapi-web-permissive",
+        "spec": {
+          "mtls": {
+            "mode": "PERMISSIVE"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-web"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "opa-inbound-allow",
+        "spec": {
+          "action": "ALLOW",
+          "rules": [
+            {
+              "from": [
+                {
+                  "source": {
+                    "principals": [
+                      "ztlab.local/aws/waf",
+                      "ztlab.local/aws/bff",
+                      "ztlab.local/aws/crapi-community",
+                      "ztlab.local/aws/crapi-workshop",
+                      "ztlab.local/openstack/crapi-identity",
+                      "ztlab.local/openstack/keycloak"
+                    ]
+                  }
+                }
+              ],
+              "to": [
+                {
+                  "operation": {
+                    "ports": [
+                      "9191"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "operation": {
+                    "methods": [
+                      "GET"
+                    ],
+                    "paths": [
+                      "/health"
+                    ],
+                    "ports": [
+                      "8181"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "bff-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-community-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-community"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-workshop-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-workshop"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "crapi-identity-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-identity"
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "opa-service-mtls",
+        "spec": {
+          "host": "opa-service.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "portLevelSettings": [
+              {
+                "port": {
+                  "number": 8181
+                },
+                "tls": {
+                  "mode": "DISABLE"
+                }
+              }
+            ],
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/opa",
+                "spiffe://ztlab.local/openstack/opa"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-web-custom-san",
+        "spec": {
+          "host": "crapi-web.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-web"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-community-custom-san",
+        "spec": {
+          "host": "crapi-community.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-community"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-workshop-custom-san",
+        "spec": {
+          "host": "crapi-workshop.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/aws/crapi-workshop"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "crapi-identity-custom-san",
+        "spec": {
+          "host": "crapi-identity.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/openstack/crapi-identity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "mailhog-plaintext",
+        "spec": {
+          "host": "mailhog.crapi.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "DISABLE"
+            }
+          }
+        }
+      }
+    ],
+    "identity": [
+      {
+        "kind": "Pod",
+        "name": "keycloak-db-84dbcc4779-wnpj8",
+        "phase": "Running",
+        "containers": [
+          "postgres"
+        ],
+        "service_account": "default",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Pod",
+        "name": "keycloak-86dc4fc599-2twr9",
+        "phase": "Running",
+        "containers": [
+          "keycloak",
+          "istio-proxy"
+        ],
+        "service_account": "keycloak",
+        "ready": true,
+        "mesh_annotations": {}
+      },
+      {
+        "kind": "Deployment",
+        "name": "keycloak-db",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "Deployment",
+        "name": "keycloak",
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "kind": "PeerAuthentication",
+        "name": "keycloak-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "keycloak"
+            }
+          }
+        }
+      },
+      {
+        "kind": "AuthorizationPolicy",
+        "name": "keycloak-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "keycloak"
+            }
+          }
+        }
+      },
+      {
+        "kind": "DestinationRule",
+        "name": "keycloak-custom-san",
+        "spec": {
+          "host": "keycloak.identity.svc.cluster.local",
+          "trafficPolicy": {
+            "tls": {
+              "mode": "ISTIO_MUTUAL",
+              "subjectAltNames": [
+                "spiffe://ztlab.local/openstack/keycloak"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "istio-system": [
+      {
+        "kind": "Pod",
+        "name": "istiod-68659fc5b5-fbx6g",
+        "phase": "Running",
+        "containers": [
+          "discovery"
+        ],
+        "service_account": "istiod",
+        "ready": true,
+        "mesh_annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      {
+        "kind": "Deployment",
+        "name": "istiod",
+        "desired": 1,
+        "ready": 1
+      }
+    ]
+  }
+}

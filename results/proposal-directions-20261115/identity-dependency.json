@@ -1,0 +1,30 @@
+{
+  "role": "one_historical_development_chunk_source_dependency_diagnostic",
+  "chunk": "c0021-20261106T084456",
+  "canonical_user_HTTP_request_ids": 37569,
+  "with_OPA_derived_identity": 37569,
+  "with_BFF_audit_only_identity": 2081,
+  "BFF_audit_only_fraction": 0.0553914131331683,
+  "BFF_OPA_agreement_on_overlap": 2081,
+  "ambiguous_OPA_ids": 0,
+  "ambiguous_BFF_ids": 0,
+  "raw_envoy_lines": 420508,
+  "raw_envoy_explicit_user_fields": {},
+  "BFF_event_counts": {
+    "proxy_error": 8,
+    "user_login": 840,
+    "rbac_denied": 1073,
+    "device_trust_denied": 236,
+    "step_up_required": 118,
+    "token_refreshed": 648
+  },
+  "interpretation": "Current A features use Envoy values but their user grouping uses OPA/BFF identity resolution. The feature ablation conditions on this shared attribution and does not measure the total value of Zero Trust observability.",
+  "limits": "Conditioned on requests assigned user by current OPA-based resolver; not all HTTP traffic, not a causal no-Zero-Trust deployment comparison. A conventional HTTP gateway can log user/session/request mapping; its absence here is a logging limitation, not proof HTTP cannot do so.",
+  "input_sha256": {
+    "results/ab-development-20261114/events/c0021-20261106T084456.jsonl.gz": "006a7c8c5c328ce6a1efb0a51174154c93a9fca1707be0061d3616c9f64b10a3",
+    "results/final/chunks/c0021-20261106T084456/bff.jsonl.gz": "eb19e011764fc2df63e86a43d0472b4076f049456e4a87505ea3e6b54e769a2a",
+    "results/final/chunks/c0021-20261106T084456/opa.jsonl.gz": "5e861df350235304c465ba3de190a290fea62d4a59bcc4c7893d89a74e55f2bf",
+    "results/final/chunks/c0021-20261106T084456/envoy.jsonl.gz": "cd96b4dde3b809c1ef6a288c146b7e59fc8b8ee1664380da688030e3291da02c",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/proposal-directions-20261115/identity_dependency_audit.py": "a9a41dd55185f9ad87bd35ea9690303fa88122608a703518c29099cd09180b2f"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "source": "spiffe://ztlab.local/aws/edge-gateway",
+    "destination": "spiffe://ztlab.local/aws/waf",
+    "method": "POST",
+    "path": "/workshop/api/merchant/contact_mechanic",
+    "result": true,
+    "policy_path": "zta/crapi/authz/allow",
+    "request_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "correlation_id": "030393bd-d5d7-4039-a123-2114526f95ec"
+  },
+  {
+    "source": "spiffe://ztlab.local/aws/waf",
+    "destination": "spiffe://ztlab.local/aws/bff",
+    "method": "POST",
+    "path": "/workshop/api/merchant/contact_mechanic",
+    "result": true,
+    "policy_path": "zta/crapi/authz/allow",
+    "request_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "correlation_id": "030393bd-d5d7-4039-a123-2114526f95ec"
+  },
+  {
+    "source": "spiffe://ztlab.local/aws/bff",
+    "destination": "spiffe://ztlab.local/aws/crapi-workshop",
+    "method": "POST",
+    "path": "/workshop/api/merchant/contact_mechanic",
+    "result": true,
+    "policy_path": "zta/crapi/authz/allow",
+    "request_id": "030393bd-d5d7-4039-a123-2114526f95ec",
+    "correlation_id": "030393bd-d5d7-4039-a123-2114526f95ec"
+  },
+  {
+    "source": "spiffe://ztlab.local/aws/crapi-workshop",
+    "destination": "spiffe://ztlab.local/aws/crapi-workshop",
+    "method": "GET",
+    "path": "/workshop/api/mechanic/receive_report",
+    "result": false,
+    "policy_path": "zta/crapi/authz/allow",
+    "request_id": "1311b2ba-49e9-4b2b-90e2-e9d123f8ba34",
+    "correlation_id": null
+  }
+]

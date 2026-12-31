@@ -1,0 +1,15 @@
+{
+  "observation_times": [
+    10020.1,
+    10200.1
+  ],
+  "selected_window_ends": [
+    9960,
+    10140
+  ],
+  "skipped_window_ends": [
+    10020,
+    10080
+  ],
+  "cause": "Only latest window end is scored; no pending-grid cursor"
+}

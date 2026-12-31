@@ -1,0 +1,1 @@
+{"model": "LogReg", "fold": 1, "k": 2, "thr": 0.9968594115634531, "inner": "105/198 @1.80", "budget_ok": true, "caught": 26, "units": 76, "fa": 0.0}

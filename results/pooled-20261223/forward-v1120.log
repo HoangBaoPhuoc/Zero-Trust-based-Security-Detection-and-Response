@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/posthoc_pooled_20261223.py", line 24, in <module>
+    assert len(tr) and tr.camp.nunique() >= 1, 'nothing to train on'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: nothing to train on

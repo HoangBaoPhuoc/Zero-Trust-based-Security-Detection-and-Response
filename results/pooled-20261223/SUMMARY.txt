@@ -1,0 +1,8 @@
+POST-HOC 23/12/2026 (after H7 scored once). ML alone (XGBoost, h7.py features, no size/response time), NO rules.
+Real logs only, 7 campaigns pooled, split by whole campaign. Script: ml/posthoc_pooled_20261223.py
+LOCO (train on other 6):  360/384 = 93.8%, 6.38 false alerts/day over 17.2 days
+   without the H7 fold: 314/330, ~1.6/day.  H7 fold: 46/54 @79.0/day (648 FP = mechanic HB:H6, first seen in H7)
+FORWARD (train only on earlier campaigns; v1120 first, nothing to train): 309/335 = 92.2%, 292.6/day over 15.0 days
+   spikes exactly when a campaign brings a new benign scenario: env2 (HB H1-H4) 640/day, H5 (HB H5) 129/day, H7 (HB H6) 79/day;
+   campaigns whose benign behaviours were already seen: env1 4.66, H5b 4.01, H6 3.37/day.
+H7 preregistered result (33/36 @3.09) is separate: never sum with these.

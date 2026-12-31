@@ -1,0 +1,18 @@
+{
+  "bff_mtls": {
+    "returncode": 0,
+    "stdout": "200\n",
+    "stderr": ""
+  },
+  "plaintext": {
+    "returncode": 56,
+    "stdout": "000",
+    "stderr": "curl: (56) Recv failure: Connection reset by peer\ncommand terminated with exit code 56\n"
+  },
+  "unauthorized_workload": {
+    "returncode": 1,
+    "stdout": "Connecting to crapi-web.crapi.svc.cluster.local (10.43.92.26:80)\n  HTTP/1.1 403 Forbidden\nwget: server returned error: HTTP/1.1 403 Forbidden\n",
+    "stderr": "command terminated with exit code 1\n"
+  },
+  "pass": true
+}

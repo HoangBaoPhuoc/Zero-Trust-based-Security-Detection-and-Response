@@ -1,0 +1,10 @@
+detector,unit_recall,units,recall_CI95,alerts_day,window_recall,FPR,units_interleave,units_scan,units_slow
+rule foreign,1.0,20,"(np.float64(0.839), np.float64(1.0))",0.0,1.0,0.0,7,6,7
+rule foreign|unknown,1.0,20,"(np.float64(0.839), np.float64(1.0))",241.52477763659468,1.0,0.09788484136310223,7,6,7
+rule foreign (recovered),1.0,20,"(np.float64(0.839), np.float64(1.0))",0.0,1.0,0.0,7,6,7
+rule foreign|unknown (recovered),1.0,20,"(np.float64(0.839), np.float64(1.0))",7.318932655654384,1.0,0.0023501762632197414,7,6,7
+PRIMARY cascade XGBoost,1.0,20,"(np.float64(0.839), np.float64(1.0))",1.829733163913596,1.0,0.00011750881316098707,7,6,7
+cascade LOF,1.0,20,"(np.float64(0.839), np.float64(1.0))",3.659466327827192,1.0,0.00023501762632197415,7,6,7
+cascade XGBoost refit H5+H5c train,1.0,20,"(np.float64(0.839), np.float64(1.0))",1.829733163913596,1.0,0.00011750881316098707,7,6,7
+XGBoost alone,1.0,20,"(np.float64(0.839), np.float64(1.0))",18.29733163913596,0.8079470198675497,0.0017626321974148062,7,6,7
+LOF alone,0.85,20,"(np.float64(0.64), np.float64(0.948))",124.42185514612454,0.41721854304635764,0.03407755581668625,7,6,4

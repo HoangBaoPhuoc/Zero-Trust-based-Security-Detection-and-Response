@@ -1,0 +1,46 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 308B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 557B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+#5 resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 0.0s done
+#5 DONE 0.0s
+
+#6 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [3/6] COPY services/bff/requirements.txt ./requirements.txt
+#8 CACHED
+
+#9 [5/6] COPY shared/ ./shared/
+#9 CACHED
+
+#10 [6/6] COPY services/bff/ ./
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:d04dbcc150d31d99c32084e4067b31998b98ed3b09f54105af38d91159aad249
+#11 exporting manifest sha256:d04dbcc150d31d99c32084e4067b31998b98ed3b09f54105af38d91159aad249 0.0s done
+#11 exporting config sha256:c8bddd36632406b72b756aa6bb400b5b85935c56ac81246cd5bb686ac17bb896 done
+#11 exporting attestation manifest sha256:718a1f55750b0f7c2ee7d743794313ccc888ae781541693630a190554e20527b 0.0s done
+#11 exporting manifest list sha256:bccc2bb2777940939e776a2c4da0b060c58329b4289cd28bc721f2b27890372a 0.0s done
+#11 naming to docker.io/ztlab/bff:authz-20261116 done
+#11 unpacking to docker.io/ztlab/bff:authz-20261116 0.0s done
+#11 DONE 0.2s

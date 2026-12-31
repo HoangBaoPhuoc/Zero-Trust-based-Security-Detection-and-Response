@@ -1,0 +1,9 @@
+[crapi_bfla] Đăng nhập testuser01 (realm role: crapi-user) — thử thao tác admin/management
+[crapi_bfla] PACE=burst INTERLEAVE=false
+[crapi_bfla]   GET /workshop/api/management/users/all?limit=1 → HTTP 403
+[crapi_bfla]   HEAD /workshop/api/management/users/all?limit=1 → HTTP 502
+[crapi_bfla]   POST /workshop/api/management/users/all → HTTP 403
+[crapi_bfla]   POST /identity/api/v2/admin/videos/1 → HTTP 403
+[crapi_bfla]   DELETE /identity/api/v2/admin/videos/1 → HTTP 403
+[crapi_bfla]   PUT /workshop/api/management/shop/orders/1 → HTTP 403
+[crapi_bfla] FAIL: chỉ 5/6 bị chặn (cần tất cả) — kiểm tra BFF _rbac_ok / OPA role_permits_action

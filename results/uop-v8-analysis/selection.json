@@ -1,0 +1,265 @@
+{
+ "declared": "2026-12-03",
+ "amended": "2026-12-04 (amendment 2: primary unsupervised = LOF)",
+ "boundaries": {
+  "T_EVAL": 1796028640.971687,
+  "T_VAL": 1796191380.830782,
+  "T_TEST": 1796277232.6762738
+ },
+ "sets": {
+  "A": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new"
+  ],
+  "UOP": [
+   "unique_object_count",
+   "resp_bytes_sum",
+   "new_user_object_pair_count",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count"
+  ],
+  "UOP_noPDP": [
+   "unique_object_count",
+   "resp_bytes_sum",
+   "new_user_object_pair_count",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio"
+  ],
+  "A+UOP": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count"
+  ],
+  "A+UOP_noPDP": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio"
+  ],
+  "A+UOP_rec": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any_rec",
+   "pdp_deny_count",
+   "pdp_unknown_count_rec"
+  ],
+  "A+UOP+owner(upper)": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count",
+   "cross_owner_object_count",
+   "new_user_owner_pair_count",
+   "n_distinct_owners",
+   "cross_owner_ok_count",
+   "cross_owner_bytes"
+  ]
+ },
+ "primary_set": "A+UOP_noPDP",
+ "base_set": "A",
+ "primary_model": "XGBoost",
+ "primary_unsupervised": "LOF",
+ "best_unsupervised_by_val_pr_auc": "OCSVM",
+ "cascade_models": [
+  "LOF",
+  "XGBoost",
+  "OCSVM",
+  "IForest"
+ ],
+ "hp": {
+  "A+UOP+owner(upper)|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "A+UOP|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "UOP|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "A+UOP_rec|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "UOP_noPDP|XGBoost": {
+   "max_depth": 5,
+   "learning_rate": 0.1
+  },
+  "A+UOP+owner(upper)|OCSVM": {
+   "nu": 0.05,
+   "gamma": 0.1
+  },
+  "A+UOP_rec|OCSVM": {
+   "nu": 0.01,
+   "gamma": "scale"
+  },
+  "UOP|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "A+UOP|OCSVM": {
+   "nu": 0.01,
+   "gamma": "scale"
+  },
+  "A+UOP+owner(upper)|LOF": {
+   "n_neighbors": 20
+  },
+  "A+UOP_noPDP|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "A|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "A+UOP_rec|LOF": {
+   "n_neighbors": 35
+  },
+  "A+UOP|LOF": {
+   "n_neighbors": 20
+  },
+  "A|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "A+UOP_noPDP|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "UOP_noPDP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 256
+  },
+  "UOP_noPDP|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "UOP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A|LOF": {
+   "n_neighbors": 60
+  },
+  "A|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP_noPDP|LOF": {
+   "n_neighbors": 20
+  },
+  "A+UOP_noPDP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP+owner(upper)|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP_rec|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "UOP|LOF": {
+   "n_neighbors": 35
+  },
+  "UOP_noPDP|LOF": {
+   "n_neighbors": 35
+  }
+ },
+ "dev_code_sha256": "377fdba79e6c3f6471e863b7ed00f34da8597483c7c1228f34dc201b1288094b"
+}

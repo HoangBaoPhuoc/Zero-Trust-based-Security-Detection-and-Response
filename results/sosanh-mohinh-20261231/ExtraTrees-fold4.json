@@ -1,0 +1,1 @@
+{"model": "ExtraTrees", "fold": 4, "k": 2, "thr": 0.3398474723868173, "inner": "197/207 @1.67", "budget_ok": true, "caught": 71, "units": 74, "fa": 1.1}

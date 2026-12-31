@@ -1,0 +1,1 @@
+{"model": "IsolationForest", "fold": 4, "k": 1, "thr": 0.7658335086875621, "inner": "12/207 @1.33", "budget_ok": true, "caught": 5, "units": 74, "fa": 3.57}

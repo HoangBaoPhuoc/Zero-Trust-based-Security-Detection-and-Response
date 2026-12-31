@@ -1,0 +1,6 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Replaced waiting queue with corrected default feature and collection quality pipeline; EXIT=0 is cancellation, not pilot success",
+  "replacement": "results/bola-collection-corrected-20261115",
+  "timestamp": "2026-11-15T12:15:52.350732+00:00"
+}

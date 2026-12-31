@@ -1,0 +1,22 @@
+{
+  "role": "deployed_workflow_fix_verified_not_ML_confirmation",
+  "deployed": true,
+  "policy_decision_checks": 36,
+  "real_mesh_denial_checks": 4,
+  "created_reports": 2,
+  "measurement_requests": 8,
+  "sha256": {
+    "results/callback-fix-20261116/runtime-before.json": "5b960f7525832180f6cd62efdfcfdb45e4df653724c8b37b1cbe61728263805a",
+    "results/callback-fix-20261116/runtime-post-deploy.json": "28cca770c72dc7a2b3f2c8726267430509dd4c24b0603c4c7275b733c024c431",
+    "results/callback-fix-20261116/runtime-after.json": "28cca770c72dc7a2b3f2c8726267430509dd4c24b0603c4c7275b733c024c431",
+    "results/callback-fix-20261116/runtime-change-audit.json": "5d88ca2b7239d1156549b55e24fc20c1da275b64830efe3699d50a293f036432",
+    "results/callback-fix-20261116/live-policy-verification.json": "d7a18cd1852424d232e34043e5d6582a95132802e36267daff2296b328b9b05f",
+    "results/callback-fix-20261116/mesh-denials.json": "3643ff4d9faf6dfbada2854b8f23a1612787b8e2895fe04722c0692c02b7fd65",
+    "results/callback-fix-20261116/workflow-probe/result.json": "86f0dfe3079108db1bccd7c8dda44cd6cefbf7bf1d1950167144c7406bfb9f00",
+    "results/callback-fix-20261116/workflow-probe/response-replay.json": "7ad2d959bba485f5dd33d6f5a7adbd4eea0f26c1f8b33a1b0433c60b0ba43a7d",
+    "results/callback-fix-20261116/workflow-probe/trace-audit.json": "df8d58b398b5a10acd68e1c0c4f9dcef8075fa63ac46a499a592e9faba170ef5",
+    "results/callback-fix-20261116/workflow-probe/raw/export-audit.json": "cb0ed9c6d3bdbb90ef1937b5a65b651018bb0ba99056719b84fe36d2523b62ae",
+    "docs/WORKSHOP-CALLBACK-POLICY-2026-11-16.sha256": "1c48c6dcd116ce48f528c8148618efe8250e06a70defe0962b137ea7775b2b92",
+    "docs/SUA-WORKSHOP-CALLBACK-2026-11-16.md": "39a0ad7d97e94eaddf4fe78af697c46628407d0952346c5c7b98f132e5c151e9"
+  }
+}

@@ -1,0 +1,85 @@
+10:14:11 gap-20261212T1712Z-20261212T1742Z: 219 object requests, 1713 http requests with user
+10:14:11 gap-20261212T1742Z-20261212T1812Z: 219 object requests, 1722 http requests with user
+10:14:12 gap-20261212T1812Z-20261212T1842Z: 217 object requests, 1581 http requests with user
+10:14:13 gap-20261212T1842Z-20261212T1912Z: 219 object requests, 1730 http requests with user
+10:14:14 gap-20261212T1912Z-20261212T1942Z: 217 object requests, 1653 http requests with user
+10:14:15 gap-20261212T1942Z-20261212T2012Z: 246 object requests, 1823 http requests with user
+10:14:16 gap-20261212T2012Z-20261212T2042Z: 224 object requests, 1648 http requests with user
+10:14:17 gap-20261212T2042Z-20261212T2112Z: 212 object requests, 1688 http requests with user
+10:14:17 gap-20261212T2112Z-20261212T2142Z: 207 object requests, 1575 http requests with user
+10:14:18 gap-20261212T2142Z-20261212T2212Z: 267 object requests, 1762 http requests with user
+10:14:19 gap-20261212T2212Z-20261212T2242Z: 208 object requests, 1595 http requests with user
+10:14:20 gap-20261212T2242Z-20261212T2312Z: 231 object requests, 1803 http requests with user
+10:14:21 gap-20261212T2312Z-20261212T2342Z: 209 object requests, 1626 http requests with user
+10:14:22 gap-20261212T2342Z-20261213T0012Z: 234 object requests, 1847 http requests with user
+10:14:22 gap-20261213T0012Z-20261213T0042Z: 213 object requests, 1749 http requests with user
+10:14:23 gap-20261213T0042Z-20261213T0112Z: 239 object requests, 1911 http requests with user
+10:14:24 gap-20261213T0112Z-20261213T0142Z: 268 object requests, 1910 http requests with user
+10:14:24 gap-20261213T0142Z-20261213T0154Z: 5 object requests, 9 http requests with user
+10:15:05 gap-20261213T0827Z-20261213T0857Z: 225 object requests, 1927 http requests with user
+10:15:06 gap-20261213T0857Z-20261213T0927Z: 216 object requests, 1906 http requests with user
+10:15:07 gap-20261213T0927Z-20261213T0957Z: 220 object requests, 1903 http requests with user
+10:15:08 gap-20261213T0957Z-20261213T1027Z: 227 object requests, 1882 http requests with user
+10:15:10 gap-20261213T1027Z-20261213T1057Z: 225 object requests, 1901 http requests with user
+10:15:11 gap-20261213T1057Z-20261213T1127Z: 247 object requests, 1915 http requests with user
+10:15:12 gap-20261213T1127Z-20261213T1157Z: 241 object requests, 1906 http requests with user
+10:15:13 gap-20261213T1157Z-20261213T1227Z: 243 object requests, 1909 http requests with user
+10:15:13 gap-20261213T1227Z-20261213T1257Z: 240 object requests, 1906 http requests with user
+10:15:14 gap-20261213T1257Z-20261213T1327Z: 237 object requests, 1900 http requests with user
+10:15:15 gap-20261213T1327Z-20261213T1357Z: 260 object requests, 1930 http requests with user
+10:15:16 gap-20261213T1357Z-20261213T1427Z: 241 object requests, 1924 http requests with user
+10:15:17 gap-20261213T1427Z-20261213T1457Z: 244 object requests, 1891 http requests with user
+10:15:18 gap-20261213T1457Z-20261213T1527Z: 245 object requests, 1913 http requests with user
+10:15:19 gap-20261213T1527Z-20261213T1557Z: 250 object requests, 1924 http requests with user
+10:15:20 gap-20261213T1557Z-20261213T1627Z: 248 object requests, 1906 http requests with user
+10:15:21 gap-20261213T1627Z-20261213T1657Z: 238 object requests, 1902 http requests with user
+10:15:22 gap-20261213T1657Z-20261213T1727Z: 256 object requests, 1925 http requests with user
+10:15:23 gap-20261213T1727Z-20261213T1757Z: 267 object requests, 1940 http requests with user
+10:15:24 gap-20261213T1757Z-20261213T1827Z: 235 object requests, 1909 http requests with user
+10:15:25 gap-20261213T1827Z-20261213T1857Z: 248 object requests, 1926 http requests with user
+10:15:26 gap-20261213T1857Z-20261213T1927Z: 237 object requests, 1913 http requests with user
+10:15:27 gap-20261213T1927Z-20261213T1957Z: 257 object requests, 1938 http requests with user
+10:15:28 gap-20261213T1957Z-20261213T2027Z: 240 object requests, 1942 http requests with user
+10:15:29 gap-20261213T2027Z-20261213T2057Z: 256 object requests, 1934 http requests with user
+10:15:30 gap-20261213T2057Z-20261213T2127Z: 237 object requests, 1914 http requests with user
+10:15:31 gap-20261213T2127Z-20261213T2157Z: 241 object requests, 1917 http requests with user
+10:15:32 gap-20261213T2157Z-20261213T2227Z: 236 object requests, 1932 http requests with user
+10:15:33 gap-20261213T2227Z-20261213T2257Z: 238 object requests, 1910 http requests with user
+10:15:34 gap-20261213T2257Z-20261213T2327Z: 259 object requests, 1914 http requests with user
+10:15:35 gap-20261213T2327Z-20261213T2357Z: 267 object requests, 1935 http requests with user
+10:15:36 gap-20261213T2357Z-20261214T0027Z: 265 object requests, 1918 http requests with user
+10:15:37 gap-20261214T0027Z-20261214T0057Z: 231 object requests, 1887 http requests with user
+10:15:38 gap-20261214T0057Z-20261214T0127Z: 265 object requests, 1929 http requests with user
+10:15:39 gap-20261214T0127Z-20261214T0157Z: 261 object requests, 1899 http requests with user
+10:15:40 gap-20261214T0157Z-20261214T0227Z: 235 object requests, 1877 http requests with user
+10:15:41 gap-20261214T0227Z-20261214T0257Z: 250 object requests, 1904 http requests with user
+10:15:42 gap-20261214T0257Z-20261214T0327Z: 250 object requests, 1886 http requests with user
+10:15:43 gap-20261214T0327Z-20261214T0357Z: 253 object requests, 1897 http requests with user
+10:15:44 gap-20261214T0357Z-20261214T0426Z: 223 object requests, 1574 http requests with user
+train_new attack windows 60 units 12 | old attack windows 110
+rule misses units ['H5U013', 'H5U016', 'H5U022']
+
+== feature medians: missed-unit windows with gated new object / benign gated / old attack gated
+                  missed_test  benign_test  attack_H5train  attack_H5btrain  benign_H5train
+A_n_req                30.000       28.000           4.000           33.500          28.000
+A_pct_4xx               0.000        0.000           0.000            0.000           0.000
+A_pct_5xx               0.000        0.000           0.000            0.000           0.000
+A_n_path               13.000       13.000           1.000           13.000          13.000
+A_path_entropy          3.380        3.366           0.000            3.374           3.342
+A_rw_ratio             16.500       13.500           4.000           16.500          13.500
+A_gap_mean             10.018       10.522           6.042            8.971          10.336
+A_gap_cv                0.849        0.434           0.023            0.491           0.415
+A_bytes_sum         21712.000    25650.000        1476.000        29427.000       25610.500
+A_bytes_max          3593.000     3593.000         369.000         3593.000        3593.000
+A_rt_p95             2892.000     2279.000        3015.000         2744.000        2301.000
+A_n_obj                 3.000        2.000           1.000            2.500           2.000
+A_n_obj_new             1.000        1.000           1.000            1.000           1.000
+A_frac_obj_new          0.333        0.500           1.000            0.417           0.500
+resp_bytes_sum       2180.000      708.000        1476.000         2270.000         708.000
+uniq_obj_30m            2.000        2.000           2.000            4.000           2.000
+uniq_vs_own_base        2.000        2.000           1.000            2.500           2.000
+max_popularity          1.000        1.000           0.000            0.000           0.000
+obj_req_ratio           0.286        0.667           0.250            0.382           0.667
+H5 only (primary) [(17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0), (17, 0.0)]
+H5 + H5b train [(19, 0.0), (19, 0.0), (19, 0.0), (19, 2.01), (19, 0.0), (19, 4.01), (19, 2.01), (19, 2.01), (19, 6.02), (19, 4.01)]
+H5b train only ERR Cannot have number of splits n_splits=5 greater than the number of groups: 4.

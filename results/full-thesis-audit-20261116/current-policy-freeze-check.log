@@ -1,0 +1,9 @@
+policy/service-graph-crapi.yaml: OK
+opa/crapi-policies/service_acl.rego: OK
+opa/crapi-policies/zta_crapi.rego: OK
+opa/crapi-policies/crosscloud_crapi.rego: OK
+scripts/gen-rego-acl.py: OK
+scripts/gen-networkpolicy.py: OK
+k8s/crapi/network-policies/aws-pod-segmentation.yaml: OK
+results/callback-fix-20261116/probe_workflows.py: OK
+results/callback-fix-20261116/verify_live_policy.py: OK

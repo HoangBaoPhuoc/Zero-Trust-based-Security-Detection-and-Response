@@ -1,0 +1,30 @@
+{
+  "volume_counts_non_BOLA": {
+    "volume_pass": true,
+    "BOLA_count": 0,
+    "total_attacks": 100,
+    "interpretation": "Volume gate accepts 100 BFLA with zero BOLA; not a valid BOLA count gate."
+  },
+  "volume_double_counts_overlapping_time": {
+    "reported_hours": 150.0,
+    "union_hours": 75,
+    "volume_pass": true,
+    "interpretation": "Overlapping valid chunks are summed; QA background exposure is not verified."
+  },
+  "difference_of_p99_is_not_p99_overhead": {
+    "p99_full_minus_p99_base": 0.0,
+    "p99_true_overhead": 100.0,
+    "interpretation": "Mathematical counterexample only; does not estimate true overhead of this deployment."
+  },
+  "legacy_shadow_duplicate_emission": {
+    "rows": 2,
+    "unique_entity_windows": 1,
+    "interpretation": "run_once has no emitted-window dedup; repeats count as separate log rows. New online scorer must define idempotent window IDs."
+  },
+  "locked_threshold_vs_curve_oracle": {
+    "recall_locked": 0.0,
+    "fpr_locked": 0.0,
+    "curve_oracle": 1.0,
+    "interpretation": "Current evaluator correctly reports separately; acceptance must use locked threshold plus curve metric, never substitute curve oracle for deployed performance."
+  }
+}

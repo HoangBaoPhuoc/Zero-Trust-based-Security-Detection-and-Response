@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": 360,
+  "replicas": [
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-br59d",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-ck9pq",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "context": "ctx-aws",
+      "pod": "opa-server-5f6986ff89-xjqc7",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-w8t8f",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-h7dls",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    },
+    {
+      "context": "ctx-openstack",
+      "pod": "opa-server-6d7cf77f57-n4cq5",
+      "source_matches": true,
+      "checks": 60,
+      "passed": true
+    }
+  ]
+}

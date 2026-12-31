@@ -1,0 +1,103 @@
+dev c0005-07: 2630 windows | attack=17, bg:=2, bg:n1_hard_benign=1692, bg:n3_benign_anomaly=919
+env2 c0013 (burn-in): 872 windows | HB:H1_multi_own_reports=30, HB:H2_create_then_read=56, HB:H3_slow_drip_own=90, HB:H4_burst_own_mixed=26, bg:=1, bg:n1_hard_benign=442, bg:n3_benign_anomaly=227
+env2 c0014: 878 windows | HB:H1_multi_own_reports=46, HB:H2_create_then_read=22, HB:H3_slow_drip_own=158, HB:H4_burst_own_mixed=44, attack=2, bg:=1, bg:n1_hard_benign=391, bg:n3_benign_anomaly=214
+train: 3479 benign windows (3499 incl. 20 attack)
+
+=== dev c0005-07: flag rate per window class (attack = recall, others = FPR) ===
+                           method  attack  bg:  bg:n1_hard_benign  bg:n3_benign_anomaly
+                 RULE pdp_foreign   0.529  0.0              0.000                 0.000
+       single unique_object_count   1.000  0.0              0.000                 0.000
+            single resp_bytes_sum   0.706  0.0              0.000                 0.000
+single new_user_object_pair_count   0.941  0.0              0.000                 0.000
+              single uniq_obj_30m   0.000  0.0              0.000                 0.000
+          single uniq_vs_own_base   1.000  0.0              0.000                 0.000
+            single max_popularity   0.588  0.5              0.333                 0.339
+             single obj_req_ratio   0.000  0.0              0.000                 0.000
+           single pdp_foreign_any   0.529  0.0              0.000                 0.000
+            single pdp_deny_count   0.000  0.0              0.000                 0.000
+                        A IForest   0.882  0.0              0.007                 0.002
+                            A LOF   1.000  0.0              0.016                 0.007
+                          A OCSVM   1.000  0.0              0.009                 0.026
+                   A XGBoost(sup)   1.000  0.0              0.004                 0.017
+                      UOP IForest   1.000  0.0              0.008                 0.025
+                          UOP LOF   1.000  0.0              0.016                 0.016
+                        UOP OCSVM   1.000  0.0              0.004                 0.011
+                 UOP XGBoost(sup)   1.000  0.0              0.000                 0.020
+                    A+UOP IForest   1.000  0.0              0.012                 0.001
+                        A+UOP LOF   0.824  0.0              0.004                 0.013
+                      A+UOP OCSVM   1.000  0.0              0.015                 0.033
+               A+UOP XGBoost(sup)   1.000  0.0              0.003                 0.012
+              A+UOP+owner IForest   1.000  0.0              0.013                 0.001
+                  A+UOP+owner LOF   1.000  0.0              0.004                 0.013
+                A+UOP+owner OCSVM   1.000  0.0              0.014                 0.029
+         A+UOP+owner XGBoost(sup)   1.000  0.0              0.000                 0.009
+
+=== env2 c0013 (burn-in): flag rate per window class (attack = recall, others = FPR) ===
+                           method  HB:H1_multi_own_reports  HB:H2_create_then_read  HB:H3_slow_drip_own  HB:H4_burst_own_mixed  bg:  bg:n1_hard_benign  bg:n3_benign_anomaly
+                 RULE pdp_foreign                    0.000                   0.000                0.000                  0.000  0.0              0.000                 0.000
+       single unique_object_count                    1.000                   1.000                0.778                  0.962  0.0              0.023                 0.009
+            single resp_bytes_sum                    0.767                   0.536                0.300                  0.885  0.0              0.011                 0.000
+single new_user_object_pair_count                    0.000                   0.875                0.000                  0.000  0.0              0.023                 0.062
+              single uniq_obj_30m                    0.933                   0.571                0.744                  0.962  0.0              0.376                 0.366
+          single uniq_vs_own_base                    1.000                   1.000                0.778                  0.962  0.0              0.023                 0.009
+            single max_popularity                    0.000                   0.000                0.000                  0.000  0.0              0.000                 0.000
+             single obj_req_ratio                    0.000                   0.000                0.000                  0.000  0.0              0.000                 0.000
+           single pdp_foreign_any                    0.000                   0.000                0.000                  0.000  0.0              0.000                 0.000
+            single pdp_deny_count                    0.000                   0.000                0.000                  0.000  0.0              0.000                 0.000
+                        A IForest                    0.067                   0.839                0.033                  0.192  0.0              0.043                 0.075
+                            A LOF                    1.000                   1.000                0.778                  0.962  0.0              0.041                 0.075
+                          A OCSVM                    0.800                   0.804                0.556                  0.885  0.0              0.034                 0.084
+                   A XGBoost(sup)                    1.000                   1.000                0.789                  0.962  0.0              0.032                 0.066
+                      UOP IForest                    1.000                   1.000                0.878                  0.962  0.0              0.152                 0.449
+                          UOP LOF                    1.000                   1.000                0.778                  0.962  0.0              0.023                 0.062
+                        UOP OCSVM                    1.000                   1.000                0.778                  0.962  0.0              0.023                 0.062
+                 UOP XGBoost(sup)                    1.000                   1.000                0.878                  0.962  0.0              0.023                 0.317
+                    A+UOP IForest                    0.700                   0.946                0.333                  0.885  0.0              0.043                 0.031
+                        A+UOP LOF                    0.900                   0.536                0.733                  0.962  0.0              0.036                 0.480
+                      A+UOP OCSVM                    1.000                   1.000                0.833                  0.962  0.0              0.100                 0.326
+               A+UOP XGBoost(sup)                    1.000                   1.000                0.833                  0.962  0.0              0.032                 0.115
+              A+UOP+owner IForest                    0.567                   0.911                0.189                  0.846  0.0              0.048                 0.075
+                  A+UOP+owner LOF                    0.900                   0.536                0.733                  0.962  0.0              0.036                 0.480
+                A+UOP+owner OCSVM                    1.000                   1.000                0.833                  0.962  0.0              0.097                 0.313
+         A+UOP+owner XGBoost(sup)                    1.000                   1.000                0.789                  0.962  0.0              0.023                 0.070
+
+=== env2 c0014: flag rate per window class (attack = recall, others = FPR) ===
+                           method  HB:H1_multi_own_reports  HB:H2_create_then_read  HB:H3_slow_drip_own  HB:H4_burst_own_mixed  attack  bg:  bg:n1_hard_benign  bg:n3_benign_anomaly
+                 RULE pdp_foreign                    0.000                   0.000                0.000                  0.000     1.0  0.0              0.000                 0.000
+       single unique_object_count                    1.000                   1.000                0.892                  0.977     1.0  0.0              0.000                 0.005
+            single resp_bytes_sum                    0.935                   0.455                0.304                  0.955     1.0  0.0              0.000                 0.005
+single new_user_object_pair_count                    0.022                   0.955                0.013                  0.091     1.0  0.0              0.000                 0.000
+              single uniq_obj_30m                    0.978                   0.364                0.867                  0.955     0.0  0.0              0.652                 0.640
+          single uniq_vs_own_base                    1.000                   1.000                0.892                  0.977     1.0  0.0              0.000                 0.005
+            single max_popularity                    0.000                   0.000                0.000                  0.000     0.0  0.0              0.000                 0.000
+             single obj_req_ratio                    0.000                   0.000                0.000                  0.000     0.0  0.0              0.000                 0.000
+           single pdp_foreign_any                    0.000                   0.000                0.000                  0.000     1.0  0.0              0.000                 0.000
+            single pdp_deny_count                    0.000                   0.000                0.000                  0.000     0.0  0.0              0.000                 0.000
+                        A IForest                    0.196                   0.909                0.013                  0.341     1.0  0.0              0.020                 0.000
+                            A LOF                    1.000                   1.000                0.892                  0.977     1.0  0.0              0.020                 0.009
+                          A OCSVM                    0.935                   0.864                0.633                  0.955     1.0  0.0              0.023                 0.033
+                   A XGBoost(sup)                    1.000                   1.000                0.905                  0.977     1.0  0.0              0.013                 0.023
+                      UOP IForest                    1.000                   1.000                0.905                  0.977     1.0  0.0              0.138                 0.542
+                          UOP LOF                    1.000                   1.000                0.899                  0.977     1.0  0.0              0.000                 0.005
+                        UOP OCSVM                    1.000                   1.000                0.899                  0.977     1.0  0.0              0.000                 0.005
+                 UOP XGBoost(sup)                    1.000                   1.000                0.911                  0.977     1.0  0.0              0.003                 0.444
+                    A+UOP IForest                    0.891                   0.955                0.487                  0.955     1.0  0.0              0.020                 0.014
+                        A+UOP LOF                    1.000                   0.500                0.835                  0.909     0.5  0.0              0.018                 0.481
+                      A+UOP OCSVM                    1.000                   1.000                0.911                  0.977     1.0  0.0              0.100                 0.350
+               A+UOP XGBoost(sup)                    1.000                   1.000                0.905                  0.977     1.0  0.0              0.008                 0.243
+              A+UOP+owner IForest                    0.848                   0.955                0.297                  0.886     1.0  0.0              0.020                 0.000
+                  A+UOP+owner LOF                    1.000                   0.500                0.835                  0.909     1.0  0.0              0.018                 0.481
+                A+UOP+owner OCSVM                    1.000                   1.000                0.911                  0.977     1.0  0.0              0.092                 0.341
+         A+UOP+owner XGBoost(sup)                    1.000                   1.000                0.899                  0.977     1.0  0.0              0.000                 0.023
+
+=== feature means by class (env2 c0014 | dev attacks) ===
+                         unique_object_count  new_user_object_pair_count  uniq_obj_30m  max_popularity  pdp_foreign_any  A_n_obj  A_n_obj_new  A_n_req
+HB:H1_multi_own_reports                 4.78                        0.02          5.65            0.00             0.00     4.78         0.02    29.37
+HB:H2_create_then_read                  2.00                        0.95          2.95            0.00             0.00     2.91         0.95    28.64
+HB:H3_slow_drip_own                     1.89                        0.01          3.56            0.00             0.00     1.89         0.01    26.71
+HB:H4_burst_own_mixed                   4.91                        0.09          5.50            0.00             0.00     4.91         0.09    35.61
+attack                                  2.00                        1.00          2.00            0.00             1.00     2.00         1.00    33.00
+bg:                                     1.00                        0.00          1.00            0.00             0.00     1.00         0.00    28.00
+bg:n1_hard_benign                       1.00                        0.00          3.96            0.00             0.00     1.01         0.00    26.86
+bg:n3_benign_anomaly                    1.00                        0.00          3.82            0.00             0.00     1.00         0.00    22.58
+dev attack                              2.00                        0.94          2.00            1.41             0.53     2.00         0.94    28.88

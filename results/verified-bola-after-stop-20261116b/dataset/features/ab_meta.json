@@ -1,0 +1,13 @@
+[
+  {
+    "chunk_id": "c0001-matched-v3",
+    "rows": 403,
+    "labels": {
+      "benign": 324,
+      "attack": 79
+    },
+    "no_http_by_label": {},
+    "input_sha256": "69abb9ac6bd8d89e45696fde6291d625c9872947cea1e150777fcdccc8e005b9",
+    "table": "results/verified-bola-after-stop-20261116b/dataset/features/c0001-matched-v3__features_ab_w300s60.csv.gz"
+  }
+]

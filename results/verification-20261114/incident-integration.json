@@ -1,0 +1,8 @@
+{
+  "evidence_id": "ev-20261114121505-037f61",
+  "email_to_lab_sink": true,
+  "risk_attached": true,
+  "bundle_line_count": 65,
+  "response_capability": false,
+  "test_only": true
+}

@@ -1,0 +1,6 @@
+2026-11-16T02:10:29Z WAITING_FOR_EXPLICIT_STOP_RELEASE_AND_NO_OTHER_GENERATORS
+2026-11-16T02:10:29Z VERIFY_LIVE_POLICY_AND_IMAGE_SNAPSHOT
+2026-11-16T02:10:52Z PILOT_START; counterbalanced first-read/known-object and burst/slow; same actors with both rights outcomes; no model training
+2026-11-16T02:11:11Z PILOT_BLOCKED_OR_FAILED rc=1; inspect traffic/failure.json; no long campaign
+2026-11-16T02:11:11Z EXIT=1
+2026-11-16T02:11:11Z EXPERIMENT_EXIT=1

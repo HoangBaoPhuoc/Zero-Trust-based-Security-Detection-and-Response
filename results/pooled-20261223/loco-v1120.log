@@ -1,0 +1,1 @@
+{'mode': 'loco', 'camp': 'v1120', 'noratio': False, 'train': ['H5', 'H5b', 'H6', 'H7', 'env1', 'env2'], 'days': np.float64(2.23), 'caught': 48, 'units': 49, 'fa': np.float64(0.45), 'prec': 0.995, 'recall_win': 0.709, 'burst': '48/49', 'FP bg:n1_hard_benign': 0, 'FP bg:n3_benign_anomaly': 1, 'FP bg:unknown': 0}

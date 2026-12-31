@@ -1,0 +1,56 @@
+{
+  "role": "offline_policy_candidate_not_deployed",
+  "passed": true,
+  "cases": [
+    {
+      "case": "legitimate_callback",
+      "current": false,
+      "candidate": true,
+      "expected_current": false,
+      "expected_candidate": true,
+      "passed": true
+    },
+    {
+      "case": "other_path_same_workload",
+      "current": false,
+      "candidate": false,
+      "expected_current": false,
+      "expected_candidate": false,
+      "passed": true
+    },
+    {
+      "case": "wrong_method",
+      "current": false,
+      "candidate": false,
+      "expected_current": false,
+      "expected_candidate": false,
+      "passed": true
+    },
+    {
+      "case": "suffix_route",
+      "current": false,
+      "candidate": false,
+      "expected_current": false,
+      "expected_candidate": false,
+      "passed": true
+    },
+    {
+      "case": "other_source",
+      "current": false,
+      "candidate": false,
+      "expected_current": false,
+      "expected_candidate": false,
+      "passed": true
+    },
+    {
+      "case": "missing_source",
+      "current": false,
+      "candidate": false,
+      "expected_current": false,
+      "expected_candidate": false,
+      "passed": true
+    }
+  ],
+  "limits": "Evaluates mounted Rego in an independent CLI process. No live data/policy writes. Does not prove network policy, application behavior or BOLA ML gain.",
+  "candidate_prefix": "/workshop/api/mechanic/receive_report?"
+}

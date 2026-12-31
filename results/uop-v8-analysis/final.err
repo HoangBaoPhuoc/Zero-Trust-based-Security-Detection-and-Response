@@ -1,0 +1,38 @@
+03:01:27 A IForest done
+03:02:03 A LOF done
+03:02:25 A OCSVM done
+03:02:38 A XGBoost done
+03:02:51 UOP IForest done
+03:03:08 UOP LOF done
+03:03:25 UOP OCSVM done
+03:03:34 UOP XGBoost done
+03:03:47 UOP_noPDP IForest done
+03:04:02 UOP_noPDP LOF done
+03:04:19 UOP_noPDP OCSVM done
+03:04:30 UOP_noPDP XGBoost done
+03:04:47 A+UOP IForest done
+03:05:06 A+UOP LOF done
+03:05:22 A+UOP OCSVM done
+03:05:33 A+UOP XGBoost done
+03:05:50 A+UOP_noPDP IForest done
+03:06:08 A+UOP_noPDP LOF done
+03:06:30 A+UOP_noPDP OCSVM done
+03:06:44 A+UOP_noPDP XGBoost done
+03:07:01 A+UOP_rec IForest done
+03:07:20 A+UOP_rec LOF done
+03:07:36 A+UOP_rec OCSVM done
+03:07:47 A+UOP_rec XGBoost done
+03:08:05 A+UOP+owner(upper) IForest done
+03:08:24 A+UOP+owner(upper) LOF done
+03:08:46 A+UOP+owner(upper) OCSVM done
+03:08:54 A+UOP+owner(upper) XGBoost done
+03:19:27 thinning 0.0 done
+03:22:31 thinning 0.25 done
+03:25:35 thinning 0.5 done
+03:28:37 thinning 0.75 done
+03:31:39 thinning 0.9 done
+03:32:55 thinning 1.0 done
+
+real	35m56.875s
+user	49m13.785s
+sys	0m7.431s

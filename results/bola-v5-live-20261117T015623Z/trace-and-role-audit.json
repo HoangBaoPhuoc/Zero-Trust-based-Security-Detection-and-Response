@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "recorded_requests": 14,
+  "exact_opa_correlations": 14,
+  "actor_evidence": {
+    "passed": true,
+    "sessions": 2
+  },
+  "role": "functional_trace_probe_not_campaign_or_training_dataset"
+}

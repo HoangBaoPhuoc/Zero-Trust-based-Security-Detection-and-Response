@@ -1,0 +1,94 @@
+{
+  "owners": {
+    "victim01": {
+      "vehicle_id": "da7125b5-8361-4cfb-ab9e-fa7ee180402a",
+      "vin": "5000R80336179AWN1",
+      "email": "victim01@ztlab.local",
+      "owner_source_sha256": "895f5c9641263c4b39cea1045014bc2e9af3872907699563419a5d76c363213f"
+    },
+    "victim02": {
+      "vehicle_id": "f4941317-9f94-4b88-baff-98364f5bcc28",
+      "vin": "6P2WH4Y1931DNN67E",
+      "email": "victim02@ztlab.local",
+      "owner_source_sha256": "5087663b3ff1d9757aea8d6ad1a0ff822a76627184cd32788352b3869efe8d32"
+    },
+    "victim03": {
+      "vehicle_id": "739a8ea3-6ab1-4fdf-83ca-c057991d82a3",
+      "vin": "2W7032ZA2XTY41332",
+      "email": "victim03@ztlab.local",
+      "owner_source_sha256": "73cf689691a39c929b1d195fbd047c8196824c01f2a6b5ab4a200062f967f0dd"
+    },
+    "victim04": {
+      "vehicle_id": "0e5238e9-75f1-4bd4-9a89-2d62024f182d",
+      "vin": "1MPZ7K0X1B4N94BPS",
+      "email": "victim04@ztlab.local",
+      "owner_source_sha256": "6f69d8d89817757e4ece3a9c804a28046da4bb697d01517c7055f632f31d87cf"
+    }
+  },
+  "reports": {
+    "mechanic_report:burst:victim01:attack": [
+      "16",
+      "17"
+    ],
+    "mechanic_report:burst:victim01:benign": [
+      "18",
+      "19"
+    ],
+    "mechanic_report:burst:victim03:attack": [
+      "20",
+      "21"
+    ],
+    "mechanic_report:burst:victim03:benign": [
+      "22",
+      "23"
+    ],
+    "mechanic_report:burst:victim04:attack": [
+      "24",
+      "25"
+    ],
+    "mechanic_report:burst:victim04:benign": [
+      "26",
+      "27"
+    ],
+    "mechanic_report:burst:victim02:attack": [
+      "28",
+      "29"
+    ],
+    "mechanic_report:burst:victim02:benign": [
+      "30",
+      "31"
+    ],
+    "mechanic_report:slow:victim02:attack": [
+      "32",
+      "33"
+    ],
+    "mechanic_report:slow:victim02:benign": [
+      "34",
+      "35"
+    ],
+    "mechanic_report:slow:victim03:benign": [
+      "36",
+      "37"
+    ],
+    "mechanic_report:slow:victim03:attack": [
+      "38",
+      "39"
+    ],
+    "mechanic_report:slow:victim04:benign": [
+      "40",
+      "41"
+    ],
+    "mechanic_report:slow:victim04:attack": [
+      "42",
+      "43"
+    ],
+    "mechanic_report:slow:victim01:benign": [
+      "44",
+      "45"
+    ],
+    "mechanic_report:slow:victim01:attack": [
+      "46",
+      "47"
+    ]
+  }
+}

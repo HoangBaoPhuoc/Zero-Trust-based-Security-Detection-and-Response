@@ -1,0 +1,54 @@
+[WARNING]: Host 'aws_k3s_worker_2' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_master' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_worker_1' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+aws_k3s_worker_2 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "27c57c0caa40c1f41498385f842b3e559bfbaf0a",
+    "dest": "/tmp/ztlab-incident-repair-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "3c05e48c945ba8e25fc4caba98aa1b6f",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 62018048,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849277.5644038-3620463-81358067165881/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_master | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "27c57c0caa40c1f41498385f842b3e559bfbaf0a",
+    "dest": "/tmp/ztlab-incident-repair-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "3c05e48c945ba8e25fc4caba98aa1b6f",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 62018048,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849277.5644066-3620461-94519152733019/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_worker_1 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "27c57c0caa40c1f41498385f842b3e559bfbaf0a",
+    "dest": "/tmp/ztlab-incident-repair-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "3c05e48c945ba8e25fc4caba98aa1b6f",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 62018048,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794849277.5725186-3620462-115382731038666/.source.tar",
+    "state": "file",
+    "uid": 1000
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/verified_bola_collector.py", line 102, in <module>
+    result=run(json.loads(a.protocol.read_text()),json.loads(a.config.read_text()),a.out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/verified_bola_collector.py", line 90, in run
+    result=design.run(protocol,config,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v3.py", line 46, in run
+    return base.run(protocol,config,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v2.py", line 280, in run
+    raise RuntimeError('Outcome unverified/blocked; pilot does not qualify as a matched BOLA dataset')
+RuntimeError: Outcome unverified/blocked; pilot does not qualify as a matched BOLA dataset

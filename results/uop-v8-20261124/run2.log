@@ -1,0 +1,18 @@
+object requests total 18001 | attack total found in valid chunks 147 of 260
+train benign 10199 | test 7719 attack in test 64 Counter({'burst': 64})
+verdict (test attack): {'foreign': 64} | verdict (test benign): {'owner': 7655}
+                  method   roc    pr  rec_oracle1  rec_deploy  fpr_deploy  roc_burst  rec_oracle1_burst  roc_slow_drip  rec_oracle1_slow_drip
+        RULE pdp_foreign 1.000 1.000         1.00       1.000       0.000      1.000               1.00            NaN                    NaN
+      single uniq_obj_5m 0.732 0.054         0.00       0.000       0.000      0.732               0.00            NaN                    NaN
+     single uniq_obj_30m 0.660 0.015         0.00       0.000       0.000      0.660               0.00            NaN                    NaN
+            single bytes 0.750 0.504         0.50       0.500       0.000      0.750               0.50            NaN                    NaN
+      single newpair_30m 0.659 0.015         0.00       0.000       0.000      0.659               0.00            NaN                    NaN
+      single foreign_30m 0.651 0.013         0.00       0.000       0.000      0.651               0.00            NaN                    NaN
+single other_users_prior 0.431 0.008         0.00       0.000       0.000      0.431               0.00            NaN                    NaN
+            UOP6 IForest 0.811 0.023         0.00       0.000       0.006      0.811               0.00            NaN                    NaN
+              UOP6 OCSVM 0.602 0.505         0.50       0.500       0.009      0.602               0.50            NaN                    NaN
+                UOP6 LOF 0.933 0.589         0.75       0.875       0.016      0.933               0.75            NaN                    NaN
+          no_pdp IForest 0.595 0.016         0.00       0.000       0.006      0.595               0.00            NaN                    NaN
+              no_pdp LOF 0.747 0.504         0.50       0.500       0.013      0.747               0.50            NaN                    NaN
+  behaviour_only IForest 0.691 0.048         0.00       0.000       0.000      0.691               0.00            NaN                    NaN
+      behaviour_only LOF 0.748 0.504         0.50       0.500       0.008      0.748               0.50            NaN                    NaN

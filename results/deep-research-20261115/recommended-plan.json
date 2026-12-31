@@ -1,0 +1,20 @@
+{
+  "status": "research_recommendation_not_frozen_execution_protocol",
+  "primary_direction": "Verify original B after collection repair; build schema-aware A/A+B training with strong HTTP controls",
+  "optional_extension": "Authenticated runtime authorization evidence; separate from original B; rule-only and A+same-evidence baselines required",
+  "priority": [
+    "Live-version/trace/ownership feasibility",
+    "Schema-aware training/evaluation and mixed-background development design",
+    "Power analysis and prospective freeze",
+    "Optional authenticated evidence producer"
+  ],
+  "not_implemented_here": [
+    "new_schema_trainer",
+    "new_schema_shadow_scorer",
+    "authenticated_authorization_exporter",
+    "new_long_campaign"
+  ],
+  "clarification": "Current BFF source permits GET before mechanic restrictions; do not infer GET report denial is BFF RBAC without live trace.",
+  "report": "docs/PHUONG-AN-THUC-HIEN-BOLA-2026-11-15.md",
+  "report_sha256": "0133d9d08b7d5b9f88bf4eb0b4470b662b67b4572d4cdb1bd8219927b89c7ab9"
+}

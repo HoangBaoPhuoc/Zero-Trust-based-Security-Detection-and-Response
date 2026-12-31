@@ -1,0 +1,44 @@
+{
+  "role": "prospective_feasibility_snapshot_not_historical_features_or_complete_authorization",
+  "observation_started_at": 1794844943.662002,
+  "available_at": 1794844944.1702244,
+  "query_sha256": "424779e26bbf1bb4561ceb309f6c977670c8cb31df25c74592c7023a1101d11c",
+  "rows": [
+    {
+      "actor": "victim01",
+      "user_id": 14,
+      "vehicle_id": "da7125b5-8361-4cfb-ab9e-fa7ee180402a",
+      "vehicle_db_id": 52,
+      "report_id": null,
+      "report_count": 0,
+      "assigned_mechanic_user_id": null
+    },
+    {
+      "actor": "victim02",
+      "user_id": 15,
+      "vehicle_id": "f4941317-9f94-4b88-baff-98364f5bcc28",
+      "vehicle_db_id": 53,
+      "report_id": null,
+      "report_count": 0,
+      "assigned_mechanic_user_id": null
+    },
+    {
+      "actor": "victim03",
+      "user_id": 16,
+      "vehicle_id": "739a8ea3-6ab1-4fdf-83ca-c057991d82a3",
+      "vehicle_db_id": 54,
+      "report_id": null,
+      "report_count": 0,
+      "assigned_mechanic_user_id": null
+    },
+    {
+      "actor": "victim04",
+      "user_id": 17,
+      "vehicle_id": "0e5238e9-75f1-4bd4-9a89-2d62024f182d",
+      "vehicle_db_id": 55,
+      "report_id": null,
+      "report_count": 0,
+      "assigned_mechanic_user_id": null
+    }
+  ]
+}

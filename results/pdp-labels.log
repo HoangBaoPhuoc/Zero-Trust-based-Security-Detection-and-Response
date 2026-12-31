@@ -1,0 +1,59 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+A env2->H5 pdp train 79769 pos 368 true attack among pos 368 true attack among neg 0
+A env2->H5 true train 108010 pos 368 true attack among pos 368 true attack among neg 0
+B all->H5b test pdp train 108054 pos 689 true attack among pos 689 true attack among neg 0
+B all->H5b test true train 137556 pos 689 true attack among pos 689 true attack among neg 0
+                                                  caught  units  alerts  alerts_max
+split           labels model                   k                                   
+A env2->H5      -      rule                    0    33.0     40     0.0         0.0
+                pdp    RandomForest | ML alone 1    40.0     40   165.5       168.1
+                                               2    40.0     40   144.2       147.4
+                                               3    40.0     40   142.3       143.5
+                       RandomForest | rule+ML  1    40.0     40   149.4       152.0
+                                               2    40.0     40   142.9       145.5
+                                               3    40.0     40   142.3       143.5
+                       XGBoost | ML alone      1    40.0     40   175.9       178.5
+                                               2    37.0     40   142.3       142.9
+                                               3    37.0     40   138.4       139.0
+                       XGBoost | rule+ML       1    40.0     40   146.1       147.4
+                                               2    40.0     40   141.0       141.6
+                                               3    40.0     40   138.4       139.0
+                true   RandomForest | ML alone 1    40.0     40   150.7       152.0
+                                               2    40.0     40   141.6       141.6
+                                               3    40.0     40   141.6       141.6
+                       RandomForest | rule+ML  1    40.0     40   145.5       145.5
+                                               2    40.0     40   141.6       141.6
+                                               3    40.0     40   141.6       141.6
+                       XGBoost | ML alone      1    40.0     40   155.2       159.7
+                                               2    34.0     40   134.5       139.0
+                                               3    34.0     40   128.0       136.4
+                       XGBoost | rule+ML       1    40.0     40   140.3       144.2
+                                               2    40.0     40   133.8       138.4
+                                               3    40.0     40   128.0       136.4
+B all->H5b test -      rule                    0    17.0     20     0.0         0.0
+                pdp    RandomForest | ML alone 1    20.0     20    28.1        28.1
+                                               2    20.0     20     4.0         4.0
+                                               3    16.0     20     2.0         2.0
+                       RandomForest | rule+ML  1    20.0     20    24.1        24.1
+                                               2    20.0     20     4.0         4.0
+                                               3    20.0     20     2.0         2.0
+                       XGBoost | ML alone      1    19.0     20    62.2        80.2
+                                               2    17.0     20     2.0         8.0
+                                               3    17.0     20     0.0         4.0
+                       XGBoost | rule+ML       1    20.0     20    58.2        76.2
+                                               2    20.0     20     2.0         8.0
+                                               3    20.0     20     0.0         4.0
+                true   RandomForest | ML alone 1    18.0     20    20.1        22.1
+                                               2    14.0     20     0.0         2.0
+                                               3    12.0     20     0.0         2.0
+                       RandomForest | rule+ML  1    19.0     20    16.0        18.1
+                                               2    19.0     20     0.0         2.0
+                                               3    19.0     20     0.0         2.0
+                       XGBoost | ML alone      1    17.0     20    62.2        68.2
+                                               2    13.0     20     8.0        10.0
+                                               3    13.0     20     0.0         2.0
+                       XGBoost | rule+ML       1    20.0     20    58.2        64.2
+                                               2    18.0     20     8.0        10.0
+                                               3    18.0     20     0.0         2.0

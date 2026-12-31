@@ -1,0 +1,4 @@
+A_base+HTTP_route_control {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 0.985923753665689, "recall": 0.967741935483871, "fpr": 0.003965107057890563, "threshold": 0.08168043196201324}
+A_base+HTTP_route_control+B_workload_object {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 1.0, "recall": 1.0, "fpr": 0.0, "threshold": 0.03364786505699158, "ci_B_increment_over_same_HTTP_control": [-0.0, 0.0392]}
+A_strong+HTTP_route_control {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 1.0, "recall": 1.0, "fpr": 0.0, "threshold": 0.012423955835402012}
+A_strong+HTTP_route_control+B_workload_object {"windows": 1292, "positive_windows": 31, "negative_windows": 1261, "pr_auc": 1.0, "recall": 1.0, "fpr": 0.0, "threshold": 0.0033590823877602816, "ci_B_increment_over_same_HTTP_control": [0.0, 0.0]}

@@ -1,0 +1,6 @@
+detector,unit_recall,units,alerts_day,recall,FPR,units_interleave,units_scan,units_slow
+rule,0.85,20,0.0,0.6453900709219859,0.0,5,6,6
+PRIMARY rule+RF,0.85,20,0.0,0.6453900709219859,0.0,5,6,6
+XGBoost alone,0.05,20,2.0055710306406684,0.0070921985815602835,0.00023920583662241358,1,0,0
+reference foreign rule,1.0,20,0.0,1.0,0.0,7,6,7
+rule+RF refit with H5b train,0.95,20,0.0,0.6808510638297872,0.0,7,6,6

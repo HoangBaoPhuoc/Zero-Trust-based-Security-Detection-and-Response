@@ -1,0 +1,51 @@
+{
+  "n_dst": {
+    "unique": 6,
+    "zero_fraction": 0.0005
+  },
+  "n_pair": {
+    "unique": 6,
+    "zero_fraction": 0.0005
+  },
+  "n_pair_new": {
+    "unique": 5,
+    "zero_fraction": 0.9995
+  },
+  "deny_count": {
+    "unique": 71,
+    "zero_fraction": 0.4192
+  },
+  "deny_rate": {
+    "unique": 1270,
+    "zero_fraction": 0.4192
+  },
+  "xcloud_ratio": {
+    "unique": 1146,
+    "zero_fraction": 0.3248
+  },
+  "n_xcloud_pair_new": {
+    "unique": 2,
+    "zero_fraction": 0.9996
+  },
+  "stepup_present": {
+    "unique": 2,
+    "zero_fraction": 0.9006
+  },
+  "posture_bad": {
+    "unique": 2,
+    "zero_fraction": 0.844
+  },
+  "n_route": {
+    "unique": 95,
+    "zero_fraction": 0.0005
+  },
+  "n_route_new_ent": {
+    "unique": 58,
+    "zero_fraction": 0.6613
+  },
+  "edge_entropy": {
+    "unique": 2138,
+    "zero_fraction": 0.0006
+  },
+  "n_pair_equals_n_dst_fraction": 1.0
+}

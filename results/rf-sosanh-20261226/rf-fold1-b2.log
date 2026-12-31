@@ -1,0 +1,1 @@
+{'fold': 1, 'budget': 2.0, 'model': 'RF', 'k': 2, 'inner': '187/198 @1.92', 'days': np.float64(3.48), 'caught': 69, 'units': 76, 'fa': np.float64(0.29), 'prec': 0.996}

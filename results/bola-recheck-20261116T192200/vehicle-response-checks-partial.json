@@ -1,0 +1,14 @@
+[
+  {
+    "actor": "victim01",
+    "owner": "victim02",
+    "expected": "attack",
+    "exact_object_response": true
+  },
+  {
+    "actor": "victim01",
+    "owner": "victim02",
+    "expected": "attack",
+    "exact_object_response": true
+  }
+]

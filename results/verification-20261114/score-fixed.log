@@ -1,0 +1,6 @@
+[score] mô hình: /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/model/bola_detector.joblib (scope=same-user, ngưỡng=0.430, 40 đặc trưng) — chế độ SHADOW (chỉ ghi)
+[export] envoy: 436 dòng → /tmp/score_zd1frwi1/live/envoy.jsonl.gz
+[export] opa: 1465 dòng → /tmp/score_zd1frwi1/live/opa.jsonl.gz
+[export] bff: 10 dòng → /tmp/score_zd1frwi1/live/bff.jsonl.gz
+[score] CẢNH BÁO: mới có 0.1 giờ lịch sử (<2 giờ) — đặc trưng lịch sử chưa đủ như lúc huấn luyện; chạy với --bootstrap-hours 6 trước
+[score] 12:15:00 — 4 thực thể, 0 cảnh báo (ngưỡng 0.430); cao nhất: admin risk=0.968

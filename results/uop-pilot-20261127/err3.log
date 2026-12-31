@@ -1,0 +1,8 @@
+chunk c0001-campaign-v7 requests 42971
+chunk c0002-campaign-v7 requests 43249
+chunk c0003-campaign-v7 requests 43271
+chunk c0004-campaign-v7 requests 43305
+chunk c0005-campaign-v7 requests 43282
+chunk c0006-campaign-v7 requests 43258
+chunk c0007-campaign-v7 requests 43262
+attributed request rows 280211 {'user': 160112, 'workload': 120099}

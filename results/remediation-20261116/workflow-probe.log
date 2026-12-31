@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "measured_requests": 8,
+  "created_reports": 2,
+  "checks": [
+    {
+      "workflow": "vehicle_location",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign"
+    },
+    {
+      "workflow": "vehicle_location",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack"
+    },
+    {
+      "workflow": "vehicle_location",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack"
+    },
+    {
+      "workflow": "vehicle_location",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign"
+    },
+    {
+      "workflow": "mechanic_report",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign"
+    },
+    {
+      "workflow": "mechanic_report",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack"
+    },
+    {
+      "workflow": "mechanic_report",
+      "http_code": 200,
+      "expected": "attack",
+      "observed": "attack"
+    },
+    {
+      "workflow": "mechanic_report",
+      "http_code": 200,
+      "expected": "benign",
+      "observed": "benign"
+    }
+  ]
+}

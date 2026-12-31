@@ -1,0 +1,26 @@
+{
+  "role": "read_only_current_code_review_and_literature_research",
+  "tests": {
+    "total": 194,
+    "skipped": 4,
+    "failed": 0
+  },
+  "changed_application_code": false,
+  "source_sha256": {
+    "ml/confirmation_executor.py": "e91dc846f759116f37620b9c1ade036b0b0714c84811a152e44ffb5f6f3c3412",
+    "ml/online_shadow_v4.py": "88bff3b21fd663506d34645e02170fc9156cd32a967b5a27ab7608f2c953fdf5",
+    "ml/http_experiment_data.py": "f10984012f40beaaa91d258a84eca24f5025da1d361b893398c15874b0a3a375",
+    "ml/feature_contract.py": "c27bb4b780002b626c56f206c38d6f56060342e1d08ca035c6e29dc122bb8175",
+    "ml/object_authz_features.py": "fe1c2828661e0b5219acc8b929b49a4e32885b22126329ac86e1256a88607f73",
+    "ml/object_authz_experiment.py": "07759e1e4f8963a0d1b5ca675650172b621ae057c0907d88703736963854dca0",
+    "services/bff/main.py": "c003af8273da134c2a12681bf67fb38e12e6fceab122afdcd561af7f93336b4e",
+    "services/bff/object_authz.py": "6d23deefdb50593bd9402531d24bd5541d66770fa8b715237fa2a2b43dd0eb55",
+    "ml/b_direction_features.py": "2ac2238a6577849fcb965658f9865790d539f17bd6605c8a1fb9c2338313370a",
+    "ml/slowdrip_evaluation.py": "2d15446cb3bb47c9476e68b578d4389948b465781864433b2d82feacdf08c732",
+    "docs/PREREGISTRATION-B-2026-11-16.md": "47db88b5e9d5c8a734e8c8c8a7c02f6aa98edb70c09ebd7d1babb8fb59041718",
+    "docs/HUONG-B-THEO-DE-CUONG-2026-11-16.md": "1f42003f576db2078213eda26d4fcc7152f371d907c56329739216fc2189c64a",
+    "results/slowdrip-eval-20261116/report.json": "1c13aa285936f4b5f78bf8375bf18ece8313c999d2fc932c02ded6519d329f5f",
+    "results/b-research-20261116/constant-b-audit.json": "bf15ca1b725fad79fe43e7ef36cce10c35fb647b3ff3ec343f2144749c967ebf",
+    "docs/RA-SOAT-CODE-VA-TINH-KHA-THI-BOLA-2026-11-16.md": "c2bffd3c353fcab2fddd92aedff66b30f36986d4cbdf09aaf6579c183312295f"
+  }
+}

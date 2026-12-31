@@ -1,0 +1,7 @@
+[chaos_opa_failover] Baseline — bff → crapi-web (qua mesh + OPA)
+[chaos_opa_failover] Scale opa-server → 0 (cả 3 replica)
+[chaos_opa_failover]   attempt 1 (OPA down) → 403
+[chaos_opa_failover]   attempt 2 (OPA down) → 403
+[chaos_opa_failover]   attempt 3 (OPA down) → 403
+[chaos_opa_failover] FAIL: chỉ 0/3 bị chặn khi OPA down — nghi fail-OPEN (kiểm istio-operator opa-ext-authz + AuthorizationPolicy crapi-web)
+[chaos_opa_failover] khôi phục opa-server → 3 replica

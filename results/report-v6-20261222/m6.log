@@ -1,0 +1,1 @@
+model-IsolationForest {"caught": 2, "units": 86, "fa": 0.0, "precision": 1.0, "recall": 0.008, "f1": 0.016, "prauc": 0.366, "recall_fpr1": 0.407, "dev_ok": true}

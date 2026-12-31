@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "problems": [],
+  "per_actor": {
+    "victim01": {
+      "attack": 2,
+      "benign": 2
+    },
+    "victim02": {
+      "attack": 2,
+      "benign": 2
+    }
+  },
+  "measured_requests": 8,
+  "episodes": 4,
+  "timing_tolerance": "max(5 seconds, 25% planned pause), measured end-to-next-start",
+  "matched_pairs": 2,
+  "coverage_cells": 2
+}

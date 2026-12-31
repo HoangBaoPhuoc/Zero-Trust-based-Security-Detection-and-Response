@@ -1,0 +1,81 @@
+{
+  "hours": 168.0,
+  "chunks": 28,
+  "chunk_hours": 6.0,
+  "scenario_mix": [
+    "load",
+    "n1_hard_benign",
+    "n2_noise",
+    "n3_benign_anomaly"
+  ],
+  "own_list_first": "setup, then rolling random deadlines",
+  "own_list_interval_samples_seconds": {
+    "victim01": [
+      2897.2,
+      2875.56,
+      2412.23
+    ],
+    "victim02": [
+      2500.77,
+      2947.57,
+      2703.66
+    ],
+    "victim03": [
+      2903.71,
+      2944.62,
+      2523.73
+    ],
+    "victim04": [
+      2627.82,
+      2859.13,
+      2963.08
+    ],
+    "victim05": [
+      2539.19,
+      2947.86,
+      2634.2
+    ],
+    "victim06": [
+      2780.02,
+      2888.82,
+      2550.2
+    ],
+    "victim07": [
+      2504.61,
+      2451.1,
+      2988.06
+    ],
+    "victim08": [
+      2985.73,
+      2570.68,
+      2561.85
+    ],
+    "victim09": [
+      2864.7,
+      2689.99,
+      2538.02
+    ],
+    "victim10": [
+      2640.22,
+      2684.12,
+      2537.65
+    ],
+    "victim11": [
+      2553.02,
+      2950.35,
+      2691.33
+    ],
+    "victim12": [
+      2686.88,
+      2774.16,
+      2904.83
+    ]
+  },
+  "own_list_max_gap_seconds": 3600,
+  "login_interval_seconds": 600,
+  "request_gap_seconds": [
+    8,
+    12
+  ],
+  "seed": 23520414
+}

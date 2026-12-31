@@ -1,0 +1,199 @@
+{
+ "XGBoost": {
+  "total": {
+   "caught": 365,
+   "units": 384,
+   "alerts": 37,
+   "days": 17.8,
+   "per_day": 2.08
+  },
+  "folds": [
+   "79/84 @2.86",
+   "67/76 @0.57",
+   "72/75 @2.29",
+   "74/75 @3.37",
+   "73/74 @1.37"
+  ],
+  "k": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "camp": {
+   "H5": {
+    "caught": 40,
+    "units": 40,
+    "alerts": 6,
+    "days": 1.6,
+    "per_day": 3.75
+   },
+   "H5b": {
+    "caught": 29,
+    "units": 32,
+    "alerts": 3,
+    "days": 0.78,
+    "per_day": 3.85
+   },
+   "H6": {
+    "caught": 96,
+    "units": 100,
+    "alerts": 9,
+    "days": 2.78,
+    "per_day": 3.24
+   },
+   "H7": {
+    "caught": 48,
+    "units": 54,
+    "alerts": 4,
+    "days": 1.1,
+    "per_day": 3.63
+   },
+   "env1": {
+    "caught": 50,
+    "units": 50,
+    "alerts": 0,
+    "days": 2.66,
+    "per_day": 0.0
+   },
+   "env2": {
+    "caught": 55,
+    "units": 59,
+    "alerts": 14,
+    "days": 6.57,
+    "per_day": 2.13
+   },
+   "v1120": {
+    "caught": 47,
+    "units": 49,
+    "alerts": 1,
+    "days": 2.32,
+    "per_day": 0.43
+   }
+  },
+  "H5_H7": {
+   "caught": 213,
+   "units": 226,
+   "alerts": 22,
+   "days": 6.25,
+   "per_day": 3.52
+  },
+  "kind": {
+   "burst": "193/199",
+   "interleave": "67/68",
+   "repeated": "6/9",
+   "scan": "24/24",
+   "single": "8/11",
+   "slow": "67/73"
+  },
+  "false_windows": {
+   "HB:H3": 39,
+   "HB:H5": 19,
+   "bg:n3_benign_anomaly": 11,
+   "HB:H4": 8,
+   "HB:H2": 1
+  }
+ },
+ "RandomForest": {
+  "total": {
+   "caught": 362,
+   "units": 384,
+   "alerts": 16,
+   "days": 17.8,
+   "per_day": 0.9
+  },
+  "folds": [
+   "77/84 @0.0",
+   "69/76 @0.29",
+   "70/75 @3.73",
+   "74/75 @0.56",
+   "72/74 @0.0"
+  ],
+  "k": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "camp": {
+   "H5": {
+    "caught": 40,
+    "units": 40,
+    "alerts": 0,
+    "days": 1.6,
+    "per_day": 0.0
+   },
+   "H5b": {
+    "caught": 30,
+    "units": 32,
+    "alerts": 0,
+    "days": 0.78,
+    "per_day": 0.0
+   },
+   "H6": {
+    "caught": 96,
+    "units": 100,
+    "alerts": 2,
+    "days": 2.78,
+    "per_day": 0.72
+   },
+   "H7": {
+    "caught": 44,
+    "units": 54,
+    "alerts": 1,
+    "days": 1.1,
+    "per_day": 0.91
+   },
+   "env1": {
+    "caught": 49,
+    "units": 50,
+    "alerts": 12,
+    "days": 2.66,
+    "per_day": 4.51
+   },
+   "env2": {
+    "caught": 57,
+    "units": 59,
+    "alerts": 1,
+    "days": 6.57,
+    "per_day": 0.15
+   },
+   "v1120": {
+    "caught": 46,
+    "units": 49,
+    "alerts": 0,
+    "days": 2.32,
+    "per_day": 0.0
+   }
+  },
+  "H5_H7": {
+   "caught": 210,
+   "units": 226,
+   "alerts": 3,
+   "days": 6.25,
+   "per_day": 0.48
+  },
+  "kind": {
+   "burst": "195/199",
+   "interleave": "67/68",
+   "repeated": "3/9",
+   "scan": "24/24",
+   "single": "8/11",
+   "slow": "65/73"
+  },
+  "false_windows": {
+   "bg:n3_benign_anomaly": 36,
+   "HB:H5": 3,
+   "HB:H4": 3
+  }
+ },
+ "paired": {
+  "both": 356,
+  "only_xgb": 9,
+  "only_rf": 6,
+  "neither": 13,
+  "mcnemar_exact_p": 0.6072
+ }
+}

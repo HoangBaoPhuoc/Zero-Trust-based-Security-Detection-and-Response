@@ -1,0 +1,45 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 308B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63.95kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+#5 resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 0.0s done
+#5 DONE 0.0s
+
+#6 [3/6] COPY services/incident-analyzer/requirements.txt ./requirements.txt
+#6 CACHED
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/6] COPY shared/ ./shared/
+#9 CACHED
+
+#10 [6/6] COPY services/incident-analyzer/ ./
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:956216cb80abbdc7bb22e2e9cf584f134bc84146e99063884fc6d093d96d5ecc 0.0s done
+#11 exporting config sha256:411ef2f0a9d5afb02c45fbe85c12837542f9dc9b6f4f6f3e5ec77f16b50d2106 done
+#11 exporting attestation manifest sha256:1c962537a320b47bbadb800d90887c0addfa8ce2d01eaaf7ffdedfee12c8f09a 0.0s done
+#11 exporting manifest list sha256:4927c6de6b3d47dd386b95a7c997887ceb8b48ca1117aa1527e85c9d78c17bfa 0.0s done
+#11 naming to docker.io/ztlab/incident-analyzer:repair-20261116-2 done
+#11 unpacking to docker.io/ztlab/incident-analyzer:repair-20261116-2 0.0s done
+#11 DONE 0.2s

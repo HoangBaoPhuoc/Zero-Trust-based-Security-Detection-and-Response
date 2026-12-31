@@ -1,0 +1,11 @@
+[crapi_bfla] Đăng nhập testuser01 (realm role: crapi-user) — thử thao tác admin/management
+[crapi_bfla] PACE=burst INTERLEAVE=false
+[crapi_bfla]   GET /workshop/api/management/users/all?limit=1 → HTTP 403
+[crapi_bfla]   HEAD /workshop/api/management/users/all?limit=1 → HTTP 403
+[crapi_bfla]   POST /workshop/api/management/users/all → HTTP 403
+[crapi_bfla]   POST /identity/api/v2/admin/videos/1 → HTTP 403
+[crapi_bfla]   DELETE /identity/api/v2/admin/videos/1 → HTTP 403
+[crapi_bfla]   PUT /workshop/api/management/shop/orders/1 → HTTP 403
+[crapi_bfla] BFF + OPA từ chối 6/6 — crapi-user không leo thang lên function admin/management
+[crapi_bfla] BFF audit rbac_denied trong 10 phút: 12 dòng → Loki
+[crapi_bfla] PASS: crapi_bfla — 6/6 BFLA bị chặn · bff-audit rbac_denied → Loki · Grafana 'BFLA' → incident-analyzer evidence bundle

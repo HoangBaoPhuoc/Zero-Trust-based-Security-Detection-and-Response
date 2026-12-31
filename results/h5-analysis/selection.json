@@ -1,0 +1,11 @@
+{
+ "primary": "XGBoost base",
+ "hp": {
+  "XGBoost base": "depth=2",
+  "XGBoost base+pop": "depth=2",
+  "RandomForest base": "leaf=5",
+  "RandomForest base+pop": "leaf=5"
+ },
+ "code_sha256": "37c775a060111e50a7611f40f8e08b5a0d8dd0e575a2aa1c59cf5627249d49aa",
+ "t": 1797148255.1743577
+}

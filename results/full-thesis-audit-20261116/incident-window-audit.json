@@ -1,0 +1,13 @@
+{
+  "role": "isolated_source_counterexample_not_live_notification",
+  "alert_ts": "2000-01-01T00:00:00Z",
+  "receipt_now_ns": 1794840000000000000,
+  "queries": [
+    {
+      "query": "{job=\"envoy-access\"}",
+      "start_ns": 1794839700000000000,
+      "end_ns": 1794840300000000000
+    }
+  ],
+  "uses_receipt_time_not_event_window": true
+}

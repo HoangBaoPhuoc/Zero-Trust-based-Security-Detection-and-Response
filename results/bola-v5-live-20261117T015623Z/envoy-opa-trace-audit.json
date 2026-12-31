@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "groups": {
+    "arm:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:probe-59c952eb-ebe4-4bdf-bf96-dde7221854d6": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-579c70b0-3d2c-4cdb-a007-58386537f4e0": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "arm:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:probe-14aa1c2e-2c26-4db0-a90e-f8ec00fdc62f": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-21820871-f2f7-4b14-a676-84f38e03115b": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-2a7d8ca1-6195-4ab1-b3ba-da97493f14b8": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-9bf9d121-1c90-4361-84d3-0259f3e8ff10": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-ced4cf34-64ee-4d7f-b4ce-b090813045e0": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    },
+    "episode:probe-f9bac86b-5ce0-4f45-b5a3-1dadc49006b5": {
+      "total": 1,
+      "http": 1,
+      "opa": 1,
+      "both": 1,
+      "coverage": 1.0
+    }
+  },
+  "missing": []
+}

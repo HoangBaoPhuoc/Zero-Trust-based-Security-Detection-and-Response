@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "probes": 2,
+  "matched": 2,
+  "mapping": {
+    "48f2d0b4-9b8a-4f7a-b2fc-8b2667ccce2c": "48f2d0b4-9b8a-4f7a-b2fc-8b2667ccce2c",
+    "fd7f673d-02cd-463e-924a-59e307063cc3": "fd7f673d-02cd-463e-924a-59e307063cc3"
+  },
+  "method": "Uniform random x-correlation-id to OPA x-request-id to Envoy; no time-proximity guess"
+}

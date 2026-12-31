@@ -1,0 +1,11 @@
+{
+ "caught": 61,
+ "units": 86,
+ "fa": 0.0,
+ "precision": 1.0,
+ "recall": 0.494,
+ "f1": 0.662,
+ "prauc": 0.625,
+ "recall_fpr1": 0.577,
+ "dev_ok": true
+}

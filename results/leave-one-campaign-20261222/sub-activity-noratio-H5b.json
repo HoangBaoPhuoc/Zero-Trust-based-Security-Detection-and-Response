@@ -1,0 +1,1 @@
+{"camp": "H5b", "subset": "activity-noratio", "feats": ["A_n_req", "A_pct_4xx", "A_pct_5xx", "A_n_path", "A_path_entropy", "A_rw_ratio", "A_gap_mean", "A_gap_cv"], "days": 0.75, "caught": 9, "units": 32, "fa": 0.0, "prec": 1.0, "rule_caught": 25, "rule_fa": 0.0, "burst": "4/12", "interleave": "3/7", "scan": "1/6", "slow": "1/7"}

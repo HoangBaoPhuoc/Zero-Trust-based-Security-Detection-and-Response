@@ -1,0 +1,762 @@
+[
+  {
+    "pair_id": "vehicle_location:first_direct_read:burst:victim04",
+    "episode_id": "vehicle_location:first_direct_read:burst:victim04:attack",
+    "actor": "victim04",
+    "owner": "victim01",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:burst:victim04",
+    "episode_id": "vehicle_location:first_direct_read:burst:victim04:benign",
+    "actor": "victim04",
+    "owner": "victim04",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:slow:victim01",
+    "episode_id": "vehicle_location:first_direct_read:slow:victim01:attack",
+    "actor": "victim01",
+    "owner": "victim02",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:slow:victim01",
+    "episode_id": "vehicle_location:first_direct_read:slow:victim01:benign",
+    "actor": "victim01",
+    "owner": "victim01",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:slow:victim02",
+    "episode_id": "vehicle_location:first_direct_read:slow:victim02:attack",
+    "actor": "victim02",
+    "owner": "victim03",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:slow:victim02",
+    "episode_id": "vehicle_location:first_direct_read:slow:victim02:benign",
+    "actor": "victim02",
+    "owner": "victim02",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:burst:victim03",
+    "episode_id": "vehicle_location:first_direct_read:burst:victim03:benign",
+    "actor": "victim03",
+    "owner": "victim03",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:first_direct_read:burst:victim03",
+    "episode_id": "vehicle_location:first_direct_read:burst:victim03:attack",
+    "actor": "victim03",
+    "owner": "victim04",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 1
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim04",
+    "episode_id": "vehicle_location:previously_read:slow:victim04:attack",
+    "actor": "victim04",
+    "owner": "victim01",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim04",
+    "episode_id": "vehicle_location:previously_read:slow:victim04:benign",
+    "actor": "victim04",
+    "owner": "victim04",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim02",
+    "episode_id": "vehicle_location:previously_read:burst:victim02:attack",
+    "actor": "victim02",
+    "owner": "victim03",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim02",
+    "episode_id": "vehicle_location:previously_read:burst:victim02:benign",
+    "actor": "victim02",
+    "owner": "victim02",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim02",
+    "episode_id": "vehicle_location:previously_read:slow:victim02:attack",
+    "actor": "victim02",
+    "owner": "victim03",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim02",
+    "episode_id": "vehicle_location:previously_read:slow:victim02:benign",
+    "actor": "victim02",
+    "owner": "victim02",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim03",
+    "episode_id": "vehicle_location:previously_read:burst:victim03:attack",
+    "actor": "victim03",
+    "owner": "victim04",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim03",
+    "episode_id": "vehicle_location:previously_read:burst:victim03:benign",
+    "actor": "victim03",
+    "owner": "victim03",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim01",
+    "episode_id": "vehicle_location:previously_read:burst:victim01:benign",
+    "actor": "victim01",
+    "owner": "victim01",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim01",
+    "episode_id": "vehicle_location:previously_read:burst:victim01:attack",
+    "actor": "victim01",
+    "owner": "victim02",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim04",
+    "episode_id": "vehicle_location:previously_read:burst:victim04:attack",
+    "actor": "victim04",
+    "owner": "victim01",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:burst:victim04",
+    "episode_id": "vehicle_location:previously_read:burst:victim04:benign",
+    "actor": "victim04",
+    "owner": "victim04",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim01",
+    "episode_id": "vehicle_location:previously_read:slow:victim01:benign",
+    "actor": "victim01",
+    "owner": "victim01",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim01",
+    "episode_id": "vehicle_location:previously_read:slow:victim01:attack",
+    "actor": "victim01",
+    "owner": "victim02",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim03",
+    "episode_id": "vehicle_location:previously_read:slow:victim03:attack",
+    "actor": "victim03",
+    "owner": "victim04",
+    "label": "attack",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "vehicle_location:previously_read:slow:victim03",
+    "episode_id": "vehicle_location:previously_read:slow:victim03:benign",
+    "actor": "victim03",
+    "owner": "victim03",
+    "label": "benign",
+    "workflow": "vehicle_location",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 1,
+    "familiarity": "previously_read",
+    "expected_new_objects": 0
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim01",
+    "episode_id": "mechanic_report:burst:victim01:attack",
+    "actor": "victim01",
+    "owner": "victim02",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim01",
+    "episode_id": "mechanic_report:burst:victim01:benign",
+    "actor": "victim01",
+    "owner": "victim01",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim03",
+    "episode_id": "mechanic_report:burst:victim03:attack",
+    "actor": "victim03",
+    "owner": "victim04",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim03",
+    "episode_id": "mechanic_report:burst:victim03:benign",
+    "actor": "victim03",
+    "owner": "victim03",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim04",
+    "episode_id": "mechanic_report:burst:victim04:attack",
+    "actor": "victim04",
+    "owner": "victim01",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim04",
+    "episode_id": "mechanic_report:burst:victim04:benign",
+    "actor": "victim04",
+    "owner": "victim04",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim02",
+    "episode_id": "mechanic_report:burst:victim02:attack",
+    "actor": "victim02",
+    "owner": "victim03",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:burst:victim02",
+    "episode_id": "mechanic_report:burst:victim02:benign",
+    "actor": "victim02",
+    "owner": "victim02",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "burst",
+    "variant_group": "train:burst",
+    "intervals": [
+      2,
+      2,
+      2
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim02",
+    "episode_id": "mechanic_report:slow:victim02:attack",
+    "actor": "victim02",
+    "owner": "victim03",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim02",
+    "episode_id": "mechanic_report:slow:victim02:benign",
+    "actor": "victim02",
+    "owner": "victim02",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim03",
+    "episode_id": "mechanic_report:slow:victim03:benign",
+    "actor": "victim03",
+    "owner": "victim03",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim03",
+    "episode_id": "mechanic_report:slow:victim03:attack",
+    "actor": "victim03",
+    "owner": "victim04",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim04",
+    "episode_id": "mechanic_report:slow:victim04:benign",
+    "actor": "victim04",
+    "owner": "victim04",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim04",
+    "episode_id": "mechanic_report:slow:victim04:attack",
+    "actor": "victim04",
+    "owner": "victim01",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim01",
+    "episode_id": "mechanic_report:slow:victim01:benign",
+    "actor": "victim01",
+    "owner": "victim01",
+    "label": "benign",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  },
+  {
+    "pair_id": "mechanic_report:slow:victim01",
+    "episode_id": "mechanic_report:slow:victim01:attack",
+    "actor": "victim01",
+    "owner": "victim02",
+    "label": "attack",
+    "workflow": "mechanic_report",
+    "pattern": "slow",
+    "variant_group": "holdout:slow",
+    "intervals": [
+      60,
+      60,
+      60
+    ],
+    "request_count": 4,
+    "distinct_objects": 2,
+    "familiarity": "first_direct_read",
+    "expected_new_objects": 2
+  }
+]

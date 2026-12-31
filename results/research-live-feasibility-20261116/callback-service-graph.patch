@@ -1,0 +1,17 @@
+--- a/policy/service-graph-crapi.yaml
++++ b/policy/service-graph-crapi.yaml
+@@ -171,6 +171,14 @@
+       - { method: GET,  paths: ["/identity/api/v2/vehicle/vehicles"] }
+       - { method: POST, paths: ["/identity/api/v2/vehicle/resend_email", "/identity/api/v2/vehicle/add_vehicle"] }
+     l4_ports: [8080, 15006]
++
++  # Candidate only: documented contact_mechanic callback, verified in deployed source.
++  # Query delimiter preserves exact route boundary under the current prefix matcher.
++  - from: aws/crapi-workshop
++    to: aws/crapi-workshop
++    rules:
++      - { method: GET, paths: ["/workshop/api/mechanic/receive_report?"] }
++    l4_ports: [8000, 15006]
+ 
+   # ── Hạ tầng (L4 thuần, không qua OPA service_acl) ────────────────────────
+   - { from: aws/bff,             to: aws/redis,             l4_only: true, l4_ports: [6379] }

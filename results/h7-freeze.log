@@ -1,0 +1,35 @@
+12:12:26 gap-20261222T0133Z-20261222T0203Z: 226 object requests, 1914 http requests with user
+12:12:27 gap-20261222T0203Z-20261222T0233Z: 222 object requests, 1916 http requests with user
+12:12:28 gap-20261222T0233Z-20261222T0303Z: 229 object requests, 1914 http requests with user
+12:12:29 gap-20261222T0303Z-20261222T0333Z: 233 object requests, 1897 http requests with user
+12:12:31 gap-20261222T0333Z-20261222T0403Z: 232 object requests, 1906 http requests with user
+12:12:32 gap-20261222T0403Z-20261222T0433Z: 251 object requests, 1922 http requests with user
+12:12:33 gap-20261222T0433Z-20261222T0503Z: 252 object requests, 1924 http requests with user
+12:12:34 gap-20261222T0503Z-20261222T0533Z: 246 object requests, 1909 http requests with user
+12:12:35 gap-20261222T0533Z-20261222T0603Z: 243 object requests, 1898 http requests with user
+12:12:36 gap-20261222T0603Z-20261222T0633Z: 245 object requests, 1910 http requests with user
+12:12:37 gap-20261222T0633Z-20261222T0703Z: 268 object requests, 1944 http requests with user
+12:12:38 gap-20261222T0703Z-20261222T0733Z: 240 object requests, 1914 http requests with user
+12:12:39 gap-20261222T0733Z-20261222T0803Z: 242 object requests, 1886 http requests with user
+12:12:40 gap-20261222T0803Z-20261222T0833Z: 244 object requests, 1913 http requests with user
+12:12:41 gap-20261222T0833Z-20261222T0903Z: 237 object requests, 1913 http requests with user
+12:12:42 gap-20261222T0903Z-20261222T0933Z: 247 object requests, 1927 http requests with user
+12:12:43 gap-20261222T0933Z-20261222T1003Z: 244 object requests, 1912 http requests with user
+12:12:44 gap-20261222T1003Z-20261222T1033Z: 260 object requests, 1943 http requests with user
+12:12:46 gap-20261222T1033Z-20261222T1103Z: 265 object requests, 1958 http requests with user
+12:12:47 gap-20261222T1103Z-20261222T1133Z: 238 object requests, 1915 http requests with user
+12:12:48 gap-20261222T1133Z-20261222T1203Z: 262 object requests, 1954 http requests with user
+y           0    1
+camp              
+H5      24975  261
+H5b     12611  201
+H6      45212  711
+H7       5918  108
+env1    43523  278
+env2   107642  368
+v1120   37808  258
+main out-of-fold: 187/190 @ 4.53 k 2
+noratio out-of-fold: 176/190 @ 2.83 k 1
+FROZEN 2026-12-22T12:13:30Z
+131s
+exit 0 2026-12-22T12:13:30Z

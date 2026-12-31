@@ -1,0 +1,27 @@
+BEGIN
+mechanic|id|integer
+mechanic|mechanic_code|character varying
+mechanic|user_id|integer
+service_request|id|integer
+service_request|problem_details|character varying
+service_request|created_on|timestamp with time zone
+service_request|updated_on|timestamp with time zone
+service_request|status|character varying
+service_request|mechanic_id|integer
+service_request|vehicle_id|integer
+user_details|id|bigint
+user_details|available_credit|double precision
+user_details|name|character varying
+user_details|picture|oid
+user_details|status|character varying
+user_details|user_id|bigint
+vehicle_details|id|bigint
+vehicle_details|pincode|character varying
+vehicle_details|status|smallint
+vehicle_details|uuid|uuid
+vehicle_details|vin|character varying
+vehicle_details|year|bigint
+vehicle_details|vehicle_model_id|bigint
+vehicle_details|owner_id|bigint
+vehicle_details|location_id|bigint
+ROLLBACK

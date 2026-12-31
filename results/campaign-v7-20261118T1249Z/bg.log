@@ -1,0 +1,11 @@
+{"chunk_id": "c0001-campaign-v7", "status": "invalid", "requests": 20824}
+{"chunk_id": "c0002-campaign-v7", "status": "invalid", "requests": 22182}
+{"chunk_id": "c0003-campaign-v7", "status": "invalid", "requests": 12636}
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_background_v7.py", line 539, in <module>
+    main()
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_background_v7.py", line 535, in main
+    Campaign(bg, config, a.out).run(description['chunks'], description['chunk_hours']*3600, resumed=resumed)
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/campaign_chunks_v7.py", line 463, in run
+    raise RunnerStopped(stopped_reason)
+RunnerStopped: outage_budget_exhausted:bff:victim10

@@ -1,0 +1,6 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Added complete Loki export, replayable response evidence, strict vehicle payload checks and before/after runtime snapshots. Old frozen source preserved.",
+  "replacement": "results/verified-bola-pilot-20261115",
+  "timestamp": "2026-11-15T16:14:10.510571+00:00"
+}

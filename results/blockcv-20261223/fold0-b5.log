@@ -1,0 +1,1 @@
+{'fold': 0, 'budget': 5.0, 'model': 'HistGB', 'k': 2, 'inner': '186/187 @4.31', 'days': np.float64(3.5), 'caught': 81, 'units': 84, 'fa': np.float64(4.29), 'prec': 0.918}

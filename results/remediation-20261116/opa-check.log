@@ -1,0 +1,25 @@
+Unable to find image 'openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517' locally
+docker.io/openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517: Pulling from openpolicyagent/opa
+842f9ce426f0: Pulling fs layer
+ed4725379a22: Pulling fs layer
+2b2eb9858e4d: Pulling fs layer
+bfd77f853356: Pulling fs layer
+93e284079a10: Pulling fs layer
+732adf98a862: Pulling fs layer
+44136fa355b3: Already exists
+ed4725379a22: Download complete
+e149629db7f2: Download complete
+bfd77f853356: Download complete
+93e284079a10: Download complete
+2b2eb9858e4d: Download complete
+2b2eb9858e4d: Pull complete
+732adf98a862: Download complete
+ed4725379a22: Pull complete
+bfd77f853356: Pull complete
+93e284079a10: Pull complete
+732adf98a862: Pull complete
+842f9ce426f0: Download complete
+842f9ce426f0: Pull complete
+Digest: sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517
+Status: Downloaded newer image for openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517
+WARNING: IPv4 forwarding is disabled. Networking will not work.

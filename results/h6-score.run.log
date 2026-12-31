@@ -1,0 +1,128 @@
+09:41:21 gap-20261217T0536Z-20261217T0606Z: 249 object requests, 1882 http requests with user
+09:41:22 gap-20261217T0606Z-20261217T0636Z: 262 object requests, 1908 http requests with user
+09:41:23 gap-20261217T0636Z-20261217T0706Z: 258 object requests, 1910 http requests with user
+09:41:24 gap-20261217T0706Z-20261217T0736Z: 241 object requests, 1869 http requests with user
+09:41:25 gap-20261217T0736Z-20261217T0806Z: 247 object requests, 1897 http requests with user
+09:41:26 gap-20261217T0806Z-20261217T0836Z: 252 object requests, 1907 http requests with user
+09:41:27 gap-20261217T0836Z-20261217T0906Z: 233 object requests, 1879 http requests with user
+09:41:28 gap-20261217T0906Z-20261217T0936Z: 259 object requests, 1912 http requests with user
+09:41:29 gap-20261217T0936Z-20261217T1006Z: 231 object requests, 1868 http requests with user
+09:41:30 gap-20261217T1006Z-20261217T1036Z: 248 object requests, 1900 http requests with user
+09:41:31 gap-20261217T1036Z-20261217T1106Z: 248 object requests, 1905 http requests with user
+09:41:32 gap-20261217T1106Z-20261217T1136Z: 233 object requests, 1893 http requests with user
+09:41:33 gap-20261217T1136Z-20261217T1206Z: 248 object requests, 1911 http requests with user
+09:41:34 gap-20261217T1206Z-20261217T1236Z: 262 object requests, 1921 http requests with user
+09:41:34 gap-20261217T1236Z-20261217T1306Z: 264 object requests, 1932 http requests with user
+09:41:35 gap-20261217T1306Z-20261217T1336Z: 242 object requests, 1884 http requests with user
+09:41:36 gap-20261217T1336Z-20261217T1406Z: 282 object requests, 1933 http requests with user
+09:41:37 gap-20261217T1406Z-20261217T1436Z: 257 object requests, 1924 http requests with user
+09:41:38 gap-20261217T1436Z-20261217T1506Z: 244 object requests, 1912 http requests with user
+09:41:39 gap-20261217T1506Z-20261217T1536Z: 251 object requests, 1912 http requests with user
+09:41:40 gap-20261217T1536Z-20261217T1606Z: 245 object requests, 1891 http requests with user
+09:41:41 gap-20261217T1606Z-20261217T1636Z: 236 object requests, 1889 http requests with user
+09:41:42 gap-20261217T1636Z-20261217T1706Z: 265 object requests, 1919 http requests with user
+09:41:43 gap-20261217T1706Z-20261217T1736Z: 239 object requests, 1887 http requests with user
+09:41:44 gap-20261217T1736Z-20261217T1806Z: 252 object requests, 1910 http requests with user
+09:41:45 gap-20261217T1806Z-20261217T1836Z: 251 object requests, 1914 http requests with user
+09:41:46 gap-20261217T1836Z-20261217T1906Z: 266 object requests, 1933 http requests with user
+09:41:47 gap-20261217T1906Z-20261217T1936Z: 243 object requests, 1897 http requests with user
+09:41:48 gap-20261217T1936Z-20261217T2006Z: 231 object requests, 1908 http requests with user
+09:41:49 gap-20261217T2006Z-20261217T2036Z: 260 object requests, 1926 http requests with user
+09:41:50 gap-20261217T2036Z-20261217T2106Z: 265 object requests, 1918 http requests with user
+09:41:51 gap-20261217T2106Z-20261217T2136Z: 250 object requests, 1922 http requests with user
+09:41:52 gap-20261217T2136Z-20261217T2206Z: 248 object requests, 1929 http requests with user
+09:41:54 gap-20261217T2206Z-20261217T2236Z: 254 object requests, 1921 http requests with user
+09:41:55 gap-20261217T2236Z-20261217T2306Z: 242 object requests, 1925 http requests with user
+09:41:56 gap-20261217T2306Z-20261217T2336Z: 250 object requests, 1926 http requests with user
+09:41:57 gap-20261217T2336Z-20261218T0006Z: 279 object requests, 1955 http requests with user
+09:41:58 gap-20261218T0006Z-20261218T0036Z: 234 object requests, 1895 http requests with user
+09:41:59 gap-20261218T0036Z-20261218T0106Z: 252 object requests, 1918 http requests with user
+09:42:00 gap-20261218T0106Z-20261218T0136Z: 244 object requests, 1909 http requests with user
+09:42:01 gap-20261218T0136Z-20261218T0206Z: 258 object requests, 1937 http requests with user
+09:42:02 gap-20261218T0206Z-20261218T0236Z: 242 object requests, 1909 http requests with user
+09:42:03 gap-20261218T0236Z-20261218T0306Z: 231 object requests, 1904 http requests with user
+09:42:04 gap-20261218T0306Z-20261218T0336Z: 249 object requests, 1928 http requests with user
+09:42:06 gap-20261218T0336Z-20261218T0406Z: 274 object requests, 1926 http requests with user
+09:42:07 gap-20261218T0406Z-20261218T0436Z: 265 object requests, 1923 http requests with user
+09:42:08 gap-20261218T0436Z-20261218T0506Z: 246 object requests, 1901 http requests with user
+09:42:09 gap-20261218T0506Z-20261218T0536Z: 261 object requests, 1934 http requests with user
+09:42:10 gap-20261218T0536Z-20261218T0606Z: 229 object requests, 1885 http requests with user
+09:42:11 gap-20261218T0606Z-20261218T0636Z: 253 object requests, 1911 http requests with user
+09:42:12 gap-20261218T0636Z-20261218T0706Z: 250 object requests, 1900 http requests with user
+09:42:13 gap-20261218T0706Z-20261218T0736Z: 259 object requests, 1919 http requests with user
+09:42:14 gap-20261218T0736Z-20261218T0806Z: 299 object requests, 1949 http requests with user
+09:42:15 gap-20261218T0806Z-20261218T0836Z: 243 object requests, 1911 http requests with user
+09:42:16 gap-20261218T0836Z-20261218T0906Z: 240 object requests, 1921 http requests with user
+09:42:17 gap-20261218T0906Z-20261218T0936Z: 222 object requests, 1891 http requests with user
+09:42:18 gap-20261218T0936Z-20261218T1006Z: 267 object requests, 1934 http requests with user
+09:42:19 gap-20261218T1006Z-20261218T1036Z: 240 object requests, 1897 http requests with user
+09:42:20 gap-20261218T1036Z-20261218T1106Z: 258 object requests, 1907 http requests with user
+09:42:21 gap-20261218T1106Z-20261218T1136Z: 260 object requests, 1912 http requests with user
+09:42:22 gap-20261218T1136Z-20261218T1206Z: 246 object requests, 1888 http requests with user
+09:42:23 gap-20261218T1206Z-20261218T1236Z: 232 object requests, 1879 http requests with user
+09:42:24 gap-20261218T1236Z-20261218T1306Z: 247 object requests, 1906 http requests with user
+09:42:25 gap-20261218T1306Z-20261218T1336Z: 250 object requests, 1892 http requests with user
+09:42:26 gap-20261218T1336Z-20261218T1406Z: 239 object requests, 1881 http requests with user
+09:42:27 gap-20261218T1406Z-20261218T1436Z: 256 object requests, 1904 http requests with user
+09:42:28 gap-20261218T1436Z-20261218T1506Z: 243 object requests, 1899 http requests with user
+09:42:30 gap-20261218T1506Z-20261218T1536Z: 259 object requests, 1931 http requests with user
+09:42:31 gap-20261218T1536Z-20261218T1606Z: 238 object requests, 1899 http requests with user
+09:42:32 gap-20261218T1606Z-20261218T1636Z: 272 object requests, 1925 http requests with user
+09:42:33 gap-20261218T1636Z-20261218T1706Z: 229 object requests, 1895 http requests with user
+09:42:34 gap-20261218T1706Z-20261218T1736Z: 259 object requests, 1912 http requests with user
+09:42:35 gap-20261218T1736Z-20261218T1806Z: 242 object requests, 1899 http requests with user
+09:42:36 gap-20261218T1806Z-20261218T1836Z: 272 object requests, 1935 http requests with user
+09:42:37 gap-20261218T1836Z-20261218T1906Z: 254 object requests, 1907 http requests with user
+09:42:38 gap-20261218T1906Z-20261218T1936Z: 260 object requests, 1910 http requests with user
+09:42:39 gap-20261218T1936Z-20261218T2006Z: 239 object requests, 1894 http requests with user
+09:42:40 gap-20261218T2006Z-20261218T2036Z: 270 object requests, 1949 http requests with user
+09:42:41 gap-20261218T2036Z-20261218T2106Z: 246 object requests, 1902 http requests with user
+09:42:42 gap-20261218T2106Z-20261218T2136Z: 273 object requests, 1948 http requests with user
+09:42:43 gap-20261218T2136Z-20261218T2206Z: 239 object requests, 1914 http requests with user
+09:42:43 gap-20261218T2206Z-20261218T2236Z: 251 object requests, 1923 http requests with user
+09:42:44 gap-20261218T2236Z-20261218T2306Z: 234 object requests, 1897 http requests with user
+09:42:45 gap-20261218T2306Z-20261218T2336Z: 234 object requests, 1916 http requests with user
+09:42:46 gap-20261218T2336Z-20261219T0006Z: 281 object requests, 1961 http requests with user
+09:42:47 gap-20261219T0006Z-20261219T0036Z: 249 object requests, 1916 http requests with user
+09:42:48 gap-20261219T0036Z-20261219T0106Z: 247 object requests, 1929 http requests with user
+09:42:49 gap-20261219T0106Z-20261219T0136Z: 241 object requests, 1908 http requests with user
+09:42:50 gap-20261219T0136Z-20261219T0206Z: 252 object requests, 1938 http requests with user
+09:42:51 gap-20261219T0206Z-20261219T0236Z: 240 object requests, 1904 http requests with user
+09:42:52 gap-20261219T0236Z-20261219T0306Z: 236 object requests, 1896 http requests with user
+09:42:53 gap-20261219T0306Z-20261219T0336Z: 273 object requests, 1925 http requests with user
+09:42:54 gap-20261219T0336Z-20261219T0406Z: 249 object requests, 1913 http requests with user
+09:42:55 gap-20261219T0406Z-20261219T0436Z: 246 object requests, 1903 http requests with user
+09:42:56 gap-20261219T0436Z-20261219T0506Z: 246 object requests, 1917 http requests with user
+09:42:57 gap-20261219T0506Z-20261219T0536Z: 241 object requests, 1889 http requests with user
+09:42:58 gap-20261219T0536Z-20261219T0606Z: 247 object requests, 1899 http requests with user
+09:42:59 gap-20261219T0606Z-20261219T0636Z: 257 object requests, 1917 http requests with user
+09:43:00 gap-20261219T0636Z-20261219T0706Z: 240 object requests, 1893 http requests with user
+09:43:02 gap-20261219T0706Z-20261219T0736Z: 272 object requests, 1923 http requests with user
+09:43:03 gap-20261219T0736Z-20261219T0806Z: 242 object requests, 1901 http requests with user
+09:43:04 gap-20261219T0806Z-20261219T0836Z: 243 object requests, 1893 http requests with user
+09:43:06 gap-20261219T0836Z-20261219T0906Z: 237 object requests, 1880 http requests with user
+09:43:06 gap-20261219T0906Z-20261219T0935Z: 0 object requests, 19 http requests with user
+mode                             rule                ML alone    rule+ML rule+specialist   ML alone    rule+ML rule+specialist        ML alone         rule+ML   ML alone   rule+ML   ML alone    rule+ML rule+specialist   ML alone   rule+ML rule+specialist    ML alone     rule+ML     ML alone      rule+ML rule+specialist  ML alone   rule+ML rule+specialist  ML alone   rule+ML rule+specialist
+model                    rule history rule any-new ExtraTrees ExtraTrees      ExtraTrees     HistGB     HistGB          HistGB IsolationForest IsolationForest        LOF       LOF     LogReg     LogReg          LogReg        MLP       MLP             MLP OneClassSVM OneClassSVM RandomForest RandomForest    RandomForest       SVM       SVM             SVM   XGBoost   XGBoost         XGBoost
+rule_missed                        25           25         25         25              25         25         25              25              25              25         25        25         25         25              25         25        25              25          25          25           25           25              25        25        25              25        25        25              25
+ml_recovered                        0           25         25         25              25         22         21              25              13               6          8         7         14         13              25         25        25              25          19          19           24           25              25        10         8              25        25        24              25
+caught                             61           86         86         86              86         77         82              86              29              67         23        68         43         74              86         86        86              86          61          80           81           86              86        25        69              86        86        85              86
+units                              86           86         86         86              86         86         86              86              86              86         86        86         86         86              86         86        86              86          86          86           86           86              86        86        86              86        86        86              86
+alerts_day                        0.0   153.874834  13.422104  15.818908       22.050599  15.818908  20.612517        1.438083       21.091877        1.438083  23.488682  5.272969  25.885486  28.761651        2.396804  12.942743  4.793609        8.149134   30.199734   11.984021     3.355526     9.587217       16.298269   5.75233  0.479361        11.50466  1.917443  3.355526        0.479361
+precision                         1.0     0.222986   0.908714   0.892405        0.817476   0.881789   0.806452        0.987685         0.47973        0.987654   0.427536  0.951009    0.50996   0.699187        0.984962   0.907449  0.966581        0.920188    0.660066    0.902148      0.98153     0.948775        0.872917  0.826087   0.99696         0.90625  0.993092  0.981308         0.99284
+recall                       0.499192     0.733441   0.707593    0.68336        0.680129    0.44588   0.605816        0.647819        0.114701        0.516963   0.095315  0.533118   0.206785   0.555735        0.634895   0.649435  0.607431        0.633279    0.323102    0.610662     0.600969     0.688207        0.676898  0.092084  0.529887        0.655897  0.928918  0.678514        0.672052
+f1                           0.665948     0.341996    0.79564   0.774016        0.742504   0.592275   0.691882        0.782439        0.185137        0.678685   0.155878   0.68323   0.294253   0.619262        0.772102   0.757062  0.746032        0.750239    0.433839    0.728324     0.745491     0.797753        0.762511  0.165698  0.691983        0.761012  0.959933  0.802292        0.801541
+caught attack:burst             15/22        22/22      22/22      22/22           22/22      21/22      22/22           22/22            8/22           15/22       5/22     15/22      12/22      19/22           22/22      22/22     22/22           22/22       12/22       19/22        22/22        22/22           22/22      7/22     18/22           22/22     22/22     22/22           22/22
+caught attack:interleave        21/30        30/30      30/30      30/30           30/30      29/30      30/30           30/30           10/30           25/30       8/30     25/30      17/30      27/30           30/30      30/30     30/30           30/30       27/30       30/30        29/30        30/30           30/30     13/30     26/30           30/30     30/30     30/30           30/30
+caught attack:scan                3/4          4/4        4/4        4/4             4/4        4/4        4/4             4/4             3/4             3/4        4/4       4/4        4/4        4/4             4/4        4/4       4/4             4/4         4/4         4/4          4/4          4/4             4/4       0/4       3/4             4/4       4/4       4/4             4/4
+caught attack:slow              22/30        30/30      30/30      30/30           30/30      23/30      26/30           30/30            8/30           24/30       6/30     24/30      10/30      24/30           30/30      30/30     30/30           30/30       18/30       27/30        26/30        30/30           30/30      5/30     22/30           30/30     30/30     29/30           30/30
+FPR HB:H1                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0        0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0018         0.0          0.0          0.0             0.0    0.0027       0.0             0.0       0.0       0.0             0.0
+FPR HB:H2                         0.0       0.9062        0.0        0.0             0.0        0.0        0.0             0.0          0.0234             0.0        0.0       0.0     0.0078        0.0             0.0        0.0       0.0             0.0      0.0156      0.0156          0.0          0.0             0.0       0.0       0.0             0.0    0.0078       0.0             0.0
+FPR HB:H3                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0        0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0    0.0006       0.0             0.0       0.0       0.0             0.0
+FPR HB:H4                         0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0          0.0581             0.0        0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0041         0.0          0.0          0.0             0.0    0.0052       0.0             0.0       0.0       0.0             0.0
+FPR HB:H5                         0.0          1.0     0.0302      0.035          0.0646     0.0254     0.0618          0.0034           0.011          0.0027     0.0007    0.0117     0.0831     0.0996          0.0041     0.0282    0.0089          0.0234      0.0268      0.0268       0.0048       0.0158          0.0419    0.0014    0.0007          0.0288    0.0021    0.0055          0.0021
+FPR bg:n1_hard_benign             0.0       0.0005        0.0        0.0             0.0        0.0        0.0             0.0          0.0001             0.0     0.0022       0.0     0.0001     0.0002             0.0        0.0       0.0             0.0      0.0005         0.0          0.0          0.0             0.0       0.0       0.0             0.0       0.0       0.0             0.0
+FPR bg:n3_benign_anomaly          0.0       0.0001        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0     0.0038       0.0        0.0        0.0             0.0        0.0       0.0             0.0      0.0045         0.0          0.0          0.0             0.0       0.0       0.0             0.0       0.0       0.0             0.0
+FPR bg:unknown                    0.0          0.0        0.0        0.0             0.0        0.0        0.0             0.0             0.0             0.0        0.0       0.0        0.0        0.0             0.0        0.0       0.0             0.0         0.0         0.0          0.0          0.0             0.0       0.0       0.0             0.0       0.0       0.0             0.0
+pr_auc                            NaN          NaN   0.909955   0.909955        0.233254   0.724388   0.724388        0.388747        0.285116        0.285116   0.258918  0.258918   0.331675   0.331675        0.178626   0.842658  0.842658        0.213394     0.48042     0.48042     0.913004     0.913004        0.257031  0.418484  0.482197        0.250202  0.967164  0.966094        0.185028
+CLAIM (rule+XGBoost >= 8 more units than rule, <= 5 false alerts/day): True. rule 61/86 @ 0.0/day; rule+XGBoost 85/86 @ 3.4/day. Validity (attacker normal req/min 5.53 during vs 5.25 before): valid

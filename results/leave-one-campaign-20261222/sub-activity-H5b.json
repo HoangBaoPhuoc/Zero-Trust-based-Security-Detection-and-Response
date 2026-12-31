@@ -1,0 +1,1 @@
+{"camp": "H5b", "subset": "activity", "feats": ["A_n_req", "A_pct_4xx", "A_pct_5xx", "A_n_path", "A_path_entropy", "A_rw_ratio", "A_gap_mean", "A_gap_cv", "obj_req_ratio"], "days": 0.75, "caught": 22, "units": 32, "fa": 0.0, "prec": 1.0, "rule_caught": 25, "rule_fa": 0.0, "burst": "10/12", "interleave": "7/7", "scan": "0/6", "slow": "5/7"}

@@ -1,0 +1,235 @@
+{
+  "format": "matched-bola-v2",
+  "role": "pilot_features_not_confirmation",
+  "label_exclusion_reasons": {
+    "unknown_or_mismatched_http_window": 60
+  },
+  "trace_quality": {
+    "passed": true,
+    "groups": {
+      "arm:attack": {
+        "total": 48,
+        "http": 48,
+        "opa": 48,
+        "both": 48,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:burst:victim04:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "arm:benign": {
+        "total": 48,
+        "http": 48,
+        "opa": 48,
+        "both": 48,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:burst:victim04:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:slow:victim01:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:slow:victim01:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:slow:victim02:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:slow:victim02:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:burst:victim03:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:first_direct_read:burst:victim03:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim04:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim04:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim02:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim02:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim02:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim02:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim03:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim03:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim01:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim01:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim04:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:burst:victim04:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim01:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim01:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim03:attack": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      },
+      "episode:vehicle_location:previously_read:slow:victim03:benign": {
+        "total": 4,
+        "http": 4,
+        "opa": 4,
+        "both": 4,
+        "coverage": 1.0
+      }
+    },
+    "missing": []
+  },
+  "episode_window_counts": {
+    "vehicle_location:first_direct_read:slow:victim01:attack": 8,
+    "vehicle_location:first_direct_read:slow:victim01:benign": 8,
+    "vehicle_location:previously_read:burst:victim01:benign": 6,
+    "vehicle_location:previously_read:burst:victim01:attack": 5,
+    "vehicle_location:previously_read:slow:victim01:benign": 8,
+    "vehicle_location:previously_read:slow:victim01:attack": 8,
+    "vehicle_location:first_direct_read:slow:victim02:attack": 8,
+    "vehicle_location:first_direct_read:slow:victim02:benign": 8,
+    "vehicle_location:previously_read:burst:victim02:attack": 5,
+    "vehicle_location:previously_read:burst:victim02:benign": 5,
+    "vehicle_location:previously_read:slow:victim02:attack": 8,
+    "vehicle_location:previously_read:slow:victim02:benign": 8,
+    "vehicle_location:first_direct_read:burst:victim03:benign": 5,
+    "vehicle_location:first_direct_read:burst:victim03:attack": 6,
+    "vehicle_location:previously_read:burst:victim03:attack": 5,
+    "vehicle_location:previously_read:burst:victim03:benign": 5,
+    "vehicle_location:previously_read:slow:victim03:attack": 8,
+    "vehicle_location:previously_read:slow:victim03:benign": 8,
+    "vehicle_location:first_direct_read:burst:victim04:attack": 5,
+    "vehicle_location:first_direct_read:burst:victim04:benign": 6,
+    "vehicle_location:previously_read:slow:victim04:attack": 8,
+    "vehicle_location:previously_read:slow:victim04:benign": 8,
+    "vehicle_location:previously_read:burst:victim04:attack": 5,
+    "vehicle_location:previously_read:burst:victim04:benign": 5
+  },
+  "missing_episodes": [],
+  "objects": "all recognized resource IDs including opaque public posts",
+  "label_source": "offline request-ID ledger and verified application responses",
+  "request_ledger_sha256": "8c0de34e3b371cd07ee1478dcc30f4f5e5232812795eed7026370b34b97b5e62",
+  "parser_sha256": "09899d98d0041119f3a34d37f9abbd55e493419b5d39ccce7ae14b1dc7aaa5c2",
+  "forbidden_model_inputs": [
+    "owner",
+    "verified_label",
+    "pair_id",
+    "episode_id",
+    "request_id",
+    "phase",
+    "QA"
+  ]
+}

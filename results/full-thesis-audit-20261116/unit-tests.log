@@ -1,0 +1,31 @@
+.....................................E.........................................{"chunk_id": "c0001-fixture", "rows": 161, "labels": {"benign": 83, "attack": 78}, "no_http_by_label": {}, "input_sha256": "d53a69a383476e444566d6879305ec4a313103edc829210aeecd07583047087f", "table": "/tmp/tmpp4jyj2g0/dataset/features/c0001-fixture__features_ab_w300s60.csv.gz"}
+...............{"chunk_id": "c0001-fixture", "rows": 6, "labels": {"benign": 1, "attack": 5}, "no_http_by_label": {}, "input_sha256": "a10d213d4ef79a5174cf86f382c7d4054105769c5091f505bc51134670ff25d1", "table": "/tmp/tmpkxdzmtyl/dataset/features/c0001-fixture__features_ab_w300s60.csv.gz"}
+.............[score] 16:25:26 — 2 thực thể, 1 cảnh báo (ngưỡng 0.500); cao nhất: testuser01 risk=0.900
+...../home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/develop_candidate.py:85: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[col] = df[col].fillna("").astype(str)
+...........................
+======================================================================
+ERROR: test_v3_full_execution_preserves_freshness_and_balanced_arms (test_b_research_v3.ResearchTests.test_v3_full_execution_preserves_freshness_and_balanced_arms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/test_b_research_v3.py", line 115, in test_v3_full_execution_preserves_freshness_and_balanced_arms
+    result=v3.run(protocol,{},Path(tmp)/'out')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v3.py", line 46, in run
+    return base.run(protocol,config,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v2.py", line 278, in run
+    keepalive(client, protocol['actors'])
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v2.py", line 137, in keepalive
+    if actor in skip or now - client.last_seen.get(actor, 0) <= KEEPALIVE_IDLE_SECONDS:
+                              ^^^^^^^^^^^^^^^^
+AttributeError: 'FakeClient' object has no attribute 'last_seen'
+
+----------------------------------------------------------------------
+Ran 139 tests in 4.367s
+
+FAILED (errors=1)

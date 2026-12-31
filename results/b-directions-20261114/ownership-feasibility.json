@@ -1,0 +1,16 @@
+{
+  "role": "ownership_direction_feasibility_not_ML_result",
+  "observed_at_epoch": 1794665512.7411876,
+  "current_status": "OBSERVER_IMPLEMENTED_AND_TESTED; LIVE_PILOT_QUEUED",
+  "current_data_limitation": "Current workload ACL/JWT/PDP logs do not provide complete per-object sharing/delegation/ownership authorization snapshots.",
+  "no_training_or_victim_labels_used_as_entitlement_features": true,
+  "no_model_accuracy_claim": true,
+  "unknown_is_not_deny": true,
+  "next_measurement": "Real app-owned vehicle and authenticated report creation evidence, via existing mTLS BFF, after frozen campaigns; private owner grants remain partial.",
+  "pilot_known_constraint": "workshop self-callback to receive_report may be denied by existing service ACL; stop and preserve evidence rather than changing policy or bypassing mesh.",
+  "code_sha256": {
+    "ml/entitlement_observer.py": "fe69f349abd3a11c53d71b9c1bd0d77ae7ba3877d4fafa4ba29bceda2bd8aadc",
+    "tests/b_directions_pilot.py": "f18477886aa07695d2325ffc85c4ce4b924093c58c1f5865b8662c2dd449e3e5",
+    "scripts/run_b_directions_pilot.sh": "5e7776911680864d59a773066029e85adc47f6f0fa9ff0a81e22bf3d247085ae"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "results/verification-20261114/shadow-fixed/shadow_scores.jsonl",
+    "rows": 4,
+    "malformed": 0,
+    "unique_entity_windows": 4,
+    "duplicate_rows": 0,
+    "eligible_rows": 0,
+    "eligible_alerts": 0,
+    "span_hours": 0.05,
+    "entity_count": 4
+  },
+  {
+    "file": "results/verification-20261114/shadow/shadow_scores.jsonl",
+    "rows": 19,
+    "malformed": 0,
+    "unique_entity_windows": 19,
+    "duplicate_rows": 0,
+    "eligible_rows": 0,
+    "eligible_alerts": 0,
+    "span_hours": 0.08333333333333333,
+    "entity_count": 19
+  },
+  {
+    "file": "results/verification-20261114/shadow-observation/scores/shadow_scores.jsonl",
+    "rows": 2,
+    "malformed": 0,
+    "unique_entity_windows": 2,
+    "duplicate_rows": 0,
+    "eligible_rows": 0,
+    "eligible_alerts": 0,
+    "span_hours": 0.05,
+    "entity_count": 2
+  }
+]

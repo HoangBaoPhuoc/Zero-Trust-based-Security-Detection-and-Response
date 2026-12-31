@@ -1,0 +1,6 @@
+{
+  "status": "canceled_before_traffic",
+  "reason": "Added variant-family separation checks; full old frozen source archived and hash-verified before editing.",
+  "replacement": "results/bola-experiment-reviewed2-20261115",
+  "timestamp": "2026-11-15T16:01:13.504906+00:00"
+}

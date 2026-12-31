@@ -1,0 +1,6 @@
+{
+  "status": "SUPERSEDED_BEFORE_TRAFFIC",
+  "replacement": "matched-bola-v3",
+  "recorded_at": "2026-11-15T11:35:52.392638+00:00",
+  "note": "Waiting queue intentionally cancelled for v3 design; EXIT=0 is not a successful live pilot."
+}

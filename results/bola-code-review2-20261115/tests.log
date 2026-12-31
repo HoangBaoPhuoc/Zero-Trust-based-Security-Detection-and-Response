@@ -1,0 +1,7 @@
+......................................{"chunk_id": "c0001-fixture", "rows": 161, "labels": {"benign": 83, "attack": 78}, "no_http_by_label": {}, "input_sha256": "2ad95245ddcea2bf26a576f8079396eeeba21f60851456465f53099dfdd8749e", "table": "/tmp/tmp2ijliemh/dataset/features/c0001-fixture__features_ab_w300s60.csv.gz"}
+.........{"chunk_id": "c0001-fixture", "rows": 6, "labels": {"benign": 1, "attack": 5}, "no_http_by_label": {}, "input_sha256": "31c4a270d3fe5ea43d53b1f184d1f2df782a9965ad02487d856e7d358eb2a51d", "table": "/tmp/tmp2m1_x4in/dataset/features/c0001-fixture__features_ab_w300s60.csv.gz"}
+...............................
+----------------------------------------------------------------------
+Ran 78 tests in 4.152s
+
+OK

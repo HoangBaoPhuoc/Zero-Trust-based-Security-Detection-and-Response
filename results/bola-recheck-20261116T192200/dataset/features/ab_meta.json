@@ -1,0 +1,13 @@
+[
+  {
+    "chunk_id": "c0001-recheck",
+    "rows": 20,
+    "labels": {
+      "attack": 10,
+      "benign": 10
+    },
+    "no_http_by_label": {},
+    "input_sha256": "e080d67cdc6da01e93b89f6654d58eea82a1591ff811d01b107c94483bf7578b",
+    "table": "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/results/bola-recheck-20261116T192200/dataset/features/c0001-recheck__features_ab_w300s60.csv.gz"
+  }
+]

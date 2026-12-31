@@ -1,0 +1,230 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+A env2->H5 train 108010 attack 368 | test 25236
+done A env2->H5 RandomForest 0
+done A env2->H5 ExtraTrees 0
+done A env2->H5 XGBoost 0
+done A env2->H5 HistGB 0
+done A env2->H5 LogReg 0
+done A env2->H5 MLP 0
+done A env2->H5 SVM-RBF 0
+done A env2->H5 IForest 0
+done A env2->H5 LOF 0
+done A env2->H5 OCSVM 0
+done A env2->H5 RandomForest 1
+done A env2->H5 ExtraTrees 1
+done A env2->H5 XGBoost 1
+done A env2->H5 HistGB 1
+done A env2->H5 LogReg 1
+done A env2->H5 MLP 1
+done A env2->H5 SVM-RBF 1
+done A env2->H5 IForest 1
+done A env2->H5 LOF 1
+done A env2->H5 OCSVM 1
+done A env2->H5 RandomForest 2
+done A env2->H5 ExtraTrees 2
+done A env2->H5 XGBoost 2
+done A env2->H5 HistGB 2
+done A env2->H5 LogReg 2
+done A env2->H5 MLP 2
+done A env2->H5 SVM-RBF 2
+done A env2->H5 IForest 2
+done A env2->H5 LOF 2
+done A env2->H5 OCSVM 2
+done A env2->H5 RandomForest 3
+done A env2->H5 ExtraTrees 3
+done A env2->H5 XGBoost 3
+done A env2->H5 HistGB 3
+done A env2->H5 LogReg 3
+done A env2->H5 MLP 3
+done A env2->H5 SVM-RBF 3
+done A env2->H5 IForest 3
+done A env2->H5 LOF 3
+done A env2->H5 OCSVM 3
+done A env2->H5 RandomForest 4
+done A env2->H5 ExtraTrees 4
+done A env2->H5 XGBoost 4
+done A env2->H5 HistGB 4
+done A env2->H5 LogReg 4
+done A env2->H5 MLP 4
+done A env2->H5 SVM-RBF 4
+done A env2->H5 IForest 4
+done A env2->H5 LOF 4
+done A env2->H5 OCSVM 4
+B all->H5b test train 137556 attack 689 | test 8502
+done B all->H5b test RandomForest 0
+done B all->H5b test ExtraTrees 0
+done B all->H5b test XGBoost 0
+done B all->H5b test HistGB 0
+done B all->H5b test LogReg 0
+done B all->H5b test MLP 0
+done B all->H5b test SVM-RBF 0
+done B all->H5b test IForest 0
+done B all->H5b test LOF 0
+done B all->H5b test OCSVM 0
+done B all->H5b test RandomForest 1
+done B all->H5b test ExtraTrees 1
+done B all->H5b test XGBoost 1
+done B all->H5b test HistGB 1
+done B all->H5b test LogReg 1
+done B all->H5b test MLP 1
+done B all->H5b test SVM-RBF 1
+done B all->H5b test IForest 1
+done B all->H5b test LOF 1
+done B all->H5b test OCSVM 1
+done B all->H5b test RandomForest 2
+done B all->H5b test ExtraTrees 2
+done B all->H5b test XGBoost 2
+done B all->H5b test HistGB 2
+done B all->H5b test LogReg 2
+done B all->H5b test MLP 2
+done B all->H5b test SVM-RBF 2
+done B all->H5b test IForest 2
+done B all->H5b test LOF 2
+done B all->H5b test OCSVM 2
+done B all->H5b test RandomForest 3
+done B all->H5b test ExtraTrees 3
+done B all->H5b test XGBoost 3
+done B all->H5b test HistGB 3
+done B all->H5b test LogReg 3
+done B all->H5b test MLP 3
+done B all->H5b test SVM-RBF 3
+done B all->H5b test IForest 3
+done B all->H5b test LOF 3
+done B all->H5b test OCSVM 3
+done B all->H5b test RandomForest 4
+done B all->H5b test ExtraTrees 4
+done B all->H5b test XGBoost 4
+done B all->H5b test HistGB 4
+done B all->H5b test LogReg 4
+done B all->H5b test MLP 4
+done B all->H5b test SVM-RBF 4
+done B all->H5b test IForest 4
+done B all->H5b test LOF 4
+done B all->H5b test OCSVM 4
+                                           caught_min  caught_max  units  alerts_med  alerts_max
+split           model                   k                                                       
+A env2->H5      ExtraTrees | ML alone   1          40          40     40      153.89      155.19
+                                        2          40          40     40      141.61      142.25
+                                        3          40          40     40      141.61      141.61
+                ExtraTrees | rule+ML    1          40          40     40      145.49      145.49
+                                        2          40          40     40      141.61      141.61
+                                        3          40          40     40      141.61      141.61
+                HistGB | ML alone       1          40          40     40      150.01      150.66
+                                        2          39          39     40      141.61      141.61
+                                        3          39          39     40      141.61      141.61
+                HistGB | rule+ML        1          40          40     40      145.49      145.49
+                                        2          40          40     40      141.61      141.61
+                                        3          40          40     40      141.61      141.61
+                IForest | ML alone      1          40          40     40       36.86       36.86
+                                        2          40          40     40       34.92       36.21
+                                        3          40          40     40       31.68       34.27
+                IForest | rule+ML       1          40          40     40       14.87       14.87
+                                        2          40          40     40       14.87       14.87
+                                        3          40          40     40       14.87       14.87
+                LOF | ML alone          1          21          25     40       21.34       22.63
+                                        2           0           0     40       15.52       15.52
+                                        3           0           0     40       14.87       14.87
+                LOF | rule+ML           1          34          34     40       14.87       14.87
+                                        2          33          33     40       14.87       14.87
+                                        3          33          33     40       14.23       14.23
+                LogReg | ML alone       1          29          29     40      133.85      133.85
+                                        2          29          29     40      128.03      128.03
+                                        3          28          28     40      127.38      127.38
+                LogReg | rule+ML        1          38          38     40      131.91      131.91
+                                        2          38          38     40      127.38      127.38
+                                        3          38          38     40      127.38      127.38
+                MLP | ML alone          1          34          38     40      161.65      182.99
+                                        2          30          35     40      144.19      149.37
+                                        3          26          35     40      142.25      144.84
+                MLP | rule+ML           1          37          39     40      145.49      148.07
+                                        2          36          39     40      140.96      142.90
+                                        3          36          39     40      140.31      142.25
+                OCSVM | ML alone        1           0          36     40        0.00       14.87
+                                        2           0          36     40        0.00       14.87
+                                        3           0          35     40        0.00       14.87
+                OCSVM | rule+ML         1          33          38     40        0.00       14.87
+                                        2          33          38     40        0.00       14.87
+                                        3          33          38     40        0.00       14.87
+                RandomForest | ML alone 1          40          40     40      150.66      151.95
+                                        2          40          40     40      141.61      141.61
+                                        3          40          40     40      141.61      141.61
+                RandomForest | rule+ML  1          40          40     40      145.49      145.49
+                                        2          40          40     40      141.61      141.61
+                                        3          40          40     40      141.61      141.61
+                SVM-RBF | ML alone      1           0           0     40      157.77      176.52
+                                        2           0           0     40       81.47       98.28
+                                        3           0           0     40       38.80       54.96
+                SVM-RBF | rule+ML       1          33          33     40       76.95       96.99
+                                        2          33          33     40       35.56       54.96
+                                        3          33          33     40       18.11       36.86
+                XGBoost | ML alone      1          39          40     40      155.19      159.71
+                                        2          33          37     40      134.49      139.02
+                                        3          30          37     40      128.03      136.43
+                XGBoost | rule+ML       1          40          40     40      140.31      144.19
+                                        2          40          40     40      133.85      138.37
+                                        3          38          40     40      128.03      136.43
+                rule                    0          33          33     40        0.00        0.00
+B all->H5b test ExtraTrees | ML alone   1          13          13     20       20.06       24.07
+                                        2          11          12     20       10.03       10.03
+                                        3          10          10     20        2.01        2.01
+                ExtraTrees | rule+ML    1          19          19     20       20.06       24.07
+                                        2          17          18     20       10.03       10.03
+                                        3          17          17     20        2.01        2.01
+                HistGB | ML alone       1          14          16     20       60.17       60.17
+                                        2          12          13     20       30.08       34.09
+                                        3          11          12     20       18.05       22.06
+                HistGB | rule+ML        1          20          20     20       60.17       60.17
+                                        2          18          19     20       30.08       34.09
+                                        3          18          19     20       18.05       22.06
+                IForest | ML alone      1           0           0     20        0.00        0.00
+                                        2           0           0     20        0.00        0.00
+                                        3           0           0     20        0.00        0.00
+                IForest | rule+ML       1          17          17     20        0.00        0.00
+                                        2          17          17     20        0.00        0.00
+                                        3          17          17     20        0.00        0.00
+                LOF | ML alone          1           0           6     20        0.00        0.00
+                                        2           0           6     20        0.00        0.00
+                                        3           0           3     20        0.00        0.00
+                LOF | rule+ML           1          17          17     20        0.00        0.00
+                                        2          17          17     20        0.00        0.00
+                                        3          17          17     20        0.00        0.00
+                LogReg | ML alone       1           7           7     20        0.00        0.00
+                                        2           7           7     20        0.00        0.00
+                                        3           7           7     20        0.00        0.00
+                LogReg | rule+ML        1          17          17     20        0.00        0.00
+                                        2          17          17     20        0.00        0.00
+                                        3          17          17     20        0.00        0.00
+                MLP | ML alone          1          16          17     20       22.06       36.10
+                                        2          15          17     20        4.01       10.03
+                                        3          13          17     20        0.00        4.01
+                MLP | rule+ML           1          19          20     20       14.04       24.07
+                                        2          18          20     20        4.01        6.02
+                                        3          18          20     20        0.00        2.01
+                OCSVM | ML alone        1           6           6     20        0.00        0.00
+                                        2           6           6     20        0.00        0.00
+                                        3           6           6     20        0.00        0.00
+                OCSVM | rule+ML         1          17          17     20        0.00        0.00
+                                        2          17          17     20        0.00        0.00
+                                        3          17          17     20        0.00        0.00
+                RandomForest | ML alone 1          17          18     20       20.06       22.06
+                                        2          13          15     20        0.00        2.01
+                                        3          12          12     20        0.00        2.01
+                RandomForest | rule+ML  1          19          19     20       16.04       18.05
+                                        2          19          19     20        0.00        2.01
+                                        3          19          19     20        0.00        2.01
+                SVM-RBF | ML alone      1          12          16     20       38.11       56.16
+                                        2           7          10     20        8.02       14.04
+                                        3           4           8     20        4.01        4.01
+                SVM-RBF | rule+ML       1          18          19     20       16.04       20.06
+                                        2          17          19     20        4.01        6.02
+                                        3          17          19     20        2.01        2.01
+                XGBoost | ML alone      1          17          17     20       62.17       68.19
+                                        2          12          15     20        8.02       10.03
+                                        3          12          15     20        0.00        2.01
+                XGBoost | rule+ML       1          20          20     20       58.16       64.18
+                                        2          18          18     20        8.02       10.03
+                                        3          18          18     20        0.00        2.01
+                rule                    0          17          17     20        0.00        0.00
+exit 0

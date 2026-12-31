@@ -1,0 +1,877 @@
+{
+  "role": "repair_development_only",
+  "confirmation_complete": false,
+  "protocol": {
+    "purpose": "Proposal-aligned repair development; separate from all previous frozen experiments",
+    "historical_test_already_inspected": true,
+    "max_development_chunk": "c0022",
+    "fit_chunks": [
+      "c0001",
+      "c0002",
+      "c0003",
+      "c0004",
+      "c0005",
+      "c0006",
+      "c0007",
+      "c0008",
+      "c0009",
+      "c0010",
+      "c0011",
+      "c0012",
+      "c0013"
+    ],
+    "calibration_chunks": [
+      "c0015",
+      "c0016",
+      "c0017",
+      "c0018"
+    ],
+    "selection_chunks": [
+      "c0021",
+      "c0022"
+    ],
+    "buffer_chunks": [
+      "c0014",
+      "c0020"
+    ],
+    "primary_scope": "same-user, cohort determined from fit only",
+    "secondary_scope": "all users, no workload negatives",
+    "positive_variants_for_fitting_and_selection": "train:* only; no holdout positives",
+    "window_seconds": 300,
+    "step_seconds": 60,
+    "minimum_history_seconds": 1800,
+    "complete_valid_chunk_windows_only": true,
+    "HTTP_population": "Windows with at least one canonical HTTP event; omitted positives audited, fail quality if >1%",
+    "shared_identity_resolution": "BFF session/JWT user lookup and unambiguous request-ID joins; same resolver for A and A+B",
+    "A": "HTTP/user-object information from canonical Envoy only; 14 implemented columns are not an exact column count prescribed by the PDF",
+    "B_core": "Original proposal feature families only: verified destination/pair, per-entity pair novelty, explicit OPA deny count/rate, known SPIFFE cross-cloud ratio/novelty",
+    "B_context": "Recent pair rarity 30min/2h, cross-cloud pair rarity, edge/transition entropy and entity-specific transition novelty/rarity",
+    "deduplication": "HTTP: user/request ID/method/path; OPA: user/request ID/source/destination/method/path. Keep earliest; missing ID merges exact records only",
+    "unknown_identity_or_cloud": "Excluded from known-principal/cloud denominators; undefined ratio=NaN, coverage reported separately and never included as QA model features",
+    "experiments": [
+      "A",
+      "A+B_proposal",
+      "A+B_context_secondary"
+    ],
+    "primary_AB_recipe": "A+B_proposal",
+    "baselines": [
+      "n_obj",
+      "n_obj_new",
+      "n_obj/n_req",
+      "b_pdp_deny_rate"
+    ],
+    "hyperparameters_file": "results/final/param_select_clean/chosen.json",
+    "fit_seed": 0,
+    "n_jobs": 2,
+    "calibration_tail_probability": 0.005,
+    "threshold": "strict empirical upper quantile on calibration negatives, maximum of pooled and per-chunk thresholds with >=100 negative windows",
+    "acceptance_on_development": "recall>=0.80, FPR<=0.01, CI95(AB-A)>0; development is not independent confirmation",
+    "negative_control": "shuffle fit labels and evaluate untouched selection labels",
+    "negative_bootstrap_block_seconds": 7200,
+    "positive_bootstrap_unit": "independent run_id",
+    "promotion": "No changes to active model, frozen object-context experiment, policies or running benchmark; no automatic deployment",
+    "confirmation": "Only complete chunks whose window_start is strictly after this repair model freeze; never label already observed data independent confirmation",
+    "pair_novelty_definition": "First observed verified source/destination pair for this entity is inside window; global first-seen becoming zero is a possible topology property, not proof of a bug",
+    "data_acceptance": "Proposal dataset requires 100 independent attack runs and 150 hours; the separate ongoing 40-run campaign does not itself replace these requirements"
+  },
+  "source_audit": {
+    "windows": 79322,
+    "B": {
+      "b_n_dst": {
+        "unique": 6,
+        "missing_fraction": 0.0,
+        "zero_fraction": 0.0004664531907919619
+      },
+      "b_n_pair": {
+        "unique": 6,
+        "missing_fraction": 0.0,
+        "zero_fraction": 0.0004664531907919619
+      },
+      "b_pair_new_entity": {
+        "unique": 6,
+        "missing_fraction": 0.0,
+        "zero_fraction": 0.9985628198986409
+      },
+      "b_pdp_deny_count": {
+        "unique": 3,
+        "missing_fraction": 0.0,
+        "zero_fraction": 0.9454880108923124
+      },
+      "b_pdp_deny_rate": {
+        "unique": 294,
+        "missing_fraction": 0.0004664531907919619,
+        "zero_fraction": 0.9450215577015204
+      },
+      "b_xcloud_ratio": {
+        "unique": 7216,
+        "missing_fraction": 0.0004664531907919619,
+        "zero_fraction": 0.322899069614987
+      },
+      "b_xcloud_pair_new_entity": {
+        "unique": 2,
+        "missing_fraction": 0.0004664531907919619,
+        "zero_fraction": 0.9987519225435566
+      }
+    },
+    "QA_excluded_from_models": true
+  },
+  "scopes": {
+    "same-user": {
+      "status": "EXPLORATORY_ONLY",
+      "quality": {
+        "eligible_windows": 15474,
+        "positive_without_http": 0,
+        "positive_without_http_fraction": 0.0,
+        "no_http_by_label": {
+          "benign": 1,
+          "benign_noise": 1
+        }
+      },
+      "results": {
+        "A": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9836149513568868,
+          "recall": 0.967741935483871,
+          "fpr": 0.0023790642347343376,
+          "threshold": 0.2103777378797531,
+          "calibration_thresholds": {
+            "pooled": 0.17947401106357574,
+            "c0015": 0.2103777378797531,
+            "c0016": 0.013940148055553436,
+            "c0017": 0.18106533586978912,
+            "c0018": 0.1011914312839508
+          },
+          "known_identity_cloud_subset": {
+            "windows": 1292,
+            "positive_windows": 31,
+            "negative_windows": 1261,
+            "pr_auc": 0.9836149513568868,
+            "recall": 0.967741935483871,
+            "fpr": 0.0023790642347343376,
+            "threshold": 0.2103777378797531
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.5017769932746887,
+            "bytes_max": 0.12987832725048065,
+            "gap_cv": 0.08614093065261841,
+            "frac_obj_new": 0.048826128244400024,
+            "bytes_sum": 0.04340021684765816,
+            "rw_ratio": 0.03376426920294762,
+            "gap_mean": 0.029582856222987175,
+            "n_obj_new": 0.029158078134059906,
+            "n_path": 0.027487091720104218,
+            "n_req": 0.02491655945777893,
+            "path_entropy": 0.020119931548833847,
+            "rt_p95": 0.014440355822443962,
+            "pct_4xx": 0.01050825696438551,
+            "pct_5xx": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 860,
+              "fpr": 0.0
+            },
+            "benign_noise": {
+              "windows": 401,
+              "fpr": 0.007481296758104738
+            }
+          }
+        },
+        "A+B_proposal": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9816308243727598,
+          "recall": 0.967741935483871,
+          "fpr": 0.0015860428231562252,
+          "threshold": 0.3530724346637726,
+          "calibration_thresholds": {
+            "pooled": 0.12201116979122162,
+            "c0015": 0.3530724346637726,
+            "c0016": 0.013398200273513794,
+            "c0017": 0.18869870901107788,
+            "c0018": 0.12194719910621643
+          },
+          "known_identity_cloud_subset": {
+            "windows": 1292,
+            "positive_windows": 31,
+            "negative_windows": 1261,
+            "pr_auc": 0.9816308243727598,
+            "recall": 0.967741935483871,
+            "fpr": 0.0015860428231562252,
+            "threshold": 0.3530724346637726
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.48215943574905396,
+            "n_obj_new": 0.07820239663124084,
+            "bytes_max": 0.07557639479637146,
+            "b_n_dst": 0.06548958271741867,
+            "gap_cv": 0.05166316032409668,
+            "bytes_sum": 0.046721313148736954,
+            "b_n_pair": 0.038263969123363495,
+            "b_xcloud_ratio": 0.03050021082162857,
+            "path_entropy": 0.024295276030898094,
+            "n_req": 0.02318926900625229,
+            "gap_mean": 0.02260824665427208,
+            "rw_ratio": 0.02150668017566204,
+            "rt_p95": 0.01342868059873581,
+            "frac_obj_new": 0.01269295159727335,
+            "pct_4xx": 0.0071811857633292675,
+            "n_path": 0.006521261762827635,
+            "pct_5xx": 0.0,
+            "b_pair_new_entity": 0.0,
+            "b_pdp_deny_count": 0.0,
+            "b_pdp_deny_rate": 0.0,
+            "b_xcloud_pair_new_entity": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 860,
+              "fpr": 0.0
+            },
+            "benign_noise": {
+              "windows": 401,
+              "fpr": 0.004987531172069825
+            }
+          },
+          "ci_pr_auc_minus_A": [
+            -0.0092,
+            0.0016
+          ]
+        },
+        "A+B_context_secondary": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9807289484708839,
+          "recall": 0.967741935483871,
+          "fpr": 0.0023790642347343376,
+          "threshold": 0.3482114374637604,
+          "calibration_thresholds": {
+            "pooled": 0.22315935790538788,
+            "c0015": 0.3482114374637604,
+            "c0016": 0.016881445422768593,
+            "c0017": 0.16128213703632355,
+            "c0018": 0.22315935790538788
+          },
+          "known_identity_cloud_subset": {
+            "windows": 1292,
+            "positive_windows": 31,
+            "negative_windows": 1261,
+            "pr_auc": 0.9807289484708839,
+            "recall": 0.967741935483871,
+            "fpr": 0.0023790642347343376,
+            "threshold": 0.3482114374637604
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.5294237732887268,
+            "bytes_max": 0.07647880911827087,
+            "gap_cv": 0.06345733255147934,
+            "b_n_dst": 0.04205172508955002,
+            "n_obj_new": 0.03660706803202629,
+            "b_xcloud_ratio": 0.03100373037159443,
+            "b_pdp_deny_count": 0.025359518826007843,
+            "bytes_sum": 0.023561963811516762,
+            "frac_obj_new": 0.023222865536808968,
+            "n_path": 0.02224264107644558,
+            "b_edge_entropy": 0.019200973212718964,
+            "b_transition_rare_30m": 0.016428565606474876,
+            "gap_mean": 0.014863355085253716,
+            "b_xcloud_pair_rare_30m": 0.013254146091639996,
+            "n_req": 0.01313367486000061,
+            "rt_p95": 0.011868751607835293,
+            "b_pair_rare_30m": 0.010909110307693481,
+            "path_entropy": 0.010140028782188892,
+            "pct_4xx": 0.006888477597385645,
+            "rw_ratio": 0.005838505923748016,
+            "b_transition_entropy": 0.0040650139562785625,
+            "pct_5xx": 0.0,
+            "b_n_pair": 0.0,
+            "b_pair_new_entity": 0.0,
+            "b_pdp_deny_rate": 0.0,
+            "b_xcloud_pair_new_entity": 0.0,
+            "b_pair_rare_2h": 0.0,
+            "b_transition_new_entity": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 860,
+              "fpr": 0.0
+            },
+            "benign_noise": {
+              "windows": 401,
+              "fpr": 0.007481296758104738
+            }
+          },
+          "ci_pr_auc_minus_A": [
+            -0.0112,
+            0.0007
+          ]
+        }
+      },
+      "baselines": {
+        "n_obj": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.9128697671672341,
+          "recall": 0.7741935483870968,
+          "fpr": 0.0,
+          "threshold": 2.0000000000000004,
+          "ci_primary_AB_minus_baseline": [
+            -0.0,
+            0.1809
+          ]
+        },
+        "n_obj_new": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.023993808049535603,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "threshold": 5e-324,
+          "ci_primary_AB_minus_baseline": [
+            0.9213,
+            0.9804
+          ]
+        },
+        "object_density": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.5777996867019815,
+          "recall": 0.3548387096774194,
+          "fpr": 0.0007930214115781126,
+          "threshold": 0.25000000000000006,
+          "ci_primary_AB_minus_baseline": [
+            0.1092,
+            0.6884
+          ]
+        },
+        "pdp_deny_rate": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "negative_windows": 1261,
+          "pr_auc": 0.023993808049535603,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "threshold": 0.14285714285714288,
+          "ci_primary_AB_minus_baseline": [
+            0.9213,
+            0.9804
+          ]
+        }
+      },
+      "gates": {
+        "recall_at_least_80": true,
+        "FPR_at_most_1": true,
+        "AB_exceeds_A_CI_positive": false,
+        "AB_exceeds_all_baselines": false
+      },
+      "development_numeric_gates_pass": false,
+      "negative_control_pr_auc": 0.02850767762019183,
+      "selection_base_rate": 0.023993808049535603,
+      "feature_audit": {
+        "b_n_dst": {
+          "unique_fit": 4,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0,
+          "unique_selection": 4
+        },
+        "b_n_pair": {
+          "unique_fit": 4,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0,
+          "unique_selection": 4
+        },
+        "b_pair_new_entity": {
+          "unique_fit": 1,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 1.0,
+          "unique_selection": 1
+        },
+        "b_pdp_deny_count": {
+          "unique_fit": 3,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9748051067675969,
+          "unique_selection": 2
+        },
+        "b_pdp_deny_rate": {
+          "unique_fit": 141,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9748051067675969,
+          "unique_selection": 22
+        },
+        "b_xcloud_ratio": {
+          "unique_fit": 2409,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.1100440628177607,
+          "unique_selection": 701
+        },
+        "b_xcloud_pair_new_entity": {
+          "unique_fit": 1,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 1.0,
+          "unique_selection": 1
+        },
+        "b_pair_rare_30m": {
+          "unique_fit": 6,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9742401988475878,
+          "unique_selection": 6
+        },
+        "b_pair_rare_2h": {
+          "unique_fit": 1,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 1.0,
+          "unique_selection": 1
+        },
+        "b_xcloud_pair_rare_30m": {
+          "unique_fit": 2,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9868941362557903,
+          "unique_selection": 2
+        },
+        "b_edge_entropy": {
+          "unique_fit": 5577,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0,
+          "unique_selection": 1023
+        },
+        "b_transition_new_entity": {
+          "unique_fit": 5,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9925432154558806,
+          "unique_selection": 1
+        },
+        "b_transition_rare_30m": {
+          "unique_fit": 10,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.8009264489888148,
+          "unique_selection": 11
+        },
+        "b_transition_entropy": {
+          "unique_fit": 6654,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0009038526720144617,
+          "unique_selection": 1083
+        }
+      },
+      "partitions": {
+        "fit": {
+          "windows": 8851,
+          "positive_windows": 207,
+          "positive_runs": 42
+        },
+        "calibration": {
+          "windows": 2641,
+          "positive_windows": 65,
+          "positive_runs": 14
+        },
+        "selection": {
+          "windows": 1292,
+          "positive_windows": 31,
+          "positive_runs": 6
+        }
+      }
+    },
+    "user": {
+      "status": "EXPLORATORY_ONLY",
+      "quality": {
+        "eligible_windows": 75546,
+        "positive_without_http": 0,
+        "positive_without_http_fraction": 0.0,
+        "no_http_by_label": {
+          "benign_noise": 40,
+          "benign": 2
+        }
+      },
+      "results": {
+        "A": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.9682935074640144,
+          "recall": 0.967741935483871,
+          "fpr": 0.004341128693460299,
+          "threshold": 0.02687913365662098,
+          "calibration_thresholds": {
+            "pooled": 0.011917919851839542,
+            "c0015": 0.02687913365662098,
+            "c0016": 0.015473851934075356,
+            "c0017": 0.006614455953240395,
+            "c0018": 0.0076385438442230225
+          },
+          "known_identity_cloud_subset": {
+            "windows": 7172,
+            "positive_windows": 31,
+            "negative_windows": 7141,
+            "pr_auc": 0.9682935074640144,
+            "recall": 0.967741935483871,
+            "fpr": 0.004341128693460299,
+            "threshold": 0.02687913365662098
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.40064066648483276,
+            "rw_ratio": 0.1998220533132553,
+            "bytes_max": 0.08467031270265579,
+            "rt_p95": 0.0665898472070694,
+            "gap_cv": 0.04757985472679138,
+            "pct_4xx": 0.033700063824653625,
+            "bytes_sum": 0.03301975131034851,
+            "n_path": 0.03218763321638107,
+            "frac_obj_new": 0.03032023273408413,
+            "n_obj_new": 0.02460768073797226,
+            "n_req": 0.023051289841532707,
+            "gap_mean": 0.014582385309040546,
+            "path_entropy": 0.009228204376995564,
+            "pct_5xx": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 1883,
+              "fpr": 0.0
+            },
+            "benign_noise": {
+              "windows": 5258,
+              "fpr": 0.005895777862305059
+            }
+          }
+        },
+        "A+B_proposal": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.9696110943623757,
+          "recall": 0.967741935483871,
+          "fpr": 0.004901274331326145,
+          "threshold": 0.018643463030457497,
+          "calibration_thresholds": {
+            "pooled": 0.009408101439476013,
+            "c0015": 0.018643463030457497,
+            "c0016": 0.0069775665178895,
+            "c0017": 0.009179550223052502,
+            "c0018": 0.008501322008669376
+          },
+          "known_identity_cloud_subset": {
+            "windows": 7172,
+            "positive_windows": 31,
+            "negative_windows": 7141,
+            "pr_auc": 0.9696110943623757,
+            "recall": 0.967741935483871,
+            "fpr": 0.004901274331326145,
+            "threshold": 0.018643463030457497
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.4135890305042267,
+            "rw_ratio": 0.10529220849275589,
+            "bytes_sum": 0.10270556062459946,
+            "bytes_max": 0.06062590703368187,
+            "rt_p95": 0.058625638484954834,
+            "b_n_dst": 0.05022074654698372,
+            "b_n_pair": 0.030051270499825478,
+            "frac_obj_new": 0.029480626806616783,
+            "pct_4xx": 0.028061360120773315,
+            "gap_cv": 0.0260380357503891,
+            "n_obj_new": 0.019480789080262184,
+            "b_xcloud_ratio": 0.01856669783592224,
+            "gap_mean": 0.017951594665646553,
+            "n_req": 0.015339622274041176,
+            "path_entropy": 0.01321923453360796,
+            "n_path": 0.010751625522971153,
+            "pct_5xx": 0.0,
+            "b_pair_new_entity": 0.0,
+            "b_pdp_deny_count": 0.0,
+            "b_pdp_deny_rate": 0.0,
+            "b_xcloud_pair_new_entity": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 1883,
+              "fpr": 0.0010621348911311736
+            },
+            "benign_noise": {
+              "windows": 5258,
+              "fpr": 0.006276150627615063
+            }
+          },
+          "ci_pr_auc_minus_A": [
+            -0.0,
+            0.0043
+          ]
+        },
+        "A+B_context_secondary": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.9683550562686656,
+          "recall": 0.967741935483871,
+          "fpr": 0.004341128693460299,
+          "threshold": 0.024190081283450127,
+          "calibration_thresholds": {
+            "pooled": 0.007878142409026623,
+            "c0015": 0.024190081283450127,
+            "c0016": 0.007878142409026623,
+            "c0017": 0.00571302929893136,
+            "c0018": 0.0058801546692848206
+          },
+          "known_identity_cloud_subset": {
+            "windows": 7172,
+            "positive_windows": 31,
+            "negative_windows": 7141,
+            "pr_auc": 0.9683550562686656,
+            "recall": 0.967741935483871,
+            "fpr": 0.004341128693460299,
+            "threshold": 0.024190081283450127
+          },
+          "feature_importance_gain": {
+            "n_obj": 0.47695112228393555,
+            "b_edge_entropy": 0.10249881446361542,
+            "rt_p95": 0.052557699382305145,
+            "rw_ratio": 0.04947967454791069,
+            "bytes_max": 0.045943498611450195,
+            "pct_4xx": 0.03701496124267578,
+            "b_pair_rare_30m": 0.03653685748577118,
+            "bytes_sum": 0.033651430159807205,
+            "gap_cv": 0.03090708516538143,
+            "b_n_dst": 0.02947288192808628,
+            "n_obj_new": 0.019578784704208374,
+            "n_req": 0.01695752888917923,
+            "b_xcloud_ratio": 0.013643459416925907,
+            "b_transition_entropy": 0.01304342970252037,
+            "gap_mean": 0.011682224459946156,
+            "n_path": 0.01152043417096138,
+            "b_transition_rare_30m": 0.007588797714561224,
+            "path_entropy": 0.005700187291949987,
+            "frac_obj_new": 0.00527111766859889,
+            "pct_5xx": 0.0,
+            "b_n_pair": 0.0,
+            "b_pair_new_entity": 0.0,
+            "b_pdp_deny_count": 0.0,
+            "b_pdp_deny_rate": 0.0,
+            "b_xcloud_pair_new_entity": 0.0,
+            "b_pair_rare_2h": 0.0,
+            "b_xcloud_pair_rare_30m": 0.0,
+            "b_transition_new_entity": 0.0
+          },
+          "negative_labels": {
+            "benign": {
+              "windows": 1883,
+              "fpr": 0.0
+            },
+            "benign_noise": {
+              "windows": 5258,
+              "fpr": 0.005895777862305059
+            }
+          },
+          "ci_pr_auc_minus_A": [
+            -0.0,
+            0.0002
+          ]
+        }
+      },
+      "baselines": {
+        "n_obj": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.731360752467881,
+          "recall": 0.7741935483870968,
+          "fpr": 0.0028007281893292256,
+          "threshold": 2.0000000000000004,
+          "ci_primary_AB_minus_baseline": [
+            -0.0,
+            0.5333
+          ]
+        },
+        "n_obj_new": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.004322364751812605,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "threshold": 5e-324,
+          "ci_primary_AB_minus_baseline": [
+            0.9096,
+            0.9961
+          ]
+        },
+        "object_density": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.06905781675947012,
+          "recall": 0.03225806451612903,
+          "fpr": 0.0004201092283993838,
+          "threshold": 0.5000000000000001,
+          "ci_primary_AB_minus_baseline": [
+            0.7217,
+            0.9723
+          ]
+        },
+        "pdp_deny_rate": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "negative_windows": 7141,
+          "pr_auc": 0.004322364751812605,
+          "recall": 0.0,
+          "fpr": 0.0009802548662652289,
+          "threshold": 0.14285714285714288,
+          "ci_primary_AB_minus_baseline": [
+            0.9096,
+            0.9961
+          ]
+        }
+      },
+      "gates": {
+        "recall_at_least_80": true,
+        "FPR_at_most_1": true,
+        "AB_exceeds_A_CI_positive": false,
+        "AB_exceeds_all_baselines": false
+      },
+      "development_numeric_gates_pass": false,
+      "negative_control_pr_auc": 0.003563093186993096,
+      "selection_base_rate": 0.004322364751812605,
+      "feature_audit": {
+        "b_n_dst": {
+          "unique_fit": 5,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0,
+          "unique_selection": 4
+        },
+        "b_n_pair": {
+          "unique_fit": 5,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.0,
+          "unique_selection": 4
+        },
+        "b_pair_new_entity": {
+          "unique_fit": 3,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9996733662870457,
+          "unique_selection": 1
+        },
+        "b_pdp_deny_count": {
+          "unique_fit": 3,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9431221827842258,
+          "unique_selection": 3
+        },
+        "b_pdp_deny_rate": {
+          "unique_fit": 209,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9431221827842258,
+          "unique_selection": 77
+        },
+        "b_xcloud_ratio": {
+          "unique_fit": 5315,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.327439409446247,
+          "unique_selection": 1531
+        },
+        "b_xcloud_pair_new_entity": {
+          "unique_fit": 2,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9998911220956819,
+          "unique_selection": 1
+        },
+        "b_pair_rare_30m": {
+          "unique_fit": 6,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.8242057356879995,
+          "unique_selection": 6
+        },
+        "b_pair_rare_2h": {
+          "unique_fit": 5,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.994621431526686,
+          "unique_selection": 4
+        },
+        "b_xcloud_pair_rare_30m": {
+          "unique_fit": 2,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9189295124447444,
+          "unique_selection": 2
+        },
+        "b_edge_entropy": {
+          "unique_fit": 12529,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 2.1775580863619537e-05,
+          "unique_selection": 2376
+        },
+        "b_transition_new_entity": {
+          "unique_fit": 5,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.9943601245563225,
+          "unique_selection": 2
+        },
+        "b_transition_rare_30m": {
+          "unique_fit": 11,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.7211419114604882,
+          "unique_selection": 11
+        },
+        "b_transition_entropy": {
+          "unique_fit": 15386,
+          "missing_fit": 0.0,
+          "zero_fraction_fit": 0.002308211571543671,
+          "unique_selection": 2754
+        }
+      },
+      "partitions": {
+        "fit": {
+          "windows": 45923,
+          "positive_windows": 207,
+          "positive_runs": 42
+        },
+        "calibration": {
+          "windows": 13985,
+          "positive_windows": 65,
+          "positive_runs": 14
+        },
+        "selection": {
+          "windows": 7172,
+          "positive_windows": 31,
+          "positive_runs": 6
+        }
+      }
+    }
+  },
+  "sha256": {
+    "results/ab-development-20261114/features/c0001-20261031T043811__features_ab_w300s60.csv.gz": "fde685439d8508da2792b4d7b3d06a740392ff8b2664e83d3056b9c2f18b6374",
+    "results/ab-development-20261114/features/c0002-20261031T113142__features_ab_w300s60.csv.gz": "fa4aebddf4427e0bd493356759ec968d594ba1e5a01919432b5adb84d04a937a",
+    "results/ab-development-20261114/features/c0003-20261031T182714__features_ab_w300s60.csv.gz": "43f8a97adfa1d23c8ba75cabfdb0e8daea0d87bba466f0ef7dd17fc13d202e67",
+    "results/ab-development-20261114/features/c0004-20261101T012459__features_ab_w300s60.csv.gz": "d7307a0e77455c7998037e38cff809a3ad2e4e5513c8e872f0d11ca8e3ca0e23",
+    "results/ab-development-20261114/features/c0005-20261101T082103__features_ab_w300s60.csv.gz": "ddaca53c30dc2d2b6871e90f0a064b4a678f7913871c008f38a5e988ec637fbf",
+    "results/ab-development-20261114/features/c0006-20261101T151907__features_ab_w300s60.csv.gz": "65ea533e4c199c40d14dd1beb5a9c5bdd816395809cb7ae94c1fac85064a5cff",
+    "results/ab-development-20261114/features/c0007-20261101T221950__features_ab_w300s60.csv.gz": "fbd81dfd1d4dd672226e3ea2b254451b3e7c28427b708efe658fd249fd74c923",
+    "results/ab-development-20261114/features/c0008-20261102T051917__features_ab_w300s60.csv.gz": "bd18461bf88063bfc4f56c916e57d6a12178d8ee3a7473ffe464dc0cd2e57aa7",
+    "results/ab-development-20261114/features/c0009-20261102T122012__features_ab_w300s60.csv.gz": "8a934e8b421a8bf0b2a49b7e3c13b076083b1e6c8b5389e7acb2acd4f5489af0",
+    "results/ab-development-20261114/features/c0010-20261102T192339__features_ab_w300s60.csv.gz": "09d904ba68ab52af41692a6b7453f4a1d0f9e9bacdc3a5563e37cd479fe61677",
+    "results/ab-development-20261114/features/c0011-20261103T023003__features_ab_w300s60.csv.gz": "3510e3452d975e317d831f577056eee7811f5dcddd6e143052e7756aea16f84e",
+    "results/ab-development-20261114/features/c0012-20261103T093355__features_ab_w300s60.csv.gz": "911f75d9a3ce3d270be20413ecc7a8990f55fe9b94758fedbb0816e61b0a0a6b",
+    "results/ab-development-20261114/features/c0013-20261103T164125__features_ab_w300s60.csv.gz": "bc21564dbc1a95485b74dfb301038c57ccbb725b88d056da08b453e8128f8c79",
+    "results/ab-development-20261114/features/c0014-20261103T235038__features_ab_w300s60.csv.gz": "09ba9ce077bac8980b6af1463167800e118f99214e73767d38fc35cad6267194",
+    "results/ab-development-20261114/features/c0015-20261104T065754__features_ab_w300s60.csv.gz": "7fe7033ce04d1db88768121f5775778db675b671f62c4f9a0dfc750394c8e969",
+    "results/ab-development-20261114/features/c0016-20261104T140743__features_ab_w300s60.csv.gz": "d6161b6dfc5712ad15775ea0a7d1d7e9790f5f076e4610219cb0ba6ce751c344",
+    "results/ab-development-20261114/features/c0017-20261104T212233__features_ab_w300s60.csv.gz": "e2e5dffd5591cca75e4cb94b820da297f9856037a63080be0dc25af2ee212938",
+    "results/ab-development-20261114/features/c0018-20261105T043355__features_ab_w300s60.csv.gz": "41ddf4a8aa1200841ae55f03da17ef26e513c9861086ba4f9d73c43214b218c8",
+    "results/ab-development-20261114/features/c0020-20261106T013308__features_ab_w300s60.csv.gz": "225639ffbd0082925676c59a83e0fd782e79de2c4a534119f7c87562359ee668",
+    "results/ab-development-20261114/features/c0021-20261106T084456__features_ab_w300s60.csv.gz": "d2ece04f0d9a198f572cf684f63daf27a1e198431198decca79d8b799789aada",
+    "results/ab-development-20261114/features/c0022-20261106T160024__features_ab_w300s60.csv.gz": "53f4bcaf6b0fc86e7d88d5c48ed8d67575217e79636195de4098bb6d4fed3592",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/proposal_ab.py": "afa09da4c07756e1550bef30cdeecc590959203b3c86b3769367ab966e0ded53",
+    "docs/PROPOSAL-AB-REPAIR-2026-11-15.json": "2f9420388d7c2646470952043dd450349eaa37147705d3fd5bb5ab9635ae9ddc",
+    "ml/ab_features.py": "eccf3f5febc0edbdfe80c3000681f49f57885dad8760cf4b3e38eaeb90a03c15",
+    "ml/evaluate_ab.py": "e7537e5da7f91977508374fd1c93203da9e3f9112d5a5a86fffb97554b6a49ae",
+    "ml/features_v2.py": "f74df22ffcbd0629de9e4b797818cb82877f1330ea46a11ad799a63db4647ff8",
+    "ml/develop_candidate.py": "6c3d95a304daa3c4e40d208b4f187f900c2cf8698e2da6f1dcab441f7035ce2b",
+    "ml/evaluate.py": "820d69fe80fae5630f0758f2f32bd21f2f4d25831ea219575a6b43cb04e367d1",
+    "ml/confirm_ab.py": "a4e0f8adb89500246819cda4ae490be54e011508e1d9226fba4a7a14a191fd28",
+    "tests/phaseb_gate.py": "35ef02c27a3b3d9a20d55d08e0dff3aaa4b42e2b989ba035063caa9b5107dcc3",
+    "results/final/param_select_clean/chosen.json": "b3393524f505a9478e0f99cfd0ce1b0c057fb038f2e11a3268c75e7292bc7c73"
+  }
+}

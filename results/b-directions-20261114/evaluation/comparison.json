@@ -1,0 +1,600 @@
+{
+  "role": "exploratory_all_methods_comparison_not_confirmation",
+  "cohort": [
+    "merchant01",
+    "testuser01",
+    "testuser02"
+  ],
+  "suite_protocol": {
+    "role": "exploratory_multi_method_development_not_confirmation",
+    "parent_protocol": "docs/AB-FEATURE-PROTOCOL-2026-11-14.json",
+    "max_chunk": "c0022",
+    "primary_scope": "same-user cohort from fit only",
+    "A_comparators": [
+      "canonical_HTTP_14",
+      "canonical_HTTP_14_plus_8_object_history"
+    ],
+    "B_families": [
+      "reference",
+      "request_graph",
+      "workload_object_interaction",
+      "all"
+    ],
+    "trace_observation_delay_seconds": 5,
+    "trace_definition": "user/request ID; graph edge set observed strictly before first-event+5s; summarize at deterministic deadline, ignore later hops and audit them",
+    "trace_order": "No causal parent/child order inferred from timestamp",
+    "route": "HTTP method + UUID/numeric-path-normalized path + sorted query parameter names, never raw query values",
+    "history": "2h rolling reference ending strictly before window_start; no label-based history filtering",
+    "object_history": "canonical Envoy objects only; all A comparators have identical source/population",
+    "fusion": "logistic regression C=1, balanced classes on logits of A/B model probabilities, trained on temporal out-of-fold predictions only",
+    "OOF_folds": [
+      {
+        "fit_through": "c0006",
+        "buffer": "c0007",
+        "predict": [
+          "c0008",
+          "c0009",
+          "c0010"
+        ]
+      },
+      {
+        "fit_through": "c0009",
+        "buffer": "c0010",
+        "predict": [
+          "c0011",
+          "c0012",
+          "c0013"
+        ]
+      }
+    ],
+    "calibration": "same fixed calibration chunks/tail as parent, no calibration or threshold fitting on selection",
+    "selection": "same fixed selection chunks, train positives only; exploratory rank feasible recall>=0.8,FPR<=0.01 then PR-AUC; all trials reported",
+    "CI": "1000 paired run/block bootstrap samples; unadjusted exploratory intervals, no confirmatory significance from winner selection",
+    "ownership": "separate observer/rule feasibility; no attack-ledger/victim-list input to features; unknown unless trusted complete entitlement source exists",
+    "fresh_data": "Never alter existing frozen models, policies, runners or confirmation manifests; confirmation must follow freezing this suite",
+    "promotion": "no automatic deployment"
+  },
+  "parent_protocol": {
+    "purpose": "Exploratory source-separated ablation; requires independent post-freeze confirmation",
+    "historical_test_already_inspected": true,
+    "max_development_chunk": "c0022",
+    "fit_chunks": [
+      "c0001",
+      "c0002",
+      "c0003",
+      "c0004",
+      "c0005",
+      "c0006",
+      "c0007",
+      "c0008",
+      "c0009",
+      "c0010",
+      "c0011",
+      "c0012",
+      "c0013"
+    ],
+    "calibration_chunks": [
+      "c0015",
+      "c0016",
+      "c0017",
+      "c0018"
+    ],
+    "selection_chunks": [
+      "c0021",
+      "c0022"
+    ],
+    "buffer_chunks": [
+      "c0014",
+      "c0020"
+    ],
+    "primary_scope": "same-user, cohort determined from fit only",
+    "secondary_scope": "all users, no workload negatives",
+    "positive_variants_for_fitting_and_selection": "train:* only; no holdout positives",
+    "window_seconds": 300,
+    "step_seconds": 60,
+    "minimum_history_seconds": 1800,
+    "complete_valid_chunk_windows_only": true,
+    "HTTP_population": "Windows with at least one canonical HTTP event; omitted positives audited, fail quality if >1%",
+    "shared_identity_resolution": "BFF session/JWT user lookup and unambiguous request-ID joins; same resolver for A and A+B",
+    "A": "The 14 existing base HTTP/user-object columns, calculated from canonical Envoy records only; no workload identity or PDP decisions",
+    "B_core": "OPA-only deny count/rate, verified destination/pair counts, entity-specific first-seen pairs, known-SPIFFE cross-cloud ratio and new cross-cloud pairs",
+    "B_context": "Recent pair rarity 30min/2h, cross-cloud pair rarity, edge/transition entropy and entity-specific transition novelty/rarity",
+    "deduplication": "HTTP: user/request ID/method/path; OPA: user/request ID/source/destination/method/path. Keep earliest; missing ID merges exact records only",
+    "unknown_identity_or_cloud": "Excluded from known-principal/cloud denominators; undefined ratio=NaN, coverage reported separately and never included as QA model features",
+    "experiments": [
+      "A",
+      "A+B_core",
+      "A+B_context",
+      "A+B_context_without_cloud (missingness diagnostic)"
+    ],
+    "primary_AB_recipe": "A+B_context",
+    "baselines": [
+      "n_obj",
+      "n_obj_new",
+      "n_obj/n_req",
+      "b_pdp_deny_rate"
+    ],
+    "hyperparameters_file": "results/final/param_select_clean/chosen.json",
+    "fit_seed": 0,
+    "n_jobs": 2,
+    "calibration_tail_probability": 0.005,
+    "threshold": "strict empirical upper quantile on calibration negatives, maximum of pooled and per-chunk thresholds with >=100 negative windows",
+    "acceptance_on_development": "recall>=0.80, FPR<=0.01, CI95(AB-A)>0; development is not independent confirmation",
+    "negative_control": "shuffle fit labels and evaluate untouched selection labels",
+    "negative_bootstrap_block_seconds": 7200,
+    "positive_bootstrap_unit": "independent run_id",
+    "promotion": "No changes to active model, frozen object-context experiment, policies or running benchmark; no automatic deployment"
+  },
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "max_depth": 4,
+    "min_child_weight": 10
+  },
+  "partitions": {
+    "fit": {
+      "windows": 8851,
+      "positive_windows": 207,
+      "positive_runs": 42
+    },
+    "calibration": {
+      "windows": 2641,
+      "positive_windows": 65,
+      "positive_runs": 14
+    },
+    "selection": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "positive_runs": 6
+    }
+  },
+  "results": {
+    "A_base": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9836149513568868,
+      "recall": 0.967741935483871,
+      "fpr": 0.0023790642347343376,
+      "threshold": 0.2103777378797531,
+      "ci_minus_A_base": [
+        0.0,
+        0.0
+      ],
+      "ci_minus_A_strong": [
+        -0.0461,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.17947401106357574,
+        "c0015": 0.2103777378797531,
+        "c0016": 0.013940148055553436,
+        "c0017": 0.18106533586978912,
+        "c0018": 0.1011914312839508
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 1,
+        "false_positive_removed": 0,
+        "new_false_positive": 3
+      }
+    },
+    "A_strong": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.01649136282503605,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.012353002093732357,
+        "c0015": 0.015234780497848988,
+        "c0016": 0.0017313220305368304,
+        "c0017": 0.01649136282503605,
+        "c0018": 0.012353002093732357
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_base+B_reference": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9807289484708839,
+      "recall": 0.967741935483871,
+      "fpr": 0.0023790642347343376,
+      "threshold": 0.3482114374637604,
+      "ci_minus_A_base": [
+        -0.0112,
+        0.0007
+      ],
+      "ci_minus_A_strong": [
+        -0.0543,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.22315935790538788,
+        "c0015": 0.3482114374637604,
+        "c0016": 0.016881445422768593,
+        "c0017": 0.16128213703632355,
+        "c0018": 0.22315935790538788
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 1,
+        "false_positive_removed": 0,
+        "new_false_positive": 3
+      }
+    },
+    "A_base+B_request_graph": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9999999999999999,
+      "recall": 1.0,
+      "fpr": 0.0015860428231562252,
+      "threshold": 0.11014840006828308,
+      "ci_minus_A_base": [
+        -0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        -0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.031929221004247665,
+        "c0015": 0.031929221004247665,
+        "c0016": 0.009434538893401623,
+        "c0017": 0.11014840006828308,
+        "c0018": 0.09128307551145554
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 2
+      }
+    },
+    "A_base+B_workload_object": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.09649284929037094,
+      "ci_minus_A_base": [
+        -0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        -0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.027476508170366287,
+        "c0015": 0.027476508170366287,
+        "c0016": 0.010316180065274239,
+        "c0017": 0.09649284929037094,
+        "c0018": 0.08722677826881409
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_base+B_all": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9999999999999999,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.07149189710617065,
+      "ci_minus_A_base": [
+        -0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        -0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.04103432223200798,
+        "c0015": 0.023095713928341866,
+        "c0016": 0.004093062598258257,
+        "c0017": 0.038982510566711426,
+        "c0018": 0.07149189710617065
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_strong+B_reference": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.011486846022307873,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.008339292369782925,
+        "c0015": 0.011486846022307873,
+        "c0016": 0.0016007235972210765,
+        "c0017": 0.011434029787778854,
+        "c0018": 0.008339292369782925
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_strong+B_request_graph": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.0049401698634028435,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.00481997337192297,
+        "c0015": 0.004832480102777481,
+        "c0016": 0.0015464784810319543,
+        "c0017": 0.0049401698634028435,
+        "c0018": 0.00481997337192297
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_strong+B_workload_object": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.004222150892019272,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.003943511284887791,
+        "c0015": 0.003771185176447034,
+        "c0016": 0.0016809586668387055,
+        "c0017": 0.004182548262178898,
+        "c0018": 0.004222150892019272
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_strong+B_all": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.006453912705183029,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.005856181960552931,
+        "c0015": 0.005856181960552931,
+        "c0016": 0.0015096854185685515,
+        "c0017": 0.006453912705183029,
+        "c0018": 0.005962046794593334
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_base+B_late_fusion": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9971537001897534,
+      "recall": 0.967741935483871,
+      "fpr": 0.0,
+      "threshold": 0.8974190354347229,
+      "ci_minus_A_base": [
+        0.0,
+        0.039
+      ],
+      "ci_minus_A_strong": [
+        -0.0112,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.016037004068493843,
+        "c0015": 0.07912357151508331,
+        "c0016": 0.00013190846948418766,
+        "c0017": 0.0035896473564207554,
+        "c0018": 0.8974190354347229
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 1,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    },
+    "A_strong+B_late_fusion": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.015023165382444859,
+      "ci_minus_A_base": [
+        0.0,
+        0.0461
+      ],
+      "ci_minus_A_strong": [
+        0.0,
+        0.0
+      ],
+      "passes_recall_fpr": true,
+      "calibration_thresholds": {
+        "pooled": 0.002033703029155731,
+        "c0015": 0.00403226213529706,
+        "c0016": 0.0005893464549444616,
+        "c0017": 0.0007012683199718595,
+        "c0018": 0.015023165382444859
+      },
+      "versus_strong_at_fixed_threshold": {
+        "missed_positive_rescued": 0,
+        "detected_positive_lost": 0,
+        "false_positive_removed": 0,
+        "new_false_positive": 0
+      }
+    }
+  },
+  "development_ranking": [
+    "A_strong",
+    "A_base+B_workload_object",
+    "A_strong+B_reference",
+    "A_strong+B_request_graph",
+    "A_strong+B_workload_object",
+    "A_strong+B_all",
+    "A_strong+B_late_fusion",
+    "A_base+B_all",
+    "A_base+B_request_graph",
+    "A_base+B_late_fusion",
+    "A_base",
+    "A_base+B_reference"
+  ],
+  "negative_control_pr_auc": 0.03343966381451017,
+  "base_rate": 0.023993808049535603,
+  "B_feature_audit": {
+    "rb_n_trace": {
+      "fit_unique": 294,
+      "selection_missing": 0.0
+    },
+    "rb_mean_hops": {
+      "fit_unique": 811,
+      "selection_missing": 0.0046439628482972135
+    },
+    "rb_mean_branching": {
+      "fit_unique": 1,
+      "selection_missing": 0.0046439628482972135
+    },
+    "rb_unseen_graph_rate": {
+      "fit_unique": 1609,
+      "selection_missing": 0.0046439628482972135
+    },
+    "rb_graph_surprise": {
+      "fit_unique": 8012,
+      "selection_missing": 0.0046439628482972135
+    },
+    "rb_new_route_edge_rate": {
+      "fit_unique": 2649,
+      "selection_missing": 0.0046439628482972135
+    },
+    "rb_rare_crosscloud_graph_rate": {
+      "fit_unique": 87,
+      "selection_missing": 0.08126934984520123
+    },
+    "ib_new_object_route_rate": {
+      "fit_unique": 7,
+      "selection_missing": 0.8839009287925697
+    },
+    "ib_known_object_new_route_rate": {
+      "fit_unique": 5,
+      "selection_missing": 0.9342105263157895
+    },
+    "ib_object_multisource_rate": {
+      "fit_unique": 1,
+      "selection_missing": 0.8839009287925697
+    },
+    "ib_object_route_entropy": {
+      "fit_unique": 7,
+      "selection_missing": 0.8839009287925697
+    },
+    "ib_object_crosscloud_rate": {
+      "fit_unique": 6,
+      "selection_missing": 0.8839009287925697
+    }
+  },
+  "source_sha256": {
+    "results/b-directions-20261114/features/features.csv.gz": "1f5e75283d92f1407c721bf64fc15ad38729d9ac5ec34fdddb7a9f5bb2ea20fc",
+    "docs/B-DIRECTIONS-PROTOCOL-2026-11-14.json": "87ac637b62a33abe6b498bc17e89d745019bfa8bf793d631ef24b15a8e99682d",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/evaluate_b_directions.py": "0d2578315a9d692fe17e981984960760e70a009022ee9108e4265552f6c5f42d",
+    "ml/b_direction_features.py": "2ac2238a6577849fcb965658f9865790d539f17bd6605c8a1fb9c2338313370a",
+    "docs/AB-FEATURE-PROTOCOL-2026-11-14.json": "aefb56462681477ee0874af1f95b97f0b99ccecf654f386c4642133a6c1d38f1"
+  }
+}

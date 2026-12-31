@@ -1,0 +1,41 @@
+seed,dev,model,mode,budget,scen,caught,units,fa,sim_fa
+1,mech,XGBoost,ML alone (no popularity),1.0,base,59,86,1.9174434087882821,0.0
+1,mech,XGBoost,ML alone (no popularity),1.0,mechanic,59,86,1.9174434087882821,0.0
+1,mech,XGBoost,ML alone (no popularity),1.0,share,59,86,11.025299600532623,9.10785619174434
+1,mech,XGBoost,ML alone (no popularity),1.0,repeat,13,86,2.396804260985353,0.0
+1,mech,XGBoost,ML alone (no popularity),5.0,base,74,86,9.10785619174434,0.0
+1,mech,XGBoost,ML alone (no popularity),5.0,mechanic,74,86,9.10785619174434,0.0
+1,mech,XGBoost,ML alone (no popularity),5.0,share,74,86,23.968042609853526,15.339547270306257
+1,mech,XGBoost,ML alone (no popularity),5.0,repeat,17,86,10.545938748335551,0.0
+1,mech,XGBoost,ML alone,1.0,base,73,86,0.47936085219707053,0.0
+1,mech,XGBoost,ML alone,1.0,mechanic,73,86,0.47936085219707053,0.0
+1,mech,XGBoost,ML alone,1.0,share,74,86,25.40612516644474,24.926764314247666
+1,mech,XGBoost,ML alone,1.0,repeat,16,86,0.9587217043941411,0.0
+1,mech,XGBoost,ML alone,5.0,base,79,86,2.8761651131824233,0.0
+1,mech,XGBoost,ML alone,5.0,mechanic,79,86,4.793608521970706,1.9174434087882821
+1,mech,XGBoost,ML alone,5.0,share,79,86,30.679094540612514,27.80292942743009
+1,mech,XGBoost,ML alone,5.0,repeat,22,86,5.272969374167776,0.0
+1,mech,XGBoost,rule OR ML on everything,1.0,base,85,86,178.8015978695073,0.0
+1,mech,XGBoost,rule OR ML on everything,1.0,mechanic,85,86,255.4993342210386,73.82157123834887
+1,mech,XGBoost,rule OR ML on everything,1.0,share,85,86,201.8109187749667,30.679094540612514
+1,mech,XGBoost,rule OR ML on everything,1.0,repeat,65,86,172.5699067909454,0.0
+1,mech,XGBoost,rule OR ML on everything,5.0,base,85,86,178.8015978695073,0.0
+1,mech,XGBoost,rule OR ML on everything,5.0,mechanic,85,86,255.4993342210386,73.82157123834887
+1,mech,XGBoost,rule OR ML on everything,5.0,share,85,86,201.8109187749667,30.679094540612514
+1,mech,XGBoost,rule OR ML on everything,5.0,repeat,65,86,172.5699067909454,0.0
+1,mech,XGBoost,"rule, ML only on rest",1.0,base,85,86,121.75765645805592,0.0
+1,mech,XGBoost,"rule, ML only on rest",1.0,mechanic,85,86,195.57922769640479,73.82157123834887
+1,mech,XGBoost,"rule, ML only on rest",1.0,share,85,86,147.64314247669773,30.679094540612514
+1,mech,XGBoost,"rule, ML only on rest",1.0,repeat,10,86,135.1797603195739,0.0
+1,mech,XGBoost,"rule, ML only on rest",5.0,base,85,86,121.75765645805592,0.0
+1,mech,XGBoost,"rule, ML only on rest",5.0,mechanic,85,86,195.57922769640479,73.82157123834887
+1,mech,XGBoost,"rule, ML only on rest",5.0,share,85,86,147.64314247669773,30.679094540612514
+1,mech,XGBoost,"rule, ML only on rest",5.0,repeat,10,86,135.1797603195739,0.0
+1,mech,XGBoost,"rule, specialist on rest",1.0,base,86,86,18.21571238348868,0.0
+1,mech,XGBoost,"rule, specialist on rest",1.0,mechanic,86,86,92.03728362183755,73.82157123834887
+1,mech,XGBoost,"rule, specialist on rest",1.0,share,86,86,47.456724367509985,30.679094540612514
+1,mech,XGBoost,"rule, specialist on rest",1.0,repeat,11,86,34.51398135818908,0.0
+1,mech,XGBoost,"rule, specialist on rest",5.0,base,86,86,18.21571238348868,0.0
+1,mech,XGBoost,"rule, specialist on rest",5.0,mechanic,86,86,92.03728362183755,73.82157123834887
+1,mech,XGBoost,"rule, specialist on rest",5.0,share,86,86,47.456724367509985,30.679094540612514
+1,mech,XGBoost,"rule, specialist on rest",5.0,repeat,11,86,34.51398135818908,0.0

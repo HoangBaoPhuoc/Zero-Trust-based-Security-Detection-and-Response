@@ -1,0 +1,73 @@
+{
+  "role": "historical_one_chunk_collection_design_diagnostic",
+  "chunk": "c0021-20261106T084456",
+  "location_requests_by_user_and_label": {
+    "victim01": {
+      "benign": 38,
+      "benign_noise": 4
+    },
+    "victim02": {
+      "benign": 31,
+      "benign_noise": 1
+    },
+    "victim07": {
+      "benign": 45,
+      "benign_noise": 2
+    },
+    "victim13": {
+      "benign": 8,
+      "benign_noise": 1
+    },
+    "victim12": {
+      "benign": 12
+    },
+    "testuser01": {
+      "attack": 13
+    },
+    "testuser02": {
+      "attack": 18
+    },
+    "merchant01": {
+      "attack": 10
+    },
+    "victim04": {
+      "benign": 42,
+      "benign_noise": 1
+    },
+    "victim05": {
+      "benign": 31
+    },
+    "victim06": {
+      "benign": 22,
+      "benign_noise": 3
+    },
+    "victim08": {
+      "benign": 11,
+      "benign_noise": 1
+    },
+    "victim10": {
+      "benign": 11
+    },
+    "victim15": {
+      "benign": 9,
+      "benign_noise": 1
+    }
+  },
+  "benign_object_counting": {
+    "attacker_pool": {
+      "http_requests": 8467,
+      "opaque_post_requests": 1830,
+      "opaque_post_requests_not_counted_as_object": 1830
+    },
+    "other_users": {
+      "http_requests": 23322,
+      "opaque_post_requests": 5135,
+      "opaque_post_requests_not_counted_as_object": 5135,
+      "requests_with_counted_object": 260
+    }
+  },
+  "historical_BOLA_runs": 161,
+  "BOLA_runs_without_victim_ids": 0,
+  "input_sha256": "006a7c8c5c328ce6a1efb0a51174154c93a9fca1707be0061d3616c9f64b10a3",
+  "limits": "One historical development chunk; no conclusions about all chunks or newly collected data. Event labels use current ledger matcher, not independent request ground truth."
+}

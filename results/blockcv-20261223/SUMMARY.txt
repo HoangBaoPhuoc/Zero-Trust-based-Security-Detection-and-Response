@@ -1,0 +1,28 @@
+
+=== budget <= 2/day: models ['HistGB', 'XGB', 'XGB', 'HistGB', 'XGB'], k [2, 2, 2, 2, 2]
+TOTAL 365/384 = 95.1%  false alerts/day 2.25  over 17.8 days | per fold recall 95.1 +- 3.6%, FA 2.26 +- 1.52
+  H5-H7 (full features): 214/226 = 94.7%  FA/day 3.04  (6.3 days)
+  env1/env2/v1120 (older): 151/158 = 95.6%  FA/day 1.82  (11.6 days)
+    H5: 40/40  FA/day 2.50
+    H5b: 30/32  FA/day 2.57
+    H6: 96/100  FA/day 3.24
+    H7: 48/54  FA/day 3.63
+    env1: 50/50  FA/day 0.00
+    env2: 55/59  FA/day 3.04
+    v1120: 46/49  FA/day 0.43
+  by attack type: {'burst': '192/199', 'interleave': '68/68', 'repeated': '6/9', 'scan': '24/24', 'single': '8/11', 'slow': '67/73'}
+  false windows by benign scenario: {'HB:H3': 80, 'HB:H5': 14, 'bg:n3_benign_anomaly': 11, 'HB:H4': 8, 'HB:H2': 1}
+
+=== budget <= 5/day: models ['HistGB', 'XGB', 'HistGB', 'HistGB', 'XGB'], k [2, 2, 2, 2, 2]
+TOTAL 374/384 = 97.4%  false alerts/day 3.88  over 17.8 days | per fold recall 97.4 +- 1.6%, FA 3.91 +- 1.12
+  H5-H7 (full features): 218/226 = 96.5%  FA/day 7.20  (6.3 days)
+  env1/env2/v1120 (older): 156/158 = 98.7%  FA/day 2.08  (11.6 days)
+    H5: 40/40  FA/day 6.88
+    H5b: 32/32  FA/day 5.14
+    H6: 98/100  FA/day 7.93
+    H7: 48/54  FA/day 7.27
+    env1: 50/50  FA/day 0.00
+    env2: 58/59  FA/day 3.50
+    v1120: 48/49  FA/day 0.43
+  by attack type: {'burst': '197/199', 'interleave': '68/68', 'repeated': '6/9', 'scan': '24/24', 'single': '8/11', 'slow': '71/73'}
+  false windows by benign scenario: {'HB:H3': 86, 'HB:H5': 42, 'HB:H4': 16, 'bg:n3_benign_anomaly': 16, 'HB:H2': 1}

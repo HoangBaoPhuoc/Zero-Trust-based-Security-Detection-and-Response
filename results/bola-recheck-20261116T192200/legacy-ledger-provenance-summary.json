@@ -1,0 +1,10 @@
+{
+  "role": "old_ledger_provenance_summary_not_all_old_data_invalid_verdict",
+  "BOLA_ledger_rows": 162,
+  "with_run_id": 162,
+  "with_victim_ids": 161,
+  "with_per_request_response_evidence_reference": 0,
+  "with_per_request_id": 0,
+  "runs_sha256": "bfd74ff9b50da09c0334560cd1a45023dbb9f185fa616e0d51f528a6a6031232",
+  "limits": "Run-level metadata can show attempted schedules/targets, not independently replay every response/object label. Legacy scenario did check HTTP 200 and another-owner email; this summary does not prove all old BOLA runs failed."
+}

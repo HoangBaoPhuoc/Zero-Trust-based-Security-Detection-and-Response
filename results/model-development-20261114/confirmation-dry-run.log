@@ -1,0 +1,26 @@
+[campaign] 3 biến thể × repeat=1, gap=600s, groups=train,holdout
+[campaign] pool kẻ tấn công BOLA (luân phiên): testuser01 testuser02 merchant01
+[campaign] runs.jsonl: /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/runs.jsonl
+[campaign] #1 family=bola group=train variant=confirmation_burst5 pace=burst params={"victims": 5}
+   DRY: env SCENARIO=bola VARIANT_GROUP=train:confirmation_burst5 CLASS=attack PACE=burst CRAPI_KEEPALIVE=1 TARGET_ENTITY=merchant01 CRAPI_ATTACKER=merchant01 VP_VICTIMS=5  ->  crapi_run_campaign.sh crapi_bola.sh
+[campaign] chờ 600s trước lượt kế...
+[campaign] #2 family=bola group=holdout variant=confirmation_slow5_20m pace=slow_drip params={"victims": 5, "duration_min": 20}
+   DRY: env SCENARIO=bola VARIANT_GROUP=holdout:confirmation_slow5_20m CLASS=attack PACE=slow_drip CRAPI_KEEPALIVE=1 TARGET_ENTITY=testuser01 CRAPI_ATTACKER=testuser01 VP_VICTIMS=5 VP_DURATION_MIN=20 DURATION_MIN=20  ->  crapi_run_campaign.sh crapi_bola.sh
+[campaign] chờ 600s trước lượt kế...
+[campaign] #3 family=bola group=holdout variant=confirmation_slow7_40m pace=slow_drip params={"victims": 7, "duration_min": 40}
+   DRY: env SCENARIO=bola VARIANT_GROUP=holdout:confirmation_slow7_40m CLASS=attack PACE=slow_drip CRAPI_KEEPALIVE=1 TARGET_ENTITY=testuser02 CRAPI_ATTACKER=testuser02 VP_VICTIMS=7 VP_DURATION_MIN=40 DURATION_MIN=40  ->  crapi_run_campaign.sh crapi_bola.sh
+[campaign] XONG — tổng=3  attack(tính)=0  aborted(không tính)=0
+[campaign] Lượt aborted + lý do:
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 611611 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - None [None]: bộ thu dừng giữa khúc (phát hiện khi khởi động lại)
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 461648 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 461358 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 461491 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 611561 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - access_denied_spike [holdout:denied_slowdrip]: chunk_boundary_sigterm
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 461444 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - large_response [holdout:exfil_slow_20]: exfil cộng dồn chỉ 319014 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - large_response [holdout:exfil_slow_12]: exfil cộng dồn chỉ 461431 byte (cần > 1048576) — tăng RESPONSES hoặc seed thêm post
+   - None [None]: nhận tín hiệu SIGHUP
+   - bola [holdout:bola_slowdrip_hi8]: chunk_boundary_sigterm
+   - None [None]: bộ thu dừng giữa khúc (phát hiện khi khởi động lại)

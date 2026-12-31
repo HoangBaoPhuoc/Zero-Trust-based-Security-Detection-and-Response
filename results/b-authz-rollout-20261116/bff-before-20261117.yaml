@@ -1,0 +1,167 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "6"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"bff"},"name":"bff","namespace":"crapi"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"bff"}},"template":{"metadata":{"annotations":{"sidecar.istio.io/inject":"true","sidecar.istio.io/userVolume":"[{\"name\":\"spire-workload-socket\",\"hostPath\":{\"path\":\"/run/spire/sockets/agent.sock\",\"type\":\"Socket\"}}]","sidecar.istio.io/userVolumeMount":"[{\"name\":\"spire-workload-socket\",\"mountPath\":\"/var/run/secrets/workload-spiffe-uds/socket\"}]","spiffe.io/spiffeid":"spiffe://ztlab.local/aws/bff"},"labels":{"app":"bff","ztlab.io/nonroot-enforced":"true"}},"spec":{"containers":[{"command":["/bin/sh","-c","exec python -m uvicorn main:app --host 0.0.0.0 --port 8080"],"env":[{"name":"CLOUD_PROVIDER","value":"aws"},{"name":"KEYCLOAK_URL","value":"http://keycloak-openstack.crapi.svc.cluster.local:30091"},{"name":"KEYCLOAK_PUBLIC_URL","value":"http://keycloak.ztlab.local:8180"},{"name":"KC_EXTERNAL_HOST","value":"keycloak.ztlab.local"},{"name":"KEYCLOAK_REALM","value":"ztlab"},{"name":"KEYCLOAK_CLIENT_ID","value":"crapi-bff"},{"name":"KEYCLOAK_STEPUP_CLIENT_ID","value":"crapi-bff-stepup"},{"name":"CRAPI_IDENTITY_URL","value":"http://crapi-identity-openstack.crapi.svc.cluster.local:30090"},{"name":"CRAPI_COMMUNITY_URL","value":"http://crapi-community.crapi.svc.cluster.local:8087"},{"name":"CRAPI_WORKSHOP_URL","value":"http://crapi-workshop.crapi.svc.cluster.local:8000"},{"name":"CRAPI_WEB_URL","value":"http://crapi-web.crapi.svc.cluster.local:80"},{"name":"CRAPI_JWT_KEY_PATH","value":"/app/crapi-keys/jwks.json"},{"name":"REDIS_PASSWORD","valueFrom":{"secretKeyRef":{"key":"password","name":"redis-auth"}}},{"name":"REDIS_URL","value":"redis://:$(REDIS_PASSWORD)@redis.crapi.svc.cluster.local:6379/0"},{"name":"LOKI_URL","value":"http://loki.plg-stack.svc.cluster.local:3100"},{"name":"SESSION_SECRET","valueFrom":{"secretKeyRef":{"key":"session-secret","name":"bff-secret"}}}],"image":"ztlab/bff:1.0.0","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":15,"periodSeconds":20},"name":"bff","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"300m","memory":"256Mi"},"requests":{"cpu":"50m","memory":"96Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"runAsNonRoot":true,"runAsUser":1000},"volumeMounts":[{"mountPath":"/app/crapi-keys","name":"crapi-keys","readOnly":true},{"mountPath":"/app/device-revocation","name":"device-revocation","readOnly":true}]}],"serviceAccountName":"bff","volumes":[{"name":"crapi-keys","secret":{"secretName":"crapi-jwt-key"}},{"configMap":{"name":"device-revocation-list","optional":true},"name":"device-revocation"}]}}}}
+  creationTimestamp: "2026-11-14T11:29:15Z"
+  generation: 6
+  labels:
+    app: bff
+  name: bff
+  namespace: crapi
+  resourceVersion: "419625"
+  uid: c9a53b8c-8ff3-4e3a-bcb7-2e26eeac41c2
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: bff
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-11-14T11:32:26Z"
+        sidecar.istio.io/inject: "true"
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+        spiffe.io/spiffeid: spiffe://ztlab.local/aws/bff
+      creationTimestamp: null
+      labels:
+        app: bff
+        ztlab.io/nonroot-enforced: "true"
+    spec:
+      containers:
+      - command:
+        - /bin/sh
+        - -c
+        - exec python -m uvicorn main:app --host 0.0.0.0 --port 8080
+        env:
+        - name: CLOUD_PROVIDER
+          value: aws
+        - name: KEYCLOAK_URL
+          value: http://keycloak-openstack.crapi.svc.cluster.local:30091
+        - name: KEYCLOAK_PUBLIC_URL
+          value: http://keycloak.ztlab.local:8180
+        - name: KC_EXTERNAL_HOST
+          value: keycloak.ztlab.local
+        - name: KEYCLOAK_REALM
+          value: ztlab
+        - name: KEYCLOAK_CLIENT_ID
+          value: crapi-bff
+        - name: KEYCLOAK_STEPUP_CLIENT_ID
+          value: crapi-bff-stepup
+        - name: CRAPI_IDENTITY_URL
+          value: http://crapi-identity-openstack.crapi.svc.cluster.local:30090
+        - name: CRAPI_COMMUNITY_URL
+          value: http://crapi-community.crapi.svc.cluster.local:8087
+        - name: CRAPI_WORKSHOP_URL
+          value: http://crapi-workshop.crapi.svc.cluster.local:8000
+        - name: CRAPI_WEB_URL
+          value: http://crapi-web.crapi.svc.cluster.local:80
+        - name: CRAPI_JWT_KEY_PATH
+          value: /app/crapi-keys/jwks.json
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: redis-auth
+        - name: REDIS_URL
+          value: redis://:$(REDIS_PASSWORD)@redis.crapi.svc.cluster.local:6379/0
+        - name: LOKI_URL
+          value: http://loki.plg-stack.svc.cluster.local:3100
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: session-secret
+              name: bff-secret
+        image: ztlab/bff:repair-20261116-2
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: bff
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 300m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 96Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /app/crapi-keys
+          name: crapi-keys
+          readOnly: true
+        - mountPath: /app/device-revocation
+          name: device-revocation
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: bff
+      serviceAccountName: bff
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: crapi-keys
+        secret:
+          defaultMode: 420
+          secretName: crapi-jwt-key
+      - configMap:
+          defaultMode: 420
+          name: device-revocation-list
+          optional: true
+        name: device-revocation
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-11-14T11:29:26Z"
+    lastUpdateTime: "2026-11-14T11:29:26Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-11-14T11:29:15Z"
+    lastUpdateTime: "2026-11-16T18:30:27Z"
+    message: ReplicaSet "bff-77dfc79f56" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 6
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

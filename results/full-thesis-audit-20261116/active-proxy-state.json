@@ -1,0 +1,149 @@
+[
+  {
+    "context": "ctx-aws",
+    "namespace": "crapi",
+    "workload": "waf",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/aws/waf",
+        "valid_from": "2026-11-16T16:05:43Z",
+        "expiration_time": "2026-11-16T20:05:53Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-aws",
+    "namespace": "crapi",
+    "workload": "bff",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/aws/bff",
+        "valid_from": "2026-11-16T16:01:12Z",
+        "expiration_time": "2026-11-16T20:01:22Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-aws",
+    "namespace": "crapi",
+    "workload": "crapi-web",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/aws/crapi-web",
+        "valid_from": "2026-11-16T16:02:59Z",
+        "expiration_time": "2026-11-16T20:03:09Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-aws",
+    "namespace": "crapi",
+    "workload": "crapi-community",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/aws/crapi-community",
+        "valid_from": "2026-11-16T16:08:32Z",
+        "expiration_time": "2026-11-16T20:08:42Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-aws",
+    "namespace": "crapi",
+    "workload": "crapi-workshop",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/aws/crapi-workshop",
+        "valid_from": "2026-11-16T16:10:21Z",
+        "expiration_time": "2026-11-16T20:10:31Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-openstack",
+    "namespace": "crapi",
+    "workload": "crapi-identity",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/openstack/crapi-identity",
+        "valid_from": "2026-11-16T15:51:29Z",
+        "expiration_time": "2026-11-16T19:51:39Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  },
+  {
+    "context": "ctx-openstack",
+    "namespace": "identity",
+    "workload": "keycloak",
+    "certificates": [
+      {
+        "uri": "spiffe://ztlab.local/openstack/keycloak",
+        "valid_from": "2026-11-16T15:19:00Z",
+        "expiration_time": "2026-11-16T19:19:10Z"
+      }
+    ],
+    "ext_authz": [
+      {
+        "failure_mode_allow": false,
+        "timeout": "600s",
+        "cluster": "outbound|9191||opa-service.crapi.svc.cluster.local"
+      }
+    ],
+    "has_SPIFFE_certificate": true,
+    "has_authz_filter": true
+  }
+]

@@ -1,0 +1,48 @@
+# action: ALLOW — Envoy đánh giá NATIVE tại chỗ (khớp SPIFFE trong cert mТLS
+# đã bắt tay xong), KHÔNG gọi ra ngoài → không có vòng lặp logic với chính
+# PDP (khác action: CUSTOM/ext_authz). Danh sách principals KHÔNG suy từ
+# service-graph-crapi.yaml mà đo TRỰC TIẾP
+# trên Loki job=envoy-access, path="/envoy.service.auth.v3.Authorization/Check",
+# đối chiếu source_ip -> pod thật (2026-09-18): bff/waf/crapi-community/
+# crapi-workshop (AWS) + crapi-identity/keycloak (OpenStack — keycloak có
+# CUSTOM ext_authz riêng của chính nó, k8s/identity/keycloak-mesh-policies.yaml
+# keycloak-opa-authz, suýt bị bỏ sót nếu chỉ đọc istio-policies.yaml/waf.yaml).
+# 2026-11-14: crapi-web nay cũng dùng CUSTOM ext_authz; thêm đúng principal
+# này vào kênh 9191 để tránh fail-closed trước khi request tới OPA.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: opa-inbound-allow
+  namespace: crapi
+spec:
+  selector:
+    matchLabels: { app: opa }
+  action: ALLOW
+  rules:
+    # Kênh ext_authz gRPC thật (9191) — chỉ consumer OPA thật, qua SPIFFE.
+    - to:
+        - operation: { ports: ["9191"] }
+      from:
+        - source:
+            # LƯU Ý (bug thật gặp khi verify sống 2026-09-18): field này KHÔNG
+            # nhận URI "spiffe://..." đầy đủ — Istio tự thêm scheme "spiffe://"
+            # khi biên dịch sang Envoy RBAC, viết cả scheme ở đây ra
+            # "spiffe://spiffe://..." (double-prefix), KHÔNG khớp principal
+            # thật trình bởi mТLS → mọi request bị RBAC deny câm lặng (403,
+            # không log lý do rõ ràng — đúng lớp lỗi "chính sách tồn tại
+            # nhưng không thực thi đúng ý" mà Phần 2 cảnh báo). Chỉ ghi
+            # "<trust-domain>/<cloud>/<service>", không có scheme.
+            principals:
+              - "ztlab.local/aws/waf"
+              - "ztlab.local/aws/bff"
+              - "ztlab.local/aws/crapi-web"
+              - "ztlab.local/aws/crapi-community"
+              - "ztlab.local/aws/crapi-workshop"
+              - "ztlab.local/openstack/crapi-identity"
+              - "ztlab.local/openstack/keycloak"
+    # Cổng 8181 — CHỈ GET /health (xem giải thích portLevelSettings ở
+    # DestinationRule opa-service-mtls). Không "from" tức áp cho mọi nguồn kể
+    # cả plaintext chưa xác thực (security-healthcheck) — nhưng CHỈ đúng 1
+    # path/1 method này, mọi request khác tới 8181 bị từ chối vô điều kiện.
+    - to:
+        - operation: { ports: ["8181"], methods: ["GET"], paths: ["/health"] }

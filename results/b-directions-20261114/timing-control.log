@@ -1,0 +1,29 @@
+{
+  "role": "post_hoc_HTTP_matched_delay_control",
+  "results": {
+    "A_base+HTTP_matched_delay": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 0.9999999999999999,
+      "recall": 1.0,
+      "fpr": 0.0031720856463124504,
+      "threshold": 0.09662529826164246
+    },
+    "A_strong+HTTP_matched_delay": {
+      "windows": 1292,
+      "positive_windows": 31,
+      "negative_windows": 1261,
+      "pr_auc": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "threshold": 0.01421810220927
+    }
+  },
+  "no_OPA_events_or_principals_used": true,
+  "purpose": "Do not attribute the fixed 5s observation deadline or ordinary object history to workload identity",
+  "source_sha256": {
+    "results/b-directions-20261114/features/features.csv.gz": "1f5e75283d92f1407c721bf64fc15ad38729d9ac5ec34fdddb7a9f5bb2ea20fc",
+    "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/b_timing_control.py": "cfcc03fdf78031a0a28078b844d9b657fd454bf75174a3bd02d2885900d3bc49"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "verify_client_side_aws_incl_wireguard": {
+    "n": 433,
+    "p50_ms": 199.0,
+    "p95_ms": 203.0,
+    "p99_ms": 206.0,
+    "mean_ms": 201.3,
+    "min_ms": 195.0,
+    "max_ms": 584.0,
+    "stdev_ms": 25.99,
+    "samples_above_p99": 4,
+    "samples_above_20ms": 433
+  },
+  "verify_server_side_openstack_identity": {
+    "n": 433,
+    "p50_ms": 6.0,
+    "p95_ms": 10.0,
+    "p99_ms": 12.0,
+    "mean_ms": 6.66,
+    "min_ms": 4.0,
+    "max_ms": 33.0,
+    "stdev_ms": 2.0,
+    "samples_above_p99": 4,
+    "samples_above_20ms": 1
+  },
+  "opa_aws_to_keycloak_openstack_jwks": {
+    "n": 0,
+    "note": "không có mẫu trong log"
+  },
+  "approx_wireguard_transport_p50_ms": 193.0,
+  "methodology": "Đọc field response_time (ms) THẬT từ Envoy access log (job=envoy-access, Loki) trong cửa sổ vừa sinh traffic (+ 15 phút trước) — không phải benchmark tự tạo, không trộn với phần mТLS+OPA nội cụm. Phía client (AWS) gồm cả WireGuard; phía server (OpenStack) chỉ xử lý. Đặc tính kiến trúc hybrid, KHÔNG áp ngưỡng 20ms."
+}

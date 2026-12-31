@@ -1,0 +1,2 @@
+  Sinh traffic thật qua Gateway (30 vòng, 2 request/vòng) bằng perf_generate_crosscloud.sh
+    [perf_generate_crosscloud] 29/30 vòng có cả 2 request = 200

@@ -1,0 +1,22 @@
+{
+  "distinct_vehicleids": 15,
+  "distinct_owners": 15,
+  "pairs": {
+    "99dd24c2-e846-4db4-a509-7ce073247c82": "victim15@ztlab.local",
+    "9016cabd-cc62-4d9b-849d-ea2d4111c2a1": "victim14@ztlab.local",
+    "70bb0a35-b106-425a-8f8d-19f15a56630c": "stepup-demo@ztlab.local",
+    "081a167d-c682-4068-af23-4c6356449287": "victim13@ztlab.local",
+    "5f2ecde6-19db-46a7-92dd-e033f6e40368": "victim11@ztlab.local",
+    "e2dc4446-16f7-4c52-8dba-5cc7a2ea25ca": "victim10@ztlab.local",
+    "e8292d78-8bba-43f5-bf2e-3b2bd77dd2ec": "victim09@ztlab.local",
+    "8e2c9730-ae31-4f91-b010-fbd64eea68e4": "victim08@ztlab.local",
+    "1ca0438b-2239-404a-84dc-c658d647494d": "testuser02@ztlab.local",
+    "dc94c199-6791-49a2-a6d3-09ab44b53234": "victim06@ztlab.local",
+    "095dd3e1-540f-43c4-aab3-f172d33e323b": "victim05@ztlab.local",
+    "0e5238e9-75f1-4bd4-9a89-2d62024f182d": "victim04@ztlab.local",
+    "739a8ea3-6ab1-4fdf-83ca-c057991d82a3": "victim03@ztlab.local",
+    "f4941317-9f94-4b88-baff-98364f5bcc28": "victim02@ztlab.local",
+    "da7125b5-8361-4cfb-ab9e-fa7ee180402a": "merchant01@ztlab.local"
+  },
+  "distinct_owners_by_post_email": 15
+}

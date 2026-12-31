@@ -1,0 +1,89 @@
+{
+  "role": "workload_entity_B_diagnostic_not_confirmation",
+  "chunks": [
+    "c0020-20261106T013308",
+    "c0021-20261106T084456",
+    "c0022-20261106T160024"
+  ],
+  "windows": 2109,
+  "positives": 714,
+  "by_source": {
+    "bff": {
+      "windows": 517,
+      "positives": 238,
+      "base_rate": 0.4603,
+      "n_hops": {
+        "auc": 0.517,
+        "distinct": 107,
+        "pr_auc": 0.557
+      },
+      "b_n_dst": "constant",
+      "b_n_pair": "constant",
+      "b_pdp_deny_count": {
+        "auc": 0.524,
+        "distinct": 5,
+        "pr_auc": 0.472
+      },
+      "b_pdp_deny_rate": {
+        "auc": 0.522,
+        "distinct": 136,
+        "pr_auc": 0.473
+      },
+      "b_xcloud_ratio": {
+        "auc": 0.507,
+        "distinct": 450,
+        "pr_auc": 0.521
+      }
+    },
+    "waf": {
+      "windows": 517,
+      "positives": 238,
+      "base_rate": 0.4603,
+      "n_hops": {
+        "auc": 0.53,
+        "distinct": 105,
+        "pr_auc": 0.558
+      },
+      "b_n_dst": "constant",
+      "b_n_pair": "constant",
+      "b_pdp_deny_count": "constant",
+      "b_pdp_deny_rate": "constant",
+      "b_xcloud_ratio": "constant"
+    },
+    "edge-gateway": {
+      "windows": 517,
+      "positives": 238,
+      "base_rate": 0.4603,
+      "n_hops": {
+        "auc": 0.529,
+        "distinct": 105,
+        "pr_auc": 0.557
+      },
+      "b_n_dst": "constant",
+      "b_n_pair": "constant",
+      "b_pdp_deny_count": "constant",
+      "b_pdp_deny_rate": "constant",
+      "b_xcloud_ratio": "constant"
+    },
+    "crapi-community": {
+      "windows": 279,
+      "positives": 0,
+      "note": "too few positives/negatives"
+    },
+    "crapi-workshop": {
+      "windows": 279,
+      "positives": 0,
+      "note": "too few positives/negatives"
+    },
+    "crapi-identity": {
+      "windows": 0,
+      "positives": 0,
+      "note": "too few positives/negatives"
+    }
+  },
+  "limits": "Windows with attack activity but no attack-origin hop at the source are excluded; single-feature separation on development chunks, historical holdouts already inspected."
+}
+
+real	1m32.677s
+user	2m14.824s
+sys	0m1.108s

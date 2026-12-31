@@ -1,0 +1,5 @@
+launched 2026-11-18T12:51:15Z stamp=20261118T1249Z schedule_start_epoch=1795008674
+freeze: docs/FREEZE-V7-20261118T1249Z.sha256 (+ .runtime.json)
+tmux: campaign7-bg, campaign7-exec, campaign7-status ; private dir /tmp/campaign7-private.9F3IgQ (contains cookie jars paths, never commit)
+check: tail -n 20 results/campaign-v7-20261118T1249Z/bg/heartbeat.json ; wc -l results/campaign-v7-20261118T1249Z/bg/chunks.jsonl ; tail -n 5 results/campaign-v7-20261118T1249Z/exec/*.jsonl
+stop: tmux kill-session -t campaign7-bg ; tmux kill-session -t campaign7-exec ; tmux kill-session -t campaign7-status

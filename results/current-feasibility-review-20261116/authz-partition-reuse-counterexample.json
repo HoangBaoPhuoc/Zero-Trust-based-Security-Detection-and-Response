@@ -1,0 +1,7 @@
+{
+  "test": "same synthetic rows used for fit/calibration/test",
+  "accepted": true,
+  "rows_per_partition": 280,
+  "role": "B_authz_extension_development_not_confirmation",
+  "scope": "parked experimental evaluator; not the main bola_experiment pipeline"
+}

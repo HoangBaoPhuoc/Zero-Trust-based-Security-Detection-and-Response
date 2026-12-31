@@ -1,0 +1,1621 @@
+{
+  "splits": {
+    "primary": {
+      "role": "slow_drip_development_diagnostic_not_confirmation",
+      "fit_positive_windows": 207,
+      "fit_positive_runs": 42,
+      "calibration_negatives": 13926,
+      "slow_unseen_variants": {
+        "positive_windows": 193,
+        "positive_runs": 9,
+        "base_rate": 0.01777327562390644,
+        "metrics": {
+          "A": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.003585748374462128,
+            "recall": 0.6839378238341969,
+            "fpr": 0.007969248078004875,
+            "precision": 0.6082949308755761,
+            "pr_auc": 0.6362384258660986,
+            "recall_at_target_fpr_curve": 0.7098445595854922,
+            "alert_windows": 217
+          },
+          "A+B_CORE": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0040600816719234,
+            "recall": 0.6528497409326425,
+            "fpr": 0.007500468779298706,
+            "precision": 0.6116504854368932,
+            "pr_auc": 0.6142663533226471,
+            "recall_at_target_fpr_curve": 0.6632124352331606,
+            "alert_windows": 206
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0034246854484081273,
+            "recall": 0.5595854922279793,
+            "fpr": 0.006281642602662667,
+            "precision": 0.6171428571428571,
+            "pr_auc": 0.6205286869885009,
+            "recall_at_target_fpr_curve": 0.6839378238341969,
+            "alert_windows": 175
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0019345961045473816,
+            "recall": 0.48704663212435234,
+            "fpr": 0.011625726607912995,
+            "precision": 0.43119266055045874,
+            "pr_auc": 0.5117669187183675,
+            "recall_at_target_fpr_curve": 0.44041450777202074,
+            "alert_windows": 218
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0016827126964926722,
+            "recall": 0.917098445595855,
+            "fpr": 0.016782298893680856,
+            "precision": 0.49719101123595505,
+            "pr_auc": 0.8873269578760531,
+            "recall_at_target_fpr_curve": 0.8860103626943006,
+            "alert_windows": 356
+          },
+          "A+B_PLUS": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0016771426890045407,
+            "recall": 0.9222797927461139,
+            "fpr": 0.014907181698856178,
+            "precision": 0.5281899109792285,
+            "pr_auc": 0.8910147914350219,
+            "recall_at_target_fpr_curve": 0.9067357512953368,
+            "alert_windows": 337
+          },
+          "A_strong": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.002200036775320769,
+            "recall": 1.0,
+            "fpr": 0.015000937558597412,
+            "precision": 0.546742209631728,
+            "pr_auc": 0.9637251031883327,
+            "recall_at_target_fpr_curve": 0.9430051813471503,
+            "alert_windows": 353
+          },
+          "A_strong+B_CORE": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.002308139577507973,
+            "recall": 1.0,
+            "fpr": 0.013875867241702606,
+            "precision": 0.5659824046920822,
+            "pr_auc": 0.9764478753453946,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 341
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0021433378569781785,
+            "recall": 0.9948186528497409,
+            "fpr": 0.012657041065066566,
+            "precision": 0.5871559633027523,
+            "pr_auc": 0.9775802094058674,
+            "recall_at_target_fpr_curve": 0.9948186528497409,
+            "alert_windows": 327
+          },
+          "A_strong+B_PLUS": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 0.0022563212551176552,
+            "recall": 1.0,
+            "fpr": 0.014157134820926308,
+            "precision": 0.561046511627907,
+            "pr_auc": 0.9775444177711853,
+            "recall_at_target_fpr_curve": 0.9948186528497409,
+            "alert_windows": 344
+          },
+          "rule_n_obj": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 2.0000000000000004,
+            "recall": 0.025906735751295335,
+            "fpr": 0.002250140633789612,
+            "precision": 0.1724137931034483,
+            "pr_auc": 0.08042381448503745,
+            "recall_at_target_fpr_curve": 0.025906735751295335,
+            "alert_windows": 29
+          },
+          "rule_n_obj_new": {
+            "windows": 10859,
+            "positive_windows": 193,
+            "negative_windows": 10666,
+            "base_rate": 0.01777327562390644,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.01777327562390644,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -0.047492890831255644,
+              -0.00046796168393992805
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              -0.04831600697339775,
+              0.01674776870681356
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              -0.22822390655297428,
+              -0.025018141014333535
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              0.13979366584941927,
+              0.4071516298228778
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              0.13573687792824576,
+              0.409771778353376
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              0.002986067531960379,
+              0.02836144139149499
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              0.0034525569504207016,
+              0.02571353191059646
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              0.0017743676628870053,
+              0.030506811322047918
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              -0.006086345899883308,
+              0.005519643941319023
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.3814040147349913,
+              0.6701992070142347
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.013874818240318627
+      },
+      "burst_seen_variants": {
+        "positive_windows": 46,
+        "positive_runs": 9,
+        "base_rate": 0.004294249439880508,
+        "metrics": {
+          "A": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.003585748374462128,
+            "recall": 0.9782608695652174,
+            "fpr": 0.007969248078004875,
+            "precision": 0.34615384615384615,
+            "pr_auc": 0.9788239326282804,
+            "recall_at_target_fpr_curve": 0.9782608695652174,
+            "alert_windows": 130
+          },
+          "A+B_CORE": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0040600816719234,
+            "recall": 0.9782608695652174,
+            "fpr": 0.007500468779298706,
+            "precision": 0.36,
+            "pr_auc": 0.9792326868635652,
+            "recall_at_target_fpr_curve": 0.9782608695652174,
+            "alert_windows": 125
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0034246854484081273,
+            "recall": 0.9782608695652174,
+            "fpr": 0.006281642602662667,
+            "precision": 0.4017857142857143,
+            "pr_auc": 0.9785864963968682,
+            "recall_at_target_fpr_curve": 0.9782608695652174,
+            "alert_windows": 112
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0019345961045473816,
+            "recall": 1.0,
+            "fpr": 0.011625726607912995,
+            "precision": 0.27058823529411763,
+            "pr_auc": 0.9867168512017283,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 170
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0016827126964926722,
+            "recall": 1.0,
+            "fpr": 0.016782298893680856,
+            "precision": 0.20444444444444446,
+            "pr_auc": 0.997019049003926,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 225
+          },
+          "A+B_PLUS": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0016771426890045407,
+            "recall": 1.0,
+            "fpr": 0.014907181698856178,
+            "precision": 0.22439024390243903,
+            "pr_auc": 0.9959700979549752,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 205
+          },
+          "A_strong": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.002200036775320769,
+            "recall": 1.0,
+            "fpr": 0.015000937558597412,
+            "precision": 0.22330097087378642,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 206
+          },
+          "A_strong+B_CORE": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.002308139577507973,
+            "recall": 1.0,
+            "fpr": 0.013875867241702606,
+            "precision": 0.23711340206185566,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 194
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0021433378569781785,
+            "recall": 1.0,
+            "fpr": 0.012657041065066566,
+            "precision": 0.2541436464088398,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 181
+          },
+          "A_strong+B_PLUS": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 0.0022563212551176552,
+            "recall": 1.0,
+            "fpr": 0.014157134820926308,
+            "precision": 0.233502538071066,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 197
+          },
+          "rule_n_obj": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 2.0000000000000004,
+            "recall": 0.7391304347826086,
+            "fpr": 0.002250140633789612,
+            "precision": 0.5862068965517241,
+            "pr_auc": 0.6771899770074714,
+            "recall_at_target_fpr_curve": 0.7391304347826086,
+            "alert_windows": 58
+          },
+          "rule_n_obj_new": {
+            "windows": 10712,
+            "positive_windows": 46,
+            "negative_windows": 10666,
+            "base_rate": 0.004294249439880508,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.004294249439880508,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -1.1102230246251565e-16,
+              0.0014291821020999736
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              -0.000733907085650265,
+              2.220446049250313e-16
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              -1.1102230246251565e-16,
+              0.019077120788081606
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              -1.1102230246251565e-16,
+              0.06773644747393734
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              -1.1102230246251565e-16,
+              0.06190400445060764
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.04530138364508077,
+              0.6234850404894647
+            ],
+            "clusters": 11,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.003381816271118943
+      },
+      "limits": "Exploratory: historical holdouts were inspected; CI is a temporal-block bootstrap with no multiple-trial correction; runs are not proven independent. Not evidence for acceptance."
+    },
+    "earlier": {
+      "role": "slow_drip_development_diagnostic_not_confirmation",
+      "fit_positive_windows": 136,
+      "fit_positive_runs": 28,
+      "calibration_negatives": 10504,
+      "slow_unseen_variants": {
+        "positive_windows": 253,
+        "positive_runs": 13,
+        "base_rate": 0.017843289371605897,
+        "metrics": {
+          "A": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.004091472364962102,
+            "recall": 0.4505928853754941,
+            "fpr": 0.012063765618267988,
+            "precision": 0.40425531914893614,
+            "pr_auc": 0.45561584768310415,
+            "recall_at_target_fpr_curve": 0.44664031620553357,
+            "alert_windows": 282
+          },
+          "A+B_CORE": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0035380290355533366,
+            "recall": 0.4505928853754941,
+            "fpr": 0.011920149360907654,
+            "precision": 0.40714285714285714,
+            "pr_auc": 0.4550367130231532,
+            "recall_at_target_fpr_curve": 0.43478260869565216,
+            "alert_windows": 280
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.003355375956743956,
+            "recall": 0.466403162055336,
+            "fpr": 0.011632916846186989,
+            "precision": 0.42142857142857143,
+            "pr_auc": 0.4707260213197684,
+            "recall_at_target_fpr_curve": 0.45454545454545453,
+            "alert_windows": 280
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0018966699717566373,
+            "recall": 0.5019762845849802,
+            "fpr": 0.007827086026138158,
+            "precision": 0.538135593220339,
+            "pr_auc": 0.5143375781640512,
+            "recall_at_target_fpr_curve": 0.5059288537549407,
+            "alert_windows": 236
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0031494579743593936,
+            "recall": 0.932806324110672,
+            "fpr": 0.008760591698980325,
+            "precision": 0.659217877094972,
+            "pr_auc": 0.9030694314942715,
+            "recall_at_target_fpr_curve": 0.9525691699604744,
+            "alert_windows": 358
+          },
+          "A+B_PLUS": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.003712288103997708,
+            "recall": 0.8458498023715415,
+            "fpr": 0.008473359184259658,
+            "precision": 0.6445783132530121,
+            "pr_auc": 0.8924591388407453,
+            "recall_at_target_fpr_curve": 0.9565217391304348,
+            "alert_windows": 332
+          },
+          "A_strong": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0005202380125410856,
+            "recall": 0.8735177865612648,
+            "fpr": 0.008976016085020824,
+            "precision": 0.638728323699422,
+            "pr_auc": 0.7454058527309366,
+            "recall_at_target_fpr_curve": 0.8735177865612648,
+            "alert_windows": 346
+          },
+          "A_strong+B_CORE": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0004991890164092184,
+            "recall": 0.4268774703557312,
+            "fpr": 0.009478672985781991,
+            "precision": 0.45,
+            "pr_auc": 0.6537911860882044,
+            "recall_at_target_fpr_curve": 0.48221343873517786,
+            "alert_windows": 240
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0004409877874422819,
+            "recall": 0.8735177865612648,
+            "fpr": 0.009406864857101824,
+            "precision": 0.6278409090909091,
+            "pr_auc": 0.7428834329289007,
+            "recall_at_target_fpr_curve": 0.8735177865612648,
+            "alert_windows": 352
+          },
+          "A_strong+B_PLUS": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 0.0005011042812839152,
+            "recall": 0.857707509881423,
+            "fpr": 0.009406864857101824,
+            "precision": 0.6235632183908046,
+            "pr_auc": 0.7603952407075247,
+            "recall_at_target_fpr_curve": 0.857707509881423,
+            "alert_windows": 348
+          },
+          "rule_n_obj": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 2.0000000000000004,
+            "recall": 0.07905138339920949,
+            "fpr": 0.0018670113456843314,
+            "precision": 0.43478260869565216,
+            "pr_auc": 0.12040634576984241,
+            "recall_at_target_fpr_curve": 0.07905138339920949,
+            "alert_windows": 46
+          },
+          "rule_n_obj_new": {
+            "windows": 14179,
+            "positive_windows": 253,
+            "negative_windows": 13926,
+            "base_rate": 0.017843289371605897,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.017843289371605897,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -0.009524316914713149,
+              0.0049113743029724375
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              0.007799303206029805,
+              0.019346394155023067
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              0.014881397754386008,
+              0.0994868577880958
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              0.3128312187912963,
+              0.6284150570046815
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              0.3061483905268468,
+              0.6045380578848211
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              -0.14330330173375344,
+              -0.05734493518873773
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              -0.019679069532799156,
+              0.006762630292956993
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              0.0020505097165223586,
+              0.02802505816361201
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              0.06597853394375593,
+              0.16201385665249177
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.17606191632475976,
+              0.4408563625566813
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.01476026028687383
+      },
+      "burst_seen_variants": {
+        "positive_windows": 65,
+        "positive_runs": 14,
+        "base_rate": 0.004645843756700736,
+        "metrics": {
+          "A": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.004091472364962102,
+            "recall": 1.0,
+            "fpr": 0.012063765618267988,
+            "precision": 0.27896995708154504,
+            "pr_auc": 0.9715354712053461,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 233
+          },
+          "A+B_CORE": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0035380290355533366,
+            "recall": 1.0,
+            "fpr": 0.011920149360907654,
+            "precision": 0.2813852813852814,
+            "pr_auc": 0.9712615733545404,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 231
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.003355375956743956,
+            "recall": 1.0,
+            "fpr": 0.011632916846186989,
+            "precision": 0.28634361233480177,
+            "pr_auc": 0.9737638715320736,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 227
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0018966699717566373,
+            "recall": 1.0,
+            "fpr": 0.007827086026138158,
+            "precision": 0.3735632183908046,
+            "pr_auc": 0.9882197896694811,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 174
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0031494579743593936,
+            "recall": 1.0,
+            "fpr": 0.008760591698980325,
+            "precision": 0.34759358288770054,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 187
+          },
+          "A+B_PLUS": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.003712288103997708,
+            "recall": 1.0,
+            "fpr": 0.008473359184259658,
+            "precision": 0.3551912568306011,
+            "pr_auc": 0.9997668997668996,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 183
+          },
+          "A_strong": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0005202380125410856,
+            "recall": 1.0,
+            "fpr": 0.008976016085020824,
+            "precision": 0.34210526315789475,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 190
+          },
+          "A_strong+B_CORE": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0004991890164092184,
+            "recall": 1.0,
+            "fpr": 0.009478672985781991,
+            "precision": 0.3299492385786802,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 197
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0004409877874422819,
+            "recall": 1.0,
+            "fpr": 0.009406864857101824,
+            "precision": 0.33163265306122447,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 196
+          },
+          "A_strong+B_PLUS": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 0.0005011042812839152,
+            "recall": 1.0,
+            "fpr": 0.009406864857101824,
+            "precision": 0.33163265306122447,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 196
+          },
+          "rule_n_obj": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 2.0000000000000004,
+            "recall": 0.7846153846153846,
+            "fpr": 0.0018670113456843314,
+            "precision": 0.6623376623376623,
+            "pr_auc": 0.7213566575268703,
+            "recall_at_target_fpr_curve": 0.7846153846153846,
+            "alert_windows": 77
+          },
+          "rule_n_obj_new": {
+            "windows": 13991,
+            "positive_windows": 65,
+            "negative_windows": 13926,
+            "base_rate": 0.004645843756700736,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.004645843756700736,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -0.006083213181871027,
+              0.0051401972673338235
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              -0.0008673800490199363,
+              0.00851784877953033
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              0.0,
+              0.04253241412303832
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              0.0,
+              0.07940094347063305
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              0.0,
+              0.07908512679548756
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              -1.1102230246251565e-16,
+              0.0
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              0.0,
+              1.1102230246251565e-16
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.08477121162252324,
+              0.48026095940811886
+            ],
+            "clusters": 14,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.002816000533935258
+      },
+      "limits": "Exploratory: historical holdouts were inspected; CI is a temporal-block bootstrap with no multiple-trial correction; runs are not proven independent. Not evidence for acceptance."
+    },
+    "middle": {
+      "role": "slow_drip_development_diagnostic_not_confirmation",
+      "fit_positive_windows": 172,
+      "fit_positive_runs": 35,
+      "calibration_negatives": 14049,
+      "slow_unseen_variants": {
+        "positive_windows": 201,
+        "positive_runs": 10,
+        "base_rate": 0.01888742717534298,
+        "metrics": {
+          "A": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.004431059118360282,
+            "recall": 0.6467661691542289,
+            "fpr": 0.009002969064265875,
+            "precision": 0.5803571428571429,
+            "pr_auc": 0.635538832925598,
+            "recall_at_target_fpr_curve": 0.6666666666666666,
+            "alert_windows": 224
+          },
+          "A+B_CORE": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.004431075882166625,
+            "recall": 0.5970149253731343,
+            "fpr": 0.009002969064265875,
+            "precision": 0.5607476635514018,
+            "pr_auc": 0.6298703184904036,
+            "recall_at_target_fpr_curve": 0.6467661691542289,
+            "alert_windows": 214
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0040534655563533315,
+            "recall": 0.5124378109452736,
+            "fpr": 0.009769179197394886,
+            "precision": 0.5024390243902439,
+            "pr_auc": 0.6042109192110814,
+            "recall_at_target_fpr_curve": 0.5124378109452736,
+            "alert_windows": 205
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0024542440660297875,
+            "recall": 0.4577114427860697,
+            "fpr": 0.009864955464036013,
+            "precision": 0.4717948717948718,
+            "pr_auc": 0.5441331608133959,
+            "recall_at_target_fpr_curve": 0.4577114427860697,
+            "alert_windows": 195
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0021878413390368228,
+            "recall": 0.945273631840796,
+            "fpr": 0.008524087731060243,
+            "precision": 0.6810035842293907,
+            "pr_auc": 0.9298221579413964,
+            "recall_at_target_fpr_curve": 0.945273631840796,
+            "alert_windows": 279
+          },
+          "A+B_PLUS": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.002240431029349566,
+            "recall": 0.945273631840796,
+            "fpr": 0.009002969064265875,
+            "precision": 0.6690140845070423,
+            "pr_auc": 0.9342114899691666,
+            "recall_at_target_fpr_curve": 0.945273631840796,
+            "alert_windows": 284
+          },
+          "A_strong": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0027769329026341443,
+            "recall": 0.9900497512437811,
+            "fpr": 0.004788813332056317,
+            "precision": 0.7991967871485943,
+            "pr_auc": 0.9771758495341603,
+            "recall_at_target_fpr_curve": 0.9900497512437811,
+            "alert_windows": 249
+          },
+          "A_strong+B_CORE": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0026959993410855536,
+            "recall": 1.0,
+            "fpr": 0.011301599463652907,
+            "precision": 0.6300940438871473,
+            "pr_auc": 0.9762557074602208,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 319
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.0024751659948378806,
+            "recall": 1.0,
+            "fpr": 0.010918494397088401,
+            "precision": 0.638095238095238,
+            "pr_auc": 0.9915322307895551,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 315
+          },
+          "A_strong+B_PLUS": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 0.002631416311487556,
+            "recall": 0.9950248756218906,
+            "fpr": 0.009002969064265875,
+            "precision": 0.6802721088435374,
+            "pr_auc": 0.9802627957454525,
+            "recall_at_target_fpr_curve": 0.9950248756218906,
+            "alert_windows": 294
+          },
+          "rule_n_obj": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 2.0000000000000004,
+            "recall": 0.03980099502487562,
+            "fpr": 0.0017239727995402739,
+            "precision": 0.3076923076923077,
+            "pr_auc": 0.10307607138514982,
+            "recall_at_target_fpr_curve": 0.03980099502487562,
+            "alert_windows": 26
+          },
+          "rule_n_obj_new": {
+            "windows": 10642,
+            "positive_windows": 201,
+            "negative_windows": 10441,
+            "base_rate": 0.01888742717534298,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.01888742717534298,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -0.031134820622029862,
+              0.013509521015903872
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              -0.0937955192724874,
+              0.0037848570486539723
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              -0.16786822799803874,
+              -0.003782815149495615
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              0.19401302160342582,
+              0.4611666280897441
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              0.1978493875195619,
+              0.46718686777611174
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              -0.03095851690039856,
+              0.011986467224792163
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              0.003966300260172822,
+              0.025673164153990406
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              -0.011345279051814332,
+              0.01874635579115207
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              -0.0031274306364704016,
+              0.02669537814407681
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.3870339997155665,
+              0.6056686118116597
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.012720844583326186
+      },
+      "burst_seen_variants": {
+        "positive_windows": 43,
+        "positive_runs": 9,
+        "base_rate": 0.004101487981686379,
+        "metrics": {
+          "A": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.004431059118360282,
+            "recall": 1.0,
+            "fpr": 0.009002969064265875,
+            "precision": 0.31386861313868614,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 137
+          },
+          "A+B_CORE": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.004431075882166625,
+            "recall": 1.0,
+            "fpr": 0.009002969064265875,
+            "precision": 0.31386861313868614,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 137
+          },
+          "A+B_CORE+B_CONTEXT": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0040534655563533315,
+            "recall": 1.0,
+            "fpr": 0.009769179197394886,
+            "precision": 0.296551724137931,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 145
+          },
+          "A+B_REQUEST_GRAPH": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0024542440660297875,
+            "recall": 1.0,
+            "fpr": 0.009864955464036013,
+            "precision": 0.2945205479452055,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 146
+          },
+          "A+B_WORKLOAD_OBJECT": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0021878413390368228,
+            "recall": 1.0,
+            "fpr": 0.008524087731060243,
+            "precision": 0.32575757575757575,
+            "pr_auc": 0.9999999999999999,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 132
+          },
+          "A+B_PLUS": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.002240431029349566,
+            "recall": 1.0,
+            "fpr": 0.009002969064265875,
+            "precision": 0.31386861313868614,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 137
+          },
+          "A_strong": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0027769329026341443,
+            "recall": 1.0,
+            "fpr": 0.004788813332056317,
+            "precision": 0.46236559139784944,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 93
+          },
+          "A_strong+B_CORE": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0026959993410855536,
+            "recall": 1.0,
+            "fpr": 0.011301599463652907,
+            "precision": 0.2670807453416149,
+            "pr_auc": 0.9999999999999999,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 161
+          },
+          "A_strong+B_WORKLOAD_OBJECT": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.0024751659948378806,
+            "recall": 1.0,
+            "fpr": 0.010918494397088401,
+            "precision": 0.27388535031847133,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 157
+          },
+          "A_strong+B_PLUS": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 0.002631416311487556,
+            "recall": 1.0,
+            "fpr": 0.009002969064265875,
+            "precision": 0.31386861313868614,
+            "pr_auc": 1.0,
+            "recall_at_target_fpr_curve": 1.0,
+            "alert_windows": 137
+          },
+          "rule_n_obj": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 2.0000000000000004,
+            "recall": 0.7674418604651163,
+            "fpr": 0.0017239727995402739,
+            "precision": 0.6470588235294118,
+            "pr_auc": 0.6628757211129696,
+            "recall_at_target_fpr_curve": 0.7674418604651163,
+            "alert_windows": 51
+          },
+          "rule_n_obj_new": {
+            "windows": 10484,
+            "positive_windows": 43,
+            "negative_windows": 10441,
+            "base_rate": 0.004101487981686379,
+            "threshold": 5e-324,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "pr_auc": 0.004101487981686379,
+            "recall_at_target_fpr_curve": 0.0,
+            "alert_windows": 0
+          }
+        },
+        "PR_AUC_differences": {
+          "A+B_CORE minus A": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_CORE+B_CONTEXT minus A": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_REQUEST_GRAPH minus A": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_WORKLOAD_OBJECT minus A": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A+B_PLUS minus A": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_CORE minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_WORKLOAD_OBJECT minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A_strong+B_PLUS minus A_strong+B_CORE": {
+            "CI95": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          },
+          "A minus rule_n_obj": {
+            "CI95": [
+              0.07958520739630189,
+              0.5425185819822893
+            ],
+            "clusters": 12,
+            "valid_repetitions": 1000,
+            "reliable": true,
+            "limits": "Paired temporal-block bootstrap; recurring actor/object dependence may remain. Not proof of independent episodes."
+          }
+        },
+        "negative_control_A_pr_auc": 0.002949372931523573
+      },
+      "limits": "Exploratory: historical holdouts were inspected; CI is a temporal-block bootstrap with no multiple-trial correction; runs are not proven independent. Not evidence for acceptance."
+    }
+  }
+}

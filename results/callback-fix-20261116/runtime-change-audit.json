@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "changed_policy_keys": {
+    "ctx-aws": [
+      "service_acl.rego"
+    ],
+    "ctx-openstack": [
+      "service_acl.rego"
+    ]
+  },
+  "deployment_images_unchanged": true
+}

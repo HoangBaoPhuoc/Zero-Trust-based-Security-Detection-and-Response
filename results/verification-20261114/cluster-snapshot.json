@@ -1,0 +1,392 @@
+{
+  "ctx-aws": {
+    "nodes": [
+      {
+        "name": "ip-10-10-1-10",
+        "ready": "True"
+      },
+      {
+        "name": "ip-10-10-1-12",
+        "ready": "True"
+      },
+      {
+        "name": "ip-10-10-1-11",
+        "ready": "True"
+      }
+    ],
+    "mtls": [
+      {
+        "name": "opa-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "portLevelMtls": {
+            "8181": {
+              "mode": "PERMISSIVE"
+            }
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "name": "bff-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "name": "waf-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "waf"
+            }
+          }
+        }
+      },
+      {
+        "name": "default",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          }
+        }
+      },
+      {
+        "name": "crapi-web-permissive",
+        "spec": {
+          "mtls": {
+            "mode": "PERMISSIVE"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-web"
+            }
+          }
+        }
+      }
+    ],
+    "pdp_policies": [
+      {
+        "name": "opa-inbound-allow",
+        "spec": {
+          "action": "ALLOW",
+          "rules": [
+            {
+              "from": [
+                {
+                  "source": {
+                    "principals": [
+                      "ztlab.local/aws/waf",
+                      "ztlab.local/aws/bff",
+                      "ztlab.local/aws/crapi-community",
+                      "ztlab.local/aws/crapi-workshop",
+                      "ztlab.local/openstack/crapi-identity",
+                      "ztlab.local/openstack/keycloak"
+                    ]
+                  }
+                }
+              ],
+              "to": [
+                {
+                  "operation": {
+                    "ports": [
+                      "9191"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "operation": {
+                    "methods": [
+                      "GET"
+                    ],
+                    "paths": [
+                      "/health"
+                    ],
+                    "ports": [
+                      "8181"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "name": "waf-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "waf"
+            }
+          }
+        }
+      },
+      {
+        "name": "bff-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "name": "crapi-community-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-community"
+            }
+          }
+        }
+      },
+      {
+        "name": "crapi-identity-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-identity"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ctx-openstack": {
+    "nodes": [
+      {
+        "name": "os-k3s-worker-1",
+        "ready": "True"
+      },
+      {
+        "name": "os-k3s-master",
+        "ready": "True"
+      },
+      {
+        "name": "os-k3s-worker-2",
+        "ready": "True"
+      }
+    ],
+    "mtls": [
+      {
+        "name": "opa-strict",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          },
+          "portLevelMtls": {
+            "8181": {
+              "mode": "PERMISSIVE"
+            }
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "name": "default",
+        "spec": {
+          "mtls": {
+            "mode": "STRICT"
+          }
+        }
+      },
+      {
+        "name": "crapi-web-permissive",
+        "spec": {
+          "mtls": {
+            "mode": "PERMISSIVE"
+          },
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-web"
+            }
+          }
+        }
+      }
+    ],
+    "pdp_policies": [
+      {
+        "name": "opa-inbound-allow",
+        "spec": {
+          "action": "ALLOW",
+          "rules": [
+            {
+              "from": [
+                {
+                  "source": {
+                    "principals": [
+                      "ztlab.local/aws/waf",
+                      "ztlab.local/aws/bff",
+                      "ztlab.local/aws/crapi-community",
+                      "ztlab.local/aws/crapi-workshop",
+                      "ztlab.local/openstack/crapi-identity",
+                      "ztlab.local/openstack/keycloak"
+                    ]
+                  }
+                }
+              ],
+              "to": [
+                {
+                  "operation": {
+                    "ports": [
+                      "9191"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "operation": {
+                    "methods": [
+                      "GET"
+                    ],
+                    "paths": [
+                      "/health"
+                    ],
+                    "ports": [
+                      "8181"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "opa"
+            }
+          }
+        }
+      },
+      {
+        "name": "bff-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "bff"
+            }
+          }
+        }
+      },
+      {
+        "name": "crapi-community-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-community"
+            }
+          }
+        }
+      },
+      {
+        "name": "crapi-workshop-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-workshop"
+            }
+          }
+        }
+      },
+      {
+        "name": "crapi-identity-opa-authz",
+        "spec": {
+          "action": "CUSTOM",
+          "provider": {
+            "name": "opa-ext-authz"
+          },
+          "rules": [
+            {}
+          ],
+          "selector": {
+            "matchLabels": {
+              "app": "crapi-identity"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

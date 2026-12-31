@@ -1,0 +1,49 @@
+[score] mô hình: results/verification-20261114/model/bola_detector.joblib (scope=same-user, ngưỡng=0.329, 40 đặc trưng) — chế độ SHADOW (chỉ ghi)
+[export] envoy: 1050 dòng → /tmp/score_4ivze111/live/envoy.jsonl.gz
+[export] opa: 1653 dòng → /tmp/score_4ivze111/live/opa.jsonl.gz
+[export] bff: 1 dòng → /tmp/score_4ivze111/live/bff.jsonl.gz
+[score] CẢNH BÁO: mới có 0.1 giờ lịch sử (<2 giờ) — đặc trưng lịch sử chưa đủ như lúc huấn luyện; chạy với --bootstrap-hours 6 trước
+[score] 16:20:46 — 2 thực thể, 0 cảnh báo (ngưỡng 0.329); cao nhất: admin risk=0.998
+[export] envoy: 2415 dòng → /tmp/score_8v45disx/live/envoy.jsonl.gz
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/../tests/phaseb_gate.py", line 72, in loki_export
+    data = json.load(urllib.request.urlopen(url, timeout=60))["data"]["result"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+                 ^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 478, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 606, in _read_chunked
+    value.append(self._safe_read(chunk_left))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 646, in _safe_read
+    data = self.fp.read(cursize)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/score.py", line 288, in <module>
+    main()
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/score.py", line 279, in main
+    run_once(args, bundle)
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/score.py", line 197, in run_once
+    df = featurize_recent(args.loki, args.window, args.step, now, state_dir=os.path.join(args.out, "state"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/score.py", line 119, in featurize_recent
+    new = _pull_rows(loki_url, now - margin, now, window, step, hist)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/score.py", line 86, in _pull_rows
+    fv.gate.loki_export(loki_url, t0 - window, t1, chunk)
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/ml/../tests/phaseb_gate.py", line 64, in loki_export
+    with gzip.open(path, "wt") as fh:
+  File "/usr/lib/python3.12/gzip.py", line 346, in closed
+    @property
+
+KeyboardInterrupt

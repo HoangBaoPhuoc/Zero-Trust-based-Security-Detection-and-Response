@@ -1,0 +1,129 @@
+01:35:16 gap-20261203T0553Z-20261203T0623Z: 270 object requests, 1927 http requests with user
+01:35:17 gap-20261203T0623Z-20261203T0653Z: 277 object requests, 1921 http requests with user
+01:35:18 gap-20261203T0653Z-20261203T0723Z: 264 object requests, 1912 http requests with user
+01:35:19 gap-20261203T0723Z-20261203T0753Z: 258 object requests, 1899 http requests with user
+01:35:20 gap-20261203T0753Z-20261203T0823Z: 272 object requests, 1927 http requests with user
+01:35:21 gap-20261203T0823Z-20261203T0841Z: 174 object requests, 1083 http requests with user
+01:35:33 c0023: 3352 object requests, 23262 http requests with user
+01:35:34 gap-20261203T1444Z-20261203T1514Z: 307 object requests, 1961 http requests with user
+01:35:35 gap-20261203T1514Z-20261203T1544Z: 261 object requests, 1912 http requests with user
+01:35:36 gap-20261203T1544Z-20261203T1614Z: 276 object requests, 1914 http requests with user
+01:35:37 gap-20261203T1614Z-20261203T1644Z: 271 object requests, 1932 http requests with user
+01:35:38 gap-20261203T1644Z-20261203T1714Z: 248 object requests, 1899 http requests with user
+01:35:38 gap-20261203T1714Z-20261203T1734Z: 169 object requests, 1332 http requests with user
+01:35:51 c0024: 3352 object requests, 23297 http requests with user
+01:35:52 gap-20261203T2337Z-20261204T0007Z: 287 object requests, 1936 http requests with user
+01:35:53 gap-20261204T0007Z-20261204T0037Z: 259 object requests, 1901 http requests with user
+01:35:54 gap-20261204T0037Z-20261204T0107Z: 282 object requests, 1926 http requests with user
+01:35:55 gap-20261204T0107Z-20261204T0137Z: 293 object requests, 1952 http requests with user
+01:35:56 gap-20261204T0137Z-20261204T0207Z: 257 object requests, 1899 http requests with user
+01:35:57 gap-20261204T0207Z-20261204T0231Z: 217 object requests, 1558 http requests with user
+01:36:09 c0025: 3368 object requests, 23122 http requests with user
+01:36:10 gap-20261204T0834Z-20261204T0904Z: 274 object requests, 1913 http requests with user
+01:36:11 gap-20261204T0904Z-20261204T0934Z: 282 object requests, 1950 http requests with user
+01:36:12 gap-20261204T0934Z-20261204T1004Z: 270 object requests, 1936 http requests with user
+01:36:13 gap-20261204T1004Z-20261204T1034Z: 270 object requests, 1930 http requests with user
+01:36:14 gap-20261204T1034Z-20261204T1104Z: 296 object requests, 1966 http requests with user
+01:36:15 gap-20261204T1104Z-20261204T1129Z: 191 object requests, 1560 http requests with user
+01:36:27 c0026: 3380 object requests, 23265 http requests with user
+01:36:28 gap-20261204T1732Z-20261204T1802Z: 290 object requests, 1950 http requests with user
+01:36:29 gap-20261204T1802Z-20261204T1832Z: 273 object requests, 1922 http requests with user
+01:36:30 gap-20261204T1832Z-20261204T1902Z: 262 object requests, 1935 http requests with user
+01:36:31 gap-20261204T1902Z-20261204T1932Z: 253 object requests, 1908 http requests with user
+01:36:33 gap-20261204T1932Z-20261204T2002Z: 264 object requests, 1930 http requests with user
+01:36:33 gap-20261204T2002Z-20261204T2023Z: 191 object requests, 1362 http requests with user
+01:36:45 c0027: 3299 object requests, 23230 http requests with user
+01:36:46 gap-20261205T0226Z-20261205T0256Z: 285 object requests, 1955 http requests with user
+01:36:47 gap-20261205T0256Z-20261205T0326Z: 270 object requests, 1924 http requests with user
+01:36:48 gap-20261205T0326Z-20261205T0356Z: 268 object requests, 1916 http requests with user
+01:36:49 gap-20261205T0356Z-20261205T0426Z: 270 object requests, 1919 http requests with user
+01:36:50 gap-20261205T0426Z-20261205T0456Z: 283 object requests, 1953 http requests with user
+01:36:51 gap-20261205T0456Z-20261205T0517Z: 185 object requests, 1306 http requests with user
+01:37:04 c0028: 3296 object requests, 23263 http requests with user
+01:37:05 gap-20261205T1120Z-20261205T1150Z: 292 object requests, 1957 http requests with user
+01:37:06 gap-20261205T1150Z-20261205T1220Z: 275 object requests, 1925 http requests with user
+01:37:07 gap-20261205T1220Z-20261205T1250Z: 280 object requests, 1931 http requests with user
+01:37:08 gap-20261205T1250Z-20261205T1320Z: 270 object requests, 1909 http requests with user
+01:37:09 gap-20261205T1320Z-20261205T1350Z: 262 object requests, 1918 http requests with user
+01:37:09 gap-20261205T1350Z-20261205T1408Z: 194 object requests, 1226 http requests with user
+01:37:21 c0029: 3327 object requests, 23361 http requests with user
+01:37:22 gap-20261205T2011Z-20261205T2041Z: 243 object requests, 1899 http requests with user
+01:37:23 gap-20261205T2041Z-20261205T2111Z: 294 object requests, 1956 http requests with user
+01:37:24 gap-20261205T2111Z-20261205T2141Z: 278 object requests, 1938 http requests with user
+01:37:25 gap-20261205T2141Z-20261205T2211Z: 301 object requests, 1958 http requests with user
+01:37:27 gap-20261205T2211Z-20261205T2241Z: 266 object requests, 1909 http requests with user
+01:37:27 gap-20261205T2241Z-20261205T2304Z: 205 object requests, 1432 http requests with user
+01:37:40 c0030: 3314 object requests, 23241 http requests with user
+01:37:41 gap-20261206T0507Z-20261206T0537Z: 265 object requests, 1920 http requests with user
+01:37:42 gap-20261206T0537Z-20261206T0607Z: 260 object requests, 1912 http requests with user
+01:37:43 gap-20261206T0607Z-20261206T0637Z: 293 object requests, 1958 http requests with user
+01:37:44 gap-20261206T0637Z-20261206T0707Z: 277 object requests, 1922 http requests with user
+01:37:45 gap-20261206T0707Z-20261206T0737Z: 279 object requests, 1948 http requests with user
+01:37:45 gap-20261206T0737Z-20261206T0751Z: 135 object requests, 986 http requests with user
+01:37:57 c0031: 3329 object requests, 23315 http requests with user
+01:37:58 gap-20261206T1354Z-20261206T1424Z: 273 object requests, 1925 http requests with user
+01:37:59 gap-20261206T1424Z-20261206T1454Z: 259 object requests, 1918 http requests with user
+01:38:00 gap-20261206T1454Z-20261206T1524Z: 257 object requests, 1901 http requests with user
+01:38:01 gap-20261206T1524Z-20261206T1554Z: 251 object requests, 1906 http requests with user
+01:38:02 gap-20261206T1554Z-20261206T1624Z: 288 object requests, 1944 http requests with user
+01:38:03 gap-20261206T1624Z-20261206T1653Z: 238 object requests, 1481 http requests with user
+01:38:04 gap-20261206T1624Z-20261206T1654Z: 238 object requests, 1481 http requests with user
+01:38:04 gap-20261206T1654Z-20261206T1720Z: 0 object requests, 0 http requests with user
+01:38:05 gap-20261206T1654Z-20261206T1721Z: 0 object requests, 0 http requests with user
+01:38:05 gap-20261206T1654Z-20261206T1723Z: 0 object requests, 0 http requests with user
+01:38:05 gap-20261206T1654Z-20261206T1724Z: 0 object requests, 0 http requests with user
+01:38:05 gap-20261206T1724Z-20261206T1726Z: 0 object requests, 0 http requests with user
+01:41:59 A IForest done
+01:42:35 A LOF done
+01:42:57 A OCSVM done
+01:43:10 A XGBoost done
+01:43:24 UOP IForest done
+01:43:40 UOP LOF done
+01:43:58 UOP OCSVM done
+01:44:08 UOP XGBoost done
+01:44:20 UOP_noPDP IForest done
+01:44:36 UOP_noPDP LOF done
+01:44:53 UOP_noPDP OCSVM done
+01:45:04 UOP_noPDP XGBoost done
+01:45:22 A+UOP IForest done
+01:45:40 A+UOP LOF done
+01:45:56 A+UOP OCSVM done
+01:46:08 A+UOP XGBoost done
+01:46:26 A+UOP_noPDP IForest done
+01:46:44 A+UOP_noPDP LOF done
+01:47:05 A+UOP_noPDP OCSVM done
+01:47:19 A+UOP_noPDP XGBoost done
+01:47:36 A+UOP_rec IForest done
+01:47:56 A+UOP_rec LOF done
+01:48:12 A+UOP_rec OCSVM done
+01:48:23 A+UOP_rec XGBoost done
+01:48:40 A+UOP+owner(upper) IForest done
+01:48:59 A+UOP+owner(upper) LOF done
+01:49:22 A+UOP+owner(upper) OCSVM done
+01:49:30 A+UOP+owner(upper) XGBoost done
+02:00:16 thinning 0.0 done
+02:03:19 thinning 0.25 done
+02:06:21 thinning 0.5 done
+02:09:23 thinning 0.75 done
+02:12:27 thinning 0.9 done
+02:13:45 thinning 1.0 done
+Traceback (most recent call last):
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/uop_v8.py", line 905, in <module>
+    main()
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/uop_v8.py", line 901, in main
+    {'audit': cmd_audit, 'dev': cmd_dev, 'final': cmd_final}[a.command]()
+  File "/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/ml/uop_v8.py", line 860, in cmd_final
+    d1 = dl[(dl.model == mn) & (dl.compare == cmp) & (dl.subset == 'all')].iloc[0]
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 1342, in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 2432, in _getitem_axis
+    self._validate_integer(key, axis)
+  File "/home/usr_23521231_gm_uit_edu_vn/ml-venv/lib/python3.12/site-packages/pandas/core/indexing.py", line 2365, in _validate_integer
+    raise IndexError("single positional indexer is out-of-bounds")
+IndexError: single positional indexer is out-of-bounds
+
+real	38m32.735s
+user	51m41.872s
+sys	0m8.927s

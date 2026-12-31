@@ -1,0 +1,4 @@
+{"ts": "2026-11-14T12:15:00.072889+00:00", "entity": "admin", "window_start": 1794658380.0, "window_end": 1794658680.0, "risk": 0.9684, "alert": false, "model_scope": "same-user", "threshold": 0.4304426908493042, "warmup": true}
+{"ts": "2026-11-14T12:15:00.073051+00:00", "entity": "testuser02", "window_start": 1794658260.0, "window_end": 1794658560.0, "risk": 0.0005, "alert": false, "model_scope": "same-user", "threshold": 0.4304426908493042, "warmup": true}
+{"ts": "2026-11-14T12:15:00.073187+00:00", "entity": "merchant01", "window_start": 1794658260.0, "window_end": 1794658560.0, "risk": 0.0005, "alert": false, "model_scope": "same-user", "threshold": 0.4304426908493042, "warmup": true}
+{"ts": "2026-11-14T12:15:00.073278+00:00", "entity": "testuser01", "window_start": 1794658440.0, "window_end": 1794658740.0, "risk": 0.0001, "alert": false, "model_scope": "same-user", "threshold": 0.4304426908493042, "warmup": true}

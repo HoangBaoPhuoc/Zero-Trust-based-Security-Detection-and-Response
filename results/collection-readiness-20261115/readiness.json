@@ -1,0 +1,20 @@
+{
+  "pilot_can_queue_with_preflight": true,
+  "live_pilot_verified": false,
+  "main_collection_ready": false,
+  "plan_episodes": 24,
+  "planned_BOLA_episodes": 12,
+  "actors": 4,
+  "warmup_seconds": 1800,
+  "strong_model_history_seconds": 7200,
+  "main_blockers": [
+    "verified live pilot pending",
+    "mixed-background long collector not qualified",
+    "100 independent attacks/150h valid background campaign and temporal partitions not frozen",
+    "attack-origin vs exploit-outcome labeling not implemented for main campaign"
+  ],
+  "tests_passed": 93,
+  "live_export_audit": "results/collection-readiness-20261115/live-export-5s/export-audit.json",
+  "report": "docs/THU-DU-LIEU-READINESS-2026-11-15.md",
+  "proposal_sha256": "ccd3952bcb9816916b78e25d8dcc3aa00b238591ba2752f3fea704a37e82231a"
+}

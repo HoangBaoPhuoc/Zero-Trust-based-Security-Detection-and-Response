@@ -1,0 +1,7 @@
+victim01 own-list: 200 uuid=da7125b5-8361-4cfb-ab9e-fa7ee180402a
+victim02 own-list: 200 uuid=f4941317-9f94-4b88-baff-98364f5bcc28
+T0 1794898970
+victim01 reads OWN    : 200   (expect attr vehicle:owner)
+victim01 reads FOREIGN: 200   (expect attr vehicle:foreign)
+victim01 reads UNKNOWN: 404   (expect attr vehicle:unknown)
+victim01 spoof header : 200   (client header must be stripped; expect foreign)

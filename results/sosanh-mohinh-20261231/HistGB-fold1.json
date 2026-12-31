@@ -1,0 +1,1 @@
+{"model": "HistGB", "fold": 1, "k": 2, "thr": 0.47155141159912634, "inner": "186/198 @0.90", "budget_ok": true, "caught": 71, "units": 76, "fa": 0.57}

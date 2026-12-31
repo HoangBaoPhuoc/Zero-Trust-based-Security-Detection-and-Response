@@ -1,0 +1,58 @@
+{
+  "role": "descriptive_development_audit_not_model_confirmation",
+  "selection": "planned episode IDs; hist_sec >=1800; verified benign/attack window labels",
+  "rows": 159,
+  "labels": {
+    "benign": 80,
+    "attack": 79
+  },
+  "episodes": 24,
+  "columns": {
+    "b_n_dst": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_n_pair": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_pair_new_entity": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_pdp_deny_count": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_pdp_deny_rate": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_xcloud_ratio": {
+      "unique_including_missing": 1,
+      "missing": 0
+    },
+    "b_xcloud_pair_new_entity": {
+      "unique_including_missing": 1,
+      "missing": 0
+    }
+  },
+  "B_vectors": [
+    {
+      "b_n_dst": 3,
+      "b_n_pair": 3,
+      "b_pair_new_entity": 0,
+      "b_pdp_deny_count": 0,
+      "b_pdp_deny_rate": 0.0,
+      "b_xcloud_ratio": 0.3333333333333333,
+      "b_xcloud_pair_new_entity": 0
+    }
+  ],
+  "all_B_columns_constant": true,
+  "limits": "Constant B supplies no sample-varying information on this selected cohort. This does not establish constancy on future data or exclude value from other telemetry. Warmup/unassigned windows excluded explicitly; no model was trained.",
+  "input_sha256": {
+    "results/pair-session-pilot-20261116b/dataset/features/c0001-matched-v3__features_ab_w300s60.csv.gz": "d8fd3402d4ea9f6d66feb968513091871a89d0f0b65bb00ae5dd10fdb797e058",
+    "results/pair-session-pilot-20261116b/traffic/plan.json": "0035a2a763993d0950e940bdcb19213f225f580e641af5dc691b00744b294650",
+    "results/b-research-20261116/audit_constant_b.py": "bcba8825c50abfd831111c009f9f9d5992d77492a2f8600b5eeef80b5fdd4987"
+  }
+}

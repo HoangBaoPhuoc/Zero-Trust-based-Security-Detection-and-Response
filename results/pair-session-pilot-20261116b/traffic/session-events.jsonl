@@ -1,0 +1,12 @@
+{"pair_id": "vehicle_location:first_direct_read:burst:victim04", "actor": "victim04", "setup_started": 1794825758.340696, "measurement_ready": 1794826119.964832, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:first_direct_read:slow:victim01", "actor": "victim01", "setup_started": 1794826868.493943, "measurement_ready": 1794827230.211659, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:first_direct_read:slow:victim02", "actor": "victim02", "setup_started": 1794828326.0660305, "measurement_ready": 1794828687.4783533, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:first_direct_read:burst:victim03", "actor": "victim03", "setup_started": 1794829783.7874508, "measurement_ready": 1794830145.1682582, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:slow:victim04", "actor": "victim04", "setup_started": 1794830893.4500315, "measurement_ready": 1794831255.0588279, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:burst:victim02", "actor": "victim02", "setup_started": 1794832351.6678505, "measurement_ready": 1794832713.519661, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:slow:victim02", "actor": "victim02", "setup_started": 1794833461.2069738, "measurement_ready": 1794833822.9519868, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:burst:victim03", "actor": "victim03", "setup_started": 1794834918.789454, "measurement_ready": 1794835280.170233, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:burst:victim01", "actor": "victim01", "setup_started": 1794836027.933985, "measurement_ready": 1794836389.5301962, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:burst:victim04", "actor": "victim04", "setup_started": 1794837137.9148624, "measurement_ready": 1794837499.5190942, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:slow:victim01", "actor": "victim01", "setup_started": 1794838246.6514194, "measurement_ready": 1794838608.5109084, "budget_seconds": 1500.0}
+{"pair_id": "vehicle_location:previously_read:slow:victim03", "actor": "victim03", "setup_started": 1794839704.552029, "measurement_ready": 1794840065.994016, "budget_seconds": 1500.0}

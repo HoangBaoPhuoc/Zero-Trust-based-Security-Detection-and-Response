@@ -1,0 +1,1 @@
+{"camp": "H6", "subset": "relation", "feats": ["A_n_obj", "A_n_obj_new", "A_frac_obj_new", "uniq_obj_30m", "uniq_vs_own_base", "max_popularity", "new_user_object_pair_count", "new_obj_popularity"], "days": 2.67, "caught": 81, "units": 100, "fa": 28.1, "prec": 0.548, "rule_caught": 73, "rule_fa": 0.0, "burst": "23/28", "interleave": "27/33", "scan": "6/6", "slow": "25/33"}

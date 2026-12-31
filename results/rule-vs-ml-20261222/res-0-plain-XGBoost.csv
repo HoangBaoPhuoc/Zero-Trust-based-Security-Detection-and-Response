@@ -1,0 +1,93 @@
+seed,dev,model,mode,budget,scen,caught,units,fa,sim_fa
+0,-,-,rule alone,0.0,base,61,86,0.0,0.0
+0,-,-,rule alone,0.0,mechanic,61,86,73.82157123834887,0.0
+0,-,-,rule alone,0.0,share,63,86,30.679094540612514,0.0
+0,-,-,rule alone,0.0,repeat,0,86,0.0,0.0
+0,plain,XGBoost,ML alone (no popularity),1.0,base,62,86,1.9174434087882821,0.0
+0,plain,XGBoost,ML alone (no popularity),1.0,mechanic,62,86,22.529960053262315,20.612516644474034
+0,plain,XGBoost,ML alone (no popularity),1.0,share,62,86,11.504660452729693,9.587217043941411
+0,plain,XGBoost,ML alone (no popularity),1.0,repeat,13,86,3.8348868175765642,0.0
+0,plain,XGBoost,ML alone (no popularity),5.0,base,75,86,11.025299600532623,0.0
+0,plain,XGBoost,ML alone (no popularity),5.0,mechanic,75,86,82.45006657789614,71.4247669773635
+0,plain,XGBoost,ML alone (no popularity),5.0,share,75,86,26.36484687083888,15.818908122503327
+0,plain,XGBoost,ML alone (no popularity),5.0,repeat,23,86,13.422103861517975,0.0
+0,plain,XGBoost,ML alone,1.0,base,62,86,0.0,0.0
+0,plain,XGBoost,ML alone,1.0,mechanic,62,86,69.50732356857523,69.50732356857523
+0,plain,XGBoost,ML alone,1.0,share,63,86,24.447403462050598,24.447403462050598
+0,plain,XGBoost,ML alone,1.0,repeat,5,86,0.0,0.0
+0,plain,XGBoost,ML alone,5.0,base,81,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule only | hidden 0,5.0,base,86,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0",5.0,base,86,86,0.0,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0,5.0,base,86,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule only | hidden 0.25,5.0,base,58,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.25",5.0,base,86,86,1.4380825565912116,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.25,5.0,base,86,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule only | hidden 0.5,5.0,base,38,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.5",5.0,base,82,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.5,5.0,base,82,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule only | hidden 1.0,5.0,base,0,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 1.0",5.0,base,81,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 1.0,5.0,base,81,86,5.272969374167776,0.0
+0,plain,XGBoost,ML alone,5.0,mechanic,81,86,79.09454061251664,73.82157123834887
+0,plain,XGBoost,authz rule only | hidden 0,5.0,mechanic,86,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0",5.0,mechanic,86,86,0.0,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0,5.0,mechanic,86,86,79.09454061251664,0.0
+0,plain,XGBoost,authz rule only | hidden 0.25,5.0,mechanic,58,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.25",5.0,mechanic,86,86,1.4380825565912116,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.25,5.0,mechanic,86,86,79.09454061251664,0.0
+0,plain,XGBoost,authz rule only | hidden 0.5,5.0,mechanic,38,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.5",5.0,mechanic,82,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.5,5.0,mechanic,82,86,79.09454061251664,0.0
+0,plain,XGBoost,authz rule only | hidden 1.0,5.0,mechanic,0,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 1.0",5.0,mechanic,81,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 1.0,5.0,mechanic,81,86,79.09454061251664,0.0
+0,plain,XGBoost,ML alone,5.0,share,82,86,35.47270306258322,30.199733688415446
+0,plain,XGBoost,authz rule only | hidden 0,5.0,share,86,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0",5.0,share,86,86,5.272969374167776,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0,5.0,share,86,86,35.47270306258322,0.0
+0,plain,XGBoost,authz rule only | hidden 0.25,5.0,share,58,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.25",5.0,share,86,86,14.860186418109187,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.25,5.0,share,86,86,35.47270306258322,0.0
+0,plain,XGBoost,authz rule only | hidden 0.5,5.0,share,38,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.5",5.0,share,83,86,27.80292942743009,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.5,5.0,share,83,86,35.47270306258322,0.0
+0,plain,XGBoost,authz rule only | hidden 1.0,5.0,share,0,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 1.0",5.0,share,82,86,35.47270306258322,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 1.0,5.0,share,82,86,35.47270306258322,0.0
+0,plain,XGBoost,ML alone,5.0,repeat,24,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule only | hidden 0,5.0,repeat,86,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0",5.0,repeat,86,86,0.0,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0,5.0,repeat,86,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule only | hidden 0.25,5.0,repeat,58,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.25",5.0,repeat,68,86,1.4380825565912116,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.25,5.0,repeat,68,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule only | hidden 0.5,5.0,repeat,38,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 0.5",5.0,repeat,50,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 0.5,5.0,repeat,50,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule only | hidden 1.0,5.0,repeat,0,86,0.0,0.0
+0,plain,XGBoost,"authz rule, ML on unknown | hidden 1.0",5.0,repeat,24,86,5.752330226364847,0.0
+0,plain,XGBoost,authz rule OR ML on everything | hidden 1.0,5.0,repeat,24,86,5.752330226364847,0.0
+0,plain,XGBoost,rule OR ML on everything,1.0,base,69,86,0.0,0.0
+0,plain,XGBoost,rule OR ML on everything,1.0,mechanic,69,86,73.82157123834887,73.82157123834887
+0,plain,XGBoost,rule OR ML on everything,1.0,share,71,86,30.679094540612514,30.679094540612514
+0,plain,XGBoost,rule OR ML on everything,1.0,repeat,5,86,0.0,0.0
+0,plain,XGBoost,rule OR ML on everything,5.0,base,81,86,5.272969374167776,0.0
+0,plain,XGBoost,rule OR ML on everything,5.0,mechanic,81,86,79.09454061251664,73.82157123834887
+0,plain,XGBoost,rule OR ML on everything,5.0,share,82,86,35.95206391478029,30.679094540612514
+0,plain,XGBoost,rule OR ML on everything,5.0,repeat,24,86,5.752330226364847,0.0
+0,plain,XGBoost,"rule, ML only on rest",1.0,base,79,86,1.9174434087882821,0.0
+0,plain,XGBoost,"rule, ML only on rest",1.0,mechanic,79,86,75.73901464713714,73.82157123834887
+0,plain,XGBoost,"rule, ML only on rest",1.0,share,80,86,32.5965379494008,30.679094540612514
+0,plain,XGBoost,"rule, ML only on rest",1.0,repeat,1,86,2.396804260985353,0.0
+0,plain,XGBoost,"rule, ML only on rest",5.0,base,81,86,5.272969374167776,0.0
+0,plain,XGBoost,"rule, ML only on rest",5.0,mechanic,81,86,79.09454061251664,73.82157123834887
+0,plain,XGBoost,"rule, ML only on rest",5.0,share,82,86,35.95206391478029,30.679094540612514
+0,plain,XGBoost,"rule, ML only on rest",5.0,repeat,1,86,5.752330226364847,0.0
+0,plain,XGBoost,"rule, specialist on rest",1.0,base,82,86,1.9174434087882821,0.0
+0,plain,XGBoost,"rule, specialist on rest",1.0,mechanic,82,86,75.73901464713714,73.82157123834887
+0,plain,XGBoost,"rule, specialist on rest",1.0,share,83,86,32.5965379494008,30.679094540612514
+0,plain,XGBoost,"rule, specialist on rest",1.0,repeat,6,86,2.8761651131824233,0.0
+0,plain,XGBoost,"rule, specialist on rest",5.0,base,85,86,9.10785619174434,0.0
+0,plain,XGBoost,"rule, specialist on rest",5.0,mechanic,85,86,82.9294274300932,73.82157123834887
+0,plain,XGBoost,"rule, specialist on rest",5.0,share,85,86,38.82822902796271,30.679094540612514
+0,plain,XGBoost,"rule, specialist on rest",5.0,repeat,9,86,14.860186418109187,0.0

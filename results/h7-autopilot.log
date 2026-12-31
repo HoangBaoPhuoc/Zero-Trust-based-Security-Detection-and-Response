@@ -1,0 +1,96 @@
+2026-12-21T11:08:58Z [h7-autopilot] Watching smoke directory: /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261221T1104Z-smoke
+2026-12-21T11:08:58Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:09:18Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:09:38Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:09:58Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:10:18Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:10:38Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:10:58Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:11:19Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:11:39Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:11:59Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:12:19Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:12:39Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-21T11:12:59Z [h7-autopilot] smoke check: ATT_OK=1 MECH_OK=1
+2026-12-21T11:12:59Z [h7-autopilot] Smoke PASSED! Verifying check_v6.sh verdict...
+check_v6: 1 foreign verdicts
+check_v6 OK
+2026-12-21T11:13:01Z [h7-autopilot] check_v6.sh verdict PASSED!
+2026-12-21T11:13:01Z [h7-autopilot] Stopping smoke tmux sessions...
+2026-12-21T11:13:06Z [h7-autopilot] Launching H7 REAL (28h)...
+check_v6: 1 foreign verdicts
+check_v6 OK
+  "start": "2026-12-21T13:18:06Z",
+  "end": "2026-12-22T14:23:06Z"
+}
+/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261221T1113Z
+2026-12-21T11:13:09Z [h7-autopilot] H7 REAL started -> /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261221T1113Z
+2026-12-21T11:13:09Z [h7-autopilot] Starting Pure ML Shadow Mode (ExtraTrees_18f_hard_neg -> incident-analyzer :8091)...
+2026-12-21T11:13:09Z [h7-autopilot] Starting live GitHub backup (every 2h -> verstecktH0311/kltn-data:h7-live)...
+2026-12-21T11:13:09Z [h7-autopilot] Starting auto-finish watcher (will write /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261221T1113Z/STOP 30m after last attack unit)...
+2026-12-21T11:13:12Z [h7-autopilot] Active tmux sessions:
+admin-uis: 1 windows (created Mon Dec 21 10:14:49 2026)
+claude: 1 windows (created Sun Nov 29 09:26:16 2026)
+h7-att: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-autopilot: 1 windows (created Mon Dec 21 11:08:58 2026)
+h7-bg: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-export: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-finish: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-hb: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-push: 1 windows (created Mon Dec 21 11:13:09 2026)
+h7-shadow: 1 windows (created Mon Dec 21 11:13:09 2026)
+k8s-tunnels: 1 windows (created Mon Dec 21 09:50:06 2026)
+v6-owners: 1 windows (created Mon Dec 21 10:14:57 2026)
+v6-owners-os: 1 windows (created Mon Dec 21 10:14:57 2026)
+2026-12-21T11:13:12Z [h7-autopilot] ALL H7 REAL SERVICES RUNNING IN BACKGROUND. Autopilot complete!
+2026-12-22T01:26:57Z [h7-autopilot] Watching smoke directory: /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261222T0124Z-smoke
+2026-12-22T01:26:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:27:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:27:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:27:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:28:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:28:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:28:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=0
+2026-12-22T01:29:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:29:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:29:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:30:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:30:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:30:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:31:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:31:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:31:57Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:32:17Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:32:37Z [h7-autopilot] smoke check: ATT_OK=0 MECH_OK=1
+2026-12-22T01:32:57Z [h7-autopilot] smoke check: ATT_OK=1 MECH_OK=1
+2026-12-22T01:32:57Z [h7-autopilot] Smoke PASSED! Verifying check_v6.sh verdict...
+check_v6: 1 foreign verdicts
+check_v6 OK
+2026-12-22T01:33:00Z [h7-autopilot] check_v6.sh verdict PASSED!
+2026-12-22T01:33:00Z [h7-autopilot] Stopping smoke tmux sessions...
+2026-12-22T01:33:05Z [h7-autopilot] Launching H7 REAL (28h)...
+check_v6: 1 foreign verdicts
+check_v6 OK
+  "start": "2026-12-22T03:38:05Z",
+  "end": "2026-12-23T04:43:05Z"
+}
+/home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261222T0133Z
+2026-12-22T01:33:07Z [h7-autopilot] H7 REAL started -> /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261222T0133Z
+2026-12-22T01:33:07Z [h7-autopilot] Starting Pure ML Shadow Mode (ExtraTrees_18f_hard_neg -> incident-analyzer :8091)...
+2026-12-22T01:33:07Z [h7-autopilot] Starting live GitHub backup (every 2h -> verstecktH0311/kltn-data:h7-live)...
+2026-12-22T01:33:07Z [h7-autopilot] Starting auto-finish watcher (will write /home/usr_23521231_gm_uit_edu_vn/Zero-Trust-based-Security-Detection-and-Response/results/campaign-h7-20261222T0133Z/STOP 30m after last attack unit)...
+2026-12-22T01:33:10Z [h7-autopilot] Active tmux sessions:
+admin-uis: 1 windows (created Mon Dec 21 10:14:49 2026)
+claude: 1 windows (created Sun Nov 29 09:26:16 2026)
+h7-att: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-autopilot: 1 windows (created Tue Dec 22 01:26:57 2026)
+h7-bg: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-export: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-finish: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-hb: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-push: 1 windows (created Tue Dec 22 01:33:07 2026)
+h7-shadow: 1 windows (created Tue Dec 22 01:33:07 2026)
+k8s-tunnels: 1 windows (created Mon Dec 21 09:50:06 2026)
+v6-owners: 1 windows (created Tue Dec 22 01:25:04 2026)
+v6-owners-os: 1 windows (created Mon Dec 21 10:14:57 2026)
+2026-12-22T01:33:10Z [h7-autopilot] ALL H7 REAL SERVICES RUNNING IN BACKGROUND. Autopilot complete!

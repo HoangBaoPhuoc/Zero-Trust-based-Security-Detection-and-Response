@@ -1,0 +1,54 @@
+[WARNING]: Host 'aws_k3s_master' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_worker_2' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Host 'aws_k3s_worker_1' is using the discovered Python interpreter at '/usr/bin/python3.10', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+aws_k3s_master | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "b8ccbd7e40f73d81310af097a9d0ff0b49fbc874",
+    "dest": "/tmp/ztlab-bff-authz-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "7b2b5d71b074d4a5271fe1ef33f069db",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74561536,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794853398.1937423-3771913-191233069148303/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_worker_2 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "b8ccbd7e40f73d81310af097a9d0ff0b49fbc874",
+    "dest": "/tmp/ztlab-bff-authz-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "7b2b5d71b074d4a5271fe1ef33f069db",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74561536,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794853398.3102298-3771915-173833905506038/.source.tar",
+    "state": "file",
+    "uid": 1000
+}
+aws_k3s_worker_1 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.10"
+    },
+    "changed": true,
+    "checksum": "b8ccbd7e40f73d81310af097a9d0ff0b49fbc874",
+    "dest": "/tmp/ztlab-bff-authz-20261116.tar",
+    "gid": 1000,
+    "group": "ubuntu",
+    "md5sum": "7b2b5d71b074d4a5271fe1ef33f069db",
+    "mode": "0644",
+    "owner": "ubuntu",
+    "size": 74561536,
+    "src": "/home/ubuntu/.ansible/tmp/ansible-tmp-1794853398.3589258-3771914-108120852557561/.source.tar",
+    "state": "file",
+    "uid": 1000
+}

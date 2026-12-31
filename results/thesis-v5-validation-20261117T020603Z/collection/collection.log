@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/thesis_collection_v5.py", line 178, in <module>
+    result=run(json.loads(a.protocol.read_text()),json.loads(a.config.read_text()),a.out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/thesis_collection_v5.py", line 170, in run
+    return v4.run(protocol,config,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/thesis_collection_v4.py", line 187, in run
+    result = transport.run(protocol, config, out)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/tests/matched_bola_v2.py", line 274, in run
+    if code!=200 or not posts:raise RuntimeError('No public-object background available; pilot quality blocked')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: No public-object background available; pilot quality blocked

@@ -1,0 +1,44 @@
+{
+  "source_sha256": "bfd74ff9b50da09c0334560cd1a45023dbb9f185fa616e0d51f528a6a6031232",
+  "valid_chunks": 25,
+  "hours": 154.17351367195448,
+  "chunk_statuses": {
+    "valid": 25,
+    "aborted": 1
+  },
+  "independent_attacks": 416,
+  "duplicate_run_ids": 0,
+  "by_family": {
+    "bola": 161,
+    "bfla": 50,
+    "lateral_movement": 50,
+    "brute_force": 48,
+    "access_denied_spike": 48,
+    "privilege_escalation": 25,
+    "large_response": 34
+  },
+  "bola_by_entity": {
+    "testuser01": 54,
+    "testuser02": 54,
+    "merchant01": 53
+  },
+  "bola_by_variant": {
+    "train:bola_burst_lo": 21,
+    "holdout:bola_slowdrip_lo": 20,
+    "train:bola_burst_lo3": 20,
+    "holdout:bola_slowdrip_lo3": 20,
+    "train:bola_burst_hi8": 20,
+    "holdout:bola_slowdrip_hi8": 20,
+    "train:bola_burst_hi": 20,
+    "holdout:bola_slowdrip_hi": 20
+  },
+  "missing_raw_exports": [],
+  "malformed_lines": 0,
+  "feature_files": 25,
+  "volume_criteria_pass": true,
+  "note": "Volume and export availability only; not a label-quality or model acceptance verdict.",
+  "union_elapsed_hours": 154.17351367195448,
+  "recorded_BOLA_runs": 161,
+  "valid_background_hours_after_QA_verified": false,
+  "independence_verified": false
+}

@@ -1,0 +1,212 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+1120 train 16951 windows 120 attack windows 23 units
+1120 test 21055 windows 138 attack windows 26 units
+A done RandomForest 0
+A done ExtraTrees 0
+A done XGBoost 0
+A done HistGB 0
+A done LogReg 0
+A done MLP 0
+A done SVM-RBF 0
+A done IForest 0
+A done LOF 0
+A done OCSVM 0
+A done RandomForest 1
+A done ExtraTrees 1
+A done XGBoost 1
+A done HistGB 1
+A done LogReg 1
+A done MLP 1
+A done SVM-RBF 1
+A done IForest 1
+A done LOF 1
+A done OCSVM 1
+A done RandomForest 2
+A done ExtraTrees 2
+A done XGBoost 2
+A done HistGB 2
+A done LogReg 2
+A done MLP 2
+A done SVM-RBF 2
+A done IForest 2
+A done LOF 2
+A done OCSVM 2
+A done RandomForest 3
+A done ExtraTrees 3
+A done XGBoost 3
+A done HistGB 3
+A done LogReg 3
+A done MLP 3
+A done SVM-RBF 3
+A done IForest 3
+A done LOF 3
+A done OCSVM 3
+A done RandomForest 4
+A done ExtraTrees 4
+A done XGBoost 4
+A done HistGB 4
+A done LogReg 4
+A done MLP 4
+A done SVM-RBF 4
+A done IForest 4
+A done LOF 4
+A done OCSVM 4
+B done RandomForest
+B done ExtraTrees
+B done XGBoost
+B done HistGB
+B done LogReg
+B done MLP
+B done SVM-RBF
+B done IForest
+B done LOF
+B done OCSVM
+                                       caught_min  caught_max  units  alerts_max  pr_auc
+part           model                k                                                   
+A time split   ExtraTrees           1          26          26     26       0.000   0.983
+                                    2          26          26     26       0.000   0.983
+                                    3          26          26     26       0.000   0.983
+               ExtraTrees (alone)   1          26          26     26       4.786   0.983
+                                    2          26          26     26       2.991   0.983
+                                    3          26          26     26       1.197   0.983
+               HistGB               1          26          26     26       0.000   0.990
+                                    2          26          26     26       0.000   0.990
+                                    3          26          26     26       0.000   0.990
+               HistGB (alone)       1          26          26     26       0.000   0.990
+                                    2          26          26     26       0.000   0.990
+                                    3          26          26     26       0.000   0.990
+               IForest              1          12          12     26       0.000   0.372
+                                    2          12          12     26       0.000   0.372
+                                    3          12          12     26       0.000   0.372
+               IForest (alone)      1           0           0     26       8.376   0.372
+                                    2           0           0     26       0.000   0.372
+                                    3           0           0     26       0.000   0.372
+               LOF                  1          12          12     26       0.000   0.061
+                                    2          12          12     26       0.000   0.061
+                                    3          12          12     26       0.000   0.061
+               LOF (alone)          1           0           0     26      11.367   0.061
+                                    2           0           0     26       0.000   0.061
+                                    3           0           0     26       0.000   0.061
+               LogReg               1          23          23     26       0.000   0.843
+                                    2          21          21     26       0.000   0.843
+                                    3          21          21     26       0.000   0.843
+               LogReg (alone)       1          11          11     26       2.991   0.843
+                                    2           9           9     26       1.795   0.843
+                                    3           9           9     26       0.598   0.843
+               MLP                  1          26          26     26       0.000   0.968
+                                    2          26          26     26       0.000   0.968
+                                    3          26          26     26       0.000   0.968
+               MLP (alone)          1          26          26     26      10.170   0.968
+                                    2          26          26     26       5.384   0.968
+                                    3          26          26     26       2.393   0.968
+               OCSVM                1          12          12     26       0.000   0.153
+                                    2          12          12     26       0.000   0.153
+                                    3          12          12     26       0.000   0.153
+               OCSVM (alone)        1           0           0     26      22.135   0.153
+                                    2           0           0     26       7.179   0.153
+                                    3           0           0     26       4.188   0.153
+               RandomForest         1          26          26     26       0.000   0.983
+                                    2          26          26     26       0.000   0.983
+                                    3          26          26     26       0.000   0.983
+               RandomForest (alone) 1          26          26     26       5.384   0.983
+                                    2          26          26     26       2.991   0.983
+                                    3          26          26     26       1.197   0.983
+               SVM-RBF              1          25          26     26       0.000   0.992
+                                    2          23          26     26       0.000   0.992
+                                    3          22          25     26       0.000   0.992
+               SVM-RBF (alone)      1          24          26     26       0.000   0.992
+                                    2          19          23     26       0.000   0.992
+                                    3          13          21     26       0.000   0.992
+               XGBoost              1          26          26     26       0.000   0.994
+                                    2          26          26     26       0.000   0.994
+                                    3          26          26     26       0.000   0.994
+               XGBoost (alone)      1          26          26     26       0.598   0.994
+                                    2          26          26     26       0.000   0.994
+                                    3          26          26     26       0.000   0.994
+               rule                 0          12          12     26       0.000     NaN
+B pooled H5    ExtraTrees           2          40          40     40      10.992     NaN
+               ExtraTrees (alone)   2          40          40     40      11.639     NaN
+               HistGB               2          40          40     40       4.526     NaN
+               HistGB (alone)       2          40          40     40       4.526     NaN
+               IForest              2          40          40     40      14.872     NaN
+               IForest (alone)      2          40          40     40      16.812     NaN
+               LOF                  2          33          33     40       9.053     NaN
+               LOF (alone)          2           3           3     40      10.992     NaN
+               LogReg               2          40          40     40      14.872     NaN
+               LogReg (alone)       2          40          40     40      15.519     NaN
+               MLP                  2          40          40     40       7.113     NaN
+               MLP (alone)          2          40          40     40       7.759     NaN
+               OCSVM                2          40          40     40       0.000     NaN
+               OCSVM (alone)        2          40          40     40       7.113     NaN
+               RandomForest         2          40          40     40       0.647     NaN
+               RandomForest (alone) 2          40          40     40       2.586     NaN
+               SVM-RBF              2          33          33     40      11.639     NaN
+               SVM-RBF (alone)      2           0           0     40      13.579     NaN
+               XGBoost              2          40          40     40       4.526     NaN
+               XGBoost (alone)      2          40          40     40       7.113     NaN
+               rule                 0          33          33     40       0.000     NaN
+B pooled H5b   ExtraTrees           2          29          29     32      12.022     NaN
+               ExtraTrees (alone)   2          29          29     32      12.022     NaN
+               HistGB               2          29          29     32       8.015     NaN
+               HistGB (alone)       2          28          28     32       8.015     NaN
+               IForest              2          25          25     32       0.000     NaN
+               IForest (alone)      2           0           0     32       0.000     NaN
+               LOF                  2          25          25     32       0.000     NaN
+               LOF (alone)          2           4           4     32       0.000     NaN
+               LogReg               2          26          26     32       0.000     NaN
+               LogReg (alone)       2           8           8     32       0.000     NaN
+               MLP                  2          31          31     32       6.679     NaN
+               MLP (alone)          2          31          31     32      10.686     NaN
+               OCSVM                2          25          25     32       0.000     NaN
+               OCSVM (alone)        2           6           6     32       0.000     NaN
+               RandomForest         2          32          32     32       2.672     NaN
+               RandomForest (alone) 2          32          32     32       2.672     NaN
+               SVM-RBF              2          30          30     32       9.351     NaN
+               SVM-RBF (alone)      2          20          20     32      10.686     NaN
+               XGBoost              2          29          29     32      13.358     NaN
+               XGBoost (alone)      2          28          28     32      13.358     NaN
+               rule                 0          25          25     32       0.000     NaN
+B pooled env2  ExtraTrees           2          59          59     59       0.000     NaN
+               ExtraTrees (alone)   2          59          59     59       0.316     NaN
+               HistGB               2          59          59     59       0.000     NaN
+               HistGB (alone)       2          59          59     59       0.158     NaN
+               IForest              2          30          30     59       0.947     NaN
+               IForest (alone)      2           2           2     59       1.736     NaN
+               LOF                  2          29          29     59       0.000     NaN
+               LOF (alone)          2           0           0     59       0.631     NaN
+               LogReg               2          35          35     59       1.263     NaN
+               LogReg (alone)       2           7           7     59       1.736     NaN
+               MLP                  2          59          59     59       0.000     NaN
+               MLP (alone)          2          59          59     59       0.473     NaN
+               OCSVM                2          30          30     59       0.789     NaN
+               OCSVM (alone)        2           2           2     59       3.157     NaN
+               RandomForest         2          59          59     59       0.000     NaN
+               RandomForest (alone) 2          59          59     59       0.316     NaN
+               SVM-RBF              2          55          55     59       0.000     NaN
+               SVM-RBF (alone)      2          54          54     59       1.263     NaN
+               XGBoost              2          59          59     59       0.158     NaN
+               XGBoost (alone)      2          57          57     59       0.158     NaN
+               rule                 0          29          29     59       0.000     NaN
+B pooled v1120 ExtraTrees           2          49          49     49       0.000     NaN
+               ExtraTrees (alone)   2          49          49     49       0.370     NaN
+               HistGB               2          49          49     49       0.000     NaN
+               HistGB (alone)       2          48          48     49       1.111     NaN
+               IForest              2          24          24     49       0.000     NaN
+               IForest (alone)      2           1           1     49       0.000     NaN
+               LOF                  2          24          24     49       0.000     NaN
+               LOF (alone)          2           0           0     49       0.000     NaN
+               LogReg               2          31          31     49       0.000     NaN
+               LogReg (alone)       2           8           8     49       0.370     NaN
+               MLP                  2          49          49     49       0.000     NaN
+               MLP (alone)          2          49          49     49       2.221     NaN
+               OCSVM                2          24          24     49       0.000     NaN
+               OCSVM (alone)        2           1           1     49       2.221     NaN
+               RandomForest         2          49          49     49       0.000     NaN
+               RandomForest (alone) 2          49          49     49       0.370     NaN
+               SVM-RBF              2          49          49     49       0.000     NaN
+               SVM-RBF (alone)      2          42          42     49       0.000     NaN
+               XGBoost              2          49          49     49       0.000     NaN
+               XGBoost (alone)      2          49          49     49       0.000     NaN
+               rule                 0          24          24     49       0.000     NaN

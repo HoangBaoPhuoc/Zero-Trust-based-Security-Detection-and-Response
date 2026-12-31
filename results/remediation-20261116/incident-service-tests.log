@@ -1,0 +1,8 @@
+WARNING: IPv4 forwarding is disabled. Networking will not work.
+.{"event_type": "loki_query_failed", "query": "{}", "error": "Loki query did not return complete successful log streams"}
+{"event_type": "loki_query_failed", "query": "{}", "error": "Loki query did not return complete successful log streams"}
+..
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

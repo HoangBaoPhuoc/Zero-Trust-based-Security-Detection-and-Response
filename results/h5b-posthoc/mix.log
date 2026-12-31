@@ -1,0 +1,18 @@
+seed 0
+seed 1
+seed 2
+seed 3
+seed 4
+               caught            units            alerts_day              
+                  min median max   min median max        min median    max
+camp detector                                                             
+H5   RF alone      40   40.0  40    40   40.0  40       8.41   9.05  10.35
+     XGB alone     40   40.0  40    40   40.0  40       8.41  10.35  10.99
+     rule          33   33.0  33    40   40.0  40       0.00   0.00   0.00
+     rule+RF       40   40.0  40    40   40.0  40       1.29   1.94   1.94
+     rule+XGB      40   40.0  40    40   40.0  40       1.94   3.23   3.88
+H5b  RF alone      28   29.0  29    32   32.0  32       4.01   5.34   5.34
+     XGB alone     28   28.0  30    32   32.0  32       4.01   8.01  13.36
+     rule          25   25.0  25    32   32.0  32       0.00   0.00   0.00
+     rule+RF       30   30.0  30    32   32.0  32       4.01   5.34   5.34
+     rule+XGB      29   29.0  30    32   32.0  32       4.01   8.01  12.02

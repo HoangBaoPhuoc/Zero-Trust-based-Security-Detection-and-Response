@@ -1,0 +1,19 @@
+{
+  "test": "scheduled units omitted without terminal statuses or end event",
+  "planned": 110,
+  "verified": 100,
+  "not_run": [
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109"
+  ],
+  "accepted": true,
+  "end_event_present": false
+}

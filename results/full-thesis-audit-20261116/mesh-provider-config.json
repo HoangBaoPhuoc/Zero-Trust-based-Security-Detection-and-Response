@@ -1,0 +1,24 @@
+{
+  "ctx-aws": {
+    "extensionProviders": [
+      {
+        "envoyExtAuthzGrpc": {
+          "port": "9191",
+          "service": "opa-service.crapi.svc.cluster.local"
+        },
+        "name": "opa-ext-authz"
+      }
+    ]
+  },
+  "ctx-openstack": {
+    "extensionProviders": [
+      {
+        "envoyExtAuthzGrpc": {
+          "port": "9191",
+          "service": "opa-service.crapi.svc.cluster.local"
+        },
+        "name": "opa-ext-authz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "probes": 4,
+  "matched": 4,
+  "mapping": {
+    "b657999e-8b11-4e95-94b6-68f06e8758ad": "b657999e-8b11-4e95-94b6-68f06e8758ad",
+    "8bea5a62-55df-4374-a8da-391e96a90234": "8bea5a62-55df-4374-a8da-391e96a90234",
+    "af2fd616-235d-45f7-a7cb-e58f53f52abf": "af2fd616-235d-45f7-a7cb-e58f53f52abf",
+    "0735f857-d59c-4ddc-b7b3-4358cf7652e1": "0735f857-d59c-4ddc-b7b3-4358cf7652e1"
+  },
+  "method": "Uniform random x-correlation-id to OPA x-request-id to Envoy; no time-proximity guess"
+}

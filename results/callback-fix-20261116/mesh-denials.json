@@ -1,0 +1,40 @@
+{
+  "role": "actual_mesh_enforcement_regression_not_ML",
+  "passed": true,
+  "start": 1794845787.8451164,
+  "end": 1794845805.0458837,
+  "checks": [
+    {
+      "case": "wrong_source",
+      "source": "crapi-community",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/receive_report",
+      "http_code": 403,
+      "passed": true
+    },
+    {
+      "case": "wrong_method",
+      "source": "crapi-workshop",
+      "method": "POST",
+      "path": "/workshop/api/mechanic/receive_report",
+      "http_code": 403,
+      "passed": true
+    },
+    {
+      "case": "other_route",
+      "source": "crapi-workshop",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "http_code": 403,
+      "passed": true
+    },
+    {
+      "case": "suffix_route",
+      "source": "crapi-workshop",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/receive_report_extra",
+      "http_code": 403,
+      "passed": true
+    }
+  ]
+}

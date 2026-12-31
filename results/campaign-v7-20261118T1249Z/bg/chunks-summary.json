@@ -1,0 +1,12 @@
+{
+  "valid_background_hours": 0.0,
+  "invalid_chunks": 3,
+  "rejected_chunks": [
+    "c0001-campaign-v7",
+    "c0002-campaign-v7",
+    "c0003-campaign-v7"
+  ],
+  "chunks": 3,
+  "stop_reason": "outage_budget_exhausted:bff:victim10",
+  "consecutive_invalid_chunks": 3
+}

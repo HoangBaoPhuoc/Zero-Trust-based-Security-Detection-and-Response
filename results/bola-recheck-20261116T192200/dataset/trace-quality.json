@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "groups": {
+    "arm:attack": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim01:attack": {
+      "total": 2,
+      "http": 2,
+      "opa": 2,
+      "both": 2,
+      "coverage": 1.0
+    },
+    "arm:benign": {
+      "total": 4,
+      "http": 4,
+      "opa": 4,
+      "both": 4,
+      "coverage": 1.0
+    },
+    "episode:vehicle_location:first_direct_read:burst:victim01:benign": {
+      "total": 2,
+      "http": 2,
+      "opa": 2,
+      "both": 2,
+      "coverage": 1.0
+    },
+    "episode:mechanic_report:burst:victim02:attack": {
+      "total": 2,
+      "http": 2,
+      "opa": 2,
+      "both": 2,
+      "coverage": 1.0
+    },
+    "episode:mechanic_report:burst:victim02:benign": {
+      "total": 2,
+      "http": 2,
+      "opa": 2,
+      "both": 2,
+      "coverage": 1.0
+    }
+  },
+  "missing": []
+}

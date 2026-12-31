@@ -1,0 +1,28 @@
+env2 108010 windows, 368 attack, 59 units
+H5 25236 windows, 261 attack, 40 units
+H5b 12812 windows, 201 attack, 32 units
+02:29:44 c0001: 2562 object requests, 22155 http requests with user
+02:29:49 gap-r01-gap-0735-1019: 1173 object requests, 10323 http requests with user
+02:30:01 c0002: 2592 object requests, 22429 http requests with user
+02:30:13 gap-r02: 2567 object requests, 22570 http requests with user
+02:30:20 gap-r03: 1615 object requests, 13921 http requests with user
+02:30:32 c0004: 2575 object requests, 22262 http requests with user
+02:30:43 c0005: 2553 object requests, 22382 http requests with user
+02:30:54 c0006: 2582 object requests, 22376 http requests with user
+02:31:06 c0007: 2567 object requests, 22526 http requests with user
+02:31:18 c0008: 2570 object requests, 22565 http requests with user
+1120 train 16951 windows 120 attack windows 23 units
+1120 test 21055 windows 138 attack windows 26 units
+detector  seed  caught  units  alerts
+    rule    -1      12     26    0.00
+ rule+RF     0      26     26    0.00
+RF alone     0      26     26    2.99
+ rule+RF     1      26     26    0.00
+RF alone     1      26     26    2.99
+ rule+RF     2      26     26    0.00
+RF alone     2      26     26    2.99
+ rule+RF     3      26     26    0.00
+RF alone     3      26     26    2.99
+ rule+RF     4      26     26    0.00
+RF alone     4      26     26    2.99
+CLAIM (ML adds to the rule): True

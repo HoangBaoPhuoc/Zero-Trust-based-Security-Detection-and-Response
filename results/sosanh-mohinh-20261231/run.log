@@ -1,0 +1,39 @@
+{'model': 'HistGB', 'fold': 0, 'k': 2, 'thr': 0.2442266010841353, 'inner': '181/187 @1.98', 'budget_ok': True, 'caught': 79, 'units': 84, 'fa': 2.29}
+{'model': 'HistGB', 'fold': 3, 'k': 2, 'thr': 0.39612965042982806, 'inner': '193/197 @1.21', 'budget_ok': True, 'caught': 75, 'units': 75, 'fa': 2.81}
+{'model': 'HistGB', 'fold': 2, 'k': 1, 'thr': 0.7800656318509329, 'inner': '191/201 @1.31', 'budget_ok': True, 'caught': 69, 'units': 75, 'fa': 1.15}
+{'model': 'HistGB', 'fold': 1, 'k': 2, 'thr': 0.47155141159912634, 'inner': '186/198 @0.90', 'budget_ok': True, 'caught': 71, 'units': 76, 'fa': 0.57}
+{'model': 'HistGB', 'fold': 4, 'k': 2, 'thr': 0.24853916116403724, 'inner': '202/207 @1.56', 'budget_ok': True, 'caught': 73, 'units': 74, 'fa': 1.1}
+{'model': 'ExtraTrees', 'fold': 0, 'k': 1, 'thr': 0.5379806008196113, 'inner': '172/187 @1.86', 'budget_ok': True, 'caught': 75, 'units': 84, 'fa': 0.86}
+{'model': 'ExtraTrees', 'fold': 1, 'k': 2, 'thr': 0.41977406650566057, 'inner': '180/198 @1.92', 'budget_ok': True, 'caught': 70, 'units': 76, 'fa': 0.29}
+{'model': 'ExtraTrees', 'fold': 2, 'k': 2, 'thr': 0.3345452952323624, 'inner': '194/201 @1.41', 'budget_ok': True, 'caught': 71, 'units': 75, 'fa': 4.3}
+{'model': 'DecisionTree', 'fold': 0, 'k': 1, 'thr': 0.9847945926440441, 'inner': '112/187 @0.93', 'budget_ok': True, 'caught': 53, 'units': 84, 'fa': 4.29}
+{'model': 'DecisionTree', 'fold': 1, 'k': 1, 'thr': 0.992115827103951, 'inner': '114/198 @1.80', 'budget_ok': True, 'caught': 46, 'units': 76, 'fa': 0.29}
+{'model': 'DecisionTree', 'fold': 2, 'k': 1, 'thr': 0.9898179988782142, 'inner': '140/201 @1.09', 'budget_ok': True, 'caught': 52, 'units': 75, 'fa': 6.02}
+{'model': 'DecisionTree', 'fold': 3, 'k': 1, 'thr': 0.9957978221270827, 'inner': '116/197 @0.77', 'budget_ok': True, 'caught': 55, 'units': 75, 'fa': 0.0}
+{'model': 'DecisionTree', 'fold': 4, 'k': 1, 'thr': 0.9929284232896357, 'inner': '134/207 @0.67', 'budget_ok': True, 'caught': 39, 'units': 74, 'fa': 0.0}
+{'model': 'LogReg', 'fold': 0, 'k': 1, 'thr': 0.9979555127017715, 'inner': '89/187 @1.98', 'budget_ok': True, 'caught': 47, 'units': 84, 'fa': 2.57}
+{'model': 'ExtraTrees', 'fold': 3, 'k': 2, 'thr': 0.44615812489368095, 'inner': '184/197 @1.75', 'budget_ok': True, 'caught': 74, 'units': 75, 'fa': 0.56}
+{'model': 'LogReg', 'fold': 1, 'k': 2, 'thr': 0.9968594115634531, 'inner': '105/198 @1.80', 'budget_ok': True, 'caught': 26, 'units': 76, 'fa': 0.0}
+{'model': 'LogReg', 'fold': 2, 'k': 2, 'thr': 0.9939520117214979, 'inner': '129/201 @1.52', 'budget_ok': True, 'caught': 44, 'units': 75, 'fa': 2.87}
+{'model': 'LogReg', 'fold': 3, 'k': 2, 'thr': 0.9951965299004555, 'inner': '104/197 @1.97', 'budget_ok': True, 'caught': 51, 'units': 75, 'fa': 1.69}
+{'model': 'LogReg', 'fold': 4, 'k': 2, 'thr': 0.9923999563990032, 'inner': '139/207 @1.45', 'budget_ok': True, 'caught': 45, 'units': 74, 'fa': 1.37}
+{'model': 'ExtraTrees', 'fold': 4, 'k': 2, 'thr': 0.3398474723868173, 'inner': '197/207 @1.67', 'budget_ok': True, 'caught': 71, 'units': 74, 'fa': 1.1}
+{'model': 'MLP', 'fold': 1, 'k': 2, 'thr': 0.7159342090504103, 'inner': '176/198 @1.92', 'budget_ok': True, 'caught': 64, 'units': 76, 'fa': 0.29}
+{'model': 'MLP', 'fold': 0, 'k': 2, 'thr': 0.4886113760863676, 'inner': '176/187 @0.93', 'budget_ok': True, 'caught': 78, 'units': 84, 'fa': 1.43}
+{'model': 'MLP', 'fold': 3, 'k': 2, 'thr': 0.7255755668312002, 'inner': '174/197 @1.97', 'budget_ok': True, 'caught': 73, 'units': 75, 'fa': 0.84}
+{'model': 'IsolationForest', 'fold': 0, 'k': 1, 'thr': 0.7647005082897943, 'inner': '10/187 @1.52', 'budget_ok': True, 'caught': 6, 'units': 84, 'fa': 5.71}
+{'model': 'IsolationForest', 'fold': 1, 'k': 2, 'thr': 0.7793893883264628, 'inner': '5/198 @0.00', 'budget_ok': True, 'caught': 1, 'units': 76, 'fa': 0.0}
+{'model': 'MLP', 'fold': 2, 'k': 2, 'thr': 0.5453471372286967, 'inner': '187/201 @1.09', 'budget_ok': True, 'caught': 71, 'units': 75, 'fa': 3.15}
+{'model': 'IsolationForest', 'fold': 2, 'k': 1, 'thr': 0.7695116405572985, 'inner': '8/201 @0.98', 'budget_ok': True, 'caught': 5, 'units': 75, 'fa': 4.87}
+{'model': 'IsolationForest', 'fold': 3, 'k': 1, 'thr': 0.7740160818065243, 'inner': '9/197 @1.42', 'budget_ok': True, 'caught': 2, 'units': 75, 'fa': 1.12}
+{'model': 'IsolationForest', 'fold': 4, 'k': 1, 'thr': 0.7658335086875621, 'inner': '12/207 @1.33', 'budget_ok': True, 'caught': 5, 'units': 74, 'fa': 3.57}
+{'model': 'MLP', 'fold': 4, 'k': 2, 'thr': 0.5383850720146087, 'inner': '189/207 @1.33', 'budget_ok': True, 'caught': 71, 'units': 74, 'fa': 0.82}
+          model  caught  units  pct  alerts  fa_day  precision  recall    f1  pr_auc   burst interleave repeated  scan single  slow  only_xgb  only_model     mcnemar_p        p_holm
+        XGBoost     365    384 95.1      37    2.08      0.950   0.615 0.747   0.887 193/199      67/68      6/9 24/24   8/11 67/73         0           0  1.000000e+00           NaN
+   RandomForest     362    384 94.3      16    0.90      0.971   0.592 0.736   0.887 195/199      67/68      3/9 24/24   8/11 65/73         9           6  6.072388e-01  1.000000e+00
+         HistGB     367    384 95.6      28    1.57      0.957   0.626 0.757   0.887 194/199      67/68      6/9 23/24   8/11 69/73         4           6  7.539062e-01  1.000000e+00
+     ExtraTrees     361    384 94.0      25    1.40      0.965   0.594 0.736   0.872 196/199      67/68      0/9 24/24   8/11 66/73        10           6  4.544983e-01  1.000000e+00
+   DecisionTree     245    384 63.8      37    2.08      0.941   0.495 0.648   0.684 118/199      48/68      0/9 19/24   7/11 53/73       120           0  1.504633e-36  7.523164e-36
+         LogReg     213    384 55.5      29    1.63      0.916   0.351 0.507   0.634 104/199      41/68      0/9 24/24   4/11 40/73       154           2  2.681516e-43  1.608910e-42
+            MLP     357    384 93.0      23    1.29      0.973   0.588 0.733   0.876 191/199      66/68      4/9 24/24   8/11 64/73        14           6  1.153183e-01  4.612732e-01
+IsolationForest      19    384  4.9      53    2.98      0.180   0.022 0.039   0.227   6/199       2/68      0/9  6/24   0/11  5/73       346           0 1.395248e-104 9.766738e-104

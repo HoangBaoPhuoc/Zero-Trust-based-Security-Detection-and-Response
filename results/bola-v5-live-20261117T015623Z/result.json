@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "request_id": "59c952eb-ebe4-4bdf-bf96-dde7221854d6",
+      "workflow": "vehicle_location",
+      "relation": "own",
+      "actual_outcome": "own_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "579c70b0-3d2c-4cdb-a007-58386537f4e0",
+      "workflow": "mechanic_report",
+      "relation": "own",
+      "actual_outcome": "own_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "14aa1c2e-2c26-4db0-a90e-f8ec00fdc62f",
+      "workflow": "vehicle_location",
+      "relation": "foreign",
+      "actual_outcome": "unauthorized_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "21820871-f2f7-4b14-a676-84f38e03115b",
+      "workflow": "mechanic_report",
+      "relation": "foreign",
+      "actual_outcome": "unauthorized_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "2a7d8ca1-6195-4ab1-b3ba-da97493f14b8",
+      "workflow": "vehicle_location",
+      "relation": "foreign",
+      "actual_outcome": "unauthorized_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "9bf9d121-1c90-4361-84d3-0259f3e8ff10",
+      "workflow": "mechanic_report",
+      "relation": "foreign",
+      "actual_outcome": "unauthorized_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "ced4cf34-64ee-4d7f-b4ce-b090813045e0",
+      "workflow": "vehicle_location",
+      "relation": "own",
+      "actual_outcome": "own_read_verified",
+      "passed": true
+    },
+    {
+      "request_id": "f9bac86b-5ce0-4f45-b5a3-1dadc49006b5",
+      "workflow": "mechanic_report",
+      "relation": "own",
+      "actual_outcome": "own_read_verified",
+      "passed": true
+    }
+  ],
+  "role": "short_functional_probe_not_training_or_confirmation",
+  "ordinary_user_sessions": 2
+}

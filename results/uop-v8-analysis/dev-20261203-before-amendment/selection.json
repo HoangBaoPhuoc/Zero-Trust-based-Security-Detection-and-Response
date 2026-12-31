@@ -1,0 +1,218 @@
+{
+ "declared": "2026-12-03",
+ "boundaries": {
+  "T_EVAL": 1796028640.971687,
+  "T_VAL": 1796191380.830782,
+  "T_TEST": 1796277232.6762738
+ },
+ "sets": {
+  "A": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new"
+  ],
+  "UOP": [
+   "unique_object_count",
+   "resp_bytes_sum",
+   "new_user_object_pair_count",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count"
+  ],
+  "UOP_noPDP": [
+   "unique_object_count",
+   "resp_bytes_sum",
+   "new_user_object_pair_count",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio"
+  ],
+  "A+UOP": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count"
+  ],
+  "A+UOP_noPDP": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio"
+  ],
+  "A+UOP+owner(upper)": [
+   "A_n_req",
+   "A_pct_4xx",
+   "A_pct_5xx",
+   "A_n_path",
+   "A_path_entropy",
+   "A_rw_ratio",
+   "A_gap_mean",
+   "A_gap_cv",
+   "A_bytes_sum",
+   "A_bytes_max",
+   "A_rt_p95",
+   "A_n_obj",
+   "A_n_obj_new",
+   "A_frac_obj_new",
+   "resp_bytes_sum",
+   "uniq_obj_30m",
+   "uniq_vs_own_base",
+   "max_popularity",
+   "obj_req_ratio",
+   "pdp_foreign_any",
+   "pdp_deny_count",
+   "pdp_unknown_count",
+   "cross_owner_object_count",
+   "new_user_owner_pair_count",
+   "n_distinct_owners",
+   "cross_owner_ok_count",
+   "cross_owner_bytes"
+  ]
+ },
+ "primary_set": "A+UOP_noPDP",
+ "base_set": "A",
+ "primary_model": "XGBoost",
+ "primary_unsupervised": "IForest",
+ "hp": {
+  "A+UOP+owner(upper)|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "UOP|XGBoost": {
+   "max_depth": 5,
+   "learning_rate": 0.1
+  },
+  "A+UOP|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.1
+  },
+  "UOP_noPDP|XGBoost": {
+   "max_depth": 5,
+   "learning_rate": 0.05
+  },
+  "UOP|OCSVM": {
+   "nu": 0.05,
+   "gamma": 0.1
+  },
+  "A+UOP+owner(upper)|LOF": {
+   "n_neighbors": 60
+  },
+  "A+UOP+owner(upper)|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "A+UOP|OCSVM": {
+   "nu": 0.01,
+   "gamma": "scale"
+  },
+  "A+UOP_noPDP|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.1
+  },
+  "A|XGBoost": {
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "UOP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "UOP_noPDP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP_noPDP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP+owner(upper)|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A+UOP|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "A|IForest": {
+   "max_features": 1.0,
+   "max_samples": 1024
+  },
+  "UOP_noPDP|OCSVM": {
+   "nu": 0.01,
+   "gamma": "scale"
+  },
+  "A+UOP|LOF": {
+   "n_neighbors": 60
+  },
+  "A+UOP_noPDP|OCSVM": {
+   "nu": 0.05,
+   "gamma": "scale"
+  },
+  "A|OCSVM": {
+   "nu": 0.01,
+   "gamma": "scale"
+  },
+  "A+UOP_noPDP|LOF": {
+   "n_neighbors": 60
+  },
+  "A|LOF": {
+   "n_neighbors": 20
+  },
+  "UOP|LOF": {
+   "n_neighbors": 60
+  },
+  "UOP_noPDP|LOF": {
+   "n_neighbors": 20
+  }
+ },
+ "dev_code_sha256": "60e5679de89caa33cf5664c32a0f23a8089700ffb435be7677aee6e9ccb6993d"
+}

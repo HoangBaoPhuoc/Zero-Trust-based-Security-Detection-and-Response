@@ -1,0 +1,443 @@
+{
+  "role": "historical_development_collection_design_audit",
+  "chunk_count": 21,
+  "counts": {
+    "attacker_pool": {
+      "benign_http_requests": 206432,
+      "benign_opaque_post_requests": 44831,
+      "benign_opaque_posts_not_counted": 44831,
+      "location_attack": 772
+    },
+    "other_users": {
+      "benign_http_requests": 471435,
+      "benign_opaque_post_requests": 103992,
+      "benign_opaque_posts_not_counted": 103992,
+      "location_benign": 5381,
+      "benign_requests_with_counted_object": 5395,
+      "location_benign_noise": 293
+    }
+  },
+  "chunks": [
+    {
+      "chunk": "c0001-20261031T043811",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 9870,
+          "benign_opaque_post_requests": 2146,
+          "benign_opaque_posts_not_counted": 2146,
+          "location_attack": 36
+        },
+        "other_users": {
+          "benign_http_requests": 22255,
+          "benign_opaque_post_requests": 4926,
+          "benign_opaque_posts_not_counted": 4926,
+          "location_benign": 261,
+          "benign_requests_with_counted_object": 266,
+          "location_benign_noise": 7
+        }
+      },
+      "sha256": "26b2857f332d77a055db36358f34a589a95693a3716b1496d5e5e10f035910eb"
+    },
+    {
+      "chunk": "c0002-20261031T113142",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 8784,
+          "benign_opaque_post_requests": 1906,
+          "benign_opaque_posts_not_counted": 1906,
+          "location_attack": 28
+        },
+        "other_users": {
+          "benign_http_requests": 23835,
+          "benign_opaque_post_requests": 5221,
+          "benign_opaque_posts_not_counted": 5221,
+          "location_benign": 265,
+          "benign_requests_with_counted_object": 265,
+          "location_benign_noise": 25
+        }
+      },
+      "sha256": "92e1d66d8d6d0d2fbbce47c3bcfc97527c381c1c87e5c809374873c24eb814e0"
+    },
+    {
+      "chunk": "c0003-20261031T182714",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 9192,
+          "benign_opaque_post_requests": 1956,
+          "benign_opaque_posts_not_counted": 1956,
+          "location_attack": 35
+        },
+        "other_users": {
+          "benign_http_requests": 23744,
+          "benign_opaque_post_requests": 5207,
+          "benign_opaque_posts_not_counted": 5207,
+          "location_benign": 276,
+          "benign_requests_with_counted_object": 276,
+          "location_benign_noise": 18
+        }
+      },
+      "sha256": "5f692439d29a8764eeca208c1eb29d9cd97b9b1b33f48b2b001a85ece9a9de9d"
+    },
+    {
+      "chunk": "c0004-20261101T012459",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 11352,
+          "benign_opaque_post_requests": 2467,
+          "benign_opaque_posts_not_counted": 2467,
+          "location_attack": 44
+        },
+        "other_users": {
+          "benign_http_requests": 21600,
+          "benign_opaque_post_requests": 4726,
+          "benign_opaque_posts_not_counted": 4726,
+          "location_benign": 267,
+          "benign_requests_with_counted_object": 267,
+          "location_benign_noise": 9
+        }
+      },
+      "sha256": "a447bc1a89d735e89e88df0f4d0aedf127f2ad9e6f6f2a1f4c1f6324baf4ec41"
+    },
+    {
+      "chunk": "c0005-20261101T082103",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 8699,
+          "benign_opaque_post_requests": 1886,
+          "benign_opaque_posts_not_counted": 1886,
+          "location_attack": 41
+        },
+        "other_users": {
+          "benign_http_requests": 24015,
+          "benign_opaque_post_requests": 5290,
+          "benign_opaque_posts_not_counted": 5290,
+          "location_benign": 331,
+          "benign_requests_with_counted_object": 337,
+          "location_benign_noise": 10
+        }
+      },
+      "sha256": "cdb96aa823c63e83abe7b06c96fcbdbd06ae324283c58517044d4ee1dae72b44"
+    },
+    {
+      "chunk": "c0006-20261101T151907",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 12315,
+          "benign_opaque_post_requests": 2674,
+          "benign_opaque_posts_not_counted": 2674,
+          "location_attack": 26
+        },
+        "other_users": {
+          "benign_http_requests": 20423,
+          "benign_opaque_post_requests": 4513,
+          "benign_opaque_posts_not_counted": 4513,
+          "location_benign": 215,
+          "benign_requests_with_counted_object": 215,
+          "location_benign_noise": 11
+        }
+      },
+      "sha256": "3ebe147582e31b6e64ab009a17dd43597b2b00c501ee80aaa62adfdb40b02e25"
+    },
+    {
+      "chunk": "c0007-20261101T221950",
+      "counts": {
+        "other_users": {
+          "benign_http_requests": 23466,
+          "benign_opaque_post_requests": 5149,
+          "benign_opaque_posts_not_counted": 5149,
+          "location_benign": 293,
+          "benign_requests_with_counted_object": 293,
+          "location_benign_noise": 26
+        },
+        "attacker_pool": {
+          "benign_http_requests": 8541,
+          "benign_opaque_post_requests": 1848,
+          "benign_opaque_posts_not_counted": 1848,
+          "location_attack": 38
+        }
+      },
+      "sha256": "d3d75683f21f4b7d8c554e16d1852ed21a3c5ea85d11fa7f3659a13cb5fa9721"
+    },
+    {
+      "chunk": "c0008-20261102T051917",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 10876,
+          "benign_opaque_post_requests": 2368,
+          "benign_opaque_posts_not_counted": 2368,
+          "location_attack": 35
+        },
+        "other_users": {
+          "benign_http_requests": 21931,
+          "benign_opaque_post_requests": 4826,
+          "benign_opaque_posts_not_counted": 4826,
+          "location_benign": 316,
+          "benign_requests_with_counted_object": 316,
+          "location_benign_noise": 16
+        }
+      },
+      "sha256": "12bbf8b71cc3cf2e11eb07a6fff27c820666541ce50ae628c9da7ac2ad63e9af"
+    },
+    {
+      "chunk": "c0009-20261102T122012",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 9128,
+          "benign_opaque_post_requests": 1973,
+          "benign_opaque_posts_not_counted": 1973,
+          "location_attack": 41
+        },
+        "other_users": {
+          "benign_http_requests": 23087,
+          "benign_opaque_post_requests": 5069,
+          "benign_opaque_posts_not_counted": 5069,
+          "location_benign": 296,
+          "benign_requests_with_counted_object": 296,
+          "location_benign_noise": 12
+        }
+      },
+      "sha256": "8b11473977795396c1eddbda24f49bc7009db3b054e134e42a1c633968e35087"
+    },
+    {
+      "chunk": "c0010-20261102T192339",
+      "counts": {
+        "other_users": {
+          "benign_http_requests": 23348,
+          "benign_opaque_post_requests": 5197,
+          "benign_opaque_posts_not_counted": 5197,
+          "location_benign": 252,
+          "benign_requests_with_counted_object": 252,
+          "location_benign_noise": 19
+        },
+        "attacker_pool": {
+          "benign_http_requests": 9314,
+          "benign_opaque_post_requests": 2038,
+          "benign_opaque_posts_not_counted": 2038,
+          "location_attack": 36
+        }
+      },
+      "sha256": "2dd0cac207fd616b9fecd4c33ff96a18d0f8e901d17c23d3db5ac92ad64d9663"
+    },
+    {
+      "chunk": "c0011-20261103T023003",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 8281,
+          "benign_opaque_post_requests": 1766,
+          "benign_opaque_posts_not_counted": 1766,
+          "location_attack": 44
+        },
+        "other_users": {
+          "benign_http_requests": 24090,
+          "benign_opaque_post_requests": 5333,
+          "benign_opaque_posts_not_counted": 5333,
+          "location_benign": 276,
+          "benign_requests_with_counted_object": 276,
+          "location_benign_noise": 19
+        }
+      },
+      "sha256": "f9ce021d0955dc9a45519c4a28937ddfda8119af6d29c14d0dc921b111499368"
+    },
+    {
+      "chunk": "c0012-20261103T093355",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 9964,
+          "benign_opaque_post_requests": 2176,
+          "benign_opaque_posts_not_counted": 2176,
+          "location_attack": 28
+        },
+        "other_users": {
+          "benign_http_requests": 21459,
+          "benign_opaque_post_requests": 4728,
+          "benign_opaque_posts_not_counted": 4728,
+          "location_benign": 291,
+          "benign_requests_with_counted_object": 292,
+          "location_benign_noise": 13
+        }
+      },
+      "sha256": "51ca060a20d9a827851daee966ed043f84a70dcc51b3ec131ffd53d62a277c47"
+    },
+    {
+      "chunk": "c0013-20261103T164125",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 10728,
+          "benign_opaque_post_requests": 2330,
+          "benign_opaque_posts_not_counted": 2330,
+          "location_attack": 43
+        },
+        "other_users": {
+          "benign_http_requests": 20931,
+          "benign_opaque_post_requests": 4619,
+          "benign_opaque_posts_not_counted": 4619,
+          "location_benign": 226,
+          "benign_requests_with_counted_object": 226,
+          "location_benign_noise": 10
+        }
+      },
+      "sha256": "99259d86b060536e367def5d4bd1a374908959cab733160d47ee4c6169d4569e"
+    },
+    {
+      "chunk": "c0014-20261103T235038",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 11070,
+          "benign_opaque_post_requests": 2388,
+          "benign_opaque_posts_not_counted": 2388,
+          "location_attack": 35
+        },
+        "other_users": {
+          "benign_http_requests": 20631,
+          "benign_opaque_post_requests": 4552,
+          "benign_opaque_posts_not_counted": 4552,
+          "location_benign": 208,
+          "benign_requests_with_counted_object": 208,
+          "location_benign_noise": 15
+        }
+      },
+      "sha256": "787ac1dd95e9b5037d42940345cb8e7be118f1decb038a6d3aaa59494e838a64"
+    },
+    {
+      "chunk": "c0015-20261104T065754",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 11256,
+          "benign_opaque_post_requests": 2450,
+          "benign_opaque_posts_not_counted": 2450,
+          "location_attack": 44
+        },
+        "other_users": {
+          "benign_http_requests": 21447,
+          "benign_opaque_post_requests": 4763,
+          "benign_opaque_posts_not_counted": 4763,
+          "location_benign": 214,
+          "benign_requests_with_counted_object": 214,
+          "location_benign_noise": 8
+        }
+      },
+      "sha256": "65265a0fe44ef115292827de08723c967e57564a58017d123ef6dedcddfa42ad"
+    },
+    {
+      "chunk": "c0016-20261104T140743",
+      "counts": {
+        "other_users": {
+          "benign_http_requests": 21955,
+          "benign_opaque_post_requests": 4875,
+          "benign_opaque_posts_not_counted": 4875,
+          "location_benign_noise": 16,
+          "location_benign": 179,
+          "benign_requests_with_counted_object": 179
+        },
+        "attacker_pool": {
+          "benign_http_requests": 11041,
+          "benign_opaque_post_requests": 2409,
+          "benign_opaque_posts_not_counted": 2409,
+          "location_attack": 36
+        }
+      },
+      "sha256": "f8fa007a9aa250cfdf0beb2daec159daa00e5a962e333c96fa2185e9b37c1a18"
+    },
+    {
+      "chunk": "c0017-20261104T212233",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 11398,
+          "benign_opaque_post_requests": 2502,
+          "benign_opaque_posts_not_counted": 2502,
+          "location_attack": 34
+        },
+        "other_users": {
+          "benign_http_requests": 19739,
+          "benign_opaque_post_requests": 4374,
+          "benign_opaque_posts_not_counted": 4374,
+          "location_benign": 255,
+          "benign_requests_with_counted_object": 255,
+          "location_benign_noise": 8
+        }
+      },
+      "sha256": "eae88e9cf4d63e41e15f78fa873317b048bee048c085417016025b4511e1c255"
+    },
+    {
+      "chunk": "c0018-20261105T043355",
+      "counts": {
+        "other_users": {
+          "benign_http_requests": 25239,
+          "benign_opaque_post_requests": 5573,
+          "benign_opaque_posts_not_counted": 5573,
+          "location_benign": 167,
+          "benign_requests_with_counted_object": 168,
+          "location_benign_noise": 11
+        },
+        "attacker_pool": {
+          "benign_http_requests": 7007,
+          "benign_opaque_post_requests": 1530,
+          "benign_opaque_posts_not_counted": 1530,
+          "location_attack": 38
+        }
+      },
+      "sha256": "1121b490d65b16d836aa8f07776897179dac36ab12334164cc5464982463ad1d"
+    },
+    {
+      "chunk": "c0020-20261106T013308",
+      "counts": {
+        "other_users": {
+          "benign_http_requests": 23670,
+          "benign_opaque_post_requests": 5221,
+          "benign_opaque_posts_not_counted": 5221,
+          "location_benign": 253,
+          "benign_requests_with_counted_object": 253,
+          "location_benign_noise": 10
+        },
+        "attacker_pool": {
+          "benign_http_requests": 8281,
+          "benign_opaque_post_requests": 1819,
+          "benign_opaque_posts_not_counted": 1819,
+          "location_attack": 35
+        }
+      },
+      "sha256": "38567434aee4542a2d23f72614fe6baa52cb863fe00711bd4209196fb2bbe646"
+    },
+    {
+      "chunk": "c0021-20261106T084456",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 8467,
+          "benign_opaque_post_requests": 1830,
+          "benign_opaque_posts_not_counted": 1830,
+          "location_attack": 41
+        },
+        "other_users": {
+          "benign_http_requests": 23322,
+          "benign_opaque_post_requests": 5135,
+          "benign_opaque_posts_not_counted": 5135,
+          "location_benign": 260,
+          "benign_requests_with_counted_object": 260,
+          "location_benign_noise": 14
+        }
+      },
+      "sha256": "006a7c8c5c328ce6a1efb0a51174154c93a9fca1707be0061d3616c9f64b10a3"
+    },
+    {
+      "chunk": "c0022-20261106T160024",
+      "counts": {
+        "attacker_pool": {
+          "benign_http_requests": 10868,
+          "benign_opaque_post_requests": 2369,
+          "benign_opaque_posts_not_counted": 2369,
+          "location_attack": 34
+        },
+        "other_users": {
+          "benign_http_requests": 21248,
+          "benign_opaque_post_requests": 4695,
+          "benign_opaque_posts_not_counted": 4695,
+          "location_benign": 280,
+          "benign_requests_with_counted_object": 281,
+          "location_benign_noise": 16
+        }
+      },
+      "sha256": "6b0dc4fe5a825666d012d433533547d1d39d812336510cb475efcf9b34a2ea60"
+    }
+  ],
+  "limits": "Request-level labels use existing matcher, not independent ownership reconstruction. Covers historical development caches only; no new confirmation inspected. Benign means outside attack/noise run; account-level traffic may overlap in time."
+}
