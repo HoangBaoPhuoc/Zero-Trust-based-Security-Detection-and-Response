@@ -1,0 +1,24 @@
+[aws_gateway] $ sudo wg show
+2026-12-23T06:08:39Z
+interface: wg0
+  listening port: 51820
+
+peer: Mdu5H6****
+  endpoint: ****
+  allowed ips: 10.200.0.2/32, 10.10.4.0/24, 10.10.5.0/24, 192.168.101.0/24, 192.168.102.0/24
+  latest handshake: 1 minute, 39 seconds ago
+  transfer: 1017.76 MiB received, 477.64 MiB sent
+  persistent keepalive: every 25 seconds
+
+[os_gateway] $ sudo wg show
+2026-12-23T06:08:39Z
+interface: wg0
+  listening port: 51356
+
+peer: ViRX9p****
+  endpoint: ****
+  allowed ips: 10.200.0.0/24, 10.10.1.0/24, 10.10.2.0/24, 10.10.3.0/24, 10.42.0.0/16, 10.43.0.0/16
+  latest handshake: 1 minute, 45 seconds ago
+  transfer: 477.68 MiB received, 1017.87 MiB sent
+  persistent keepalive: every 25 seconds
+

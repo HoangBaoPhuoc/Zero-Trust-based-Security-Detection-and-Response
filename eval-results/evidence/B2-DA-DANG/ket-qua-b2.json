@@ -1,0 +1,948 @@
+{
+ "hours": 30.17,
+ "valid": 72,
+ "invalid": [],
+ "verdicts": {
+  "B2U001": {
+   "unknown": 4
+  },
+  "B2U002": {
+   "unknown": 1
+  },
+  "B2U003": {
+   "foreign": 4
+  },
+  "B2U004": {
+   "foreign": 4
+  },
+  "B2U005": {
+   "foreign": 4
+  },
+  "B2U006": {
+   "foreign": 1
+  },
+  "B2U007": {
+   "unknown": 1
+  },
+  "B2U008": {
+   "foreign": 4
+  },
+  "B2U009": {
+   "foreign": 4
+  },
+  "B2U010": {
+   "foreign": 4
+  },
+  "B2U011": {
+   "unknown": 4
+  },
+  "B2U012": {
+   "foreign": 4
+  },
+  "B2U013": {
+   "unknown": 1
+  },
+  "B2U014": {
+   "foreign": 4
+  },
+  "B2U015": {
+   "foreign": 4
+  },
+  "B2U016": {
+   "foreign": 4
+  },
+  "B2U017": {
+   "foreign": 4
+  },
+  "B2U018": {
+   "unknown": 4
+  },
+  "B2U019": {
+   "unknown": 4
+  },
+  "B2U020": {
+   "foreign": 4
+  },
+  "B2U021": {
+   "foreign": 1
+  },
+  "B2U022": {
+   "unknown": 4
+  },
+  "B2U023": {
+   "foreign": 1
+  },
+  "B2U024": {
+   "foreign": 3
+  },
+  "B2U025": {
+   "foreign": 1
+  },
+  "B2U026": {
+   "foreign": 1
+  },
+  "B2U027": {
+   "unknown": 4
+  },
+  "B2U028": {
+   "unknown": 4
+  },
+  "B2U029": {
+   "foreign": 4
+  },
+  "B2U030": {
+   "unknown": 4
+  },
+  "B2U031": {
+   "foreign": 3
+  },
+  "B2U032": {
+   "foreign": 4
+  },
+  "B2U033": {
+   "foreign": 4
+  },
+  "B2U034": {
+   "unknown": 4
+  },
+  "B2U035": {
+   "foreign": 4
+  },
+  "B2U036": {
+   "unknown": 4
+  },
+  "B2U037": {
+   "foreign": 1
+  },
+  "B2U038": {
+   "foreign": 4
+  },
+  "B2U039": {
+   "unknown": 4
+  },
+  "B2U040": {
+   "foreign": 4
+  },
+  "B2U041": {
+   "unknown": 3
+  },
+  "B2U042": {
+   "foreign": 4
+  },
+  "B2U043": {
+   "foreign": 3
+  },
+  "B2U044": {
+   "unknown": 1
+  },
+  "B2U045": {
+   "foreign": 4
+  },
+  "B2U046": {
+   "foreign": 4
+  },
+  "B2U047": {
+   "foreign": 3
+  },
+  "B2U048": {
+   "unknown": 4
+  },
+  "B2U049": {
+   "foreign": 4
+  },
+  "B2U050": {
+   "foreign": 4
+  },
+  "B2U051": {
+   "foreign": 3
+  },
+  "B2U052": {
+   "foreign": 1
+  },
+  "B2U053": {
+   "unknown": 4
+  },
+  "B2U054": {
+   "unknown": 3
+  },
+  "B2U055": {
+   "foreign": 4
+  },
+  "B2U056": {
+   "unknown": 3
+  },
+  "B2U057": {
+   "foreign": 1
+  },
+  "B2U058": {
+   "unknown": 3
+  },
+  "B2U059": {
+   "foreign": 4
+  },
+  "B2U060": {
+   "foreign": 4
+  },
+  "B2U061": {
+   "foreign": 4
+  },
+  "B2U062": {
+   "foreign": 3
+  },
+  "B2U063": {
+   "foreign": 4
+  },
+  "B2U064": {
+   "unknown": 4
+  },
+  "B2U065": {
+   "foreign": 3
+  },
+  "B2U066": {
+   "foreign": 4
+  },
+  "B2U067": {
+   "foreign": 4
+  },
+  "B2U068": {
+   "foreign": 4
+  },
+  "B2U069": {
+   "foreign": 3
+  },
+  "B2U070": {
+   "unknown": 4
+  },
+  "B2U071": {
+   "unknown": 4
+  },
+  "B2U072": {
+   "foreign": 4
+  }
+ },
+ "opened_by_others_before": [
+  "B2U001",
+  "B2U003",
+  "B2U004",
+  "B2U005",
+  "B2U006",
+  "B2U007",
+  "B2U008",
+  "B2U009",
+  "B2U010",
+  "B2U012",
+  "B2U013",
+  "B2U014",
+  "B2U017",
+  "B2U018",
+  "B2U019",
+  "B2U020",
+  "B2U021",
+  "B2U024",
+  "B2U025",
+  "B2U027",
+  "B2U028",
+  "B2U030",
+  "B2U031",
+  "B2U032",
+  "B2U033",
+  "B2U035",
+  "B2U037",
+  "B2U038",
+  "B2U039",
+  "B2U040",
+  "B2U042",
+  "B2U043",
+  "B2U045",
+  "B2U046",
+  "B2U047",
+  "B2U049",
+  "B2U050",
+  "B2U051",
+  "B2U054",
+  "B2U057",
+  "B2U058",
+  "B2U059",
+  "B2U061",
+  "B2U063",
+  "B2U065",
+  "B2U066",
+  "B2U067",
+  "B2U068",
+  "B2U069",
+  "B2U071",
+  "B2U072"
+ ],
+ "criterion": {
+  "rule": "XGBoost alone: at least 80% of the valid units and at most 5 false alerts/day",
+  "met": true
+ },
+ "ways": {
+  "1 ownership check": {
+   "caught": 48,
+   "units": 72,
+   "ci95": [
+    55.2,
+    76.5
+   ],
+   "caught_strict": 48,
+   "by_kind": {
+    "burst": [
+     8,
+     12
+    ],
+    "single": [
+     8,
+     12
+    ],
+    "slow": [
+     8,
+     12
+    ],
+    "scan": [
+     8,
+     12
+    ],
+    "interleave": [
+     8,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     0,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U001",
+    "B2U002",
+    "B2U007",
+    "B2U011",
+    "B2U013",
+    "B2U018",
+    "B2U019",
+    "B2U022",
+    "B2U027",
+    "B2U028",
+    "B2U030",
+    "B2U034",
+    "B2U036",
+    "B2U039",
+    "B2U041",
+    "B2U044",
+    "B2U048",
+    "B2U053",
+    "B2U054",
+    "B2U056",
+    "B2U058",
+    "B2U064",
+    "B2U070",
+    "B2U071"
+   ],
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    2.93
+   ],
+   "by_user": {},
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "2 ownership check + XGBoost": {
+   "caught": 69,
+   "units": 72,
+   "ci95": [
+    88.5,
+    98.6
+   ],
+   "caught_strict": 69,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     10,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     11,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     9,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U041",
+    "B2U044"
+   ],
+   "false_alerts": 4,
+   "per_day": 3.18,
+   "per_day_ci95": [
+    0.87,
+    8.15
+   ],
+   "by_user": {
+    "victim01": 1,
+    "victim06": 2,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "3 ownership check + Random Forest": {
+   "caught": 70,
+   "units": 72,
+   "ci95": [
+    90.4,
+    99.2
+   ],
+   "caught_strict": 70,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     11,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     11,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U041",
+    "B2U044"
+   ],
+   "false_alerts": 5,
+   "per_day": 3.98,
+   "per_day_ci95": [
+    1.29,
+    9.28
+   ],
+   "by_user": {
+    "victim01": 1,
+    "victim06": 2,
+    "victim03": 1,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "4 ownership check + history rule": {
+   "caught": 58,
+   "units": 72,
+   "ci95": [
+    70.0,
+    88.0
+   ],
+   "caught_strict": 58,
+   "by_kind": {
+    "burst": [
+     10,
+     12
+    ],
+    "single": [
+     10,
+     12
+    ],
+    "slow": [
+     10,
+     12
+    ],
+    "scan": [
+     10,
+     12
+    ],
+    "interleave": [
+     10,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U011",
+    "B2U022",
+    "B2U034",
+    "B2U036",
+    "B2U041",
+    "B2U044",
+    "B2U048",
+    "B2U053",
+    "B2U054",
+    "B2U056",
+    "B2U058",
+    "B2U064",
+    "B2U070"
+   ],
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    2.93
+   ],
+   "by_user": {},
+   "owner_first_openings_alerted": [
+    2,
+    37
+   ]
+  },
+  "5 ownership check + any first opening": {
+   "caught": 68,
+   "units": 72,
+   "ci95": [
+    86.6,
+    97.8
+   ],
+   "caught_strict": 68,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     12,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     24,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U041",
+    "B2U054",
+    "B2U056",
+    "B2U058"
+   ],
+   "false_alerts": 60,
+   "per_day": 47.73,
+   "per_day_ci95": [
+    36.42,
+    61.44
+   ],
+   "by_user": {
+    "victim11": 2,
+    "victim03": 5,
+    "victim10": 4,
+    "victim08": 5,
+    "victim07": 10,
+    "victim05": 5,
+    "victim09": 4,
+    "victim12": 5,
+    "victim01": 8,
+    "victim06": 6,
+    "victim02": 4,
+    "victim04": 2
+   },
+   "owner_first_openings_alerted": [
+    37,
+    37
+   ]
+  },
+  "6 XGBoost alone (primary)": {
+   "caught": 61,
+   "units": 72,
+   "ci95": [
+    74.7,
+    91.2
+   ],
+   "caught_strict": 61,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     7,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     6,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     9,
+     12
+    ],
+    "fresh": [
+     17,
+     24
+    ],
+    "vehicle": [
+     23,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U023",
+    "B2U024",
+    "B2U026",
+    "B2U041",
+    "B2U044",
+    "B2U047",
+    "B2U051",
+    "B2U052",
+    "B2U062",
+    "B2U069"
+   ],
+   "false_alerts": 5,
+   "per_day": 3.98,
+   "per_day_ci95": [
+    1.29,
+    9.28
+   ],
+   "by_user": {
+    "victim11": 1,
+    "victim01": 1,
+    "victim06": 2,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "7 Random Forest alone": {
+   "caught": 64,
+   "units": 72,
+   "ci95": [
+    79.6,
+    94.3
+   ],
+   "caught_strict": 64,
+   "by_kind": {
+    "burst": [
+     12,
+     12
+    ],
+    "single": [
+     8,
+     12
+    ],
+    "slow": [
+     12,
+     12
+    ],
+    "scan": [
+     12,
+     12
+    ],
+    "interleave": [
+     12,
+     12
+    ],
+    "repeated": [
+     8,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     12,
+     12
+    ],
+    "old_never": [
+     10,
+     12
+    ],
+    "fresh": [
+     18,
+     24
+    ],
+    "vehicle": [
+     24,
+     24
+    ]
+   },
+   "missed": [
+    "B2U023",
+    "B2U026",
+    "B2U041",
+    "B2U044",
+    "B2U047",
+    "B2U051",
+    "B2U052",
+    "B2U062"
+   ],
+   "false_alerts": 25,
+   "per_day": 19.89,
+   "per_day_ci95": [
+    12.87,
+    29.36
+   ],
+   "by_user": {
+    "merchant01": 20,
+    "victim01": 1,
+    "victim06": 2,
+    "victim03": 1,
+    "victim07": 1
+   },
+   "owner_first_openings_alerted": [
+    1,
+    37
+   ]
+  },
+  "8 history rule alone": {
+   "caught": 42,
+   "units": 72,
+   "ci95": [
+    46.8,
+    69.0
+   ],
+   "caught_strict": 42,
+   "by_kind": {
+    "burst": [
+     9,
+     12
+    ],
+    "single": [
+     7,
+     12
+    ],
+    "slow": [
+     9,
+     12
+    ],
+    "scan": [
+     10,
+     12
+    ],
+    "interleave": [
+     7,
+     12
+    ],
+    "repeated": [
+     0,
+     12
+    ]
+   },
+   "by_object": {
+    "old_opened": [
+     10,
+     12
+    ],
+    "old_never": [
+     0,
+     12
+    ],
+    "fresh": [
+     12,
+     24
+    ],
+    "vehicle": [
+     20,
+     24
+    ]
+   },
+   "missed": [
+    "B2U002",
+    "B2U011",
+    "B2U015",
+    "B2U016",
+    "B2U022",
+    "B2U023",
+    "B2U024",
+    "B2U026",
+    "B2U029",
+    "B2U031",
+    "B2U034",
+    "B2U036",
+    "B2U041",
+    "B2U043",
+    "B2U044",
+    "B2U047",
+    "B2U048",
+    "B2U051",
+    "B2U052",
+    "B2U053",
+    "B2U054",
+    "B2U055",
+    "B2U056",
+    "B2U058",
+    "B2U060",
+    "B2U062",
+    "B2U064",
+    "B2U065",
+    "B2U069",
+    "B2U070"
+   ],
+   "false_alerts": 72,
+   "per_day": 57.28,
+   "per_day_ci95": [
+    44.81,
+    72.13
+   ],
+   "by_user": {
+    "merchant01": 72
+   },
+   "owner_first_openings_alerted": [
+    2,
+    37
+   ]
+  }
+ },
+ "xgb_vs_rf": {
+  "only_xgb": 0,
+  "only_rf": 3,
+  "mcnemar_exact_p": 0.25
+ },
+ "rf_thr": 0.38864650942450946,
+ "xgb_thr": 0.8345239909291163
+}

@@ -1,0 +1,2 @@
+{'bff:session:*': 589, 'objgrant:report:*': 187, 'objgrant:vehicle:*': 13}
+session fields: {'email': 'co gia tri', 'username': 'co gia tri', 'roles': 'co gia tri', 'acr': 'co gia tri', 'access_token': 'co gia tri', 'refresh_token': 'co gia tri', 'crapi_token': 'co gia tri', 'crapi_token_exp': 'co gia tri', 'client_id': 'co gia tri', 'device_id': 'co gia tri', 'device_trust': 'co gia tri', 'device_posture': 'co gia tri', 'logged_in_at': 'co gia tri'}

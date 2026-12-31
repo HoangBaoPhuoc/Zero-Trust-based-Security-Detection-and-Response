@@ -1,0 +1,20 @@
+$ spire-server entry show   # ctx-aws
+spiffe://ztlab.local/aws/bff                         TTL=14400    k8s:ns:crapi k8s:sa:bff
+spiffe://ztlab.local/aws/crapi-community             TTL=14400    k8s:ns:crapi k8s:sa:crapi-community
+spiffe://ztlab.local/aws/crapi-web                   TTL=14400    k8s:ns:crapi k8s:sa:crapi-web
+spiffe://ztlab.local/aws/crapi-workshop              TTL=14400    k8s:ns:crapi k8s:sa:crapi-workshop
+spiffe://ztlab.local/aws/edge-gateway                TTL=14400    k8s:ns:istio-system k8s:sa:istio-ingressgateway-service-account
+spiffe://ztlab.local/aws/opa                         TTL=14400    k8s:ns:crapi k8s:sa:opa
+spiffe://ztlab.local/aws/opa-jwks-fetcher            TTL=14400    k8s:ns:crapi k8s:sa:opa-jwks-fetcher
+spiffe://ztlab.local/aws/prometheus                  TTL=14400    k8s:ns:monitoring k8s:sa:prometheus
+spiffe://ztlab.local/aws/waf                         TTL=14400    k8s:ns:crapi k8s:sa:waf
+spiffe://ztlab.local/nodes/aws-k3s                   TTL=default  k8s_psat:cluster:aws-k3s
+
+$ spire-server entry show   # ctx-openstack
+spiffe://ztlab.local/nodes/os-k3s                    TTL=default  k8s_psat:cluster:os-k3s
+spiffe://ztlab.local/openstack/crapi-identity        TTL=14400    k8s:ns:crapi k8s:sa:crapi-identity
+spiffe://ztlab.local/openstack/crapi-seed            TTL=14400    k8s:ns:crapi k8s:sa:crapi-seed
+spiffe://ztlab.local/openstack/kc-admin-setup        TTL=14400    k8s:ns:identity k8s:sa:kc-admin-setup
+spiffe://ztlab.local/openstack/keycloak              TTL=14400    k8s:ns:identity k8s:sa:keycloak
+spiffe://ztlab.local/openstack/opa                   TTL=14400    k8s:ns:crapi k8s:sa:opa
+

@@ -1,0 +1,63 @@
+# Đối chiếu ảnh chụp sau khối 4 (2026-12-25T12:47:38Z). Script: scripts/k8s_compare.py
+
+== so với snapshot-before
+aws bước ở mục 4 mất 1
+aws bước ở mục 4 thêm 3
+aws bước ở mục 4 đổi 13
+aws tự nhiên mất 21
+aws tự nhiên thêm 30
+aws tự nhiên đổi 11
+openstack bước ở mục 4 mất 1
+openstack bước ở mục 4 thêm 2
+openstack bước ở mục 4 đổi 7
+openstack tự nhiên mất 13
+openstack tự nhiên thêm 15
+openstack tự nhiên đổi 8
+-- bước ở mục 4
+  aws configmaps crapi/opa-jwks-data đổi | 4.2 / 4.6 chính sách OPA
+  aws configmaps crapi/opa-owners-data đổi | 4.2 / 4.6 chính sách OPA
+  aws configmaps crapi/opa-policies-crapi đổi | 4.2 / 4.6 chính sách OPA
+  aws configmaps plg-stack/grafana-alerting đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws configmaps plg-stack/grafana-dashboards đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws configmaps plg-stack/loki-config đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws configmaps plg-stack/promtail-config đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws daemonsets plg-stack/promtail đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws deployments crapi/bff đổi | 4.2 / 4.6 OPA, BFF
+  aws deployments plg-stack/grafana đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws deployments plg-stack/incident-analyzer đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws deployments plg-stack/loki đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  aws envoyfilters istio-system/edge-gateway-connection-log thêm | 4.3 log bắt tay TLS
+  aws networkpolicies crapi/aws-crapi-allow-baseline mất | 4.4 / 4.5 NetworkPolicy
+  aws networkpolicies crapi/aws-crapi-allow-baseline-egress thêm | 4.4 / 4.5 NetworkPolicy
+  aws networkpolicies crapi/aws-crapi-allow-baseline-ingress thêm | 4.4 / 4.5 NetworkPolicy
+  aws networkpolicies crapi/aws-pod-waf đổi | 4.4 / 4.5 NetworkPolicy
+  openstack configmaps crapi/opa-jwks-data đổi | 4.2 / 4.6 chính sách OPA
+  openstack configmaps crapi/opa-policies-crapi đổi | 4.2 / 4.6 chính sách OPA
+  openstack configmaps plg-stack/promtail-config đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  openstack daemonsets plg-stack/promtail đổi | 4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer
+  openstack networkpolicies crapi/os-crapi-allow-baseline mất | 4.4 / 4.5 NetworkPolicy
+  openstack networkpolicies crapi/os-crapi-allow-baseline-egress thêm | 4.4 / 4.5 NetworkPolicy
+  openstack networkpolicies crapi/os-crapi-allow-baseline-ingress thêm | 4.4 / 4.5 NetworkPolicy
+  openstack networkpolicies crapi/os-pod-crapi-identity đổi | 4.4 / 4.5 NetworkPolicy
+  openstack networkpolicies crapi/os-pod-postgresdb đổi | 4.4 / 4.5 NetworkPolicy
+  openstack networkpolicies identity/os-pod-keycloak đổi | 4.5 NetworkPolicy
+-- chưa rõ
+
+== so với snapshot-sau-khoi3
+aws bước ở mục 4 đổi 2
+aws tự nhiên mất 14
+aws tự nhiên thêm 15
+aws tự nhiên đổi 1
+openstack bước ở mục 4 đổi 1
+openstack tự nhiên mất 10
+openstack tự nhiên thêm 10
+-- bước ở mục 4
+  aws configmaps crapi/opa-jwks-data đổi | 4.2 / 4.6 chính sách OPA
+  aws configmaps crapi/opa-owners-data đổi | 4.2 / 4.6 chính sách OPA
+  openstack configmaps crapi/opa-jwks-data đổi | 4.2 / 4.6 chính sách OPA
+-- chưa rõ
+
+Ghi chú: giữa khối 3 và cuối khối 4 chỉ có hai ConfigMap dữ liệu của OPA đổi. Trình ghi chúng (managedFields):
+ctx-aws opa-jwks-data [('kubectl-client-side-apply', '2026-12-25T12:45:07Z')]
+ctx-aws opa-owners-data [('kubectl-client-side-apply', '2026-12-25T12:47:01Z')]
+ctx-openstack opa-jwks-data [('kubectl-client-side-apply', '2026-12-25T12:47:14Z')]

@@ -1,0 +1,38 @@
+$ kubectl --context ctx-openstack get nodes
+NAME              VERSION        CPU   MEM         TYPE   READY
+os-k3s-master     v1.29.3+k3s1   2     4005692Ki   k3s    True
+os-k3s-worker-2   v1.29.3+k3s1   2     4005692Ki   k3s    True
+os-k3s-worker-1   v1.29.3+k3s1   2     4005692Ki   k3s    True
+
+$ kubectl --context ctx-openstack get pods -A --field-selector=status.phase=Running
+NAMESPACE            NAME                                      STATUS    NODE
+kube-system          local-path-provisioner-6c86858495-7nw2c   Running   os-k3s-master
+kube-system          svclb-traefik-24e18526-4rhj9              Running   os-k3s-master
+kube-system          metrics-server-54fd9b65b-fnfjv            Running   os-k3s-master
+spire                spire-server-b9966b8ff-874l5              Running   os-k3s-master
+spire                spire-agent-bqnvm                         Running   os-k3s-master
+crapi                postgresdb-0                              Running   os-k3s-master
+kube-system          svclb-traefik-24e18526-jj9sq              Running   os-k3s-worker-1
+spire                spire-agent-7vwzt                         Running   os-k3s-worker-1
+spire                spire-agent-l72v2                         Running   os-k3s-worker-2
+kube-system          svclb-traefik-24e18526-6vnmb              Running   os-k3s-worker-2
+plg-stack            promtail-z69tm                            Running   os-k3s-worker-2
+plg-stack            promtail-ckgzv                            Running   os-k3s-worker-1
+kube-system          traefik-f4564c4f4-6d5fl                   Running   os-k3s-worker-2
+identity             keycloak-db-f6fcc7d7b-ls87s               Running   os-k3s-worker-2
+identity             keycloak-686776d896-k87qb                 Running   os-k3s-worker-2
+identity-directory   openldap-8557dc9db9-v6md8                 Running   os-k3s-worker-2
+istio-system         istiod-5b5f9d687f-pn6gg                   Running   os-k3s-master
+kube-system          coredns-6c759c495b-kklgf                  Running   os-k3s-worker-1
+crapi                mailhog-5649b555b5-czmkm                  Running   os-k3s-worker-1
+crapi                opa-server-7bc6dd5fd-j4lf6                Running   os-k3s-worker-2
+crapi                opa-server-7bc6dd5fd-dwwvr                Running   os-k3s-worker-1
+crapi                opa-server-7bc6dd5fd-zrkhk                Running   os-k3s-master
+crapi                crapi-identity-66c9d6bf75-wjdbs           Running   os-k3s-worker-1
+plg-stack            promtail-qx95d                            Running   os-k3s-master
+
+$ kubectl --context ctx-openstack get pods -A --field-selector=status.phase!=Running,status.phase!=Succeeded
+NAMESPACE   NAME                                  STATUS   NODE
+spire       security-healthcheck-29932569-f2vq5   Failed   os-k3s-worker-2
+spire       security-healthcheck-29932570-6rrg6   Failed   os-k3s-worker-2
+spire       security-healthcheck-29932568-8vdw6   Failed   os-k3s-worker-2

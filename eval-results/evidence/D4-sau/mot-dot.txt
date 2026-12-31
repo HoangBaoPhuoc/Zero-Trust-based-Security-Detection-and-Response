@@ -1,0 +1,15 @@
+# D4 dot 1: victim14, dat hang khi chua OTP; 05:06:45-05:07:18 UTC
+  05:06:45 POST   /workshop/api/shop/orders  ->  401 step_up_required
+  05:06:49 POST   /workshop/api/shop/orders  ->  401 step_up_required
+  05:06:52 POST   /workshop/api/shop/orders  ->  401 step_up_required
+  05:06:55 POST   /workshop/api/shop/orders  ->  401 step_up_required
+  ... tong: 10/10 bi tu choi; 10 decision log; 10 bff-audit
+
+[decision log OPA cua PDP]
+  {"timestamp": "2026-12-24T05:06:46.061Z", "x_request_id": "ccfa200b-83c0-4da6-8cc6-3bc3c998b965",
+  "source": "aws/bff", "destination": "aws/crapi-workshop", "method": "POST", "path":
+  "/workshop/api/shop/orders", "user": "victim14", "allowed": false, "deny_reason": "step_up_required"}
+
+[bff-audit]
+  {"ts": 1798088806.0640566, "event": "step_up_required", "username": "victim14", "method": "POST",
+  "path": "/workshop/api/shop/orders", "decided_by": "pdp"}

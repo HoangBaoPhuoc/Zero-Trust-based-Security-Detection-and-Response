@@ -1,0 +1,72 @@
+[
+ {
+  "rate": 10,
+  "cloud": "aws",
+  "n": 1079,
+  "handler_p50": 0.581,
+  "handler_p95": 0.839,
+  "handler_p99": 2.081,
+  "eval_p50": 0.449,
+  "eval_p95": 0.634,
+  "eval_p99": 1.121,
+  "dec_per_s": 30.0,
+  "cpu": 0.0466,
+  "mem_mib": 94.9
+ },
+ {
+  "rate": 25,
+  "cloud": "aws",
+  "n": 2706,
+  "handler_p50": 0.569,
+  "handler_p95": 0.861,
+  "handler_p99": 1.712,
+  "eval_p50": 0.441,
+  "eval_p95": 0.649,
+  "eval_p99": 1.074,
+  "dec_per_s": 75.2,
+  "cpu": 0.1131,
+  "mem_mib": 95.3
+ },
+ {
+  "rate": 50,
+  "cloud": "aws",
+  "n": 5422,
+  "handler_p50": 0.524,
+  "handler_p95": 0.844,
+  "handler_p99": 1.719,
+  "eval_p50": 0.409,
+  "eval_p95": 0.645,
+  "eval_p99": 1.37,
+  "dec_per_s": 150.6,
+  "cpu": 0.2406,
+  "mem_mib": 96.2
+ },
+ {
+  "rate": 60,
+  "cloud": "aws",
+  "n": 6481,
+  "handler_p50": 0.515,
+  "handler_p95": 1.23,
+  "handler_p99": 5.804,
+  "eval_p50": 0.405,
+  "eval_p95": 0.844,
+  "eval_p99": 2.519,
+  "dec_per_s": 180.0,
+  "cpu": 0.255,
+  "mem_mib": 98.0
+ },
+ {
+  "rate": 75,
+  "cloud": "aws",
+  "n": 5183,
+  "handler_p50": 0.504,
+  "handler_p95": 1.529,
+  "handler_p99": 4.087,
+  "eval_p50": 0.401,
+  "eval_p95": 1.185,
+  "eval_p99": 3.51,
+  "dec_per_s": 216.0,
+  "cpu": 0.3232,
+  "mem_mib": 97.4
+ }
+]

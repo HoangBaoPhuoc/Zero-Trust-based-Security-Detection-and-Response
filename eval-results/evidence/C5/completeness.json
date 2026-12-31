@@ -1,0 +1,71 @@
+{
+ "taken": "2026-12-23T06:52:58Z",
+ "span": {
+  "pod/opa-server-978bbdf78-zgvxm": [
+   "2026-12-23T06:49:58.085323602Z",
+   "2026-12-23T06:52:52.023660935Z"
+  ],
+  "pod/opa-server-978bbdf78-vqc25": [
+   "2026-12-23T06:47:53.748825769Z",
+   "2026-12-23T06:52:52.541886989Z"
+  ],
+  "pod/opa-server-978bbdf78-tzpqw": [
+   "2026-12-23T06:35:15.689993314Z",
+   "2026-12-23T06:52:55.069034393Z"
+  ],
+  "pod/opa-server-7bc6dd5fd-j4lf6": [
+   "2026-12-23T06:10:49.753975456Z",
+   "2026-12-23T06:52:56.839537427Z"
+  ],
+  "pod/opa-server-7bc6dd5fd-dwwvr": [
+   "2026-12-23T06:13:15.795350874Z",
+   "2026-12-23T06:52:55.940130821Z"
+  ],
+  "pod/opa-server-7bc6dd5fd-zrkhk": [
+   "2026-12-23T06:22:02.671553813Z",
+   "2026-12-23T06:52:57.887129025Z"
+  ]
+ },
+ "groups": {
+  "ctx-aws / cho phep": {
+   "n": 3515,
+   "ben_goi": 3515,
+   "dich": 3515,
+   "tai_nguyen": 3515,
+   "hanh_dong": 3515,
+   "quyet_dinh": 3515,
+   "thoi_diem": 3515,
+   "du_ca_6": 3515,
+   "co_nguoi_dung": 939,
+   "bff_goi": 965,
+   "bff_co_nguoi_dung": 939
+  },
+  "ctx-openstack / cho phep": {
+   "n": 5478,
+   "ben_goi": 5478,
+   "dich": 5478,
+   "tai_nguyen": 5478,
+   "hanh_dong": 5478,
+   "quyet_dinh": 5478,
+   "thoi_diem": 5478,
+   "du_ca_6": 5478,
+   "co_nguoi_dung": 694,
+   "bff_goi": 1243,
+   "bff_co_nguoi_dung": 694
+  },
+  "ctx-openstack / tu choi": {
+   "n": 2,
+   "ben_goi": 2,
+   "dich": 2,
+   "tai_nguyen": 2,
+   "hanh_dong": 2,
+   "quyet_dinh": 2,
+   "thoi_diem": 2,
+   "du_ca_6": 2,
+   "co_nguoi_dung": 2,
+   "bff_goi": 2,
+   "bff_co_nguoi_dung": 2
+  }
+ },
+ "distinct_key_orders": 1
+}

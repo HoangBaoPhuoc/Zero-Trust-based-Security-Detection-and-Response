@@ -1,0 +1,74 @@
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu22: Reading...
+aws_vpc.ztlab: Refreshing state... [id=vpc-0701591cb40017139]
+aws_eip.wg_gateway: Refreshing state... [id=eipalloc-0605a519cdd285726]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+data.aws_ami.ubuntu22: Read complete after 1s [id=ami-0f648da0ba12fabbf]
+aws_subnet.restricted_b: Refreshing state... [id=subnet-0b127189f4b79af6a]
+aws_security_group.sg_management: Refreshing state... [id=sg-0e57e15b4ff3a4309]
+aws_subnet.dmz: Refreshing state... [id=subnet-0eae064aaefcd29c1]
+aws_internet_gateway.ztlab: Refreshing state... [id=igw-03d90df2084591afc]
+aws_subnet.management: Refreshing state... [id=subnet-00d220b4da3350af7]
+aws_subnet.private: Refreshing state... [id=subnet-012461e53879df1aa]
+aws_subnet.restricted_a: Refreshing state... [id=subnet-0abc3b3597e66137b]
+aws_security_group.sg_dmz: Refreshing state... [id=sg-0e5f46d325fcf6d60]
+aws_security_group.sg_restricted: Refreshing state... [id=sg-0d97a48dc97331207]
+aws_route_table.public: Refreshing state... [id=rtb-05ad24053349d12b8]
+aws_instance.aws_bastion: Refreshing state... [id=i-01c90279110f11e43]
+aws_instance.aws_siem: Refreshing state... [id=i-0c0d9c52e96455d37]
+aws_instance.aws_gateway: Refreshing state... [id=i-0f4911827002e15ec]
+aws_security_group.sg_private: Refreshing state... [id=sg-02d24195f977ab19b]
+aws_route_table_association.management: Refreshing state... [id=rtbassoc-0bc85d15c6cf43b2a]
+aws_route_table_association.dmz: Refreshing state... [id=rtbassoc-0ff0ed0a8daa55d0b]
+aws_instance.aws_k3s_master: Refreshing state... [id=i-0adb2ede349a3b489]
+aws_instance.aws_security: Refreshing state... [id=i-0f8e6fdbdb37c8188]
+aws_instance.aws_k3s_worker_1: Refreshing state... [id=i-0e6eeb2b9f325a9ab]
+aws_instance.aws_k3s_worker_2: Refreshing state... [id=i-01846dc216d895c1b]
+aws_eip_association.wg_eip_assoc: Refreshing state... [id=eipassoc-0a0205c2d2c23d3ab]
+aws_route_table.private_egress: Refreshing state... [id=rtb-0755f6bb6b707b13b]
+aws_route_table_association.private: Refreshing state... [id=rtbassoc-087c3a6bea6d5e1d2]
+aws_route_table_association.restricted_b: Refreshing state... [id=rtbassoc-01d674e41a03b6aeb]
+aws_route_table_association.restricted_a: Refreshing state... [id=rtbassoc-0390ba78f09ee4fa7]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_instance.aws_gateway has changed
+  ~ resource "aws_instance" "aws_gateway" {
+        id                                   = "i-0f4911827002e15ec"
+      ~ public_ip                            = "<ip>" -> "<ip>"
+        tags                                 = {
+            "Name" = "aws-gateway"
+            "Role" = "wg-server"
+        }
+        # (38 unchanged attributes hidden)
+
+        # (8 unchanged blocks hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Changes to Outputs:
+  ~ aws_instances           = {
+      ~ aws_gateway      = {
+            id         = "i-0f4911827002e15ec"
+          ~ public_ip  = "<ip>" -> "<ip>"
+            # (4 unchanged attributes hidden)
+        }
+        # (6 unchanged attributes hidden)
+    }
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

@@ -1,0 +1,81 @@
+# He thong cuoi, 2026-12-26T06:58:24Z
+commit (nhanh fix/zt-enforcement): 911dc4689968d088710b9033f8d4fecc70d3054c
+BFF main.py trong pod: 362c17e7efe8a80723b2359b5e0efefaed276b641fb652aad71d0b9fdd14ea18
+[DAT ] ctx-aws NetworkPolicy eval-tmp-*: 0
+[DAT ] ctx-aws pod co nhan eval=true: 0
+[DAT ] ctx-aws pod thu (probe, npprobe): 0
+[DAT ] ctx-aws OPA san sang: 3
+[DAT ] ctx-openstack NetworkPolicy eval-tmp-*: 0
+[DAT ] ctx-openstack pod co nhan eval=true: 0
+[DAT ] ctx-openstack pod thu (probe, npprobe): 0
+[DAT ] ctx-openstack OPA san sang: 3
+[DAT ] ctx-openstack user_gate_enforced: user_gate_enforced := true
+[DAT ] ZT_ENFORCE_AT: pdp
+[DAT ] canh bao bao mat dang keu: 0
+
+# anh dang chay (ma bam)
+ctx-aws crapi bff docker.io/ztlab/bff:zt-20261223 sha256:22bd133f055596dbf6f7c36c9cc8ab70fca790091d6f5dc53ce661c4a05de3cc
+ctx-aws crapi crapi-community sha256:caa0f1024ba08b131b2cd73964501d690c29a9927ff21120fdd91eadf738fe35 sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e
+ctx-aws crapi crapi-web sha256:c1dbe7743d9cbad681486b03c831c9853cd16b2a518ed4c8090c7a95ade4ed68 sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151
+ctx-aws crapi crapi-workshop sha256:0a04c90fd5a58a316dd6e43addb2d7b90d1ff1524f6c47e46068f661b69965c8 sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815
+ctx-aws crapi istio-proxy docker.io/istio/proxyv2:1.22.3 sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f
+ctx-aws crapi mongodb sha256:0010f63d26952bd3960fac5513c64a1cf7d6299f31fa7b54ac1b36633ee04333 sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+ctx-aws crapi opa sha256:d85fdcbea5fb538125be308165fc3798b322a5d7c1483228f9d213fab335df81 sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517
+ctx-aws crapi redis docker.io/library/redis:7-alpine sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+ctx-aws crapi waf sha256:6369f705a981e74573dfeffb027b54423bfa67be21a55f36df8ad2d101aea440 sha256:1503b5ab7b8f8799d1525cd2a1690dfcdd5cc251a705523aa5783dd20e038b1b
+ctx-aws gatekeeper-system manager docker.io/openpolicyagent/gatekeeper:v3.16.3 sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd
+ctx-aws istio-system discovery docker.io/istio/pilot:1.22.3 sha256:6964e8fbca921fb1c5a3d27ea953a8eaa0ca0051a2c8fcdb8a96870027ef3153
+ctx-aws istio-system istio-proxy docker.io/istio/proxyv2:1.22.3 sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f
+ctx-aws kube-system coredns docker.io/rancher/mirrored-coredns-coredns:1.10.1 sha256:a11fafae1f8037cbbd66c5afa40ba2423936b72b4fd50a7034a7e8b955163594
+ctx-aws kube-system lb-tcp-443 docker.io/rancher/klipper-lb:v0.4.7 sha256:558dcf96bf0800d9977ef46dca18411752618cd9dd06daeb99460c0a301d0a60
+ctx-aws kube-system lb-tcp-80 docker.io/rancher/klipper-lb:v0.4.7 sha256:558dcf96bf0800d9977ef46dca18411752618cd9dd06daeb99460c0a301d0a60
+ctx-aws kube-system local-path-provisioner docker.io/rancher/local-path-provisioner:v0.0.26 sha256:aee53cadc62bd023911e7f077877d047c5b3c269f9bba25724d558654f43cea0
+ctx-aws kube-system metrics-server docker.io/rancher/mirrored-metrics-server:v0.7.0 sha256:20b8b36f8cac9e25aa2a0ff35147b13643bfec603e7e7480886632330a3bbc59
+ctx-aws kube-system traefik docker.io/rancher/mirrored-library-traefik:2.10.5 sha256:ca9c8fbe001070c546a75184e3fd7f08c3e47dfc1e89bff6fe2edd302accfaec
+ctx-aws monitoring istio-proxy docker.io/istio/proxyv2:1.22.3 sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f
+ctx-aws monitoring prometheus docker.io/prom/prometheus:v2.51.0 sha256:5ccad477d0057e62a7cd1981ffcc43785ac10c5a35522dc207466ff7e7ec845f
+ctx-aws plg-stack grafana docker.io/grafana/grafana:11.3.0 sha256:a0f881232a6fb71a0554a47d0fe2203b6888fe77f4cefb7ea62bed7eb54e13c3
+ctx-aws plg-stack incident-analyzer docker.io/ztlab/incident-analyzer:zt-20261223 sha256:bebe338165866e77274d7e3fc4e35145c27c87148c27ab3536198ccc9be94ac4
+ctx-aws plg-stack loki docker.io/grafana/loki:3.1.0 sha256:d947e68a84d9e44915dfa08c3bec27e2124efd5ba6c83443eb53578101ec69e3
+ctx-aws plg-stack mailhog sha256:8f618523cb05dc89f89ae4022203ceeabd80fa32e5becdcfcff92a93a13b8ebc sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd
+ctx-aws plg-stack promtail docker.io/grafana/promtail:3.1.0 sha256:b3db8e7b1cba0e8c45ce2ae72ebddfd88ebdcae86383f1680edf0074e9010ff6
+ctx-aws spire spire-agent ghcr.io/spiffe/spire-agent:1.9.4 sha256:66d73a745b3875f7e68f0dd48de9924231aab9a79a632f98f5c9479f95688110
+ctx-aws spire spire-server ghcr.io/spiffe/spire-server:1.9.4 sha256:6936324dacd7dcd800dec0641db8f0e48c75204b2dfbb21201b111ef2e2490a8
+ctx-aws vault vault docker.io/hashicorp/vault:1.17 sha256:74a4ab138ab5d64725e89cd9a9c73f7040c7fe49e98b71697b275ca9a69919df
+ctx-openstack crapi crapi-identity sha256:0869b43be5fd102c7be09c2292a32e13d93a5a70a4e982f0d731a98c6afb2eb3 sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260
+ctx-openstack crapi istio-proxy docker.io/istio/proxyv2:1.22.3 sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f
+ctx-openstack crapi mailhog sha256:8f618523cb05dc89f89ae4022203ceeabd80fa32e5becdcfcff92a93a13b8ebc sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd
+ctx-openstack crapi opa sha256:d85fdcbea5fb538125be308165fc3798b322a5d7c1483228f9d213fab335df81 sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517
+ctx-openstack crapi postgres sha256:e76c61fbfe270124339a11ae4e3861577f2be79fb211227e84b291a32fa9a403 sha256:156f0b253fd61366d5fc2107ad45955027d5612f695a8436ce20167f3fa79bff
+ctx-openstack identity istio-proxy docker.io/istio/proxyv2:1.22.3 sha256:36b52aff95b8bbf0a8e65941abb23d4b01fd58678a29adce7a8cd2eb019e937f
+ctx-openstack identity keycloak quay.io/keycloak/keycloak:24.0.3 sha256:4d6f22991266b4c4b0b1924f5f91a4e6197e33100e5eac504a490ae78495c7e0
+ctx-openstack identity postgres docker.io/library/postgres:16-alpine sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+ctx-openstack identity-directory openldap docker.io/osixia/openldap:1.5.0 sha256:18742e9c449c9c1afe129d3f2f3ee15fb34cc43e5f940a20f3399728f41d7c28
+ctx-openstack istio-system discovery docker.io/istio/pilot:1.22.3 sha256:6964e8fbca921fb1c5a3d27ea953a8eaa0ca0051a2c8fcdb8a96870027ef3153
+ctx-openstack kube-system coredns docker.io/rancher/mirrored-coredns-coredns:1.10.1 sha256:a11fafae1f8037cbbd66c5afa40ba2423936b72b4fd50a7034a7e8b955163594
+ctx-openstack kube-system lb-tcp-443 docker.io/rancher/klipper-lb:v0.4.7 sha256:558dcf96bf0800d9977ef46dca18411752618cd9dd06daeb99460c0a301d0a60
+ctx-openstack kube-system lb-tcp-80 docker.io/rancher/klipper-lb:v0.4.7 sha256:558dcf96bf0800d9977ef46dca18411752618cd9dd06daeb99460c0a301d0a60
+ctx-openstack kube-system local-path-provisioner docker.io/rancher/local-path-provisioner:v0.0.26 sha256:aee53cadc62bd023911e7f077877d047c5b3c269f9bba25724d558654f43cea0
+ctx-openstack kube-system metrics-server docker.io/rancher/mirrored-metrics-server:v0.7.0 sha256:20b8b36f8cac9e25aa2a0ff35147b13643bfec603e7e7480886632330a3bbc59
+ctx-openstack kube-system traefik docker.io/rancher/mirrored-library-traefik:2.10.5 sha256:ca9c8fbe001070c546a75184e3fd7f08c3e47dfc1e89bff6fe2edd302accfaec
+ctx-openstack plg-stack promtail docker.io/grafana/promtail:3.1.0 sha256:b3db8e7b1cba0e8c45ce2ae72ebddfd88ebdcae86383f1680edf0074e9010ff6
+ctx-openstack spire spire-agent ghcr.io/spiffe/spire-agent:1.9.4 sha256:66d73a745b3875f7e68f0dd48de9924231aab9a79a632f98f5c9479f95688110
+ctx-openstack spire spire-server ghcr.io/spiffe/spire-server:1.9.4 sha256:6936324dacd7dcd800dec0641db8f0e48c75204b2dfbb21201b111ef2e2490a8
+
+# ma bam cau hinh
+ctx-aws crapi/cm/opa-policies-crapi 1 d143a88ec66ce5d18e4cf4787cc2f19e1dde8c677516a2b81238ea26196f0440
+ctx-aws crapi/cm/opa-config 1 5215789f1df29837b48ac55e8c6245ab97fb47922b34bf1c600fd9ae083772ee
+ctx-aws plg-stack/cm/promtail-config 1 56e9ec3b433191b0bb5a18fb68a05970d000cd72901c499bf07aa733c9247f93
+ctx-aws plg-stack/cm/grafana-alerting 1 45bbe8129a31a7ee5bfa1fc7080e3fc8ffd4d0a7e08ae30eb5576739ea73351b
+ctx-aws plg-stack/cm/loki-config 1 c98df2e641842bde830f68c58b39f88690299d28ae95366bf8cabd3f2735fa23
+ctx-aws istio-system/envoyfilter 2 6093e3ba24205761e9bae424beea4912d109ef40e909a99ae1988c94ee2e3b90
+ctx-aws crapi/netpol 10 f98341d9dfb05200bed598a547f3bcc439644298a6e28ae2eaf274c32958e634
+ctx-aws identity/netpol 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+ctx-openstack crapi/cm/opa-policies-crapi 1 8fbec46e3e1013a43ab7479d6d40bcc95bc7d4936e4969dd8476c94e21c06f29
+ctx-openstack crapi/cm/opa-config 1 792134f3ec8189c546cd4a53c0655e8bf6f5a780422846b39ebd1f7954df5342
+ctx-openstack plg-stack/cm/promtail-config 1 56e9ec3b433191b0bb5a18fb68a05970d000cd72901c499bf07aa733c9247f93
+ctx-openstack plg-stack/cm/grafana-alerting khong co
+ctx-openstack plg-stack/cm/loki-config khong co
+ctx-openstack istio-system/envoyfilter 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+ctx-openstack crapi/netpol 5 fbb7228a2abdd6057c7d5b4a98c3cb8cf60b7c0edab2a95962af6d104e1769bc
+ctx-openstack identity/netpol 1 7cb99f2d2e637b79890872681124c6f4301158ee268bb1ecb02f747dad868cea

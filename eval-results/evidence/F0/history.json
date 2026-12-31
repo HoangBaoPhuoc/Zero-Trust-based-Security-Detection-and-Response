@@ -1,0 +1,18 @@
+{
+ "campaign-h6-20261216T1506Z": {
+  "hours": 66.5,
+  "bff_events": 16441,
+  "refusals": {},
+  "opa": {
+   "decisions": 1050907
+  }
+ },
+ "campaign-h7-20261222T0133Z": {
+  "hours": 27.5,
+  "bff_events": 7076,
+  "refusals": {},
+  "opa": {
+   "decisions": 440717
+  }
+ }
+}

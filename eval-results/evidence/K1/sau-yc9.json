@@ -1,0 +1,64 @@
+{
+ "cua_so": [
+  {
+   "pair": 1,
+   "detection": "on",
+   "secs": 155,
+   "waf_inbound_/": 7489,
+   "opa_aws": 22751,
+   "envoy_openstack": 7,
+   "expected_sent": 7750
+  },
+  {
+   "pair": 1,
+   "detection": "off",
+   "secs": 156,
+   "waf_inbound_/": 6287,
+   "opa_aws": 8319,
+   "envoy_openstack": 5,
+   "expected_sent": 7800
+  },
+  {
+   "pair": 2,
+   "detection": "off",
+   "secs": 156,
+   "waf_inbound_/": 1209,
+   "opa_aws": 7833,
+   "envoy_openstack": 9,
+   "expected_sent": 7800
+  },
+  {
+   "pair": 2,
+   "detection": "on",
+   "secs": 156,
+   "waf_inbound_/": 7488,
+   "opa_aws": 22784,
+   "envoy_openstack": 5,
+   "expected_sent": 7800
+  },
+  {
+   "pair": 3,
+   "detection": "on",
+   "secs": 156,
+   "waf_inbound_/": 7502,
+   "opa_aws": 22811,
+   "envoy_openstack": 5,
+   "expected_sent": 7800
+  },
+  {
+   "pair": 3,
+   "detection": "off",
+   "secs": 156,
+   "waf_inbound_/": 7501,
+   "opa_aws": 4626,
+   "envoy_openstack": 3,
+   "expected_sent": 7800
+  }
+ ],
+ "gio_kiem": "2026-12-24T12:15Z",
+ "nhat_ky_chay_lai": true,
+ "ghi_chu": "Bật lại xong, nhật ký chạy bình thường: cửa sổ bật cuối cùng có đủ 7.502 dòng WAF. Nhưng nhật ký sinh ra trong lúc tắt Promtail không được gửi bù đủ. Số dòng WAF trong ba cửa sổ tắt là 6.287, 1.209, 7.501, còn khi bật là 7.489, 7.488, 7.502. Số quyết định OPA khi tắt là 8.319, 7.833, 4.626, còn khi bật là 22.751, 22.784, 22.811.",
+ "nguyen_nhan": "kubelet xoay file nhật ký container khi đạt 10 MiB; ở 50 yêu cầu/giây file của sidecar WAF đầy sau khoảng 6 phút, của OPA sau khoảng 3 phút. Promtail chỉ đọc *.log, nên phần đã bị xoay trong lúc Promtail ngừng thì không bao giờ được đọc. Bằng chứng: tên file 0.log.20261224-084737, -085418 (WAF), -085526, -085728 (OPA) trên hai worker.",
+ "anh_huong": "Không ảnh hưởng số đo YC9, vì độ trễ lấy từ bộ sinh tải. Đây là hạn chế của hệ thống: Promtail ngừng vài phút lúc tải cao thì mất nhật ký của khoảng đó. Trường hợp chỉ đứt đường tới Loki mà Promtail vẫn chạy thì chưa đo ở mức tải này.",
+ "cach_sua": "Tăng container-log-max-size của kubelet trên các node. Chưa làm, vì từ khối 3 tới hết khối 4 không đổi cấu hình."
+}

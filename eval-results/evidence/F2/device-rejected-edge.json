@@ -1,0 +1,44 @@
+{
+ "t": "2026-12-24T05:13:51Z",
+ "uid": "device-rejected-edge",
+ "alerts": [
+  {
+   "labels": {
+    "alertname": "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên",
+    "attack_type": "device_rejected",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "medium",
+    "source_ip": "127.0.0.1",
+    "tls_failure": "TLS_error:|268435581:SSL_routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:TLS_error_end:TLS_error_end"
+   },
+   "annotations": {
+    "description": "Gateway biên từ chối bắt tay TLS hơn 5 lần trong 5 phút: không có chứng chỉ, chứng chỉ do CA khác ký hoặc đã hết hạn. Trường tls_failure, peer_subject và peer_issuer trong log cho biết trường hợp nào.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: đối chiếu peer_subject với danh sách thiết bị đã cấp (thủ công — không tự thực thi)\n",
+    "summary": "Nhiều kết nối tới gateway không trình được chứng chỉ thiết bị do Device CA cấp"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:13:10Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên",
+    "attack_type": "device_rejected",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "medium",
+    "source_ip": "127.0.0.1",
+    "tls_failure": "TLS_error:|268435648:SSL_routines:OPENSSL_internal:PEER_DID_NOT_RETURN_A_CERTIFICATE:TLS_error_end:TLS_error_end"
+   },
+   "annotations": {
+    "description": "Gateway biên từ chối bắt tay TLS hơn 5 lần trong 5 phút: không có chứng chỉ, chứng chỉ do CA khác ký hoặc đã hết hạn. Trường tls_failure, peer_subject và peer_issuer trong log cho biết trường hợp nào.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: đối chiếu peer_subject với danh sách thiết bị đã cấp (thủ công — không tự thực thi)\n",
+    "summary": "Nhiều kết nối tới gateway không trình được chứng chỉ thiết bị do Device CA cấp"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:13:10Z",
+   "value": "1.2e+01"
+  }
+ ]
+}

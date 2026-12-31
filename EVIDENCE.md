@@ -35,3 +35,9 @@ Mã băm của từng file log: `docs/raw-logs.SHA256SUMS`.
 - H6: dựng lại được 45923/45923 dòng, trùng khớp cả 16 đặc trưng
 - H7: dựng lại được 19129/19129 dòng, trùng khớp cả 16 đặc trưng
 - B2: dựng lại được 22798/22798 dòng, trùng khớp cả 16 đặc trưng
+
+## Log và kết quả đánh giá đầy đủ
+
+Nhánh `raw-logs` còn có log thô các đợt đánh giá (`eval-results/runs-raw`), kết quả các đợt thử (`results/`), các mô hình đã thử (`train/`) và các gói zip kết quả.
+
+Trong bản đưa lên, mật khẩu tài khoản test được đọc từ `.env` (biến `CRAPI_PILOT_PASSWORD`), cookie phiên và chữ ký JWT được thay bằng `REDACTED`. Vì vậy `b1/run_b1.sh` và `b2/bg_start_b2.sh` không còn khớp mã băm trong `KHOA-TRUOC-KHI-CHAY.sha256`: chỉ dòng mật khẩu thay đổi.

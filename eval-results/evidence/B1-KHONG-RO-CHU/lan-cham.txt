@@ -1,0 +1,5 @@
+2026-12-26T06:39:05Z cham mot lan, from=1798205400 to=1798265400
+rc 1
+  lan tren dung o buoc tao thu muc ket qua (evidence/B1 da co san, la bang chung muc B1 cua bao cao); khong in, khong ghi diem nao
+2026-12-26T06:43:16Z chay lai dung lenh do, cung dau vao, chi doi thu muc ghi sang evidence/B1-KHONG-RO-CHU
+rc 0

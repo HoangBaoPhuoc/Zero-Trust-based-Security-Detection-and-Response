@@ -1,0 +1,42 @@
+{
+ "t": "2026-12-24T05:26:12Z",
+ "uid": "pillar-identity-stepup",
+ "alerts": [
+  {
+   "labels": {
+    "alertname": "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường",
+    "attack_type": "access_denied",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "high",
+    "user": "testuser01"
+   },
+   "annotations": {
+    "description": "Giao diện hợp lệ chuyển người dùng sang bước OTP ngay lần đầu, nên hơn 5 lần trong 5 phút là bất thường. Nhãn user cho biết người dùng.",
+    "recommended_response": "Đề xuất cho người vận hành: nghi mật khẩu bị lộ, buộc đăng xuất và đổi mật khẩu (thủ công, hệ thống không tự thực thi)",
+    "summary": "Một người dùng liên tục gọi thao tác nhạy cảm mà không hoàn tất OTP"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:25:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường",
+    "attack_type": "access_denied",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "high",
+    "user": "victim13"
+   },
+   "annotations": {
+    "description": "Giao diện hợp lệ chuyển người dùng sang bước OTP ngay lần đầu, nên hơn 5 lần trong 5 phút là bất thường. Nhãn user cho biết người dùng.",
+    "recommended_response": "Đề xuất cho người vận hành: nghi mật khẩu bị lộ, buộc đăng xuất và đổi mật khẩu (thủ công, hệ thống không tự thực thi)",
+    "summary": "Một người dùng liên tục gọi thao tác nhạy cảm mà không hoàn tất OTP"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:25:50Z",
+   "value": "1e+01"
+  }
+ ]
+}

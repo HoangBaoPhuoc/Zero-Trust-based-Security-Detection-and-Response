@@ -1,0 +1,56 @@
+$ kubectl --context ctx-aws get nodes
+NAME            VERSION        CPU   MEM         TYPE   READY
+ip-10-10-1-11   v1.29.3+k3s1   2     7967452Ki   k3s    True
+ip-10-10-1-12   v1.29.3+k3s1   2     7967444Ki   k3s    True
+ip-10-10-1-10   v1.29.3+k3s1   2     3908304Ki   k3s    True
+
+$ kubectl --context ctx-aws get pods -A --field-selector=status.phase=Running
+NAMESPACE           NAME                                             STATUS    NODE
+kube-system         local-path-provisioner-6c86858495-cm74p          Running   ip-10-10-1-10
+kube-system         coredns-6799fbcd5-j2sjr                          Running   ip-10-10-1-10
+kube-system         svclb-traefik-4c2c9345-csxn2                     Running   ip-10-10-1-10
+kube-system         traefik-f4564c4f4-l6652                          Running   ip-10-10-1-10
+kube-system         metrics-server-54fd9b65b-zcgcb                   Running   ip-10-10-1-10
+kube-system         svclb-traefik-4c2c9345-9vhb7                     Running   ip-10-10-1-12
+kube-system         svclb-traefik-4c2c9345-wn9ct                     Running   ip-10-10-1-11
+gatekeeper-system   gatekeeper-controller-manager-7bcc8b9f98-c8bvx   Running   ip-10-10-1-11
+gatekeeper-system   gatekeeper-controller-manager-7bcc8b9f98-4h6mp   Running   ip-10-10-1-12
+gatekeeper-system   gatekeeper-controller-manager-7bcc8b9f98-5m74p   Running   ip-10-10-1-10
+gatekeeper-system   gatekeeper-audit-5598947bfd-tjgx9                Running   ip-10-10-1-11
+spire               spire-server-7f6b494f74-8v4f5                    Running   ip-10-10-1-12
+spire               spire-agent-qcjms                                Running   ip-10-10-1-11
+spire               spire-agent-6shtq                                Running   ip-10-10-1-12
+spire               spire-agent-mgwfr                                Running   ip-10-10-1-10
+istio-system        istiod-68659fc5b5-qnmmt                          Running   ip-10-10-1-12
+istio-system        istio-ingressgateway-74d5cf7c8f-rpskv            Running   ip-10-10-1-11
+crapi               mongodb-0                                        Running   ip-10-10-1-11
+crapi               redis-67bf598c44-f92fl                           Running   ip-10-10-1-11
+crapi               crapi-web-868b8497b6-p5dn6                       Running   ip-10-10-1-11
+crapi               opa-server-978bbdf78-zgvxm                       Running   ip-10-10-1-12
+crapi               opa-server-978bbdf78-vqc25                       Running   ip-10-10-1-11
+crapi               opa-server-978bbdf78-tzpqw                       Running   ip-10-10-1-10
+crapi               bff-794f479dc5-47fjp                             Running   ip-10-10-1-10
+crapi               waf-64976b9857-cq5jw                             Running   ip-10-10-1-11
+vault               vault-0                                          Running   ip-10-10-1-12
+crapi               crapi-workshop-75c44897f-w8kpg                   Running   ip-10-10-1-11
+plg-stack           loki-549b774f7d-p25f6                            Running   ip-10-10-1-12
+plg-stack           grafana-559c84f444-5k25w                         Running   ip-10-10-1-10
+plg-stack           promtail-6r95b                                   Running   ip-10-10-1-12
+plg-stack           promtail-s7n7j                                   Running   ip-10-10-1-11
+plg-stack           promtail-lzvrt                                   Running   ip-10-10-1-10
+plg-stack           incident-analyzer-66f6db9b79-vks5j               Running   ip-10-10-1-11
+plg-stack           mailhog-66f6f8cb69-r5v94                         Running   ip-10-10-1-12
+crapi               crapi-community-5fccf469bb-dvhxq                 Running   ip-10-10-1-12
+monitoring          prometheus-69c94b9877-6f9c8                      Running   ip-10-10-1-10
+
+$ kubectl --context ctx-aws get pods -A --field-selector=status.phase!=Running,status.phase!=Succeeded
+NAMESPACE   NAME                                  STATUS   NODE
+spire       security-healthcheck-29964097-x94qs   Failed   ip-10-10-1-10
+spire       security-healthcheck-29964098-k9449   Failed   ip-10-10-1-10
+spire       security-healthcheck-29964099-7qk7p   Failed   ip-10-10-1-10
+crapi       opa-jwks-fetcher-29964100-grjqb       Failed   ip-10-10-1-10
+crapi       opa-jwks-fetcher-29964100-gmgsn       Failed   ip-10-10-1-10
+crapi       opa-jwks-fetcher-29964105-9mz5g       Failed   ip-10-10-1-11
+crapi       opa-jwks-fetcher-29964105-fdk6p       Failed   ip-10-10-1-10
+crapi       opa-jwks-fetcher-29964110-q94ds       Failed   ip-10-10-1-10
+crapi       opa-jwks-fetcher-29964110-zbl5n       Failed   ip-10-10-1-10

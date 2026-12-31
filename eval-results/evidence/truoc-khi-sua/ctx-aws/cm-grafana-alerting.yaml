@@ -1,0 +1,356 @@
+apiVersion: v1
+data:
+  access-denied-alert.yml: "apiVersion: 1\n\n# crAPI (KE-HOACH-CRAPI.md Phase 7).\
+    \ Tín hiệu: OPA từ chối (lateral movement,\n# RBAC, step-up, posture, device-trust)\
+    \ — decision log `zta/crapi/authz/allow`\n# result:false, scrape bởi promtail\
+    \ job `opa-decisions` (đã có cho ns crapi).\ngroups:\n  - orgId: 1\n    name:\
+    \ access-denied\n    folder: ZTLab\n    interval: 1m\n    rules:\n      - uid:\
+    \ access-denied-opa-crapi\n        title: \"crAPI — Access Denied Spike (OPA ext_authz\
+    \ từ chối)\"\n        for: 0s\n        condition: A\n        data:\n         \
+    \ - refId: A\n            relativeTimeRange: { from: 600, to: 0 }\n          \
+    \  datasourceUid: Loki\n            model:\n              datasource: { type:\
+    \ loki, uid: Loki }\n              expr: 'sum(count_over_time({job=\"opa-decisions\"\
+    , opa_result=\"false\"} [10m]))'\n              instant: true\n              queryType:\
+    \ instant\n              refId: A\n        noDataState: OK\n        execErrState:\
+    \ Alerting\n        annotations:\n          summary: \"Nhiều request bị OPA từ\
+    \ chối trong ns crapi (RBAC / lateral movement / step-up / posture)\"\n      \
+    \    description: >\n            OPA `zta/crapi/authz/allow` trả result:false\
+    \ vượt ngưỡng. Có thể là:\n            RBAC (crapi-user cố gọi endpoint admin),\
+    \ lateral movement (crapi-community\n            gọi crapi-workshop path ngoài\
+    \ service_acl), step-up chưa đạt, hoặc\n            device-posture/trust non-compliant.\n\
+    \          recommended_response: |\n            \U0001F50E Đề xuất cho người vận\
+    \ hành: chặn IP nguồn / cô lập workload (thủ công — không tự thực thi)\n     \
+    \       \U0001F527 Bằng chứng: Grafana → ZTLab → Incident Evidence Dashboard\n\
+    \        labels:\n          severity: high\n          category: security\n   \
+    \       attack_type: access_denied\n"
+  bfla-alert.yml: "apiVersion: 1\n\n# crAPI (KE-HOACH-CRAPI.md Phase 7). THAY kịch\
+    \ bản \"fraud gate bypass\" (đặc thù\n# ngân hàng, đã bỏ) bằng BFLA — Broken Function\
+    \ Level Authorization: user thường\n# (crapi-user) cố gọi endpoint admin/management.\
+    \ BFF `_rbac_ok` từ chối → log\n# audit event=\"rbac_denied\" (job bff-audit),\
+    \ đồng thời OPA cũng deny.\ngroups:\n  - orgId: 1\n    name: bfla\n    folder:\
+    \ ZTLab\n    interval: 1m\n    rules:\n      - uid: bfla-crapi-admin-endpoint\n\
+    \        title: \"crAPI — BFLA: user thường gọi endpoint admin/management\"\n\
+    \        for: 0s\n        condition: A\n        data:\n          - refId: A\n\
+    \            relativeTimeRange: { from: 600, to: 0 }\n            datasourceUid:\
+    \ Loki\n            model:\n              datasource: { type: loki, uid: Loki\
+    \ }\n              expr: 'sum(count_over_time({job=\"bff-audit\"} | json | event=\"\
+    rbac_denied\" [10m]))'\n              instant: true\n              queryType:\
+    \ instant\n              refId: A\n        noDataState: OK\n        execErrState:\
+    \ Alerting\n        annotations:\n          summary: \"BFF từ chối RBAC — user\
+    \ thiếu quyền gọi admin/management endpoint (BFLA)\"\n          description: >\n\
+    \            OWASP API5:2023 BFLA. crapi-user hoặc soc-analyst cố gọi\n      \
+    \      /identity/api/v2/admin/* hoặc /workshop/api/management/* hoặc ghi dữ liệu\n\
+    \            khi chỉ có quyền đọc. BFF `_rbac_ok` (gương OPA zta_crapi.rego) từ\
+    \ chối.\n          recommended_response: |\n            \U0001F50E Đề xuất cho\
+    \ người vận hành: chặn IP nguồn + rà soát tài khoản (thủ công — không tự thực\
+    \ thi)\n        labels:\n          severity: high\n          category: security\n\
+    \          attack_type: access_denied\n"
+  brute-force-alert.yml: "apiVersion: 1\n\n# crAPI (KE-HOACH-CRAPI.md Phase 7). Điểm\
+    \ vào xác thực người dùng là Keycloak\n# (BFF OIDC/PKCE) → brute-force login =\
+    \ nhiều LOGIN_ERROR ở Keycloak. Ngoài ra\n# giữ tín hiệu brute-force OTP của chính\
+    \ crAPI (/identity/api/auth/v3/check-otp)\n# — crAPI có sẵn challenge này.\n#\
+    \   - Keycloak:   {namespace=\"identity\", app=\"keycloak\"}  |~ \"LOGIN_ERROR|invalid_user_credentials\"\
+    \n#   - crapi OTP:  {namespace=\"crapi\", app=\"crapi-identity\"} |~ \"otp.*(invalid|expired|mismatch)\"\
+    \ngroups:\n  - orgId: 1\n    name: brute-force\n    folder: ZTLab\n    interval:\
+    \ 1m\n    rules:\n      - uid: brute-force-crapi-identity\n        title: \"crAPI\
+    \ — Brute Force (Keycloak login / crAPI OTP)\"\n        for: 0s\n        condition:\
+    \ A\n        data:\n          - refId: A\n            relativeTimeRange: { from:\
+    \ 300, to: 0 }\n            datasourceUid: Loki\n            model:\n        \
+    \      datasource: { type: loki, uid: Loki }\n              expr: >\n        \
+    \        sum(count_over_time(\n                  {namespace=~\"identity|crapi\"\
+    , app=~\"keycloak|crapi-identity\"}\n                  |~ \"(?i)(login_error|invalid_user_credentials|invalid\
+    \ credentials|bad credentials|otp.*(invalid|expired|mismatch))\" [5m])) > 10\n\
+    \              instant: true\n              queryType: instant\n             \
+    \ refId: A\n        noDataState: OK\n        execErrState: Alerting\n        annotations:\n\
+    \          summary: \"Nhiều lần đăng nhập/OTP thất bại (Keycloak LOGIN_ERROR hoặc\
+    \ crAPI OTP fail) — brute force\"\n          description: >\n            ATT&CK\
+    \ T1110 — brute-force credential/OTP. Người dùng cuối xác thực ở\n           \
+    \ Keycloak (qua BFF OIDC); crAPI còn challenge OTP brute-force riêng\n       \
+    \     (/identity/api/auth/v3/check-otp). Ngưỡng >10 lỗi/5 phút.\n          recommended_response:\
+    \ |\n            \U0001F50E Đề xuất cho người vận hành: thu hồi phiên + chặn IP\
+    \ nguồn (thực hiện thủ công — hệ thống không tự thực thi)\n        labels:\n \
+    \         severity: high\n          category: security\n          mitre: T1110\n\
+    \          attack_type: brute_force\n"
+  incident-analyzer-alert.yml: "apiVersion: 1\n\ngroups:\n  - orgId: 1\n    name:\
+    \ incident-analyzer\n    folder: ZTLab\n    interval: 1m\n    rules:\n      -\
+    \ uid: incident-analyzer-health-alert\n        title: \"Incident Analyzer — Health\
+    \ Check (Evidence Bundle Produced)\"\n        for: 0s\n        condition: A\n\
+    \        data:\n          - refId: A\n            relativeTimeRange:\n       \
+    \       from: 600\n              to: 0\n            datasourceUid: Loki\n    \
+    \        model:\n              datasource:\n                type: loki\n     \
+    \           uid: Loki\n              expr: 'count_over_time({job=\"incident-analyzer\"\
+    } |= \"evidence_bundle\" [10m])'\n              instant: true\n              queryType:\
+    \ instant\n              refId: A\n        noDataState: OK\n        execErrState:\
+    \ OK\n        annotations:\n          summary: \"Incident Analyzer is producing\
+    \ evidence bundles\"\n          description: \"Informational — confirms the incident-analyzer\
+    \ received alerts and packaged evidence. This system takes no automated response\
+    \ action.\"\n        labels:\n          severity: info\n          category: health\n"
+  large-response-alert.yml: "apiVersion: 1\n\n# crAPI (KE-HOACH-CRAPI.md Phase 7).\
+    \ Data exfiltration / mass data harvesting:\n# một response bất thường lớn từ\
+    \ bất kỳ service crAPI nào (job=envoy-access,\n# bytes_sent > 1 MiB). Ví dụ: khai\
+    \ thác BOLA để dump hàng loạt bản ghi, tải\n# toàn bộ danh sách sản phẩm/đơn hàng/hồ\
+    \ sơ. THAY kịch bản cũ trỏ core-banking\n# /accounts/export (đặc thù ngân hàng,\
+    \ đã bỏ).\ngroups:\n  - orgId: 1\n    name: large-response\n    folder: ZTLab\n\
+    \    interval: 1m\n    rules:\n      - uid: large-response\n        title: \"\
+    crAPI — Data Exfiltration: Large Response (T1041)\"\n        for: 0s\n       \
+    \ condition: A\n        data:\n          - refId: A\n            relativeTimeRange:\
+    \ { from: 300, to: 0 }\n            datasourceUid: Loki\n            model:\n\
+    \              datasource: { type: loki, uid: Loki }\n              expr: 'sum(count_over_time({job=\"\
+    envoy-access\", namespace=\"crapi\"} | json | bytes_sent > 1048576 [5m]))'\n \
+    \             instant: true\n              queryType: instant\n              refId:\
+    \ A\n        noDataState: OK\n        execErrState: Alerting\n        annotations:\n\
+    \          summary: \"Response >1MB từ một service crAPI — nghi ngờ data exfiltration\
+    \ / mass harvesting\"\n          description: >\n            ATT&CK T1041 — istio\
+    \ access log (job=envoy-access) ghi bytes_sent > 1 MiB\n            trong ns crapi.\
+    \ Có thể đang dump dữ liệu qua BOLA (đọc hồ sơ/xe/đơn hàng\n            hàng loạt)\
+    \ hoặc tải trọn danh mục. crAPI GIỮ lỗ hổng BOLA (đúng chủ đích)\n           \
+    \ — lớp phát hiện + phân tích bằng chứng là phản ứng bù (không tự thực thi).\n\
+    \          recommended_response: |\n            \U0001F50E Đề xuất cho người vận\
+    \ hành: hạn chế lưu lượng ra của workload nghi vấn (thủ công — không tự thực thi)\n\
+    \            \U0001F527 Bằng chứng: Grafana → ZTLab → Incident Evidence Dashboard\
+    \ (analyst01)\n        labels:\n          severity: high\n          category:\
+    \ security\n          mitre: T1041\n          attack_type: large_response\n"
+  lateral-movement-alert.yml: "apiVersion: 1\n\n# crAPI (KE-HOACH-CRAPI.md Phase 7).\
+    \ Lateral movement = một crapi backend\n# (crapi-community/crapi-workshop) gọi\
+    \ backend khác theo đường KHÔNG có trong\n# service_acl → OPA deny. `request_path`\
+    \ label do promtail parse từ decision log.\ngroups:\n  - orgId: 1\n    name: lateral-movement\n\
+    \    folder: ZTLab\n    interval: 1m\n    rules:\n      - uid: lateral-movement-crapi\n\
+    \        title: \"crAPI — Lateral Movement (service→service ngoài service_acl)\"\
+    \n        for: 0s\n        condition: A\n        data:\n          - refId: A\n\
+    \            relativeTimeRange: { from: 600, to: 0 }\n            datasourceUid:\
+    \ Loki\n            model:\n              datasource: { type: loki, uid: Loki\
+    \ }\n              # OPA deny + request_path (label promtail parse từ decision\
+    \ log) là\n              # API nghiệp vụ — loại trừ /verify (đường verify JWT\
+    \ service-to-service\n              # hợp lệ trong service_acl).\n           \
+    \   expr: >\n                sum(count_over_time(\n                  {job=\"opa-decisions\"\
+    , opa_result=\"false\",\n                   request_path=~\"/(workshop|community)/api/.*|/identity/api/v2/.*\"\
+    }\n                  != \"/identity/api/auth/verify\" [10m]))\n              instant:\
+    \ true\n              queryType: instant\n              refId: A\n        noDataState:\
+    \ OK\n        execErrState: Alerting\n        annotations:\n          summary:\
+    \ \"Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)\"\
+    \n          description: >\n            ATT&CK T1021 — một service crAPI bị chiếm\
+    \ quyền cố di chuyển ngang sang\n            service khác. OPA (SPIFFE-based service_acl)\
+    \ chặn: cặp gọi này không có\n            trong policy/service-graph-crapi.yaml.\n\
+    \          recommended_response: |\n            \U0001F50E Đề xuất cho người vận\
+    \ hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n        labels:\n\
+    \          severity: critical\n          category: security\n          mitre:\
+    \ T1021\n          attack_type: lateral_movement\n"
+  log-pipeline-alert.yml: "apiVersion: 1\n\n# Mục 1 vòng 2026-09-29 — lưới an toàn\
+    \ cho đợt thu thập 150 giờ (Giai đoạn B).\n# Log OpenStack tới Loki (AWS) qua\
+    \ WireGuard → NodePort 31000. Nếu đường này\n# chết (WireGuard rớt quá lâu, SG,\
+    \ Promtail OpenStack crash, host `aio` ngủ),\n# Promtail chỉ retry âm thầm; không\
+    \ có rule này thì chỉ phát hiện lúc gán nhãn.\n# Không phải rule phát hiện tấn\
+    \ công — KHÔNG tính vào bộ 9 rule phát hiện.\ngroups:\n  - orgId: 1\n    name:\
+    \ log-pipeline\n    folder: ZTLab\n    interval: 1m\n    rules:\n      - uid:\
+    \ log-pipeline-openstack-silent\n        title: \"Log Pipeline Silent — không\
+    \ nhận log từ cụm OpenStack 10 phút\"\n        for: 0m\n        condition: A\n\
+    \        data:\n          - refId: A\n            relativeTimeRange:\n       \
+    \       from: 600\n              to: 0\n            datasourceUid: Loki\n    \
+    \        model:\n              datasource:\n                type: loki\n     \
+    \           uid: Loki\n              # 1 khi KHÔNG có dòng log nào cloud=openstack\
+    \ trong 10 phút; rỗng\n              # khi có log → NoData là trạng thái bình\
+    \ thường.\n              expr: 'absent_over_time({cloud=\"openstack\"}[10m])'\n\
+    \              instant: true\n              queryType: instant\n             \
+    \ refId: A\n        noDataState: OK\n        execErrState: Alerting\n        annotations:\n\
+    \          summary: \"Loki không nhận log nào từ OpenStack trong 10 phút — đợt\
+    \ thu thập đang mất dữ liệu phía OpenStack\"\n          description: |\n     \
+    \       Đường log: Promtail (ctx-openstack, ns plg-stack) → WireGuard → http://10.10.1.10:31000\
+    \ (NodePort Loki).\n            Promtail giữ positions trên hostPath và retry\
+    \ ~2,5 giờ, nên nếu sửa trong thời gian đó\n            log bị trễ chứ không mất.\
+    \ Kiểm tra:\n              kubectl --context ctx-openstack -n plg-stack logs ds/promtail\
+    \ --tail=50\n              ssh os_gateway 'sudo wg show'   # latest handshake\n\
+    \              curl -s http://10.10.1.10:31000/ready  (từ node OpenStack)\n  \
+    \      labels:\n          severity: critical\n          category: infrastructure\n\
+    \          component: log-pipeline\n"
+  mesh-integrity-alert.yml: "apiVersion: 1\n\n# Phần 2 remediation (2026-09-19) —\
+    \ audit thực thi phát hiện: rule này firing\n# LIÊN TỤC (verify sống, không phải\
+    \ suy đoán) vì `path != \"/health\"` từng\n# THIẾU. Kubelet livenessProbe/readinessProbe\
+    \ gọi /health TRỰC TIẾP tới pod\n# IP, KHÔNG qua Istio sidecar interception (Istio\
+    \ tự loại trừ traffic probe\n# khỏi iptables redirect — hành vi ĐÚNG chuẩn, không\
+    \ phải bug) → mọi /health\n# check hợp lệ (waf, opa cả 2 cụm, ...) đều svid=\"\
+    \" — khớp y hệt \"bỏ qua\n# mТLS/OPA\" mà rule này định bắt, dù không có gì sai.\
+    \ Thêm exclusion /health\n# — cùng mẫu đã áp cho lateral-movement (loại trừ /verify\
+    \ hợp lệ).\ngroups:\n  - orgId: 1\n    name: mesh-integrity\n    folder: ZTLab\n\
+    \    interval: 1m\n    rules:\n      - uid: mesh-integrity-svid-missing\n    \
+    \    title: \"Mesh Integrity — request/kết nối vào crapi không có SVID (khả năng\
+    \ bỏ qua mТLS/OPA)\"\n        for: 1m\n        condition: A\n        data:\n \
+    \         - refId: A\n            relativeTimeRange:\n              from: 300\n\
+    \              to: 0\n            datasourceUid: Loki\n            model:\n  \
+    \            datasource:\n                type: loki\n                uid: Loki\n\
+    \              # Mục 4 vòng 2026-09-29 (H2) — 2 vế, chỉ xét phía SERVER:\n   \
+    \           #  (A) dòng inbound (direction từ upstream_cluster \"inbound|...\"\
+    )\n              #      có HTTP mà không SVID = request vào sidecar không qua\
+    \ mTLS.\n              #      Bản cũ không lọc hướng nên đếm cả dòng phía CLIENT\
+    \ của\n              #      sidecar (outbound: push Loki, token Keycloak, bff→workshop…)\n\
+    \              #      nơi svid rỗng là HỢP LỆ → firing liên tục khi hệ thống khoẻ.\n\
+    \              #  (B) kết nối bị từ chối ở tầng listener: response_flags NR, không\n\
+    \              #      upstream_cluster, không method = plaintext vào cổng STRICT\n\
+    \              #      (đo sống: curl từ uid 1337 bff → crapi-workshop:8000 →\n\
+    \              #      \"Connection reset\" + dòng {\"response_flags\":\"NR\",\n\
+    \              #      \"upstream_cluster\":null,\"method\":null}). Bản cũ lọc\n\
+    \              #      method != \"\" nên KHÔNG BAO GIỜ bắt được trường hợp này.\n\
+    \              expr: '(sum(count_over_time({job=\"envoy-access\", namespace=\"\
+    crapi\", direction=\"inbound\"} | json | method != \"\" | svid = \"\" | path !=\
+    \ \"/health\" [5m])) or vector(0)) + (sum(count_over_time({job=\"envoy-access\"\
+    , namespace=\"crapi\"} | json | response_flags = \"NR\" | upstream_cluster = \"\
+    \" | method = \"\" [5m])) or vector(0))'\n              instant: true\n      \
+    \        queryType: instant\n              refId: A\n        # Phần 3.1 (remediation\
+    \ 2026-09) — A3 phát hiện bug WAF Host-header\n        # (waf.yaml, \"BUG FOUND\
+    \ during A3\") khiến request rơi vào\n        # PassthroughCluster: bỏ qua HOÀN\
+    \ TOÀN mТLS + OPA (không SVID, không\n        # source_principal) MÀ KHÔNG sinh\
+    \ ra một dòng decision log nào — nhìn\n        # y hệt hệ thống đang khoẻ (chỉ\
+    \ dashboard panel \"SVID present vs\n        # svid:null\" ở crapi-attack-surface.json\
+    \ ghi nhận, chưa có ALERT).\n        # Verify sống 2026-09-13: tái hiện lại bug\
+    \ này tạm thời (revert\n        # waf-proxy-backend-conf về `proxy_set_header\
+    \ Host $host`) sinh đúng\n        # log envoy-access {method:\"GET\", svid:null,\
+    \ upstream:\"<ClusterIP>\"}\n        # VÀ xác nhận zero decision log nào khớp\
+    \ trace_id đó — LogQL trên bắt\n        # đúng biểu hiện, KHÔNG cần chờ có entry\
+    \ trong opa-decisions (vì bug\n        # thật sự thì không hề có entry đó).\n\
+    \        noDataState: OK\n        execErrState: Alerting\n        annotations:\n\
+    \          summary: \"Có request HTTP thật tới workload ns crapi mà không mang\
+    \ SVID — nghi ngờ mТLS/OPA bị bỏ qua (vd PassthroughCluster do Host header sai)\"\
+    \n          description: |\n            KHÔNG phải dấu hiệu bị tấn công thành\
+    \ công — đây là lỗ hổng CƠ CHẾ GÁC\n            (mТLS/OPA có thể đã bị bỏ qua\
+    \ hoàn toàn cho các request này, và vì vậy\n            KHÔNG có quyết định OPA\
+    \ nào được ghi lại để đối chiếu).\n            Kiểm tra ngay (Loki, job=envoy-access,\
+    \ namespace=crapi, svid rỗng):\n              logcli query '{job=\"envoy-access\"\
+    , namespace=\"crapi\"} | json | method != \"\" | svid = \"\"' --since=10m\n  \
+    \          Nghi vấn thường gặp: DestinationRule bị bỏ qua do Envoy route theo\n\
+    \            Host/:authority không khớp alias nào (rơi vào allow_any/PassthroughCluster\n\
+    \            — xem k8s/crapi/waf.yaml \"BUG FOUND during A3\" cho một ví dụ thật\
+    \ đã xảy ra).\n            recommended_response: kiểm cấu hình proxy (Host header,\
+    \ DestinationRule,\n            AuthorizationPolicy) của workload xuất hiện trong\
+    \ log trên; KHÔNG tự động\n            xử lý gì trên cụm.\n          recommended_response:\
+    \ \"Kiểm cấu hình proxy (Host header/DestinationRule/AuthorizationPolicy) của\
+    \ workload trong log — không có hành động tự động nào.\"\n        labels:\n  \
+    \        severity: critical\n          category: infrastructure\n          component:\
+    \ mesh-integrity\n"
+  notification-policy.yml: "apiVersion: 1\n\ncontactPoints:\n  - orgId: 1\n    name:\
+    \ ztlab-security-admin\n    receivers:\n      # Kênh 1: incident-analyzer — đóng\
+    \ gói bằng chứng + gửi email (KHÔNG thực thi)\n      - uid: ztlab-incident-analyzer-webhook\n\
+    \        type: webhook\n        settings:\n          url: \"http://incident-analyzer.plg-stack.svc.cluster.local:8080/grafana-webhook\"\
+    \n          httpMethod: POST\n          title: \"[ZTLab Incident] {{ .CommonAnnotations.summary\
+    \ }}\"\n          message: \"Severity: {{ .CommonLabels.severity }} | {{ .CommonAnnotations.description\
+    \ }}\"\n        disableResolveMessage: false\n      # Kênh 2: Email cho admin\n\
+    \      - uid: ztlab-admin-email\n        type: email\n        settings:\n    \
+    \      addresses: \"soc-admin@ztlab.local\"  # tới MailHog plg-stack (GF_SMTP_HOST)\n\
+    \          subject: >-\n            [ZTLab SECURITY] {{ .CommonLabels.alertname\
+    \ }} — {{ .CommonLabels.severity | toUpper }}\n          message: |\n        \
+    \    \U0001F6A8 CẢNH BÁO BẢO MẬT — ZTLab Zero Trust\n\n            Alert:    \
+    \ {{ .CommonLabels.alertname }}\n            Severity:  {{ .CommonLabels.severity\
+    \ | toUpper }}\n            MITRE:     {{ .CommonLabels.mitre }}\n           \
+    \ Time:      {{ .Alerts.Firing | len }} firing, {{ .Alerts.Resolved | len }} resolved\n\
+    \n            ─────────────────────────────────────────\n            {{ range\
+    \ .Alerts.Firing }}\n            [{{ .StartsAt.Format \"15:04:05\" }}] {{ .Annotations.summary\
+    \ }}\n            {{ .Annotations.description }}\n            {{ end }}\n    \
+    \        ─────────────────────────────────────────\n\n            ĐỀ XUẤT PHẢN\
+    \ ỨNG (thủ công — hệ thống không tự thực thi):\n            {{ .CommonAnnotations.recommended_response\
+    \ }}\n\n            \U0001F449 Xem chi tiết: http://127.0.0.1:3000/alerting/list\n\
+    \            \U0001F449 Bằng chứng:   http://127.0.0.1:3000/d/ztlab-incident-evidence\n\
+    \        disableResolveMessage: false\n\n  # Kênh riêng cho lỗi hạ tầng bảo mật\
+    \ (SPIRE/OPA down) — CHỈ báo người,\n  # KHÔNG qua incident-analyzer webhook.\
+    \ Lý do: lỗi control-plane cần admin\n  # vào sửa config/restart, không phải một\
+    \ evidence bundle.\n  - orgId: 1\n    name: ztlab-infra-admin\n    receivers:\n\
+    \      - uid: ztlab-infra-email\n        type: email\n        settings:\n    \
+    \      addresses: \"soc-admin@ztlab.local\"  # tới MailHog plg-stack (GF_SMTP_HOST)\n\
+    \          subject: >-\n            [ZTLab INFRA] {{ .CommonLabels.alertname }}\
+    \ — hạ tầng bảo mật đang lỗi\n          message: |\n            ⚠️ HẠ TẦNG SECURITY\
+    \ CONTROL-PLANE ĐANG LỖI (không phải bị tấn công)\n\n            Alert:     {{\
+    \ .CommonLabels.alertname }}\n            Component: {{ .CommonLabels.component\
+    \ }}\n\n            ─────────────────────────────────────────\n            {{\
+    \ range .Alerts.Firing }}\n            {{ .Annotations.summary }}\n          \
+    \  {{ .Annotations.description }}\n            {{ end }}\n            ─────────────────────────────────────────\n\
+    \n            Hệ thống không tự xử lý — cần admin kiểm tra tay.\n            \U0001F449\
+    \ http://127.0.0.1:3000/alerting/list\n        disableResolveMessage: false\n\n\
+    policies:\n  - orgId: 1\n    receiver: ztlab-security-admin\n    group_by:\n \
+    \     - grafana_folder\n      - alertname\n    group_wait: 10s\n    group_interval:\
+    \ 5m\n    repeat_interval: 4h\n    routes:\n      # Lỗi hạ tầng security control-plane\
+    \ (SPIRE/OPA) — chỉ báo người.\n      # Đặt trước route category=security để không\
+    \ bị nuốt bởi matcher rộng hơn.\n      - receiver: ztlab-infra-admin\n       \
+    \ matchers:\n          - 'category=\"infrastructure\"'\n        group_wait: 10s\n\
+    \        group_interval: 5m\n        repeat_interval: 15m\n        continue: false\n\
+    \      # Tất cả alert category=security đều vào đây\n      # Mục 10 vòng 2026-09-29\
+    \ (H14): group_interval 5m từng làm bundle lượt 2\n      # tới đúng mốc flush\
+    \ 5 phút (Brute Force 79,77 s) — số đo MTTD phản ánh\n      # cấu hình thông báo\
+    \ chứ không phải hệ thống. Nay:\n      #  - group_by '...' = mỗi alert instance\
+    \ (bộ nhãn) là một nhóm riêng,\n      #    rule khác nhau / instance khác nhau\
+    \ không bao giờ gộp vào nhau;\n      #  - group_wait 5s, group_interval 30s.\n\
+    \      # Giới hạn còn lại (có chủ đích): rule dùng sum() không nhãn, nên hai lượt\n\
+    \      # cùng kịch bản chỉ tách được khi lượt trước đã về Normal (nhóm bị xoá\
+    \ sau\n      # thông báo resolved). tests/collect_metrics.py --runs chờ rule về\
+    \ Normal\n      # trước mỗi lượt vì lẽ đó.\n      - receiver: ztlab-security-admin\n\
+    \        matchers:\n          - 'category=\"security\"'\n        group_by: ['...']\n\
+    \        group_wait: 5s\n        group_interval: 30s\n        repeat_interval:\
+    \ 1h\n"
+  privilege-escalation-alert.yml: "apiVersion: 1\n\ngroups:\n  - orgId: 1\n    name:\
+    \ privilege-escalation\n    folder: ZTLab\n    interval: 1m\n    rules:\n    \
+    \  - uid: privilege-escalation-container\n        title: \"Kịch bản 6 — Privilege\
+    \ Escalation in Container (T1068)\"\n        for: 0s\n        condition: A\n \
+    \       data:\n          - refId: A\n            relativeTimeRange:\n        \
+    \      from: 300\n              to: 0\n            datasourceUid: Loki\n     \
+    \       model:\n              datasource:\n                type: loki\n      \
+    \          uid: Loki\n              expr: 'sum(count_over_time({namespace=\"crapi\"\
+    ,app=\"security-scanner\"} | json | event=\"privilege_escalation\" [5m]))'\n \
+    \             instant: true\n              queryType: instant\n              refId:\
+    \ A\n        noDataState: OK\n        execErrState: Alerting\n        annotations:\n\
+    \          summary: \"Privilege Escalation trong container — vi phạm workload\
+    \ isolation\"\n          description: \"ATT&CK T1068 — security-scanner phát hiện\
+    \ container chạy uid=0 với dangerous capabilities (CAP_DAC_OVERRIDE, CAP_SETUID...)\
+    \ hoặc /etc/shadow đọc được — vi phạm least-privilege ở tầng container, không\
+    \ chỉ tầng network. Log thật từ k8s/financial/security-scanner-job.yaml. (Khác\
+    \ T1611 'Escape to Host' — kỹ thuật đó là thoát ra ngoài container tới host, incident-analyzer\
+    \ phân loại container_escape/T1611 riêng, không trùng với rule này.)\"\n     \
+    \   labels:\n          severity: critical\n          category: security\n    \
+    \      mitre: T1068\n          attack_type: privilege_escalation\n"
+  security-control-plane-alert.yml: "apiVersion: 1\n\ngroups:\n  - orgId: 1\n    name:\
+    \ security-control-plane\n    folder: ZTLab\n    interval: 1m\n    rules:\n  \
+    \    - uid: security-control-plane-health\n        title: \"Security Control-Plane\
+    \ Down — SPIRE/OPA không khỏe\"\n        for: 1m\n        condition: A\n     \
+    \   data:\n          - refId: A\n            relativeTimeRange:\n            \
+    \  from: 180\n              to: 0\n            datasourceUid: Loki\n         \
+    \   model:\n              datasource:\n                type: loki\n          \
+    \      uid: Loki\n              expr: 'sum(count_over_time({job=\"security-healthcheck\"\
+    } | json | status=\"critical\" [3m])) or vector(0)'\n              instant: true\n\
+    \              queryType: instant\n              refId: A\n        # Vòng cuối\
+    \ 2026-09-26 — SỬA LỖI LOGIC: bản cũ để `noDataState: Alerting` và\n        #\
+    \ query chỉ đếm dòng `status=\"critical\"`. Khi hệ thống KHỎE thì không có dòng\n\
+    \        # critical nào -> Loki trả kết quả RỖNG -> Grafana coi là NoData -> rule\
+    \ vào\n        # trạng thái `Alerting (NoData)` — tức báo động vĩnh viễn lúc khoẻ\
+    \ (quan sát\n        # sống: healthcheck `status=healthy opa=200` nhưng rule vẫn\
+    \ firing). Nay query\n        # có `or vector(0)` (khỏe = 0, không NoData) và\
+    \ NoData => OK. Việc \"healthcheck\n        # ngừng chạy / mất tín hiệu\" được\
+    \ phát hiện bằng rule RIÊNG bên dưới\n        # (`absent_over_time`), đúng ý định\
+    \ gốc mà không đảo ngược tín hiệu.\n        noDataState: OK\n        execErrState:\
+    \ Alerting\n        annotations:\n          summary: \"SPIRE agent chưa attest\
+    \ đủ số node hoặc OPA không phản hồi — mTLS/policy có nguy cơ fail-closed toàn\
+    \ hệ thống\"\n          description: |\n            Health-check định kỳ (mỗi\
+    \ phút) phát hiện bất thường ở control-plane bảo mật.\n            KHÔNG phải\
+    \ dấu hiệu bị tấn công — đây là lỗi vận hành hạ tầng.\n            Kiểm tra ngay:\n\
+    \              kubectl -n spire exec deploy/spire-server -- /opt/spire/bin/spire-server\
+    \ agent list -socketPath /tmp/spire-server/private/api.sock\n              kubectl\
+    \ -n crapi get pods -l app=opa\n            Nếu không có log mới từ security-healthcheck\
+    \ trong 3+ phút, kiểm tra luôn:\n              kubectl -n spire get cronjob,jobs\
+    \ security-healthcheck\n        labels:\n          severity: critical\n      \
+    \    category: infrastructure\n          component: security-control-plane\n\n\
+    \      - uid: security-healthcheck-silent\n        title: \"Security Health-Check\
+    \ Silent — CronJob ngừng ghi log\"\n        for: 2m\n        condition: A\n  \
+    \      data:\n          - refId: A\n            relativeTimeRange:\n         \
+    \     from: 300\n              to: 0\n            datasourceUid: Loki\n      \
+    \      model:\n              datasource:\n                type: loki\n       \
+    \         uid: Loki\n              expr: 'absent_over_time({job=\"security-healthcheck\"\
+    }[5m])'\n              instant: true\n              queryType: instant\n     \
+    \         refId: A\n        # absent_over_time trả 1 khi KHÔNG có log nào trong\
+    \ 5 phút, rỗng khi có log ->\n        # NoData là trạng thái BÌNH THƯỜNG (đang\
+    \ có log) nên noDataState phải là OK.\n        noDataState: OK\n        execErrState:\
+    \ Alerting\n        annotations:\n          summary: \"security-healthcheck không\
+    \ ghi log trong 5 phút — mất tín hiệu sức khoẻ control-plane\"\n          description:\
+    \ |\n            CronJob security-healthcheck (ns spire, chạy mỗi phút) ngừng\
+    \ đẩy log về Loki:\n            crash, RBAC/image lỗi, hoặc Loki/Promtail không\
+    \ nhận. Mất tín hiệu hoàn toàn\n            được coi là đáng ngờ (Assume Breach),\
+    \ không phải \"im lặng = ổn\".\n            Kiểm tra: kubectl -n spire get cronjob,jobs\
+    \ security-healthcheck\n        labels:\n          severity: critical\n      \
+    \    category: infrastructure\n          component: security-control-plane\n"
+kind: ConfigMap
+metadata:
+  name: grafana-alerting
+  namespace: plg-stack

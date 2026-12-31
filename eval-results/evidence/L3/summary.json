@@ -1,0 +1,79 @@
+{
+ "start": 1798115191.0,
+ "end": 1798202071.0,
+ "hours": 24.133,
+ "samples": 1448,
+ "failed_samples": 0,
+ "aws": {
+  "sidecars": 9.0,
+  "sidecar_cpu_mean": 0.0299,
+  "sidecar_cpu_max": 0.04391,
+  "sidecar_mem_mib_mean": 510.7,
+  "pods_cpu_mean": 0.1982,
+  "pods_mem_mib_mean": 3199.4,
+  "node_cpu_mean": 0.5388,
+  "node_mem_mib_mean": 9136.8,
+  "capacity_cpu": 6.0,
+  "capacity_mem_mib": 19378.1,
+  "sidecar_share_of_pods_cpu": 15.1,
+  "sidecar_share_of_pods_mem": 16.0,
+  "sidecar_share_of_node_cpu": 5.5,
+  "sidecar_share_of_node_mem": 5.6,
+  "sidecar_share_of_capacity_cpu": 0.5,
+  "sidecar_share_of_capacity_mem": 2.64
+ },
+ "openstack": {
+  "sidecars": 5.0,
+  "sidecar_cpu_mean": 0.0199,
+  "sidecar_cpu_max": 0.02948,
+  "sidecar_mem_mib_mean": 203.9,
+  "pods_cpu_mean": 0.1582,
+  "pods_mem_mib_mean": 1702.7,
+  "node_cpu_mean": 0.5316,
+  "node_mem_mib_mean": 6430.7,
+  "capacity_cpu": 6.0,
+  "capacity_mem_mib": 11735.4,
+  "sidecar_share_of_pods_cpu": 12.6,
+  "sidecar_share_of_pods_mem": 12.0,
+  "sidecar_share_of_node_cpu": 3.7,
+  "sidecar_share_of_node_mem": 3.2,
+  "sidecar_share_of_capacity_cpu": 0.33,
+  "sidecar_share_of_capacity_mem": 1.74
+ },
+ "loki": {
+  "bytes": 5018621692.0,
+  "lines": 8343935.0,
+  "discarded": 5.0,
+  "restarts": 0,
+  "du": [
+   {
+    "t": 1798114292.1,
+    "took": 35,
+    "du_kib": {
+     "/loki": 4077900
+    }
+   },
+   {
+    "t": 1798204100.4,
+    "took": 85,
+    "du_kib": {
+     "/loki": 4707936
+    }
+   }
+  ],
+  "disk": [
+   [
+    1798116092.1,
+    {
+     "node_disk_used_kib": 14385308
+    }
+   ],
+   [
+    1798200692.2,
+    {
+     "node_disk_used_kib": 15021220
+    }
+   ]
+  ]
+ }
+}

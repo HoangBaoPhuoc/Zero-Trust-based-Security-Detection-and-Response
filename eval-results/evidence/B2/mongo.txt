@@ -1,0 +1,3 @@
+crapi.coupons n=3 keys=_id,coupon_code,amount,createdat
+crapi.post n=6630 keys=_id,id,title,content,author,author.nickname,author.email,author.vehicleid,author.picurl,author.createdat,comments,authorid,authorid.floatApprox,authorid.top,authorid.bottom,authorid.exactValueString,authorid.tojson,createdat
+  distinct author.email: 16

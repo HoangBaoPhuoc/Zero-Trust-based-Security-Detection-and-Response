@@ -1,0 +1,19 @@
+      - prometheus
+    enablePrometheusMerge: true
+    extensionProviders:
+    - envoyExtAuthzGrpc:
+        failOpen: false
+        port: "9191"
+        service: opa-service.crapi.svc.cluster.local
+        timeout: 1s
+      name: opa-ext-authz
+    rootNamespace: istio-system
+    trustDomain: ztlab.local
+  meshNetworks: 'networks: {}'
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-21T09:23:45Z"
+  labels:
+        failOpen: false
+        service: opa-service.crapi.svc.cluster.local
+        timeout: 1s

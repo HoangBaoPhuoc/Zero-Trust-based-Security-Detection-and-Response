@@ -1,0 +1,351 @@
+{
+ "B4": {
+  "method": "GET",
+  "path": "/workshop/api/shop/products?ev=1798006017",
+  "start": 1798006017.0253325,
+  "ms": 3370.21,
+  "status": 200,
+  "rid": null,
+  "size": 221,
+  "body": "{\"products\":[{\"id\":2,\"name\":\"Wheel\",\"price\":\"10.00\",\"image_url\":\"images/wheel.svg\"},{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00"
+ },
+ "B3": {
+  "method": "GET",
+  "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+  "start": 1798006020.3955925,
+  "ms": 431.19,
+  "status": 200,
+  "rid": null,
+  "size": 194,
+  "body": "{\"id\":8,\"name\":\"Testuser01\",\"email\":\"testuser01@ztlab.local\",\"number\":\"9000000000\",\"picture_url\":null,\"video_url\":null,\""
+ },
+ "C3_read": {
+  "method": "GET",
+  "path": "/community/api/v2/community/posts/recent?limit=1",
+  "start": 1798006020.8268342,
+  "ms": 1567.54,
+  "status": 200,
+  "rid": null,
+  "size": 416,
+  "body": "{\"posts\":[{\"id\":\"hrMdT2ctEmNEU7pyCzdi4A\",\"title\":\"Routine maintenance\",\"content\":\"Scheduled vehicle maintenance notes\",\""
+ },
+ "C3_write": {
+  "method": "POST",
+  "path": "/community/api/v2/community/posts",
+  "start": 1798006022.3944721,
+  "ms": 1697.65,
+  "status": 200,
+  "rid": null,
+  "size": 306,
+  "body": "{\"id\":\"NGnX8kH6SWjshstmZWZyHd\",\"title\":\"eval C3\",\"content\":\"ghi tu thiet bi hop le\",\"author\":{\"nickname\":\"Testuser01\",\"e"
+ },
+ "B4_hops": [
+  {
+   "hop": "gateway",
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "svid": "spiffe://ztlab.local/device/test-compliant",
+   "response_code": 200,
+   "source_ip": "127.0.0.1",
+   "bytes_sent": 221,
+   "transport_failure": null,
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "timestamp": "2026-12-23T06:06:58.099Z",
+   "upstream": "10.42.2.41:8080",
+   "response_time": 2144,
+   "upstream_service_time": "2143",
+   "response_flags": "-",
+   "method": "GET",
+   "upstream_cluster": "outbound|8080||waf.crapi.svc.cluster.local"
+  },
+  {
+   "hop": "aws/waf",
+   "upstream_cluster": "inbound|8080||",
+   "bytes_sent": 221,
+   "response_code": 200,
+   "response_flags": "-",
+   "timestamp": "2026-12-23T06:06:58.100Z",
+   "upstream": "10.42.2.41:8080",
+   "transport_failure": null,
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "source_ip": "10.42.2.5",
+   "upstream_service_time": "2140",
+   "svid": "spiffe://ztlab.local/aws/edge-gateway",
+   "response_time": 2143,
+   "method": "GET"
+  },
+  {
+   "hop": "aws/bff",
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "timestamp": "2026-12-23T06:06:58.106Z",
+   "response_code": 200,
+   "response_time": 2135,
+   "upstream": "10.42.0.49:8080",
+   "bytes_sent": 221,
+   "method": "GET",
+   "upstream_cluster": "inbound|8080||",
+   "svid": "spiffe://ztlab.local/aws/waf",
+   "transport_failure": null,
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "source_ip": "127.0.0.6",
+   "upstream_service_time": "2132",
+   "response_flags": "-"
+  },
+  {
+   "hop": "aws/waf",
+   "response_code": 200,
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "upstream_cluster": "outbound|8080||bff.crapi.svc.cluster.local",
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "source_ip": "127.0.0.6",
+   "transport_failure": null,
+   "upstream": "10.42.0.49:8080",
+   "upstream_service_time": "2136",
+   "svid": null,
+   "bytes_sent": 221,
+   "response_time": 2136,
+   "method": "GET",
+   "timestamp": "2026-12-23T06:06:58.106Z",
+   "response_flags": "-"
+  },
+  {
+   "hop": "aws/bff",
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "bytes_sent": 221,
+   "response_code": 200,
+   "response_time": 2126,
+   "svid": null,
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "response_flags": "-",
+   "transport_failure": null,
+   "upstream_service_time": "2126",
+   "source_ip": "10.42.2.5",
+   "upstream_cluster": "outbound|8000||crapi-workshop.crapi.svc.cluster.local",
+   "upstream": "10.42.2.38:8000",
+   "method": "GET",
+   "timestamp": "2026-12-23T06:06:58.113Z"
+  },
+  {
+   "hop": "aws/crapi-workshop",
+   "upstream_service_time": "2121",
+   "trace_id": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac",
+   "response_code": 200,
+   "svid": "spiffe://ztlab.local/aws/bff",
+   "transport_failure": null,
+   "path": "/workshop/api/shop/products?ev=1798006017",
+   "method": "GET",
+   "upstream": "10.42.2.38:8000",
+   "bytes_sent": 221,
+   "source_ip": "10.42.2.5",
+   "response_flags": "-",
+   "timestamp": "2026-12-23T06:06:58.114Z",
+   "upstream_cluster": "inbound|8000||",
+   "response_time": 2125
+  }
+ ],
+ "B4_opa": [
+  {
+   "src": "spiffe://ztlab.local/aws/edge-gateway",
+   "dst": "spiffe://ztlab.local/aws/waf",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac"
+  },
+  {
+   "src": "spiffe://ztlab.local/aws/waf",
+   "dst": "spiffe://ztlab.local/aws/bff",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac"
+  },
+  {
+   "src": "spiffe://ztlab.local/aws/bff",
+   "dst": "spiffe://ztlab.local/aws/crapi-workshop",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "df3359c2-8f7e-40ab-a7da-e4dd9f00a0ac"
+  }
+ ],
+ "B3_hops": [
+  {
+   "hop": "gateway",
+   "upstream_cluster": "outbound|8080||waf.crapi.svc.cluster.local",
+   "response_code": 200,
+   "upstream": "10.42.2.41:8080",
+   "upstream_service_time": "230",
+   "response_time": 231,
+   "transport_failure": null,
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e",
+   "timestamp": "2026-12-23T06:07:00.493Z",
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "method": "GET",
+   "response_flags": "-",
+   "bytes_sent": 194,
+   "source_ip": "127.0.0.1",
+   "svid": "spiffe://ztlab.local/device/test-compliant"
+  },
+  {
+   "hop": "aws/waf",
+   "svid": "spiffe://ztlab.local/aws/edge-gateway",
+   "source_ip": "10.42.2.5",
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "response_flags": "-",
+   "timestamp": "2026-12-23T06:07:00.494Z",
+   "upstream_cluster": "inbound|8080||",
+   "response_time": 229,
+   "transport_failure": null,
+   "bytes_sent": 194,
+   "method": "GET",
+   "response_code": 200,
+   "upstream": "10.42.2.41:8080",
+   "upstream_service_time": "225",
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e"
+  },
+  {
+   "hop": "aws/bff",
+   "method": "GET",
+   "response_flags": "-",
+   "upstream_cluster": "inbound|8080||",
+   "svid": "spiffe://ztlab.local/aws/waf",
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e",
+   "source_ip": "127.0.0.6",
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "response_code": 200,
+   "bytes_sent": 194,
+   "upstream_service_time": "212",
+   "response_time": 215,
+   "timestamp": "2026-12-23T06:07:00.505Z",
+   "upstream": "10.42.0.49:8080",
+   "transport_failure": null
+  },
+  {
+   "hop": "aws/waf",
+   "timestamp": "2026-12-23T06:07:00.505Z",
+   "upstream_service_time": "216",
+   "upstream_cluster": "outbound|8080||bff.crapi.svc.cluster.local",
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e",
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "upstream": "10.42.0.49:8080",
+   "bytes_sent": 194,
+   "svid": null,
+   "response_time": 217,
+   "source_ip": "127.0.0.6",
+   "response_code": 200,
+   "response_flags": "-",
+   "method": "GET",
+   "transport_failure": null
+  },
+  {
+   "hop": "aws/bff",
+   "upstream_cluster": "outbound|30090||crapi-identity-openstack.crapi.svc.cluster.local",
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e",
+   "transport_failure": null,
+   "response_code": 200,
+   "upstream_service_time": "206",
+   "response_flags": "-",
+   "method": "GET",
+   "response_time": 206,
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "svid": null,
+   "timestamp": "2026-12-23T06:07:00.513Z",
+   "source_ip": "10.42.2.5",
+   "bytes_sent": 194,
+   "upstream": "192.168.101.11:30090"
+  },
+  {
+   "hop": "openstack/crapi-identity",
+   "response_time": 16,
+   "bytes_sent": 194,
+   "upstream_service_time": "11",
+   "response_code": 200,
+   "trace_id": "588a0f20-0520-4b0b-b951-c17ccf4c416e",
+   "source_ip": "10.42.2.5",
+   "transport_failure": null,
+   "svid": "spiffe://ztlab.local/aws/bff",
+   "timestamp": "2026-12-23T06:07:00.606Z",
+   "path": "/identity/api/v2/user/dashboard?ev=1798006017",
+   "upstream": "10.42.1.64:8080",
+   "response_flags": "-",
+   "method": "GET",
+   "upstream_cluster": "inbound|8080||"
+  }
+ ],
+ "B3_opa": [
+  {
+   "src": "spiffe://ztlab.local/aws/edge-gateway",
+   "dst": "spiffe://ztlab.local/aws/waf",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "588a0f20-0520-4b0b-b951-c17ccf4c416e"
+  },
+  {
+   "src": "spiffe://ztlab.local/aws/waf",
+   "dst": "spiffe://ztlab.local/aws/bff",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "588a0f20-0520-4b0b-b951-c17ccf4c416e"
+  },
+  {
+   "src": "spiffe://ztlab.local/aws/bff",
+   "dst": "spiffe://ztlab.local/openstack/crapi-identity",
+   "result": {
+    "allowed": true,
+    "object_kind": "none",
+    "object_shadow_deny": false,
+    "object_verdict": "none"
+   },
+   "rid": "588a0f20-0520-4b0b-b951-c17ccf4c416e"
+  }
+ ],
+ "C1": {
+  "iss": "http://keycloak.ztlab.local:8180/realms/ztlab",
+  "aud": "crapi-bff",
+  "azp": "crapi-bff",
+  "typ": "Bearer",
+  "acr": "1",
+  "preferred_username": "testuser01",
+  "iat": 1798006016,
+  "exp": 1798006316,
+  "roles": [
+   "crapi-user"
+  ],
+  "lifetime_s": 300,
+  "alg": "RS256"
+ },
+ "login": {
+  "event": "user_login",
+  "service": "bff",
+  "cloud": "aws",
+  "ts": 1798006016.436187,
+  "request_id": "25023d78-4645-4057-875d-69f09a7e6546",
+  "username": "testuser01",
+  "roles": [
+   "crapi-user"
+  ],
+  "acr": "1",
+  "device_id": "test-compliant",
+  "device_trust": "trusted",
+  "device_posture": "compliant",
+  "stepup": false
+ }
+}

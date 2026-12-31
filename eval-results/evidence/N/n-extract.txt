@@ -1,0 +1,107 @@
+H7 main n_feat 17 ['A_n_req', 'A_pct_4xx', 'A_pct_5xx', 'A_n_path', 'A_path_entropy', 'A_rw_ratio', 'A_gap_mean', 'A_gap_cv', 'A_n_obj', 'A_n_obj_new', 'A_frac_obj_new', 'uniq_obj_30m', 'uniq_vs_own_base', 'max_popularity', 'obj_req_ratio', 'new_user_object_pair_count', 'new_obj_popularity'] thr 0.71925 k 2
+H7 noratio n_feat 16 ['A_n_req', 'A_pct_4xx', 'A_pct_5xx', 'A_n_path', 'A_path_entropy', 'A_rw_ratio', 'A_gap_mean', 'A_gap_cv', 'A_n_obj', 'A_n_obj_new', 'A_frac_obj_new', 'uniq_obj_30m', 'uniq_vs_own_base', 'max_popularity', 'new_user_object_pair_count', 'new_obj_popularity'] thr 0.93657 k 1
+H6 frozen <class 'dict'> ['A_n_req', 'A_pct_4xx', 'A_pct_5xx', 'A_n_path', 'A_path_entropy', 'A_rw_ratio', 'A_gap_mean', 'A_gap_cv', 'A_bytes_sum', 'A_bytes_max', 'A_rt_p95', 'A_n_obj', 'A_n_obj_new', 'A_frac_obj_new', 'resp_bytes_sum', 'uniq_obj_30m', 'uniq_vs_own_base', 'max_popularity', 'obj_req_ratio', 'new_user_object_pair_count'] {'threshold': 0.10560530424118042, 'k': 2}
+merged (227925, 30)
+       pos  units               start                 end
+camp                                                     
+H5     261     40 2026-12-11 12:43:00 2026-12-13 01:45:00
+H5b    201     32 2026-12-13 10:28:00 2026-12-14 04:21:00
+env1   278     50 2026-11-24 11:32:00 2026-11-28 07:42:00
+env2   368     59 2026-11-30 04:11:00 2026-12-06 16:50:00
+v1120  258     49 2026-11-20 03:36:00 2026-11-22 20:21:00
+cls    attack:burst  attack:interleave  attack:scan  attack:slow
+camp                                                            
+H5             20.0                7.0          6.0          7.0
+H5b            12.0                7.0          6.0          7.0
+env1           45.0                NaN          NaN          5.0
+env2           35.0               12.0          NaN         12.0
+v1120          49.0                NaN          NaN          NaN
+split  test  train
+camp              
+H5       13     27
+H5b      11     21
+env1     13     37
+env2     16     43
+v1120    17     32
+results/report-v6-20261222/criteria.json {
+ "n_features": 17,
+ "F": [
+  "A_n_req",
+  "A_pct_4xx",
+  "A_pct_5xx",
+  "A_n_path",
+  "A_path_entropy",
+  "A_rw_ratio",
+  "A_gap_mean",
+  "A_gap_cv",
+  "A_n_obj",
+  "A_n_obj_new",
+  "A_frac_obj_new",
+  "uniq_obj_30m",
+  "uniq_vs_own_base",
+  "max_popularity",
+  "obj_req_ratio",
+  "new_user_object_pair_count",
+  "new_obj_popularity"
+ ],
+ "A": [
+  "A_n_req",
+  "A_pct_4xx",
+  "A_pct_5xx",
+  "A_n_path",
+  "A_path_entropy",
+  "A_rw_ratio",
+  "A_gap_mean",
+  "A_gap_cv",
+  "A_n_obj",
+  "A_n_obj_new",
+  "A_frac_obj_new"
+ ],
+ "env2_original_split": {
+  "train_attack": 182,
+  "test_attack": 186,
+  "test_benign": 59680,
+  "recall_fpr1_A": 0.677,
+  "recall_fpr1_all": 0.796,
+  "by_type": {
+   "attack:interleave": 0.874,
+   "attack:slow": 0.727
+  },
+  "prauc_A": 0.647,
+  "prauc_all": 0.697,
+  "delta_prauc": [
+   0.05,
+   0.022,
+   0.078
+  ]
+ },
+ "H6": {
+  "train_attack": 1458,
+  "test_attack": 619,
+
+results/report-v6-20261222/model-XGBoost.json {
+ "caught": 78,
+ "units": 86,
+ "fa": 4.44,
+ "precision": 0.97,
+ "recall": 0.57,
+ "f1": 0.718,
+ "prauc": 0.771,
+ "recall_fpr1": 0.735,
+ "dev_ok": true
+}
+results/report-v6-20261222/model-HistGB.json {
+ "caught": 81,
+ "units": 86,
+ "fa": 4.44,
+ "precision": 0.971,
+ "recall": 0.591,
+ "f1": 0.735,
+ "prauc": 0.797,
+ "recall_fpr1": 0.79,
+ "dev_ok": true
+}
+      model             mode  rule_missed  ml_recovered  caught  units  alerts_day  precision    recall        f1 caught attack:burst caught attack:interleave caught attack:scan caught attack:slow
+26  XGBoost         ML alone           25            25      86     86    1.917443   0.993092  0.928918  0.959933               22/22                    30/30                4/4              30/30
+27  XGBoost          rule+ML           25            24      85     86    3.355526   0.981308  0.678514  0.802292               22/22                    30/30                4/4              29/30
+28  XGBoost  rule+specialist           25            25      86     86    0.479361   0.992840  0.672052  0.801541               22/22                    30/30                4/4              30/30

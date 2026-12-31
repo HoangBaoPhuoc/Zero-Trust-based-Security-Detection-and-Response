@@ -1,0 +1,16 @@
+== aws_master
+ExecStartPre=-/sbin/modprobe br_netfilterExecStartPre=-/sbin/modprobe overlayExecStart=/usr/local/bin/k3s \
+
+KUBE-ROUTER/NWPLCY rules: 140 ; pod fw chains: 11
+== aws_w1
+ExecStartPre=-/sbin/modprobe br_netfilterExecStartPre=-/sbin/modprobe overlayExecStart=/usr/local/bin/k3s \
+
+KUBE-ROUTER/NWPLCY rules: 140 ; pod fw chains: 12
+== os_master
+ExecStartPre=-/sbin/modprobe br_netfilterExecStartPre=-/sbin/modprobe overlayExecStart=/usr/local/bin/k3s \
+
+KUBE-ROUTER/NWPLCY rules: 80 ; pod fw chains: 7
+== os_w1
+ExecStartPre=-/sbin/modprobe br_netfilterExecStartPre=-/sbin/modprobe overlayExecStart=/usr/local/bin/k3s \
+
+KUBE-ROUTER/NWPLCY rules: 77 ; pod fw chains: 6

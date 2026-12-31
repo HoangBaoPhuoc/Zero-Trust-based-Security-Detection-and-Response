@@ -1,0 +1,94 @@
+{
+ "note": "post-hoc",
+ "hours": 16.67,
+ "ways": {
+  "ML (way 2)": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    5.31
+   ],
+   "by_user": {}
+  },
+  "ownership check, ML where unknown (way 3)": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    5.31
+   ],
+   "by_user": {}
+  },
+  "history rule: new pair on an object someone else opened": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 50,
+   "per_day": 71.99,
+   "per_day_ci95": [
+    53.43,
+    94.9
+   ],
+   "by_user": {
+    "merchant01": 50
+   }
+  },
+  "ownership check, history rule where unknown": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 0,
+   "per_day": 0.0,
+   "per_day_ci95": [
+    0.0,
+    5.31
+   ],
+   "by_user": {}
+  },
+  "ownership check, any new pair where unknown": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 8,
+   "per_day": 11.52,
+   "per_day_ci95": [
+    4.97,
+    22.69
+   ],
+   "by_user": {
+    "victim06": 2,
+    "victim03": 1,
+    "victim09": 1,
+    "victim02": 2,
+    "victim04": 1,
+    "victim01": 1
+   }
+  },
+  "ownership check, alert on every unknown": {
+   "caught": 40,
+   "units": 40,
+   "false_alerts": 154,
+   "per_day": 221.72,
+   "per_day_ci95": [
+    188.08,
+    259.63
+   ],
+   "by_user": {
+    "victim06": 14,
+    "victim01": 16,
+    "victim09": 5,
+    "victim02": 17,
+    "victim08": 15,
+    "victim11": 24,
+    "victim05": 10,
+    "victim12": 9,
+    "victim04": 9,
+    "victim03": 14,
+    "victim10": 8,
+    "victim07": 13
+   }
+  }
+ }
+}

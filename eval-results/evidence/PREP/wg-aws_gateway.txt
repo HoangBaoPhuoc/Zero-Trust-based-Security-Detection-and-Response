@@ -1,0 +1,11 @@
+2026-12-23T06:08:39Z
+interface: wg0
+  public key: ViRX9p/reqb55WSGjLQg4k0Oa9hG0ZpE9ZTjwJ32Kj0=
+  listening port: 51820
+
+peer: Mdu5H6TZ1MAKzOF/lz+F3CzrwGwqSrWHCFYKEA/j0TY=
+  endpoint: 34.29.159.219:55701
+  allowed ips: 10.200.0.2/32, 10.10.4.0/24, 10.10.5.0/24, 192.168.101.0/24, 192.168.102.0/24
+  latest handshake: 1 minute, 39 seconds ago
+  transfer: 1017.76 MiB received, 477.64 MiB sent
+  persistent keepalive: every 25 seconds

@@ -1,0 +1,290 @@
+[
+ {
+  "id": 12,
+  "uid": "eval-device",
+  "orgID": 1,
+  "folderUID": "ag7xmhq7pf8xse",
+  "ruleGroup": "eval-refusals",
+  "title": "Tru cot Thiet bi - bi tu choi lap lai",
+  "condition": "C",
+  "data": [
+   {
+    "refId": "A",
+    "queryType": "instant",
+    "relativeTimeRange": {
+     "from": 300,
+     "to": 0
+    },
+    "datasourceUid": "Loki",
+    "model": {
+     "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"device_trust_denied\" [5m]))",
+     "instant": true,
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "queryType": "instant",
+     "refId": "A"
+    }
+   },
+   {
+    "refId": "C",
+    "queryType": "",
+    "relativeTimeRange": {
+     "from": 0,
+     "to": 0
+    },
+    "datasourceUid": "__expr__",
+    "model": {
+     "conditions": [
+      {
+       "evaluator": {
+        "params": [
+         4
+        ],
+        "type": "gt"
+       }
+      }
+     ],
+     "expression": "A",
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "refId": "C",
+     "type": "threshold"
+    }
+   }
+  ],
+  "updated": "2026-12-23T06:04:59Z",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "0s",
+  "annotations": {
+   "description": "{{ $values.A.Value }} lan bi tu choi trong 5 phut, nguong 5",
+   "recommended_response": "Nguoi van hanh kiem tra chu the; he thong khong tu thuc thi",
+   "summary": "Tru cot Thiet bi - bi tu choi lap lai: {{ $labels.username }}"
+  },
+  "labels": {
+   "attack_type": "access_denied",
+   "category": "security",
+   "eval": "true",
+   "severity": "high"
+  },
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+ },
+ {
+  "id": 13,
+  "uid": "eval-identity",
+  "orgID": 1,
+  "folderUID": "ag7xmhq7pf8xse",
+  "ruleGroup": "eval-refusals",
+  "title": "Tru cot Danh tinh - bi tu choi lap lai",
+  "condition": "C",
+  "data": [
+   {
+    "refId": "A",
+    "queryType": "instant",
+    "relativeTimeRange": {
+     "from": 300,
+     "to": 0
+    },
+    "datasourceUid": "Loki",
+    "model": {
+     "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"step_up_required\" [5m]))",
+     "instant": true,
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "queryType": "instant",
+     "refId": "A"
+    }
+   },
+   {
+    "refId": "C",
+    "queryType": "",
+    "relativeTimeRange": {
+     "from": 0,
+     "to": 0
+    },
+    "datasourceUid": "__expr__",
+    "model": {
+     "conditions": [
+      {
+       "evaluator": {
+        "params": [
+         4
+        ],
+        "type": "gt"
+       }
+      }
+     ],
+     "expression": "A",
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "refId": "C",
+     "type": "threshold"
+    }
+   }
+  ],
+  "updated": "2026-12-23T06:05:01Z",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "0s",
+  "annotations": {
+   "description": "{{ $values.A.Value }} lan bi tu choi trong 5 phut, nguong 5",
+   "recommended_response": "Nguoi van hanh kiem tra chu the; he thong khong tu thuc thi",
+   "summary": "Tru cot Danh tinh - bi tu choi lap lai: {{ $labels.username }}"
+  },
+  "labels": {
+   "attack_type": "access_denied",
+   "category": "security",
+   "eval": "true",
+   "severity": "high"
+  },
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+ },
+ {
+  "id": 14,
+  "uid": "eval-app",
+  "orgID": 1,
+  "folderUID": "ag7xmhq7pf8xse",
+  "ruleGroup": "eval-refusals",
+  "title": "Tru cot Ung dung - BFLA lap lai",
+  "condition": "C",
+  "data": [
+   {
+    "refId": "A",
+    "queryType": "instant",
+    "relativeTimeRange": {
+     "from": 300,
+     "to": 0
+    },
+    "datasourceUid": "Loki",
+    "model": {
+     "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"rbac_denied\" [5m]))",
+     "instant": true,
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "queryType": "instant",
+     "refId": "A"
+    }
+   },
+   {
+    "refId": "C",
+    "queryType": "",
+    "relativeTimeRange": {
+     "from": 0,
+     "to": 0
+    },
+    "datasourceUid": "__expr__",
+    "model": {
+     "conditions": [
+      {
+       "evaluator": {
+        "params": [
+         4
+        ],
+        "type": "gt"
+       }
+      }
+     ],
+     "expression": "A",
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "refId": "C",
+     "type": "threshold"
+    }
+   }
+  ],
+  "updated": "2026-12-23T06:05:03Z",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "0s",
+  "annotations": {
+   "description": "{{ $values.A.Value }} lan bi tu choi trong 5 phut, nguong 5",
+   "recommended_response": "Nguoi van hanh kiem tra chu the; he thong khong tu thuc thi",
+   "summary": "Tru cot Ung dung - BFLA lap lai: {{ $labels.username }}"
+  },
+  "labels": {
+   "attack_type": "bfla",
+   "category": "security",
+   "eval": "true",
+   "severity": "high"
+  },
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+ },
+ {
+  "id": 15,
+  "uid": "eval-network",
+  "orgID": 1,
+  "folderUID": "ag7xmhq7pf8xse",
+  "ruleGroup": "eval-refusals",
+  "title": "Tru cot Mang - goi ngoai do thi dich vu",
+  "condition": "C",
+  "data": [
+   {
+    "refId": "A",
+    "queryType": "instant",
+    "relativeTimeRange": {
+     "from": 300,
+     "to": 0
+    },
+    "datasourceUid": "Loki",
+    "model": {
+     "expr": "sum by (source_principal) (count_over_time({job=\"opa-decisions\", opa_result=~\".*\\\"allowed\\\":false.*\", source_principal=~\".+\", source_principal!~\".*/aws/bff\"} [5m]))",
+     "instant": true,
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "queryType": "instant",
+     "refId": "A"
+    }
+   },
+   {
+    "refId": "C",
+    "queryType": "",
+    "relativeTimeRange": {
+     "from": 0,
+     "to": 0
+    },
+    "datasourceUid": "__expr__",
+    "model": {
+     "conditions": [
+      {
+       "evaluator": {
+        "params": [
+         0
+        ],
+        "type": "gt"
+       }
+      }
+     ],
+     "expression": "A",
+     "intervalMs": 1000,
+     "maxDataPoints": 43200,
+     "refId": "C",
+     "type": "threshold"
+    }
+   }
+  ],
+  "updated": "2026-12-23T06:05:05Z",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "0s",
+  "annotations": {
+   "description": "{{ $values.A.Value }} lan bi tu choi trong 5 phut, nguong 1",
+   "recommended_response": "Nguoi van hanh kiem tra chu the; he thong khong tu thuc thi",
+   "summary": "Tru cot Mang - goi ngoai do thi dich vu: {{ $labels.source_principal }}"
+  },
+  "labels": {
+   "attack_type": "lateral_movement",
+   "category": "security",
+   "eval": "true",
+   "severity": "critical"
+  },
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+ }
+]

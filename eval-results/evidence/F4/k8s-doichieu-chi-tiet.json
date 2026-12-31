@@ -1,0 +1,986 @@
+[
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "crapi",
+"name": "opa-jwks-data",
+"change": "đổi",
+"cls": "4.2 / 4.6 chính sách OPA"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "crapi",
+"name": "opa-owners-data",
+"change": "đổi",
+"cls": "4.2 / 4.6 chính sách OPA"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "crapi",
+"name": "opa-policies-crapi",
+"change": "đổi",
+"cls": "4.2 / 4.6 chính sách OPA"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "plg-stack",
+"name": "grafana-alerting",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "plg-stack",
+"name": "grafana-dashboards",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "plg-stack",
+"name": "loki-config",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "configmaps",
+"ns": "plg-stack",
+"name": "promtail-config",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "controllerrevisions",
+"ns": "plg-stack",
+"name": "promtail-68d854b564",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "controllerrevisions",
+"ns": "plg-stack",
+"name": "promtail-85f9cfccbc",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "daemonsets",
+"ns": "plg-stack",
+"name": "promtail",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "deployments",
+"ns": "crapi",
+"name": "bff",
+"change": "đổi",
+"cls": "4.2 / 4.6 OPA, BFF"
+},
+{
+"cluster": "aws",
+"resource": "deployments",
+"ns": "plg-stack",
+"name": "grafana",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "deployments",
+"ns": "plg-stack",
+"name": "incident-analyzer",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "deployments",
+"ns": "plg-stack",
+"name": "loki",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "aws",
+"resource": "endpointslices",
+"ns": "crapi",
+"name": "bff-w4wgf",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "endpointslices",
+"ns": "istio-system",
+"name": "istio-ingressgateway-jpmbx",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "endpointslices",
+"ns": "plg-stack",
+"name": "grafana-5klbb",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "endpointslices",
+"ns": "plg-stack",
+"name": "incident-analyzer-t7cm7",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "endpointslices",
+"ns": "plg-stack",
+"name": "loki-5jbxt",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "envoyfilters",
+"ns": "istio-system",
+"name": "edge-gateway-connection-log",
+"change": "thêm",
+"cls": "4.3 log bắt tay TLS"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29966745",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29966750",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29968570",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29968575",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29966748",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29966750",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29968574",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29968576",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966749",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966750",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966751",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968574",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968575",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968576",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "aws-crapi-allow-baseline",
+"change": "mất",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "aws",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "aws-crapi-allow-baseline-egress",
+"change": "thêm",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "aws",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "aws-crapi-allow-baseline-ingress",
+"change": "thêm",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "aws",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "aws-pod-waf",
+"change": "đổi",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "bff-68d646975b-mtsbl",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "bff-794f479dc5-47fjp",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29966745-qd74f",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29966750-ckspl",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29968570-272vf",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "opa-jwks-fetcher-29968575-k9t9d",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29966748-crg2k",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29966750-gq498",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29968574-dmkz7",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29968576-tkbqq",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "grafana-559c84f444-5k25w",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "grafana-768d69d88-hzb55",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "incident-analyzer-66f6db9b79-vks5j",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "incident-analyzer-b55b4cf44-hdzd8",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "loki-549b774f7d-p25f6",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "loki-8458f849cd-d8vkl",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-2pp5g",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-5qdfq",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-6r95b",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-lzvrt",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-pv9hl",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-s7n7j",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966749-qxzvv",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966750-th6k2",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966751-nlwmv",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968574-ngfln",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968575-knbhn",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968576-57wt2",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "crapi",
+"name": "bff-6468bb5b69",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "crapi",
+"name": "bff-68d646975b",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "crapi",
+"name": "bff-794f479dc5",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "crapi",
+"name": "bff-8649f655d6",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "istio-system",
+"name": "istio-ingressgateway-74d5cf7c8f",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "grafana-559c84f444",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "grafana-768d69d88",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "incident-analyzer-66f6db9b79",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "incident-analyzer-b55b4cf44",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "loki-549b774f7d",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "aws",
+"resource": "replicasets",
+"ns": "plg-stack",
+"name": "loki-8458f849cd",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "configmaps",
+"ns": "crapi",
+"name": "opa-jwks-data",
+"change": "đổi",
+"cls": "4.2 / 4.6 chính sách OPA"
+},
+{
+"cluster": "openstack",
+"resource": "configmaps",
+"ns": "crapi",
+"name": "opa-policies-crapi",
+"change": "đổi",
+"cls": "4.2 / 4.6 chính sách OPA"
+},
+{
+"cluster": "openstack",
+"resource": "configmaps",
+"ns": "plg-stack",
+"name": "promtail-config",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "openstack",
+"resource": "controllerrevisions",
+"ns": "plg-stack",
+"name": "promtail-79d88cdcd5",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "controllerrevisions",
+"ns": "plg-stack",
+"name": "promtail-7c4b6c5fd6",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "daemonsets",
+"ns": "plg-stack",
+"name": "promtail",
+"change": "đổi",
+"cls": "4.1 / 4.6 / 4.8 Promtail, Loki, Grafana, incident-analyzer"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "crapi",
+"name": "crapi-identity-cbdqk",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "crapi",
+"name": "mailhog-j5z8t",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "crapi",
+"name": "opa-service-q4jxl",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "identity",
+"name": "keycloak-db-hbhrf",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "identity",
+"name": "keycloak-msx9c",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "identity-directory",
+"name": "openldap-7k9tl",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "kube-system",
+"name": "kube-dns-nbz7t",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "endpointslices",
+"ns": "kube-system",
+"name": "traefik-wqhc4",
+"change": "đổi",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29966748",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29966750",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29968574",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "crapi",
+"name": "posture-agent-29968576",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966748",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966749",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29966750",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968574",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968575",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "jobs",
+"ns": "spire",
+"name": "security-healthcheck-29968576",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "os-crapi-allow-baseline",
+"change": "mất",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "os-crapi-allow-baseline-egress",
+"change": "thêm",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "os-crapi-allow-baseline-ingress",
+"change": "thêm",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "os-pod-crapi-identity",
+"change": "đổi",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "crapi",
+"name": "os-pod-postgresdb",
+"change": "đổi",
+"cls": "4.4 / 4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "networkpolicies",
+"ns": "identity",
+"name": "os-pod-keycloak",
+"change": "đổi",
+"cls": "4.5 NetworkPolicy"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29966748-pwvrs",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29966750-tkgns",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29968574-h7htw",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "crapi",
+"name": "posture-agent-29968576-fkcfn",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-49cwf",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-ckgzv",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-cmz29",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-lz6hb",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-qx95d",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "plg-stack",
+"name": "promtail-z69tm",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966748-9hhm9",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966749-xfbcg",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29966750-nk8pt",
+"change": "mất",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968574-ck7t7",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968575-nl84b",
+"change": "thêm",
+"cls": "tự nhiên"
+},
+{
+"cluster": "openstack",
+"resource": "pods",
+"ns": "spire",
+"name": "security-healthcheck-29968576-4mxpq",
+"change": "thêm",
+"cls": "tự nhiên"
+}
+]

@@ -1,0 +1,56 @@
+{
+ "ctx-aws rego identical": [
+  true
+ ],
+ "ctx-openstack rego identical": [
+  true
+ ],
+ "netpol compared": 16,
+ "netpol differing from live": 0,
+ "rego edges": 14,
+ "graph edges": 28,
+ "aws pod edges: rego only": [
+  [
+   "edge-gateway",
+   "waf"
+  ]
+ ],
+ "aws pod edges: netpol only": [
+  [
+   "bff",
+   "opa"
+  ],
+  [
+   "bff",
+   "redis"
+  ],
+  [
+   "crapi-community",
+   "mongodb"
+  ],
+  [
+   "crapi-community",
+   "opa"
+  ],
+  [
+   "crapi-web",
+   "opa"
+  ],
+  [
+   "crapi-workshop",
+   "mongodb"
+  ],
+  [
+   "crapi-workshop",
+   "opa"
+  ],
+  [
+   "istio-ingressgateway",
+   "waf"
+  ],
+  [
+   "waf",
+   "opa"
+  ]
+ ]
+}

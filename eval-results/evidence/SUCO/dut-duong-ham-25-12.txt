@@ -1,0 +1,7 @@
+25/12/2026 10:33:34 UTC: mọi tiến trình kubectl port-forward trên máy quản trị (Loki, Grafana, incident-analyzer, MailHog, cổng vào 18444) cùng bị dừng (SIGTERM).
+Hai cụm và đường WireGuard vẫn chạy: bộ đo tài nguyên L3 đọc API của hai cụm không lỗi lần nào.
+Hậu quả: bộ sinh lưu lượng không gửi được yêu cầu thành công nào từ 10:33:33 tới 10:35:53; bộ ghi cảnh báo không đọc được Grafana từ 10:33:37 tới 10:35:34.
+Bộ canh (hostwatch.sh) tự dựng lại các đường hầm lúc 10:35:31–10:36:24.
+Xử lý: loại khoảng này khỏi 24 giờ của G3, cộng thêm 5 phút, rồi chạy bù. Quy tắc 3 của QUY-TAC.md ghi "bộ ghi cảnh báo ngừng quá 60 giây";
+script lúc đầu chỉ xem nhịp tim nên chưa nhận ra trường hợp bộ ghi vẫn chạy mà không đọc được Grafana. Đã sửa script lúc 10:40 UTC, trước khi chấm mô hình.
+Nguyên nhân: chưa xác định chắc. Lúc 10:33 có một phiên SSH vào máy quản trị vừa thoát.

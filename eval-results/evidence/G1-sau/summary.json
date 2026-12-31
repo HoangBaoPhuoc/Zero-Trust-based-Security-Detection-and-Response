@@ -1,0 +1,293 @@
+{
+ "D1": {
+  "name": "không có chứng chỉ",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [
+   [
+    4,
+    10,
+    11
+   ],
+   [
+    5,
+    10,
+    11
+   ]
+  ],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 49.9,
+  "mail_p95": 74.0,
+  "mail_max": 81.2,
+  "stage_median": {
+   "s_threshold": 15.6,
+   "s_loki": 3.3,
+   "s_rule": 44.7,
+   "s_analyzer": 49.8,
+   "s_named_mail": 49.7,
+   "s_mail": 49.9
+  }
+ },
+ "D2": {
+  "name": "chứng chỉ hết hạn",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 51.3,
+  "mail_p95": 77.9,
+  "mail_max": 78.7,
+  "stage_median": {
+   "s_threshold": 15.4,
+   "s_loki": 3.4,
+   "s_rule": 46.1,
+   "s_analyzer": 51.2,
+   "s_named_mail": 51.2,
+   "s_mail": 51.3
+  }
+ },
+ "D3": {
+  "name": "thiết bị không đạt posture",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 76.8,
+  "mail_p95": 82.7,
+  "mail_max": 83.8,
+  "stage_median": {
+   "s_threshold": 17.2,
+   "s_loki": 2.2,
+   "s_rule": 68.2,
+   "s_analyzer": 76.7,
+   "s_named_mail": 76.6,
+   "s_mail": 76.8
+  }
+ },
+ "D4": {
+  "name": "chưa OTP",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 75.0,
+  "mail_p95": 80.9,
+  "mail_max": 83.9,
+  "stage_median": {
+   "s_threshold": 17.3,
+   "s_loki": 2.2,
+   "s_rule": 68.0,
+   "s_analyzer": 74.8,
+   "s_named_mail": 74.7,
+   "s_mail": 75.0
+  }
+ },
+ "D6": {
+  "name": "BFLA",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — BFLA: user thường gọi endpoint admin/management"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 53.5,
+  "mail_p95": 60.2,
+  "mail_max": 62.5,
+  "stage_median": {
+   "s_threshold": 17.6,
+   "s_loki": 3.2,
+   "s_rule": 48.2,
+   "s_analyzer": 53.5,
+   "s_named_mail": 53.3,
+   "s_mail": 53.5
+  }
+ },
+ "D5a": {
+  "name": "gọi ngoài đồ thị, chặn ở L4",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Lateral Movement (service→service ngoài service_acl)"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 36.1,
+  "mail_p95": 64.2,
+  "mail_max": 64.3,
+  "stage_median": {
+   "s_threshold": 0.0,
+   "s_loki": null,
+   "s_rule": 31.0,
+   "s_analyzer": 36.1,
+   "s_named_mail": 36.0,
+   "s_mail": 36.1
+  }
+ },
+ "D5b": {
+  "name": "gọi ngoài đồ thị, đã mở L4",
+  "rounds": 20,
+  "requests": 200,
+  "blocked_caller": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Lateral Movement (service→service ngoài service_acl)"
+  ],
+  "other_rules": [],
+  "named_mail": 20,
+  "mailed": 20,
+  "mail_median": 35.6,
+  "mail_p95": 65.2,
+  "mail_max": 65.6,
+  "stage_median": {
+   "s_threshold": 0.0,
+   "s_loki": null,
+   "s_rule": 30.5,
+   "s_analyzer": 35.6,
+   "s_named_mail": 35.5,
+   "s_mail": 35.6
+  }
+ },
+ "D5c": {
+  "name": "đúng dịch vụ, sai đường dẫn",
+  "rounds": 6,
+  "requests": 60,
+  "blocked_caller": 60,
+  "blocked_confirmed": 60,
+  "ci": [
+   94.0,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 6,
+  "ci_alert": [
+   54.1,
+   100.0
+  ],
+  "missed": [],
+  "rules": [
+   "crAPI — Lateral Movement (service→service ngoài service_acl)"
+  ],
+  "other_rules": [],
+  "named_mail": 6,
+  "mailed": 6,
+  "mail_median": 45.1,
+  "mail_p95": 62.2,
+  "mail_max": 62.2,
+  "stage_median": {
+   "s_threshold": 0.0,
+   "s_loki": null,
+   "s_rule": 40.0,
+   "s_analyzer": 45.1,
+   "s_named_mail": 45.0,
+   "s_mail": 45.1
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# D3 dot 1: victim13, thiet bi posture khong dat, ghi bai cong dong; 05:06:43-05:07:17 UTC
+  05:06:43 POST   /community/api/v2/community/posts  ->  403 suspicious_device
+  05:06:47 POST   /community/api/v2/community/posts  ->  403 suspicious_device
+  05:06:51 POST   /community/api/v2/community/posts  ->  403 suspicious_device
+  05:06:54 POST   /community/api/v2/community/posts  ->  403 suspicious_device
+  ... tong: 10/10 bi tu choi; 10 decision log; 10 bff-audit
+
+[decision log OPA cua PDP]
+  {"timestamp": "2026-12-24T05:06:44.639Z", "x_request_id": "6988b6ef-05fd-4e31-b96f-99e61e89a329",
+  "source": "aws/bff", "destination": "aws/crapi-community", "method": "POST", "path":
+  "/community/api/v2/community/posts", "user": "victim13", "allowed": false, "deny_reason":
+  "suspicious_device"}
+
+[bff-audit]
+  {"ts": 1798088804.644153, "event": "device_trust_denied", "username": "victim13", "path":
+  "/community/api/v2/community/posts", "reason": "suspicious", "decided_by": "pdp"}

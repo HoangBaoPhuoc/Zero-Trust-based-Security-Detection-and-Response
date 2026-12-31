@@ -1,0 +1,37 @@
+{
+ "model": "h7",
+ "thr": 0.7192503803968854,
+ "k": 2,
+ "features": 17,
+ "hours": 24.12,
+ "windows": 18205,
+ "benign_windows": 18205,
+ "benign_windows_flagged": 4,
+ "false_alerts": 4,
+ "false_alerts_per_day": 3.98,
+ "units": 0,
+ "units_detected": 0,
+ "per_unit": [],
+ "alerts": [
+  [
+   1798127340,
+   "victim02",
+   0.9092
+  ],
+  [
+   1798131240,
+   "victim01",
+   0.8108
+  ],
+  [
+   1798132440,
+   "victim09",
+   0.7962
+  ],
+  [
+   1798140480,
+   "victim04",
+   0.9182
+  ]
+ ]
+}

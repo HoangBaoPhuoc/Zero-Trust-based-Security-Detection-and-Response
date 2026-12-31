@@ -1,0 +1,17 @@
+,group,all windows,attack windows,hard-benign windows,mean SHAP on attack (signed)
+new_obj_popularity,user-object relation,0.241,2.217,0.351,1.808
+new_user_object_pair_count,user-object relation,0.749,2.137,0.78,1.936
+obj_req_ratio,user-object relation,0.561,1.299,0.777,0.988
+uniq_vs_own_base,user-object relation,3.14,1.175,1.015,1.015
+A_n_path,activity,0.178,0.397,0.195,0.264
+A_n_obj,user-object relation,0.86,0.383,0.38,0.333
+A_gap_cv,activity,0.378,0.364,0.344,0.251
+uniq_obj_30m,user-object relation,0.814,0.349,0.557,0.233
+A_n_obj_new,user-object relation,0.055,0.335,0.087,0.33
+A_path_entropy,activity,0.279,0.288,0.241,0.061
+max_popularity,user-object relation,0.38,0.275,0.523,0.134
+A_n_req,activity,0.248,0.236,0.187,0.185
+A_gap_mean,activity,0.166,0.217,0.2,0.157
+A_frac_obj_new,user-object relation,0.065,0.146,0.095,0.11
+A_rw_ratio,activity,0.103,0.084,0.107,0.019
+A_pct_4xx,activity,0.0,0.0,0.0,0.0

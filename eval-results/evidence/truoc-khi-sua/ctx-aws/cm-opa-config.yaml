@@ -1,0 +1,19 @@
+apiVersion: v1
+data:
+  opa-config.yaml: |-
+    plugins:
+      envoy_ext_authz_grpc:
+        addr: :9191
+        path: zta/crapi/authz/decision
+    decision_logs:
+      console: true
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"opa-config.yaml":"plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path: zta/crapi/authz/decision\ndecision_logs:\n  console: true"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"opa-config","namespace":"crapi"}}
+  creationTimestamp: "2026-12-21T09:39:37Z"
+  name: opa-config
+  namespace: crapi
+  resourceVersion: "3776"
+  uid: 9478f326-6a76-4889-8653-4d0f30147a03

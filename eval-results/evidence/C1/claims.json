@@ -1,0 +1,15 @@
+{
+ "iss": "http://keycloak.ztlab.local:8180/realms/ztlab",
+ "aud": "crapi-bff",
+ "azp": "crapi-bff",
+ "typ": "Bearer",
+ "acr": "1",
+ "preferred_username": "testuser01",
+ "iat": 1798006016,
+ "exp": 1798006316,
+ "roles": [
+  "crapi-user"
+ ],
+ "lifetime_s": 300,
+ "alg": "RS256"
+}

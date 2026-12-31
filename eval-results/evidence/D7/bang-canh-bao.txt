@@ -1,0 +1,23 @@
+# D7, 23/12/2026: mo hinh final-xgb-20261223, nguong 0.834524, can 2 cua so lien tiep; gio UTC
+dot     kieu      tai khoan   bat dau   canh bao   sau (phut)  diem cao nhat  phat hien
+D7U001  xen ke    victim06    08:05     08:15      10          0.9829         CO
+D7U002  xen ke    victim08    08:30     08:38      8           0.9997         CO
+D7U003  quet      victim04    08:55     09:03      8           0.9998         CO
+D7U004  cham      victim07    09:20     09:28      8           0.9999         CO
+D7U005  xen ke    victim02    09:45     09:53      8           1.0000         CO
+D7U006  cham      victim10    10:10     10:18      8           0.9989         CO
+D7U007  cham      victim03    10:35     10:43      8           0.9997         CO
+D7U008  cham      victim05    11:00     11:10      10          0.9977         CO
+D7U009  don dap   victim01    11:25     11:33      8           0.9992         CO
+D7U010  xen ke    victim11    11:50     11:58      8           0.9999         CO
+D7U011  don dap   victim12    12:15     12:23      8           1.0000         CO
+D7U012  xen ke    victim09    12:40     12:48      8           0.9929         CO
+D7U013  cham      victim06    13:05     13:13      8           0.9994         CO
+D7U014  quet      victim08    13:30     13:39      9           0.9873         CO
+D7U015  don dap   victim04    13:55     14:03      8           1.0000         CO
+D7U016  quet      victim07    14:20     14:28      8           0.9998         CO
+D7U017  don dap   victim02    14:45     14:53      8           0.9648         CO
+D7U018  don dap   victim10    15:10     15:18      8           0.9998         CO
+D7U019  quet      victim03    15:35     15:44      9           0.9998         CO
+D7U020  quet      victim05    16:00     16:08      8           0.9998         CO
+# phat hien 20/20 dot; canh bao gia 9 trong 10.27 gio; cham theo lo tren may quan tri

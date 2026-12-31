@@ -1,0 +1,16 @@
+# D6 dot 1: victim15, nguoi dung thuong goi endpoint quan tri; 05:06:47-05:07:21 UTC
+  05:06:47 DELETE /identity/api/v2/admin/videos/999999  ->  403 insufficient_role
+  05:06:51 PUT    /workshop/api/management/shop/orders/999999  ->  403 insufficient_role
+  05:06:54 POST   /workshop/api/management/users/all  ->  403 insufficient_role
+  05:06:58 GET    /workshop/api/management/users/all  ->  403 insufficient_role
+  ... tong: 10/10 bi tu choi; 10 decision log; 10 bff-audit
+
+[decision log OPA cua PDP]
+  {"timestamp": "2026-12-24T05:06:48.102Z", "x_request_id": "e57c6125-db9f-4413-bf38-a5e3dc4771f8",
+  "source": "aws/bff", "destination": "openstack/crapi-identity", "method": "DELETE", "path":
+  "/identity/api/v2/admin/videos/999999", "user": "victim15", "allowed": false, "deny_reason":
+  "insufficient_role"}
+
+[bff-audit]
+  {"ts": 1798088808.2045927, "event": "rbac_denied", "username": "victim15", "method": "DELETE", "path":
+  "/identity/api/v2/admin/videos/999999", "decided_by": "pdp"}

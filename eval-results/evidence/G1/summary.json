@@ -1,0 +1,143 @@
+{
+ "D3": {
+  "rounds": 20,
+  "requests": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "mailed": 20,
+  "mail_median": 42.15,
+  "mail_p95": 78.7,
+  "mail_max": 80.0,
+  "stage_median": {
+   "s_threshold": 13.850000000000001,
+   "s_loki": 2.0,
+   "s_rule": 34.25,
+   "s_analyzer": 42.15,
+   "s_mail": 42.15
+  }
+ },
+ "D4": {
+  "rounds": 20,
+  "requests": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "mailed": 20,
+  "mail_median": 40.5,
+  "mail_p95": 77.2,
+  "mail_max": 78.1,
+  "stage_median": {
+   "s_threshold": 13.8,
+   "s_loki": 1.9,
+   "s_rule": 34.849999999999994,
+   "s_analyzer": 40.45,
+   "s_mail": 40.5
+  }
+ },
+ "D6": {
+  "rounds": 20,
+  "requests": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "mailed": 20,
+  "mail_median": 39.1,
+  "mail_p95": 74.3,
+  "mail_max": 77.0,
+  "stage_median": {
+   "s_threshold": 13.8,
+   "s_loki": 1.9,
+   "s_rule": 33.45,
+   "s_analyzer": 39.1,
+   "s_mail": 39.1
+  }
+ },
+ "D5a": {
+  "rounds": 20,
+  "requests": 200,
+  "blocked_confirmed": 190,
+  "ci": [
+   91.0,
+   97.6
+  ],
+  "mismatched": [
+   [
+    7,
+    10,
+    9
+   ],
+   [
+    8,
+    10,
+    1
+   ]
+  ],
+  "alerted": 20,
+  "ci_alert": [
+   83.2,
+   100.0
+  ],
+  "mailed": 20,
+  "mail_median": 36.25,
+  "mail_p95": 63.8,
+  "mail_max": 98.8,
+  "stage_median": {
+   "s_threshold": null,
+   "s_loki": null,
+   "s_rule": 28.5,
+   "s_analyzer": 36.2,
+   "s_mail": 36.25
+  }
+ },
+ "D5b": {
+  "rounds": 20,
+  "requests": 200,
+  "blocked_confirmed": 200,
+  "ci": [
+   98.2,
+   100.0
+  ],
+  "mismatched": [],
+  "alerted": 16,
+  "ci_alert": [
+   56.3,
+   94.3
+  ],
+  "mailed": 16,
+  "mail_median": 36.2,
+  "mail_p95": 61.7,
+  "mail_max": 61.7,
+  "stage_median": {
+   "s_threshold": null,
+   "s_loki": null,
+   "s_rule": 28.5,
+   "s_analyzer": 36.2,
+   "s_mail": 36.2
+  }
+ }
+}

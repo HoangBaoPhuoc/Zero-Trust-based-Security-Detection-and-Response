@@ -1,0 +1,10 @@
+# chay lan 1 tren ban sao
+  File "/tmp/claude-1213428173/-home-usr-23521231-gm-uit-edu-vn/b033dbd9-a517-412f-977a-0c393ee1464e/scratchpad/m2/tests/test_service_graph_consistency.py", line 73, in test_generated_files_match_source_of_truth
+    assert new_content == old_content, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: docs/GENERATED-SERVICE-GRAPH.md lệch với policy/service-graph-crapi.yaml — ai đó sửa tay file generated hoặc quên chạy lại generator sau khi sửa graph.
+# chay lan 2 tren ban sao
+test_generated_files_match_source_of_truth: PASS
+test_every_business_edge_present_in_both_layers: PASS
+test_every_l7_workload_has_spire_entry_and_real_spiffe: PASS
+test_baseline_egress_covers_every_intra_namespace_edge_port: PASS

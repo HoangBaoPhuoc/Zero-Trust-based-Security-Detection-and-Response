@@ -1,0 +1,32 @@
+{
+ "model": "final-xgb",
+ "thr": 0.8345239909291163,
+ "k": 2,
+ "features": 16,
+ "hours": 24.12,
+ "windows": 18205,
+ "benign_windows": 18205,
+ "benign_windows_flagged": 3,
+ "false_alerts": 3,
+ "false_alerts_per_day": 2.99,
+ "units": 0,
+ "units_detected": 0,
+ "per_unit": [],
+ "alerts": [
+  [
+   1798127340,
+   "victim02",
+   0.9045
+  ],
+  [
+   1798131240,
+   "victim01",
+   0.8537
+  ],
+  [
+   1798140480,
+   "victim04",
+   0.8941
+  ]
+ ]
+}

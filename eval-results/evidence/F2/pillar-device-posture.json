@@ -1,0 +1,42 @@
+{
+ "t": "2026-12-24T05:17:19Z",
+ "uid": "pillar-device-posture",
+ "alerts": [
+  {
+   "labels": {
+    "alertname": "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần",
+    "attack_type": "device_rejected",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "high",
+    "user": "testuser02"
+   },
+   "annotations": {
+    "description": "Hơn 5 lần trong 5 phút. Nhãn user cho biết người dùng.",
+    "recommended_response": "Đề xuất cho người vận hành: kiểm tra thiết bị của người dùng, thu hồi chứng chỉ nếu cần (thủ công, hệ thống không tự thực thi)",
+    "summary": "Một người dùng liên tục ghi dữ liệu từ thiết bị không đạt trạng thái an toàn"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:16:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần",
+    "attack_type": "device_rejected",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "severity": "high",
+    "user": "victim14"
+   },
+   "annotations": {
+    "description": "Hơn 5 lần trong 5 phút. Nhãn user cho biết người dùng.",
+    "recommended_response": "Đề xuất cho người vận hành: kiểm tra thiết bị của người dùng, thu hồi chứng chỉ nếu cần (thủ công, hệ thống không tự thực thi)",
+    "summary": "Một người dùng liên tục ghi dữ liệu từ thiết bị không đạt trạng thái an toàn"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:16:50Z",
+   "value": "1e+01"
+  }
+ ]
+}

@@ -1,0 +1,909 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bench-svc
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bench-client
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bench-opa
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc0
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: svc0
+  template:
+    metadata:
+      labels:
+        app: svc0
+        eval: 'true'
+        sidecar.istio.io/inject: 'false'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations: {}
+    spec:
+      serviceAccountName: bench-svc
+      containers:
+      - name: svc
+        image: hashicorp/http-echo:1.0
+        args:
+        - -text=ok
+        - -listen=:5678
+        ports:
+        - containerPort: 5678
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 65532
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 16Mi
+          limits:
+            cpu: '1'
+            memory: 128Mi
+      volumes: []
+      terminationGracePeriodSeconds: 5
+      nodeName: ip-10-10-1-12
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc0
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    app: svc0
+  ports:
+  - name: http
+    port: 80
+    targetPort: 5678
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc1
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: svc1
+  template:
+    metadata:
+      labels:
+        app: svc1
+        eval: 'true'
+        sidecar.istio.io/inject: 'true'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations:
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+    spec:
+      serviceAccountName: bench-svc
+      containers:
+      - name: svc
+        image: hashicorp/http-echo:1.0
+        args:
+        - -text=ok
+        - -listen=:5678
+        ports:
+        - containerPort: 5678
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 65532
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 16Mi
+          limits:
+            cpu: '1'
+            memory: 128Mi
+      volumes: []
+      terminationGracePeriodSeconds: 5
+      nodeName: ip-10-10-1-12
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc1
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    app: svc1
+  ports:
+  - name: http
+    port: 80
+    targetPort: 5678
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc2
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: svc2
+  template:
+    metadata:
+      labels:
+        app: svc2
+        eval: 'true'
+        sidecar.istio.io/inject: 'true'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations:
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+    spec:
+      serviceAccountName: bench-svc
+      containers:
+      - name: svc
+        image: hashicorp/http-echo:1.0
+        args:
+        - -text=ok
+        - -listen=:5678
+        ports:
+        - containerPort: 5678
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 65532
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 16Mi
+          limits:
+            cpu: '1'
+            memory: 128Mi
+      volumes: []
+      terminationGracePeriodSeconds: 5
+      nodeName: ip-10-10-1-12
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc2
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    app: svc2
+  ports:
+  - name: http
+    port: 80
+    targetPort: 5678
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client0
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client0
+  template:
+    metadata:
+      labels:
+        app: client0
+        eval: 'true'
+        sidecar.istio.io/inject: 'false'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations: {}
+    spec:
+      serviceAccountName: bench-client
+      containers:
+      - name: k6
+        image: grafana/k6:0.54.0
+        command:
+        - sleep
+        - '86400'
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 12345
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+      volumes: []
+      terminationGracePeriodSeconds: 5
+      nodeName: ip-10-10-1-11
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client1
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client1
+  template:
+    metadata:
+      labels:
+        app: client1
+        eval: 'true'
+        sidecar.istio.io/inject: 'true'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations:
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+    spec:
+      serviceAccountName: bench-client
+      containers:
+      - name: k6
+        image: grafana/k6:0.54.0
+        command:
+        - sleep
+        - '86400'
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 12345
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+      volumes: []
+      terminationGracePeriodSeconds: 5
+      nodeName: ip-10-10-1-11
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opa-policies
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+data:
+  crosscloud_crapi.rego: "package zta.crapi.crosscloud\n\n# PDP cho crapi-identity\
+    \ (cluster OpenStack). Envoy ext_authz path\n# `zta/crapi/crosscloud/allow`. Guard:\
+    \ chỉ bff / crapi-community / crapi-workshop\n# (theo service_acl) được gọi identity.\
+    \ Không có fraud-gate / device-trust\n# (identity không phải đích hành động nhạy\
+    \ cảm — step-up gate ở tầng bff/AWS OPA).\n\nimport future.keywords.if\nimport\
+    \ future.keywords.in\n\ndefault allow := false\n\nheaders := object.get(input.attributes.request.http,\
+    \ \"headers\", {})\nmethod  := input.attributes.request.http.method\npath    :=\
+    \ input.attributes.request.http.path\nsource_principal      := object.get(input.attributes.source,\
+    \ \"principal\", \"\")\ndestination_principal := object.get(input.attributes.destination,\
+    \ \"principal\", \"\")\n\nservice_acl := data.zta.crapi.generated.service_acl\n\
+    \nallowed_by_acl if {\n  allowed_paths := service_acl[source_principal][destination_principal][method]\n\
+    \  some p in allowed_paths\n  startswith(path, p)\n}\n\nposture_compliant if {\
+    \ not headers[\"x-device-posture\"] }\nposture_compliant if { headers[\"x-device-posture\"\
+    ] == \"compliant\" }\n\nallow if { public_path }\nallow if {\n  startswith(source_principal,\
+    \ \"spiffe://ztlab.local/\")\n  allowed_by_acl\n  posture_compliant\n}\n\npublic_path\
+    \ if { path in [\"/health\", \"/ready\", \"/metrics\", \"/identity/health_check\"\
+    ] }\npublic_path if { startswith(path, \"/metrics\") }\npublic_path if {\n  method\
+    \ == \"POST\"\n  some p in [\n    \"/identity/api/auth/signup\", \"/identity/api/auth/login\"\
+    ,\n    \"/identity/api/auth/forget-password\", \"/identity/api/auth/v2/check-otp\"\
+    ,\n    \"/identity/api/auth/v3/check-otp\", \"/identity/api/auth/verify\",\n \
+    \   \"/identity/api/auth/v2.7/user/login-with-token\",\n    \"/identity/api/auth/v4.0/user/login-with-token\"\
+    ,\n    \"/identity/api/auth/reset-test-users\",\n  ]\n  startswith(path, p)\n\
+    }\npublic_path if { method == \"GET\"; startswith(path, \"/identity/api/auth/jwks.json\"\
+    ) }\n\naudit_log := {\n  \"timestamp\": time.now_ns(), \"action\": method, \"\
+    resource\": path,\n  \"decision\": allow, \"svid\": source_principal,\n}\n"
+  decision_log_mask.rego: "package system.log\n\n# Che bí mật trong decision log TRƯỚC\
+    \ khi OPA ghi ra console (Promtail -> Loki).\n# Trước bản này, log chứa nguyên\
+    \ token Keycloak, token crAPI (hạn 3600 s) và cookie phiên: ai đọc được\n# Loki\
+    \ là dùng lại được phiên của người khác.\n#\n# Giữ header.payload của JWT và phần\
+    \ định danh phiên trong cookie, chỉ bỏ CHỮ KÝ. Token hoặc cookie mất chữ ký thì\
+    \ không\n# dùng lại được, còn bộ trích đặc trưng (ml/features_v2.py::jwt_user,\
+    \ tests/phaseb_gate.py::_decode_sid)\n# vẫn đọc được tên người dùng và sid như\
+    \ cũ.\n# Tài liệu: https://www.openpolicyagent.org/docs/management-decision-logs\
+    \ (mask, upsert)\n\nimport future.keywords.contains\nimport future.keywords.if\n\
+    import future.keywords.in\n\n_hdr := object.get(object.get(object.get(object.get(input.input,\
+    \ \"attributes\", {}), \"request\", {}), \"http\", {}), \"headers\", {})\n\n_base\
+    \ := \"/input/attributes/request/http/headers/\"\n\n_jwt_headers := {\"x-access-token\"\
+    , \"authorization\"}\n\n# JWT (có hoặc không có tiền tố Bearer): bỏ đoạn chữ ký\n\
+    mask contains {\"op\": \"upsert\", \"path\": concat(\"\", [_base, h]), \"value\"\
+    : v} if {\n\tsome h in _jwt_headers\n\traw := _hdr[h]\n\tregex.match(`^(?i:bearer\\\
+    s+)?[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$`, raw)\n\tv := regex.replace(raw,\
+    \ `\\.[A-Za-z0-9_-]*$`, \".REDACTED\")\n}\n\n# Giá trị khác (Basic, token mờ,\
+    \ ...): bỏ hẳn\nmask contains {\"op\": \"upsert\", \"path\": concat(\"\", [_base,\
+    \ h]), \"value\": \"REDACTED\"} if {\n\tsome h in _jwt_headers\n\traw := _hdr[h]\n\
+    \tnot regex.match(`^(?i:bearer\\s+)?[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$`,\
+    \ raw)\n}\n\n# Cookie: chỉ giữ phần định danh của phiên BFF, bỏ chữ ký và mọi\
+    \ cookie khác (Keycloak, PKCE)\nmask contains {\"op\": \"upsert\", \"path\": concat(\"\
+    \", [_base, \"cookie\"]), \"value\": v} if {\n\traw := _hdr.cookie\n\tparts :=\
+    \ [sprintf(\"ztlab_bff_session=%s.REDACTED\", [m[1]]) |\n\t\tsome m in regex.find_all_string_submatch_n(`(?:^|;\\\
+    s*)ztlab_bff_session=([A-Za-z0-9_-]+)`, raw, 1)\n\t]\n\tv := concat(\"; \", array.concat(parts,\
+    \ [\"others=REDACTED\"]))\n}\n\nmask contains sprintf(\"%s%s\", [_base, h]) if\
+    \ {\n\tsome h in {\"set-cookie\", \"proxy-authorization\"}\n\t_hdr[h]\n}\n"
+  object_authz_v6.rego: "package zta.crapi.authz\n\n# v6 — quyền sở hữu object nằm\
+    \ TRONG PDP.\n#\n# File này THÊM vào package zta.crapi.authz (không sửa zta_crapi.rego).\
+    \ PDP tự quyết định\n# \"object này của ai\" từ:\n#   - danh tính người gọi: JWT\
+    \ Keycloak ĐÃ XÁC THỰC CHỮ KÝ (jwt_payload, đã có trong zta_crapi.rego),\n#  \
+    \   không phải header do BFF tự khai;\n#   - dữ liệu sở hữu: data.zta_owners,\
+    \ do job owners-sync ghi vào ConfigMap (cùng mẫu với JWKS).\n#     Định dạng:\
+    \ {\"zta_owners\": {\"vehicle\": {\"<uuid chữ thường>\": [\"user\"]}, \"report\"\
+    : {\"<id>\": [\"user\"]}}}\n#\n# Chế độ SHADOW: quyết định cho phép/từ chối (`allow`)\
+    \ KHÔNG đổi. Kết quả đối tượng chỉ được ghi vào\n# decision log (trường result)\
+    \ để phát hiện, không để chặn. Muốn Envoy ghi được các trường này, đổi path\n\
+    # của ext_authz sang `zta/crapi/authz/decision` (kết quả là object có khóa `allowed`).\n\
+    \nimport future.keywords.if\nimport future.keywords.in\n\n# ── Tách path và query\
+    \ ──────────────────────────────────────────────────────\n_path_parts := split(path,\
+    \ \"?\")\n\n_path_only := _path_parts[0]\n\n_query := _path_parts[1] if { count(_path_parts)\
+    \ > 1 }\n\ndefault _query := \"\"\n\n# ── Object trong request (chỉ request ĐỌC,\
+    \ cùng phạm vi với B_AUTHZ của v5) ──\nobject_ref := [\"vehicle\", lower(m[0][1])]\
+    \ if {\n  method == \"GET\"\n  m := regex.find_all_string_submatch_n(`^/identity/api/v2/vehicle/([0-9a-fA-F-]{36})/location$`,\
+    \ _path_only, 1)\n  count(m) == 1\n}\n\nobject_ref := [\"report\", sprintf(\"\
+    %d\", [to_number(ids[0])])] if {\n  method == \"GET\"\n  _path_only == \"/workshop/api/mechanic/mechanic_report\"\
+    \n  ids := [v |\n    some p in split(_query, \"&\")\n    startswith(p, \"report_id=\"\
+    )\n    v := substring(p, 10, -1)\n    regex.match(`^[0-9]{1,18}$`, v)\n  ]\n \
+    \ count(ids) == 1\n}\n\n# ── Người gọi: từ token đã xác thực ─────────────────────────────────────────\n\
+    default object_caller := \"\"\n\nobject_caller := lower(jwt_payload.preferred_username)\
+    \ if {\n  valid_jwt\n  is_string(jwt_payload.preferred_username)\n}\n\n# ── Chủ\
+    \ sở hữu theo dữ liệu của PDP ─────────────────────────────────────────\n# Chỉ\
+    \ tham chiếu data.zta_owners (KHÔNG tham chiếu cả `data`: package này nằm trong\
+    \ data.zta.* nên sẽ đệ quy).\ndefault _owners_doc := {}\n\n_owners_doc := data.zta_owners\n\
+    \nobject_owners := {u |\n  some u in object.get(object.get(_owners_doc, object_ref[0],\
+    \ {}), object_ref[1], [])\n}\n\n# ── Kết luận: owner | foreign | unknown (không\
+    \ phải request object thì không có) ─\n_verdict := \"unknown\" if { object_caller\
+    \ == \"\" }\n\n_verdict := \"unknown\" if {\n  object_caller != \"\"\n  count(object_owners)\
+    \ == 0\n}\n\n_verdict := \"owner\" if {\n  object_caller != \"\"\n  object_caller\
+    \ in object_owners\n}\n\n_verdict := \"foreign\" if {\n  object_caller != \"\"\
+    \n  count(object_owners) > 0\n  not object_caller in object_owners\n}\n\nobject_verdict\
+    \ := _verdict if { object_ref }\n\ndefault object_shadow_deny := false\n\nobject_shadow_deny\
+    \ if { object_verdict == \"foreign\" }\n\n# ── Kết quả trả cho Envoy: `allowed`\
+    \ giữ NGUYÊN `allow`; phần còn lại chỉ để ghi log ─\ndefault _logged_verdict :=\
+    \ \"none\"\n\n_logged_verdict := object_verdict\n\ndefault _logged_kind := \"\
+    none\"\n\n_logged_kind := object_ref[0]\n\n# ── Lý do từ chối ───────────────────────────────────────────────────────────\n\
+    # Ghi vào decision log để phân biệt \"sai quyền\" với \"gọi ngoài service_acl\"\
+    , và trả cho BFF qua header\n# để BFF chỉ còn việc diễn đạt lại cho trình duyệt\
+    \ (vd. chuyển step_up_required thành luồng OTP).\n# Thứ tự giống thứ tự kiểm tra\
+    \ trước đây của BFF nên phản hồi tới người dùng không đổi.\ndefault deny_reason\
+    \ := \"unspecified\"\n\ndeny_reason := \"none\" if {\n  allow\n} else := \"invalid_svid\"\
+    \ if {\n  not valid_svid\n} else := \"service_acl\" if {\n  not allowed_by_acl\n\
+    } else := \"invalid_token\" if {\n  not valid_jwt\n} else := \"suspicious_device\"\
+    \ if {\n  not device_trust_ok\n} else := \"insufficient_role\" if {\n  not role_permits_action\n\
+    } else := \"device_posture\" if {\n  not posture_ok\n} else := \"step_up_required\"\
+    \ if {\n  not step_up_ok\n}\n\n# Chỉ trả lý do cho BFF; workload khác bị từ chối\
+    \ thì không được biết vì sao.\ndefault _deny_headers := {}\n\n_deny_headers :=\
+    \ {\"x-zt-deny-reason\": deny_reason} if {\n  not allow\n  source_principal ==\
+    \ \"spiffe://ztlab.local/aws/bff\"\n}\n\n# Người dùng đứng sau yêu cầu BỊ TỪ CHỐI,\
+    \ để luật cảnh báo đếm theo từng chủ thể. Chỉ lấy từ token đã kiểm chữ ký.\n#\
+    \ Chỉ thêm khi từ chối: decision log của yêu cầu được phép giữ nguyên từng trường,\
+    \ dữ liệu học máy không đổi.\ndefault _deny_subject := {}\n\n_deny_subject :=\
+    \ {\"user\": lower(jwt_payload.preferred_username)} if {\n  not allow\n  valid_jwt\n\
+    \  is_string(jwt_payload.preferred_username)\n}\n\ndecision := object.union(_deny_subject,\
+    \ {\n  \"allowed\": allow,\n  \"deny_reason\": deny_reason,\n  \"headers\": _deny_headers,\n\
+    \  \"object_kind\": _logged_kind,\n  \"object_verdict\": _logged_verdict,\n  \"\
+    object_shadow_deny\": object_shadow_deny,\n})\n"
+  service_acl.rego: "package zta.crapi.generated\n\n# GENERATED FILE — KHÔNG SỬA TAY.\
+    \ Nguồn: policy/service-graph-crapi.yaml\n# Sinh lại: python3 scripts/gen-rego-acl.py\n\
+    #\n# Ma trận phân quyền service-to-service (L7) cho crAPI — import bởi\n# opa/crapi-policies/{zta_crapi,crosscloud_crapi}.rego\
+    \ qua data.zta.crapi.generated.\n\nservice_acl := {\n  \"spiffe://ztlab.local/eval/client\"\
+    : {\"spiffe://ztlab.local/eval/svc\": {\"GET\": [\"/\"]}},\n  \"spiffe://ztlab.local/aws/bff\"\
+    : {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"GET\":\
+    \ [\"/identity/api\", \"/identity/health_check\"],\n      \"POST\": [\"/identity/api\"\
+    ],\n      \"PUT\": [\"/identity/api\"],\n      \"DELETE\": [\"/identity/api\"\
+    ],\n    },\n    \"spiffe://ztlab.local/aws/crapi-community\": {\n      \"GET\"\
+    : [\"/community/api\"],\n      \"POST\": [\"/community/api\"],\n    },\n    \"\
+    spiffe://ztlab.local/aws/crapi-workshop\": {\n      \"GET\": [\"/workshop/api\"\
+    ],\n      \"POST\": [\"/workshop/api\"],\n      \"PUT\": [\"/workshop/api\"],\n\
+    \    },\n    \"spiffe://ztlab.local/aws/crapi-web\": {\n      \"GET\": [\"/\"\
+    , \"/static\", \"/images\", \"/index.html\", \"/favicon\"],\n    },\n    \"spiffe://ztlab.local/openstack/keycloak\"\
+    : {\n      \"GET\": [\"/realms\", \"/resources\", \"/js\"],\n      \"POST\": [\"\
+    /realms\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/crapi-community\": {\n\
+    \    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"POST\": [\"\
+    /identity/api/auth/verify\"],\n      \"GET\": [\"/identity/health_check\"],\n\
+    \    },\n  },\n  \"spiffe://ztlab.local/aws/crapi-workshop\": {\n    \"spiffe://ztlab.local/openstack/crapi-identity\"\
+    : {\n      \"POST\": [\"/identity/api/auth/verify\"],\n      \"GET\": [\"/identity/health_check\"\
+    ],\n    },\n    \"spiffe://ztlab.local/aws/crapi-workshop\": {\n      \"GET\"\
+    : [\"/workshop/api/mechanic/receive_report?\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/edge-gateway\"\
+    : {\n    \"spiffe://ztlab.local/aws/waf\": {\n      \"GET\": [\"/\"],\n      \"\
+    POST\": [\"/\"],\n      \"PUT\": [\"/\"],\n      \"DELETE\": [\"/\"],\n      \"\
+    PATCH\": [\"/\"],\n      \"HEAD\": [\"/\"],\n      \"OPTIONS\": [\"/\"],\n   \
+    \ },\n  },\n  \"spiffe://ztlab.local/aws/opa\": {\n    \"spiffe://ztlab.local/openstack/keycloak\"\
+    : {\n      \"GET\": [\"/realms\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/opa-jwks-fetcher\"\
+    : {\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/realms\"\
+    ],\n    },\n  },\n  \"spiffe://ztlab.local/aws/waf\": {\n    \"spiffe://ztlab.local/aws/bff\"\
+    : {\n      \"GET\": [\"/\"],\n      \"POST\": [\"/\"],\n      \"PUT\": [\"/\"\
+    ],\n      \"DELETE\": [\"/\"],\n      \"PATCH\": [\"/\"],\n      \"HEAD\": [\"\
+    /\"],\n      \"OPTIONS\": [\"/\"],\n    },\n  },\n  \"spiffe://ztlab.local/openstack/crapi-seed\"\
+    : {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"GET\":\
+    \ [\"/identity/api/v2/vehicle/vehicles\"],\n      \"POST\": [\"/identity/api/v2/vehicle/resend_email\"\
+    , \"/identity/api/v2/vehicle/add_vehicle\"],\n    },\n  },\n  \"spiffe://ztlab.local/openstack/kc-admin-setup\"\
+    : {\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/\"\
+    ],\n      \"POST\": [\"/\"],\n      \"PUT\": [\"/\"],\n      \"DELETE\": [\"/\"\
+    ],\n    },\n  },\n}\n"
+  zta_crapi.rego: "package zta.crapi.authz\n\n# PDP cho ứng dụng mục tiêu crAPI (cluster\
+    \ AWS). Envoy ext_authz path\n# `zta/crapi/authz/allow`. Xem KE-HOACH-CRAPI.md\
+    \ Phase 3 + TARGET-CRAPI.md §5.\n#\n# Khác opa/policies/zta_policy.rego (finance):\n\
+    #   - Token Keycloak người dùng đọc từ header `X-Access-Token` (bff đặt); header\n\
+    #     `Authorization` mang token crAPI-native (crAPI cần) nên KHÔNG dùng để authz.\n\
+    #   - `aud` = \"crapi-bff\".\n#   - RBAC map sang path crAPI (crapi-user/mechanic/admin/soc-analyst).\n\
+    #   - GIỮ: device posture + device trust + step-up (theo LOẠI hành động).\n# \
+    \  - BỎ: fraud-gate score, ngưỡng VND, daily_cumulative, /transactions/execute.\n\
+    #   - `internal_service_request` (chống lateral movement) — GIỮ nguyên cơ chế,\n\
+    #     dữ liệu từ data.zta.crapi.generated.service_acl.\n\nimport future.keywords.if\n\
+    import future.keywords.in\n\ndefault allow := false\n\nheaders          := input.attributes.request.http.headers\n\
+    method           := input.attributes.request.http.method\npath             :=\
+    \ input.attributes.request.http.path\nsource_principal := object.get(\n  object.get(input.attributes,\
+    \ \"source\", {}), \"principal\",\n  object.get(object.get(input, \"source\",\
+    \ {}), \"principal\", \"\"))\n\n# ── JWT Keycloak (X-Access-Token; fallback Authorization\
+    \ cho client test) ────\nbearer_token := t if {\n  raw := headers[\"x-access-token\"\
+    ]\n  raw != \"\"\n  t := raw\n}\n\nbearer_token := t if {\n  not headers[\"x-access-token\"\
+    ]\n  raw := headers[\"authorization\"]\n  startswith(raw, \"Bearer \")\n  t :=\
+    \ substring(raw, 7, -1)\n}\n\n# Giai đoạn B §1.1: JWKS/discovery nay đọc TỪ DATA\
+    \ DOCUMENT CỤC BỘ, KHÔNG còn\n# http.send trên đường quyết định. Lý do: http.send(force_cache\
+    \ 300s) cross-cloud\n# làm OPA nạp lại JWKS/discovery qua WAN mỗi 300s → đỉnh\
+    \ p99 100–410ms, một thành\n# phần tuần hoàn chu kỳ 300s trong toàn bộ telemetry\
+    \ (nhiễu hệ thống, không liên\n# quan tấn công). CronJob k8s/crapi/opa-jwks-cronjob.yaml\
+    \ fetch JWKS + OIDC\n# discovery mỗi 5 phút và ghi ConfigMap `opa-jwks-data` (key\
+    \ data.json) →\n# mount /policies-data → OPA nạp thành data.zta.crapi.kc (OPA\
+    \ chạy với --watch\n# nên đọc tươi khi CronJob ghi đè). Chỉ AWS PDP cần cái này;\
+    \ OpenStack crosscloud\n# không verify token nên volume để optional (opa.yaml\
+    \ dùng chung 2 cluster).\n#\n# HẠN CHẾ (ghi vào baocao-hatang/HAN-CHE-VA-HUONG-PHAT-TRIEN.md):\
+    \ nếu Keycloak xoay khoá ký\n# giữa hai lần CronJob (≤5 phút), token ký bằng khoá\
+    \ mới bị từ chối tới khi\n# đồng bộ. Chấp nhận được trong lab (Keycloak không\
+    \ tự xoay khoá theo lịch).\n# Data document mout ngoài package này (data.kc_oidc.*,\
+    \ do opa-jwks-cronjob.yaml\n# ghi). KHÔNG dùng data.zta.crapi.* vì package này\
+    \ LÀ zta.crapi.authz — tham\n# chiếu data.zta.crapi kéo cả package vào → OPA báo\
+    \ rego_recursion_error.\ndefault expected_issuer := \"http://keycloak.ztlab.local:8180/realms/ztlab\"\
+    \n\nexpected_issuer := iss if {\n  iss := data.kc_oidc.issuer\n  iss != \"\"\n\
+    }\n\njwt_verify_result := io.jwt.decode_verify(bearer_token, {\n  \"cert\": data.kc_oidc.jwks_raw,\n\
+    \  \"iss\": expected_issuer,\n  \"aud\": \"crapi-bff\",\n}) if {\n  data.kc_oidc.jwks_raw\
+    \ != \"\"\n}\n\njwt_signature_valid if { jwt_verify_result[0] == true }\n\njwt_payload\
+    \ := jwt_verify_result[2] if { jwt_signature_valid }\n\nvalid_jwt if {\n  jwt_signature_valid\n\
+    \  jwt_payload.iss == expected_issuer\n  jwt_payload.exp > time.now_ns() / 1000000000\n\
+    }\n\nrealm_roles := jwt_payload.realm_access.roles if { jwt_signature_valid }\n\
+    default realm_roles := []\n\n# ── RBAC: role Keycloak → (method, path-prefix crAPI)\
+    \ ───────────────────────\n# soc-analyst: chỉ đọc. crapi-user: đọc + hành động\
+    \ cơ bản. crapi-mechanic:\n# thêm mechanic endpoints. crapi-admin: thêm admin/management.\n\
+    role_read_ok if {\n  some r in realm_roles\n  r in {\"crapi-user\", \"crapi-mechanic\"\
+    , \"crapi-admin\", \"soc-analyst\"}\n  method in [\"GET\", \"OPTIONS\", \"HEAD\"\
+    ]\n  not admin_path\n}\n\nrole_read_ok if {\n  \"crapi-admin\" in realm_roles\n\
+    \  method in [\"GET\", \"OPTIONS\", \"HEAD\"]\n  admin_path\n}\n\nrole_write_ok\
+    \ if {\n  some r in realm_roles\n  r in {\"crapi-user\", \"crapi-mechanic\", \"\
+    crapi-admin\"}\n  method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"]\n  not\
+    \ admin_path\n  not mechanic_only_path\n}\n\nrole_write_ok if {\n  some r in realm_roles\n\
+    \  r in {\"crapi-mechanic\", \"crapi-admin\"}\n  method in [\"POST\", \"PUT\"\
+    , \"PATCH\", \"DELETE\"]\n  mechanic_only_path\n}\n\nrole_write_ok if {\n  \"\
+    crapi-admin\" in realm_roles\n  method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"\
+    ]\n}\n\nadmin_path if { startswith(path, \"/identity/api/v2/admin\") }\nadmin_path\
+    \ if { startswith(path, \"/workshop/api/management\") }\nmechanic_only_path if\
+    \ { startswith(path, \"/workshop/api/mechanic/service_requests\") }\nmechanic_only_path\
+    \ if { startswith(path, \"/workshop/api/mechanic/mechanic_report\") }\n\nrole_permits_action\
+    \ if { role_read_ok }\nrole_permits_action if { role_write_ok }\n\n# ── Device\
+    \ posture / trust (bff đặt header) ─────────────────────────────────\nposture_compliant\
+    \ if { not headers[\"x-device-posture\"] }\nposture_compliant if { headers[\"\
+    x-device-posture\"] == \"compliant\" }\n\ndevice_trust_compliant if { not headers[\"\
+    x-device-trust\"] }\ndevice_trust_compliant if { headers[\"x-device-trust\"] !=\
+    \ \"suspicious\" }\n\n# ── Step-up: hành động nhạy cảm cần acr=high (theo LOẠI,\
+    \ không theo số tiền) ─\nsensitive_crapi_action if {\n  method == \"POST\"\n \
+    \ some p in [\n    \"/workshop/api/shop/orders\",\n    \"/workshop/api/shop/orders/return_order\"\
+    ,\n    \"/identity/api/v2/user/reset-password\",\n    \"/identity/api/v2/user/change-email\"\
+    ,\n  ]\n  startswith(path, p)\n}\n\nstep_up_satisfied if { jwt_payload.acr ==\
+    \ \"high\" }\n\n# ── service_acl (chống lateral movement — GIỮ cơ chế finance)\
+    \ ───────────────\nservice_acl := data.zta.crapi.generated.service_acl\n\nallowed_by_acl\
+    \ if {\n  allowed_paths := service_acl[source_principal][destination_principal][method]\n\
+    \  some p in allowed_paths\n  startswith(path, p)\n}\n\ndestination_principal\
+    \ := object.get(\n  object.get(input.attributes, \"destination\", {}), \"principal\"\
+    ,\n  object.get(object.get(input, \"destination\", {}), \"principal\", \"\"))\n\
+    \nvalid_svid if { startswith(source_principal, \"spiffe://ztlab.local/\") }\n\n\
+    # ── Quyết định ─────────────────────────────────────────────────────────────\n\
+    allow if { public_path }\nallow if { internal_service_request }\n\npublic_path\
+    \ if { path in [\"/health\", \"/ready\", \"/metrics\", \"/identity/health_check\"\
+    ] }\npublic_path if { startswith(path, \"/metrics\") }\n# crAPI public auth endpoints\
+    \ (signup/login/OTP) — không cần Keycloak token\npublic_path if {\n  method ==\
+    \ \"POST\"\n  some p in [\n    \"/identity/api/auth/signup\",\n    \"/identity/api/auth/login\"\
+    ,\n    \"/identity/api/auth/forget-password\",\n    \"/identity/api/auth/v2/check-otp\"\
+    ,\n    \"/identity/api/auth/v3/check-otp\",\n    \"/identity/api/auth/v2.7/user/login-with-token\"\
+    ,\n    \"/identity/api/auth/v4.0/user/login-with-token\",\n    \"/identity/api/auth/verify\"\
+    ,\n    \"/workshop/api/mechanic/signup\",\n  ]\n  startswith(path, p)\n}\npublic_path\
+    \ if { method == \"GET\"; startswith(path, \"/identity/api/auth/jwks.json\") }\n\
+    # BFF OIDC bootstrap (services/bff/main.py) — điểm vào DUY NHẤT của crAPI, phải\n\
+    # vào được TRƯỚC KHI có session/token. Áp cho cả hop Traefik→waf (A3 — không có\n\
+    # source_principal vì Traefik không trong mesh) lẫn waf→bff — thiếu rule này thì\n\
+    # public_path/internal_service_request đều fail (không SVID) và OPA chặn luôn\n\
+    # bước đăng nhập đầu tiên, trước khi có cơ hội kiểm token/device/RBAC.\npublic_path\
+    \ if {\n  method in [\"GET\", \"POST\"]\n  some p in [\"/auth/start\", \"/auth/callback\"\
+    , \"/auth/logout\", \"/login\", \"/kc\"]\n  startswith(path, p)\n}\n# Phần 1.3\
+    \ (remediation 2026-09) — biên Traefik→waf (không SPIFFE, dựa vào\n# X-Edge-Marker)\
+    \ đã bị THÁO BỎ. Biên mới là Istio IngressGateway\n# (spiffe://ztlab.local/aws/edge-gateway,\
+    \ k8s/crapi/edge-gateway.yaml) →\n# waf, hop này có source_principal THẬT và được\
+    \ service_acl (generated)\n# cho phép qua edge `aws/edge-gateway -> aws/waf` —\
+    \ internal_service_request\n# ở dưới xử lý hop này như mọi hop mТLS khác, không\
+    \ cần rule public_path\n# riêng nào nữa. (Không còn X-Edge-Marker/EDGE_MARKER\
+    \ ở đâu trong codebase.)\n\n# crapi-web static — bff → crapi-web GET\npublic_path\
+    \ if {\n  method in [\"GET\", \"HEAD\"]\n  startswith(source_principal, \"spiffe://ztlab.local/aws/bff\"\
+    )\n  destination_principal == \"spiffe://ztlab.local/aws/crapi-web\"\n}\n\ninternal_service_request\
+    \ if {\n  valid_svid\n  allowed_by_acl\n  keycloak_gate\n}\n\n# Với hop bff→backend,\
+    \ Keycloak token của người dùng cuối (X-Access-Token) là\n# lớp authz người-dùng\
+    \ thật; hop community/workshop→identity là service-to-\n# service (không có token\
+    \ người dùng ở header đó) — cho qua theo service_acl.\nkeycloak_gate if {\n  not\
+    \ startswith(source_principal, \"spiffe://ztlab.local/aws/bff\")\n}\n\nkeycloak_gate\
+    \ if {\n  startswith(source_principal, \"spiffe://ztlab.local/aws/bff\")\n  valid_jwt\n\
+    \  role_permits_action\n  posture_ok\n  device_trust_ok\n  step_up_ok\n}\n\n#\
+    \ Device posture + device trust là tín hiệu \"dynamic policy\" (tenet 7) — áp\
+    \ cho\n# hành động GHI và hành động nhạy cảm, KHỚP với BFF `_rbac_ok` (chỉ chặn\n\
+    # suspicious device ở POST/PUT/PATCH/DELETE) và KE-HOACH-CRAPI.md §3.2\n# (\"\
+    áp cho sensitive_crapi_action\"). Đọc thường (GET/HEAD, không nhạy cảm) vẫn\n\
+    # đủ mạnh bằng valid_jwt + RBAC + valid_svid + mТLS.\nstrong_control_required\
+    \ if { method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"] }\nstrong_control_required\
+    \ if { sensitive_crapi_action }\n\nposture_ok if { not strong_control_required\
+    \ }\nposture_ok if { strong_control_required; posture_compliant }\n\ndevice_trust_ok\
+    \ if { not strong_control_required }\ndevice_trust_ok if { strong_control_required;\
+    \ device_trust_compliant }\n\nstep_up_ok if { not sensitive_crapi_action }\nstep_up_ok\
+    \ if { sensitive_crapi_action; step_up_satisfied }\n\n# ── Audit ──────────────────────────────────────────────────────────────────\n\
+    audit_log := {\n  \"timestamp\":      time.now_ns(),\n  \"action\":         method,\n\
+    \  \"resource\":       path,\n  \"decision\":       allow,\n  \"svid\":      \
+    \     source_principal,\n  \"device_posture\": object.get(headers, \"x-device-posture\"\
+    , \"not_reported\"),\n  \"device_trust\":   object.get(headers, \"x-device-trust\"\
+    , \"not_reported\"),\n  \"step_up\":        object.get(jwt_payload, \"acr\", \"\
+    none\"),\n}\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opa-config
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+data:
+  opa-config.yaml: "plugins:\n  envoy_ext_authz_grpc:\n    addr: :9191\n    path:\
+    \ zta/crapi/authz/decision\ndecision_logs:\n  console: true"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opa-jwks-data
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+data:
+  data.json: "{\n  \"kc_oidc\": {\n    \"jwks_raw\": \"{\\\"keys\\\":[{\\\"kid\\\"\
+    :\\\"G_mKbKYw-pce40fPj-fGqM_dqqYwhzxMsqYVTMVJrck\\\",\\\"kty\\\":\\\"RSA\\\",\\\
+    \"alg\\\":\\\"RS256\\\",\\\"use\\\":\\\"sig\\\",\\\"n\\\":\\\"ulSY55DK6HWBLGSIWCi6ziaAUgaEfuP4JIq7Wt60njvTzYeiceB0PPzLah_7pWncCe90zZTDqVQaSkTl6zr5dHcEXlE9PdUmIkwNK1pDhSR6CADgI_fIf5yPzCbOTfh8Bsjb-py7GaReI1L8WsyOAIniCrvJ0VHPOLaRZdH-ml-2mK25O8cWyu3xBd6JI46AjYDkaNT4H_k9VuJA7k7z1FdwEdDKUjtEujEuomkbQqHF8bpXruHDQbJqGNWjnaqTq5xEGhu_1d8k9T4OTzB3nBtYkNLZxlPLQCpb6ybvjwzogLkY9OAzqL3Hr_uF0A1pNxku27Ge4gP_J8h1snEnWQ\\\
+    \",\\\"e\\\":\\\"AQAB\\\",\\\"x5c\\\":[\\\"MIICmTCCAYECBgGhe4LPdzANBgkqhkiG9w0BAQsFADAQMQ4wDAYDVQQDDAV6dGxhYjAeFw0yNjEwMjcwMzU3MTJaFw0zNjEwMjcwMzU4NTJaMBAxDjAMBgNVBAMMBXp0bGFiMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAulSY55DK6HWBLGSIWCi6ziaAUgaEfuP4JIq7Wt60njvTzYeiceB0PPzLah/7pWncCe90zZTDqVQaSkTl6zr5dHcEXlE9PdUmIkwNK1pDhSR6CADgI/fIf5yPzCbOTfh8Bsjb+py7GaReI1L8WsyOAIniCrvJ0VHPOLaRZdH+ml+2mK25O8cWyu3xBd6JI46AjYDkaNT4H/k9VuJA7k7z1FdwEdDKUjtEujEuomkbQqHF8bpXruHDQbJqGNWjnaqTq5xEGhu/1d8k9T4OTzB3nBtYkNLZxlPLQCpb6ybvjwzogLkY9OAzqL3Hr/uF0A1pNxku27Ge4gP/J8h1snEnWQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCbNmfQdOhuIjUTdBCz+5+gIqMcoyis3mptT0lMTdRszYCSnlPRZlESG4nQfYexFAITgILQHSzRVkG5jJLv5jKvNVKMqWSTaTdB2nF4FA/teeHlD+0JKbK8gdp5oF5pwW53QXTmgbtbuu2G2/u8nwKU1gPWdedhH7q4QOfwoV3MxgT7FHAP19b2cr68ndtGtVWnGfayN/LiCstPb1YFbjBlZvmaJoj5KDjq8hcOIdKk1jxetEHycGagTOI2xVxtABsrlUPf5pm+Vymq9T7Y5lY5NaN6Oz5qbTIoctELAo2rZ/ehHvTa60o4/cEHBjHSIOhHPsRegVJ6PvnDRx2KKwy8\\\
+    \"],\\\"x5t\\\":\\\"2auTHz9bK13-d2EKZCdeukntlgY\\\",\\\"x5t#S256\\\":\\\"A5ye83sIlze5Q4cbOq67edtZ9rhz3XKZPP7SLmgVj_s\\\
+    \"},{\\\"kid\\\":\\\"EaMxMPEjvl_XITL4y60EblMmOFi6t0Iq2lyNdOFvxis\\\",\\\"kty\\\
+    \":\\\"RSA\\\",\\\"alg\\\":\\\"RSA-OAEP\\\",\\\"use\\\":\\\"enc\\\",\\\"n\\\"\
+    :\\\"4701LENx7aX5U9I8AIDlVFM6MJrwx5t0O7lXjtXQS4c86uErIiJ1oyUZEYAt_RPh0ZNeo9J_3HzP6QMJe57UcEWGx0Fb-YTq1famtXhCaA5awIQfMuaKFgbqMkqAAHfDPUJdiBDGp7_CxE0I2JoEOAvc82aaQlYPYgQ5lyKiA6I1hPd6WiozO1a0l1BYwF0hqvKiWXVA_VZGeQh-z2sVr2I-hGf1JhTa7PYqyn5b6phJX8DELm1dcTa3PQks1ZZS4qjdJp-zx4SH9O5AkqFSWyei1plI42BaGv7XdkLiMiyKXoxxKLpuEjU4fL3xX8HbiWLpq_bF-_kOLSzGMU4loQ\\\
+    \",\\\"e\\\":\\\"AQAB\\\",\\\"x5c\\\":[\\\"MIICmTCCAYECBgGhe4LQVzANBgkqhkiG9w0BAQsFADAQMQ4wDAYDVQQDDAV6dGxhYjAeFw0yNjEwMjcwMzU3MTNaFw0zNjEwMjcwMzU4NTNaMBAxDjAMBgNVBAMMBXp0bGFiMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4701LENx7aX5U9I8AIDlVFM6MJrwx5t0O7lXjtXQS4c86uErIiJ1oyUZEYAt/RPh0ZNeo9J/3HzP6QMJe57UcEWGx0Fb+YTq1famtXhCaA5awIQfMuaKFgbqMkqAAHfDPUJdiBDGp7/CxE0I2JoEOAvc82aaQlYPYgQ5lyKiA6I1hPd6WiozO1a0l1BYwF0hqvKiWXVA/VZGeQh+z2sVr2I+hGf1JhTa7PYqyn5b6phJX8DELm1dcTa3PQks1ZZS4qjdJp+zx4SH9O5AkqFSWyei1plI42BaGv7XdkLiMiyKXoxxKLpuEjU4fL3xX8HbiWLpq/bF+/kOLSzGMU4loQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBqukMgjUUPQRUMfcYbjj57dlNZ7XnBjmgfFj4G5mxuD9CgtrQW+d20L7nIkvdD9OKZGE+azKMMowycLRXL4Rr8fsKFhccXZIaJNCZ1LCf291em8e8Sfs2fLjG5hVsBXQUIoWaQGptC9ts4YIOdwqZ4qH0VWNZ10MV/QN6GX8PDal0ihZzyagHpjWGyHsXfKjJTAOmdt7MSM+cGHb9GhIlSpZgyhRR7/0RPc1sA35koOO68l1QOOuXy5/GyV9th/9J7cB6GtWCqVqtTcj88NRKLjng687cIQJWW2sCaD6F0YhEadMSc9XrmtQvUK2Fl0YOHYwUUUumkWjoEftUakdnv\\\
+    \"],\\\"x5t\\\":\\\"f3xaRF1opeoQtXj9-RT-VefNzB4\\\",\\\"x5t#S256\\\":\\\"7p95Sy8cQMz8kNis-asK6WlbTKeVWOUINtW9BhyQSzQ\\\
+    \"}]}\",\n    \"issuer\": \"http://keycloak.ztlab.local:8180/realms/ztlab\",\n\
+    \    \"fetched_at\": \"2026-12-24T09:00:07Z\"\n  }\n}"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opa-owners-data
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+data:
+  data.json: '{"zta_owners": {"report": {"2082": ["victim03"], "2083": ["victim11"],
+    "2084": ["victim09"], "2085": ["victim06"], "2086": ["victim10"], "2087": ["victim11"],
+    "2088": ["victim12"], "2089": ["victim09"], "2090": ["victim01"], "2091": ["victim12"],
+    "2092": ["victim08"], "2093": ["victim02"], "2094": ["victim10"], "2095": ["victim07"],
+    "2096": ["victim12"], "2097": ["victim02"], "2098": ["victim10"], "2099": ["victim08"],
+    "2100": ["victim07"], "2101": ["victim05"], "2102": ["victim03"], "2103": ["victim10"],
+    "2104": ["victim05"], "2105": ["victim01"], "2106": ["victim08"], "2107": ["victim05"],
+    "2108": ["victim02"], "2109": ["victim09"], "2110": ["victim03"], "2111": ["victim08"],
+    "2112": ["victim10"], "2113": ["victim07"], "2114": ["victim04"], "2115": ["victim01"],
+    "2116": ["victim05"], "2117": ["victim09"], "2118": ["victim08"], "2119": ["victim05"],
+    "2120": ["victim06"], "2121": ["victim02"], "2122": ["victim04"], "2123": ["victim01"],
+    "2124": ["victim02"], "2125": ["victim12"], "2126": ["victim07"], "2127": ["victim03"],
+    "2128": ["victim02"], "2129": ["victim12"], "2130": ["victim07"], "2131": ["victim03"],
+    "2132": ["victim02"], "2133": ["victim11"], "2134": ["victim12"], "2135": ["victim04"],
+    "2136": ["victim08"], "2137": ["victim07"], "2138": ["victim04"], "2139": ["victim04"],
+    "2140": ["victim09"], "2141": ["victim05"], "2142": ["victim07"], "2143": ["victim08"],
+    "2144": ["victim04"], "2145": ["victim08"], "2146": ["victim05"], "2147": ["victim11"],
+    "2148": ["victim01"], "2149": ["victim03"], "2150": ["victim09"], "2151": ["victim10"],
+    "2152": ["victim11"], "2153": ["victim06"], "2154": ["victim05"], "2155": ["victim07"],
+    "2156": ["victim08"], "2157": ["victim04"], "2158": ["victim06"], "2159": ["victim09"],
+    "2160": ["victim08"], "2161": ["victim10"], "2162": ["victim05"], "2163": ["victim02"],
+    "2164": ["victim02"], "2165": ["victim05"], "2166": ["victim10"], "2167": ["victim12"],
+    "2168": ["victim01"], "2169": ["victim10"], "2170": ["victim05"], "2171": ["victim09"],
+    "2172": ["victim06"], "2173": ["victim03"], "2174": ["victim05"], "2175": ["victim01"],
+    "2176": ["victim10"], "2177": ["victim09"], "2178": ["victim06"], "2179": ["victim01"],
+    "2180": ["victim09"], "2181": ["victim11"], "2182": ["victim07"], "2183": ["victim11"],
+    "2184": ["victim07"], "2185": ["victim07"], "2186": ["victim03"], "2187": ["victim12"],
+    "2188": ["victim06"], "2189": ["victim03"], "2190": ["victim06"], "2191": ["victim01"],
+    "2192": ["victim04"], "2193": ["victim03"], "2194": ["victim12"], "2195": ["victim04"],
+    "2196": ["victim01"], "2197": ["victim03"], "2198": ["victim05"], "2199": ["victim03"],
+    "2200": ["victim06"], "2201": ["victim05"], "2202": ["victim04"], "2203": ["victim11"],
+    "2204": ["victim07"], "2205": ["victim04"], "2206": ["victim05"], "2207": ["victim07"],
+    "2208": ["victim10"], "2209": ["victim11"], "2210": ["victim06"], "2211": ["victim01"],
+    "2212": ["victim10"], "2213": ["victim06"], "2214": ["victim07"], "2215": ["victim01"],
+    "2216": ["victim05"], "2217": ["victim04"], "2218": ["victim06"], "2219": ["victim04"],
+    "2220": ["victim05"], "2221": ["victim12"], "2222": ["victim02"], "2223": ["victim04"],
+    "2224": ["victim08"], "2225": ["victim05"], "2226": ["victim07"], "2227": ["victim11"],
+    "2228": ["victim04"], "2229": ["victim12"], "2230": ["victim09"], "2231": ["victim07"],
+    "2232": ["victim08"], "2233": ["victim09"], "2234": ["victim08"], "2235": ["victim07"],
+    "2236": ["victim01"], "2237": ["victim03"], "2238": ["victim11"]}, "vehicle":
+    {"081a167d-c682-4068-af23-4c6356449287": ["victim12"], "095dd3e1-540f-43c4-aab3-f172d33e323b":
+    ["victim05"], "0e5238e9-75f1-4bd4-9a89-2d62024f182d": ["victim04"], "1ca0438b-2239-404a-84dc-c658d647494d":
+    ["victim07"], "5f2ecde6-19db-46a7-92dd-e033f6e40368": ["victim11"], "70bb0a35-b106-425a-8f8d-19f15a56630c":
+    ["victim13"], "739a8ea3-6ab1-4fdf-83ca-c057991d82a3": ["victim03"], "8e2c9730-ae31-4f91-b010-fbd64eea68e4":
+    ["victim08"], "9016cabd-cc62-4d9b-849d-ea2d4111c2a1": ["victim14"], "99dd24c2-e846-4db4-a509-7ce073247c82":
+    ["victim15"], "da7125b5-8361-4cfb-ab9e-fa7ee180402a": ["victim01"], "dc94c199-6791-49a2-a6d3-09ab44b53234":
+    ["victim06"], "e2dc4446-16f7-4c52-8dba-5cc7a2ea25ca": ["victim10"], "e8292d78-8bba-43f5-bf2e-3b2bd77dd2ec":
+    ["victim09"], "f4941317-9f94-4b88-baff-98364f5bcc28": ["victim02"]}}}
+
+    '
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opa
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: opa
+  template:
+    metadata:
+      labels:
+        app: opa
+        eval: 'true'
+        sidecar.istio.io/inject: 'true'
+        ztlab.io/nonroot-enforced: 'true'
+      annotations:
+        sidecar.istio.io/userVolume: '[{"name":"spire-workload-socket","hostPath":{"path":"/run/spire/sockets/agent.sock","type":"Socket"}}]'
+        sidecar.istio.io/userVolumeMount: '[{"name":"spire-workload-socket","mountPath":"/var/run/secrets/workload-spiffe-uds/socket"}]'
+    spec:
+      serviceAccountName: bench-opa
+      containers:
+      - name: opa
+        image: openpolicyagent/opa@sha256:1792991ca9646526b8c95c59cbb525ce33bf78458800182d78f6fa884d5ec517
+        args:
+        - run
+        - --server
+        - --addr=0.0.0.0:8181
+        - --config-file=/etc/opa/opa-config.yaml
+        - --ignore=.*
+        - --watch
+        - /policies
+        - /policies-data
+        - /owners-data
+        ports:
+        - containerPort: 9191
+        - containerPort: 8181
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - name: c
+          mountPath: /etc/opa
+        - name: p
+          mountPath: /policies
+        - name: d
+          mountPath: /policies-data
+        - name: o
+          mountPath: /owners-data
+      volumes:
+      - name: c
+        configMap:
+          name: opa-config
+      - name: p
+        configMap:
+          name: opa-policies
+      - name: d
+        configMap:
+          name: opa-jwks-data
+      - name: o
+        configMap:
+          name: opa-owners-data
+      terminationGracePeriodSeconds: 5
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: opa
+      tolerations:
+      - operator: Exists
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opa
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    app: opa
+  ports:
+  - name: grpc-authz
+    port: 9191
+    targetPort: 9191
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: svc1-strict
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    matchLabels:
+      app: svc1
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: svc2-strict
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    matchLabels:
+      app: svc2
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: opa-strict
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  selector:
+    matchLabels:
+      app: opa
+  mtls:
+    mode: STRICT
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: svc1-san
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  host: svc1.eval-bench.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+      subjectAltNames:
+      - spiffe://ztlab.local/eval/svc
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: svc2-san
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  host: svc2.eval-bench.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+      subjectAltNames:
+      - spiffe://ztlab.local/eval/svc
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: opa-san
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  host: opa.eval-bench.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+      subjectAltNames:
+      - spiffe://ztlab.local/eval/opa
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: svc2-opa
+  namespace: eval-bench
+  labels:
+    eval: 'true'
+spec:
+  workloadSelector:
+    labels:
+      app: svc2
+  configPatches:
+  - applyTo: HTTP_FILTER
+    match:
+      context: SIDECAR_INBOUND
+      listener:
+        filterChain:
+          filter:
+            name: envoy.filters.network.http_connection_manager
+            subFilter:
+              name: envoy.filters.http.router
+    patch:
+      operation: INSERT_BEFORE
+      value:
+        name: envoy.filters.http.ext_authz
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+          transport_api_version: V3
+          failure_mode_allow: false
+          grpc_service:
+            envoy_grpc:
+              cluster_name: outbound|9191||opa.eval-bench.svc.cluster.local
+              authority: opa.eval-bench.svc.cluster.local
+            timeout: 1s
+          include_peer_certificate: true
+

@@ -1,0 +1,6935 @@
+[
+ {
+  "id": "A1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "OpenStack",
+    "metric": "node",
+    "value": 3,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "node"
+   }
+  ],
+  "method": "kubectl get nodes",
+  "evidence": [
+   "evidence/A1/raw.txt",
+   "evidence/PREP/nodes.txt"
+  ],
+  "figures": [
+   "figures/kb1-openstack.png"
+  ],
+  "deviation": "",
+  "summary": "3 node K3s v1.29.3+k3s1, mỗi node 2 vCPU, 4 GB RAM, đĩa 39 GB",
+  "note": "OpenStack Epoxy chạy trên một máy ảo GCP duy nhất (AIO), không phải máy chủ vật lý riêng."
+ },
+ {
+  "id": "A2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "AWS",
+    "metric": "node",
+    "value": 3,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "node"
+   }
+  ],
+  "method": "kubectl get nodes, hoá đơn theo loại máy",
+  "evidence": [
+   "evidence/A2/raw.txt",
+   "evidence/L4/aws-cost.txt"
+  ],
+  "figures": [
+   "figures/kb1-aws.png"
+  ],
+  "deviation": "",
+  "summary": "3 node K3s v1.29.3+k3s1: 1 × c7i-flex.large (4 GB), 2 × m7i-flex.large (8 GB), vùng ap-southeast-2",
+  "note": "Ngoài 3 node còn 4 máy t3.micro: bastion, gateway WireGuard, security, siem. Tổng 7 máy."
+ },
+ {
+  "id": "A3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "wg show ở hai đầu",
+  "evidence": [
+   "evidence/A3/raw.txt"
+  ],
+  "figures": [
+   "figures/kb1-wg.png"
+  ],
+  "deviation": "",
+  "summary": "WireGuard bắt tay cách lúc đo 1 phút 39 giây; đã truyền 1.018 MiB và 478 MiB",
+  "note": ""
+ },
+ {
+  "id": "A4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/A4/raw.txt"
+  ],
+  "figures": [
+   "figures/kb1-traefik.png"
+  ],
+  "deviation": "Thiết kế ghi Traefik; hệ thống thật dùng Istio ingressgateway. Hình giữ tên kb1-traefik theo yêu cầu.",
+  "summary": "Cổng vào là Istio ingressgateway, TLS mode MUTUAL. Không có IngressRoute hay TLSOption nào của Traefik",
+  "note": ""
+ },
+ {
+  "id": "A5",
+  "latex_label": "",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-25T19:43:00+07:00",
+  "ended_at": "2026-12-25T19:44:30+07:00",
+  "values": [
+   {
+    "row": "sau đăng nhập Keycloak",
+    "metric": "lời gọi API trả 200",
+    "value": 4,
+    "total": 4,
+    "ci95": [
+     39.8,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "Trình duyệt Chromium qua cổng mTLS, chứng chỉ thiết bị test-compliant",
+  "evidence": [
+   "evidence/A5/yeu-cau-api.txt"
+  ],
+  "figures": [
+   "figures/kb1-crapi.png"
+  ],
+  "deviation": "Trang web sau đăng nhập không chụp được vì bản BFF đang chạy không có cầu nối đăng nhập. Hình chụp đúng những gì người dùng thấy, không đặt sẵn trạng thái nào trong trình duyệt.",
+  "summary": "Các dịch vụ crAPI trên hai cụm đều sẵn sàng. Sau khi đăng nhập Keycloak, 4/4 lời gọi API của phiên đổi từ 401 sang 200, nhưng trang web crAPI vẫn hiện ô đăng nhập riêng: bản BFF đang chạy chưa có cầu nối đăng nhập cho trang web",
+  "note": ""
+ },
+ {
+  "id": "A6",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [],
+  "figures": [
+   "figures/kb1-obs.png"
+  ],
+  "deviation": "",
+  "summary": "Bảng điều khiển Grafana có dữ liệu thật",
+  "note": ""
+ },
+ {
+  "id": "A7",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/A7/raw.txt"
+  ],
+  "figures": [
+   "figures/kb1-keycloak.png"
+  ],
+  "deviation": "",
+  "summary": "Realm ztlab, 2 client (crapi-bff, crapi-bff-stepup), luồng browser-stepup có OTP theo mức xác thực",
+  "note": ""
+ },
+ {
+  "id": "A8",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/A8/raw.txt"
+  ],
+  "figures": [
+   "figures/kb1-spire.png"
+  ],
+  "deviation": "",
+  "summary": "Mỗi dịch vụ có một mục đăng ký SPIRE, TTL 14.400 giây (4 giờ)",
+  "note": ""
+ },
+ {
+  "id": "A9",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/A9/raw.txt"
+  ],
+  "figures": [
+   "figures/kb1-opa.png"
+  ],
+  "deviation": "",
+  "summary": "ext_authz trỏ tới OPA qua gRPC cổng 9191, failOpen: false, timeout 1 s",
+  "note": ""
+ },
+ {
+  "id": "B1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "OpenStack",
+    "metric": "node Ready",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     29.2,
+     100.0
+    ],
+    "unit": "node"
+   },
+   {
+    "row": "OpenStack",
+    "metric": "pod Running",
+    "value": 24,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "pod"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/B1/raw.txt"
+  ],
+  "figures": [
+   "figures/kb2-openstack.png"
+  ],
+  "deviation": "",
+  "summary": "3/3 node Ready, 24 pod Running, 3 pod Failed cũ của CronJob. Keycloak, OpenLDAP, crapi-identity, PostgreSQL chỉ có ở cụm này",
+  "note": ""
+ },
+ {
+  "id": "B2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "AWS",
+    "metric": "node Ready",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     29.2,
+     100.0
+    ],
+    "unit": "node"
+   },
+   {
+    "row": "AWS",
+    "metric": "pod Running",
+    "value": 36,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "pod"
+   },
+   {
+    "row": "MongoDB crapi.post",
+    "metric": "bài có author.email",
+    "value": 6630,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "bai"
+   },
+   {
+    "row": "Redis",
+    "metric": "phiên BFF có email",
+    "value": 589,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phien"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/B2/raw.txt",
+   "evidence/B2/mongo.txt",
+   "evidence/B2/redis.txt",
+   "evidence/B2/postgres-openstack.txt"
+  ],
+  "figures": [
+   "figures/kb2-aws.png"
+  ],
+  "deviation": "",
+  "summary": "3/3 node Ready, 36 pod Running, 9 pod Failed cũ của CronJob. AWS có MongoDB và Redis, cả hai có dữ liệu cá nhân",
+  "note": "**Đụng tới YC7.** `crapi.post` ở AWS có `author.email` (16 email khác nhau); Redis ở AWS giữ email, vai trò và cả access token, refresh token của phiên. Báo cáo cần viết lại YC7: chỉ kho định danh gốc nằm ở OpenStack."
+ },
+ {
+  "id": "B3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/B4/trace.json",
+   "evidence/A3/raw.txt"
+  ],
+  "figures": [
+   "figures/kb2-lien-cloud.png"
+  ],
+  "deviation": "",
+  "summary": "Một yêu cầu từ AWS tới crapi-identity: cùng mã yêu cầu ở hai đầu, danh tính SPIFFE của hai đầu đúng, đi qua WireGuard",
+  "note": ""
+ },
+ {
+  "id": "B4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/B4/trace.json"
+  ],
+  "figures": [
+   "figures/kb2-dinh-tuyen.png"
+  ],
+  "deviation": "Chặng đầu là Istio ingressgateway, không phải Traefik.",
+  "summary": "Cùng một mã yêu cầu ở mọi chặng: ingressgateway, WAF, BFF, dịch vụ đích",
+  "note": ""
+ },
+ {
+  "id": "B5",
+  "latex_label": "tab:kb2-taodung",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "triển khai lại 21/12",
+    "metric": "thời gian",
+    "value": 88,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "triển khai lại 21/12",
+    "metric": "lần can thiệp tay",
+    "value": 1,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/B5/terraform-plan-aws.txt"
+  ],
+  "figures": [],
+  "deviation": "Thời gian đọc từ nhật ký triển khai cũ, không đo lại.",
+  "summary": "Lần triển khai lại 21/12 mất khoảng 88 phút, 1 lần phải chạy tiếp bằng tay. `terraform plan`: chỉ lệch địa chỉ IP công khai của gateway",
+  "note": ""
+ },
+ {
+  "id": "C1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "access token",
+    "metric": "thời hạn",
+    "value": 300,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/C1/claims.json"
+  ],
+  "figures": [
+   "figures/kb2-token.png"
+  ],
+  "deviation": "",
+  "summary": "Token RS256, iss là realm ztlab, aud crapi-bff, vai trò crapi-user, thời hạn 300 giây",
+  "note": ""
+ },
+ {
+  "id": "C2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:01:04+07:00",
+  "ended_at": "2026-12-23T15:12:59+07:00",
+  "values": [
+   {
+    "row": "pod",
+    "metric": "đúng SPIFFE ID",
+    "value": 14,
+    "total": 14,
+    "ci95": [
+     76.8,
+     100.0
+    ],
+    "unit": "pod"
+   },
+   {
+    "row": "pod",
+    "metric": "gia hạn thành công",
+    "value": 14,
+    "total": 14,
+    "ci95": [
+     76.8,
+     100.0
+    ],
+    "unit": "pod"
+   },
+   {
+    "row": "yêu cầu 1/giây",
+    "metric": "HTTP 200",
+    "value": 7916,
+    "total": 7916,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "đọc chứng chỉ của từng sidecar, gửi 1 yêu cầu/giây suốt 132 phút",
+  "evidence": [
+   "evidence/C2/summary.json",
+   "evidence/C2/certs.jsonl",
+   "evidence/C2/requests.jsonl"
+  ],
+  "figures": [
+   "figures/kb2-svid.pdf",
+   "figures/kb2-svid.png"
+  ],
+  "deviation": "",
+  "summary": "Danh tính đúng 14/14 pod; 14/14 pod gia hạn chứng chỉ sau 109–112 phút; 7916/7916 yêu cầu trả 200 trong lúc đó",
+  "note": "TTL 4 giờ nhưng SPIRE gia hạn ở khoảng nửa thời hạn."
+ },
+ {
+  "id": "C3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "đọc",
+    "metric": "HTTP 200",
+    "value": 1,
+    "total": 1,
+    "ci95": [
+     2.5,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "ghi",
+    "metric": "HTTP 200",
+    "value": 1,
+    "total": 1,
+    "ci95": [
+     2.5,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/B4/trace.json"
+  ],
+  "figures": [
+   "figures/kb2-thietbi-hople.png"
+  ],
+  "deviation": "",
+  "summary": "Thiết bị hợp lệ, trạng thái đạt: đọc 200, ghi 200",
+  "note": "Chỉ một lần đọc và một lần ghi, đủ cho kiểm tra chức năng, không phải số thống kê."
+ },
+ {
+  "id": "C4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "không sidecar, NetworkPolicy nguyên",
+    "metric": "bị ngắt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "không sidecar, đã mở NetworkPolicy",
+    "metric": "bị ngắt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "đối chứng có sidecar",
+    "metric": "tới được lớp OPA (403)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/C4/raw.txt",
+   "evidence/C4/proxy-log.txt"
+  ],
+  "figures": [
+   "figures/kb2-mtls.png"
+  ],
+  "deviation": "",
+  "summary": "Kết nối không mã hoá bị ngắt 20/20 khi để nguyên NetworkPolicy và 20/20 khi đã mở; pod đối chứng có sidecar nhận HTTP 403 từ OPA 20/20",
+  "note": "Lỗi là \"connection reset\", không phải hết giờ, nên đây là mTLS STRICT chứ không phải NetworkPolicy."
+ },
+ {
+  "id": "C5",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:59:36+07:00",
+  "ended_at": "2026-12-23T23:07:50+07:00",
+  "values": [
+   {
+    "row": "aws cho phep",
+    "metric": "đủ 6 trường",
+    "value": 147019,
+    "total": 147019,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "openstack cho phep",
+    "metric": "đủ 6 trường",
+    "value": 52598,
+    "total": 52598,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "aws tu choi",
+    "metric": "đủ 6 trường",
+    "value": 460,
+    "total": 460,
+    "ci95": [
+     99.2,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "openstack tu choi",
+    "metric": "đủ 6 trường",
+    "value": 13,
+    "total": 13,
+    "ci95": [
+     75.3,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "tất cả",
+    "metric": "có danh tính người dùng",
+    "value": 46935,
+    "total": 200090,
+    "ci95": [
+     23.3,
+     23.6
+    ],
+    "unit": "dong"
+   }
+  ],
+  "method": "đếm trên toàn bộ dòng 05:59–16:07 UTC (rộng hơn mức một giờ yêu cầu)",
+  "evidence": [
+   "evidence/C5/export-fields.json",
+   "evidence/C5/completeness.json",
+   "evidence/C5/denied-example.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "200.090/200.090 dòng quyết định có đủ 6 trường (199.617 cho phép, 473 từ chối); 46.935 dòng (23,5%) có danh tính người dùng",
+  "note": "Dòng không có người dùng là lời gọi giữa dịch vụ với nhau hoặc trước đăng nhập. Ở bản trước khi sửa, dòng từ chối chưa có trường lý do trong nhãn."
+ },
+ {
+  "id": "D1",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:13:04+07:00",
+  "ended_at": "2026-12-23T13:16:39+07:00",
+  "values": [
+   {
+    "row": "không có chứng chỉ (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "không có chứng chỉ (trước khi sửa)",
+    "metric": "đợt được cảnh báo",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "không có chứng chỉ (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "không có chứng chỉ (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "không có chứng chỉ (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 49.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 74.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 81.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 lần bắt tay",
+  "evidence": [
+   "runs.jsonl",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-tls-tuchoi.png"
+  ],
+  "deviation": "Trước khi sửa, gateway không ghi kết nối hỏng nên chỉ có bằng chứng ở phía gọi.",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên. Trước khi sửa: Không có luật nào kích hoạt: kết nối hỏng ở TLS không để lại nhật ký"
+ },
+ {
+  "id": "D2",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:16:39+07:00",
+  "ended_at": "2026-12-23T13:20:18+07:00",
+  "values": [
+   {
+    "row": "chứng chỉ thật đã hết hạn (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chứng chỉ thật đã hết hạn (trước khi sửa)",
+    "metric": "đợt được cảnh báo",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "chứng chỉ hết hạn (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chứng chỉ hết hạn (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "chứng chỉ hết hạn (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 51.3,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 77.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 78.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 lần bắt tay",
+  "evidence": [
+   "runs.jsonl",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-tls-tuchoi.png"
+  ],
+  "deviation": "Trước khi sửa, gateway không ghi kết nối hỏng nên chỉ có bằng chứng ở phía gọi.",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên. Trước khi sửa: Không có luật nào kích hoạt: kết nối hỏng ở TLS không để lại nhật ký"
+ },
+ {
+  "id": "D3",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:20:51+07:00",
+  "ended_at": "2026-12-23T13:36:53+07:00",
+  "values": [
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật tạm)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật có sẵn)",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "thư tới, trung vị",
+    "value": 42.15,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "thư tới, p95",
+    "value": 78.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị có trạng thái an toàn không đạt ghi dữ liệu (trước khi sửa)",
+    "metric": "thư tới, lớn nhất",
+    "value": 80.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "thiết bị không đạt posture (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "thiết bị không đạt posture (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 76.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 82.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 83.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 yêu cầu; chỉ tính bị chặn khi phía gọi và nhật ký cùng ghi nhận",
+  "evidence": [
+   "evidence/G1/rounds.csv",
+   "evidence/G1/summary.json",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-posture.png"
+  ],
+  "deviation": "",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần. Trước khi sửa: Luật kích hoạt: `Tru cot Thiet bi - bi tu choi lap lai` (luật tạm). Luật có sẵn: không kích hoạt. Nơi quyết định là **BFF**, OPA không ghi các lần từ chối này."
+ },
+ {
+  "id": "D4",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:20:52+07:00",
+  "ended_at": "2026-12-23T13:36:54+07:00",
+  "values": [
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật tạm)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật có sẵn)",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "thư tới, trung vị",
+    "value": 40.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "thư tới, p95",
+    "value": 77.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "phiên chưa OTP gọi thao tác nhạy cảm (trước khi sửa)",
+    "metric": "thư tới, lớn nhất",
+    "value": 78.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 75.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 80.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 83.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 yêu cầu; chỉ tính bị chặn khi phía gọi và nhật ký cùng ghi nhận",
+  "evidence": [
+   "evidence/G1/rounds.csv",
+   "evidence/G1/summary.json",
+   "evidence/D4/otp-control.txt",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-stepup.png"
+  ],
+  "deviation": "",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường. Trước khi sửa: Luật kích hoạt: `Tru cot Danh tinh - bi tu choi lap lai` (luật tạm). Luật có sẵn: không kích hoạt (repo không có luật nào cho D4). Nơi quyết định là **BFF**, OPA không ghi các lần từ chối này."
+ },
+ {
+  "id": "D5a",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T14:13:32+07:00",
+  "ended_at": "2026-12-23T15:03:00+07:00",
+  "values": [
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật tạm)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật có sẵn)",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "thư tới, trung vị",
+    "value": 36.25,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "thư tới, p95",
+    "value": 63.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "dịch vụ gọi dịch vụ không được phép, giữ nguyên hệ thống (trước khi sửa)",
+    "metric": "thư tới, lớn nhất",
+    "value": 98.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4 (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4 (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 36.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 64.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 64.3,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 yêu cầu; chỉ tính bị chặn khi phía gọi và nhật ký cùng ghi nhận",
+  "evidence": [
+   "evidence/G1/rounds.csv",
+   "evidence/G1/summary.json",
+   "evidence/D5/doc-lai-dot-7-8.json",
+   "evidence/D5/netpol-enforcement.txt",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-dichuyenngang.png"
+  ],
+  "deviation": "",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Lateral Movement (service→service ngoài service_acl). Trước khi sửa: Luật kích hoạt: `Tru cot Mang - goi ngoai do thi dich vu` (luật tạm). Luật có sẵn: `Lateral Movement` không kích hoạt (nhãn hỏng). Nơi chặn là **OPA (HTTP 403)**, không phải NetworkPolicy: NetworkPolicy lúc đó hở do lỗi kube-router. Đợt 7 và 8 lúc đo chỉ thấy 9 và 1 dòng vì nhật ký vào Loki trễ; đọc lại thấy đủ 10 và 10."
+ },
+ {
+  "id": "D5b",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T15:03:57+07:00",
+  "ended_at": "2026-12-23T15:54:48+07:00",
+  "values": [
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật tạm)",
+    "value": 16,
+    "total": 20,
+    "ci95": [
+     56.3,
+     94.3
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật có sẵn)",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "thư tới, trung vị",
+    "value": 36.2,
+    "total": 16,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "thư tới, p95",
+    "value": 61.7,
+    "total": 16,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "như D5a, có NetworkPolicy tạm mở đúng một cặp (trước khi sửa)",
+    "metric": "thư tới, lớn nhất",
+    "value": 61.7,
+    "total": 16,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4 (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4 (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 35.6,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 65.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4 (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 65.6,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 yêu cầu; chỉ tính bị chặn khi phía gọi và nhật ký cùng ghi nhận",
+  "evidence": [
+   "evidence/G1/rounds.csv",
+   "evidence/G1/summary.json",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-dichuyenngang.png"
+  ],
+  "deviation": "",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn 0/20 đợt. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — Lateral Movement (service→service ngoài service_acl). Trước khi sửa: Luật kích hoạt: `Tru cot Mang - goi ngoai do thi dich vu` (luật tạm). Luật có sẵn: `Lateral Movement` không kích hoạt (nhãn hỏng). 4 đợt không có cảnh báo mới đều chạy 267–298 giây sau đợt D5a của cùng dịch vụ, khi cảnh báo trước chưa tắt. Đây là lỗi giãn cách của phép đo."
+ },
+ {
+  "id": "D5c",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T13:27:22+07:00",
+  "ended_at": "2026-12-24T13:50:18+07:00",
+  "values": [
+   {
+    "row": "đúng dịch vụ, sai đường dẫn",
+    "metric": "bị chặn",
+    "value": 60,
+    "total": 60,
+    "ci95": [
+     94.0,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "đúng dịch vụ, sai đường dẫn",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 6,
+    "total": 6,
+    "ci95": [
+     54.1,
+     100.0
+    ],
+    "unit": "dot"
+   }
+  ],
+  "method": "6 đợt × 10 yêu cầu, ca bổ sung chỉ đo sau khi sửa",
+  "evidence": [
+   "evidence/G1-sau/rounds.csv"
+  ],
+  "figures": [
+   "figures/kb2-dichuyenngang.png"
+  ],
+  "deviation": "",
+  "summary": "Đúng dịch vụ, sai đường dẫn: 60/60 bị OPA từ chối, luật chính thức 6/6 đợt",
+  "note": ""
+ },
+ {
+  "id": "D6",
+  "latex_label": "tab:kb2",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:20:52+07:00",
+  "ended_at": "2026-12-23T13:36:55+07:00",
+  "values": [
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật tạm)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "đợt được cảnh báo (luật có sẵn)",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "thư tới, trung vị",
+    "value": 39.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "thư tới, p95",
+    "value": 74.3,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "người dùng thường gọi endpoint quản trị (trước khi sửa)",
+    "metric": "thư tới, lớn nhất",
+    "value": 77.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "bị chặn",
+    "value": 200,
+    "total": 200,
+    "ci95": [
+     98.2,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 53.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 60.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 62.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   }
+  ],
+  "method": "20 đợt × 10 yêu cầu; chỉ tính bị chặn khi phía gọi và nhật ký cùng ghi nhận",
+  "evidence": [
+   "evidence/G1/rounds.csv",
+   "evidence/G1/summary.json",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/G1-sau/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-bfla.png"
+  ],
+  "deviation": "",
+  "summary": "Trước khi sửa: 200/200 bị chặn, luật có sẵn không phân biệt được với nhiễu nền. Sau khi sửa: 200/200 bị chặn, luật chính thức 20/20 đợt",
+  "note": "Luật chính thức: crAPI — BFLA: user thường gọi endpoint admin/management. Trước khi sửa: Luật kích hoạt: `Tru cot Ung dung - BFLA lap lai` (luật tạm). Luật có sẵn: `BFLA` đã bật sẵn từ 06:00:30 UTC tới 06:50:30 do lưu lượng nền, trước đợt D6 đầu tiên (06:20:52). Đó là một cảnh báo chung, không ghi người dùng, nên không tính là phát hiện D6. Nơi quyết định là **BFF**, OPA không ghi các lần từ chối này."
+ },
+ {
+  "id": "D7",
+  "latex_label": "tab:kb4-phathien",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T15:05:00+07:00",
+  "ended_at": "2026-12-23T23:07:13+07:00",
+  "values": [
+   {
+    "row": "BOLA",
+    "metric": "bị chặn",
+    "value": 0,
+    "total": 80,
+    "ci95": [
+     0.0,
+     4.5
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "final-xgb, burst",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "final-xgb, slow",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "final-xgb, interleave",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "final-xgb, scan",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "h7, burst",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "h7, slow",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "h7, interleave",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "h7, scan",
+    "metric": "đợt phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "final-xgb",
+    "metric": "cảnh báo giả",
+    "value": 9,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan trong 10.27 gio"
+   },
+   {
+    "row": "h7",
+    "metric": "cảnh báo giả",
+    "value": 9,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan trong 10.27 gio"
+   }
+  ],
+  "method": "20 đợt chia đều 4 kiểu, chấm theo lô sau khi thu xong, không đổi ngưỡng",
+  "evidence": [
+   "evidence/D7/ml-final-xgb.json",
+   "evidence/D7/ml-h7.json",
+   "evidence/D7/mot-yeu-cau.txt"
+  ],
+  "figures": [
+   "figures/kb2-bola.png"
+  ],
+  "deviation": "",
+  "summary": "BOLA: 80/80 yêu cầu tấn công được cho qua (200), đúng như dự kiến. Mô hình chính bắt 20/20 đợt, mô hình H7 bắt 20/20 đợt",
+  "note": ""
+ },
+ {
+  "id": "D8",
+  "latex_label": "tab:kb2-crs",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-23T13:36:59+07:00",
+  "ended_at": "2026-12-23T13:48:07+07:00",
+  "values": [
+   {
+    "row": "chèn mã",
+    "metric": "khớp luật CRS",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "khớp luật CRS",
+    "value": 0,
+    "total": 50,
+    "ci95": [
+     0.0,
+     7.1
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BFLA",
+    "metric": "khớp luật CRS",
+    "value": 26,
+    "total": 50,
+    "ci95": [
+     37.4,
+     66.3
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BOLA",
+    "metric": "khớp luật CRS",
+    "value": 0,
+    "total": 50,
+    "ci95": [
+     0.0,
+     7.1
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "hợp lệ",
+    "metric": "CRS báo nhầm",
+    "value": 0,
+    "total": 183,
+    "ci95": [
+     0.0,
+     2.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chèn mã",
+    "metric": "Zero Trust từ chối",
+    "value": 0,
+    "total": 50,
+    "ci95": [
+     0.0,
+     7.1
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "Zero Trust từ chối",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BFLA",
+    "metric": "Zero Trust từ chối",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BOLA",
+    "metric": "Zero Trust từ chối",
+    "value": 0,
+    "total": 50,
+    "ci95": [
+     0.0,
+     7.1
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "khớp luật CRS",
+    "value": 0,
+    "total": 50,
+    "ci95": [
+     0.0,
+     7.1
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "chưa OTP (sau khi sửa)",
+    "metric": "PDP từ chối",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "khớp luật CRS",
+    "value": 26,
+    "total": 50,
+    "ci95": [
+     37.4,
+     66.3
+    ],
+    "unit": "yeu_cau"
+   },
+   {
+    "row": "BFLA (sau khi sửa)",
+    "metric": "PDP từ chối",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "50 yêu cầu mỗi loại, 200 yêu cầu hợp lệ",
+  "evidence": [
+   "evidence/D8/chen_ma.json",
+   "evidence/D8/chua_stepup.json",
+   "evidence/D8/BFLA.json",
+   "evidence/D8/BOLA.json",
+   "evidence/D8/hop_le.json",
+   "evidence/D8-sau/chua_stepup.json",
+   "evidence/D8-sau/BFLA.json"
+  ],
+  "figures": [],
+  "deviation": "Có 183/200 yêu cầu hợp lệ tìm được dòng nhật ký WAF; mẫu số là 183.",
+  "summary": "Chèn mã 50/50 khớp CRS; chưa OTP và BOLA 0/50; BFLA 26/50. Sau khi sửa OPA từ chối chưa OTP 50/50, BFLA 50/50 (trước: 0/50, do BFF chặn trước)",
+  "note": "26 lần khớp của BFLA đều là luật 911100 (phương thức HTTP không được phép), không phải nhận ra BFLA. Trước khi sửa, BFF là nơi từ chối nên số \"PDP từ chối\" trong nhật ký OPA là 0."
+ },
+ {
+  "id": "E1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T16:02:58+07:00",
+  "ended_at": "2026-12-24T18:44:01+07:00",
+  "values": [
+   {
+    "row": "không sidecar",
+    "metric": "p50",
+    "value": 0.698,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "không sidecar",
+    "metric": "p95",
+    "value": 1.012,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "không sidecar",
+    "metric": "p99",
+    "value": 1.26,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS",
+    "metric": "p50",
+    "value": 2.182,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS",
+    "metric": "p95",
+    "value": 2.648,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS",
+    "metric": "p99",
+    "value": 3.43,
+    "total": 51005,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS + OPA",
+    "metric": "p50",
+    "value": 4.835,
+    "total": 51002,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS + OPA",
+    "metric": "p95",
+    "value": 6.312,
+    "total": 51002,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "sidecar + mTLS + OPA",
+    "metric": "p99",
+    "value": 8.101,
+    "total": 51002,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "mTLS, p50",
+    "value": 1.484,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "OPA, p50",
+    "value": 2.652,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "tổng, p50",
+    "value": 4.136,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "mTLS, p95",
+    "value": 1.636,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "OPA, p95",
+    "value": 3.665,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "tổng, p95",
+    "value": 5.3,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "mTLS, p99",
+    "value": 2.17,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "OPA, p99",
+    "value": 4.671,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "phần tăng thêm",
+    "metric": "tổng, p99",
+    "value": 6.841,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   }
+  ],
+  "method": "eval-bench, 17 yêu cầu/giây, 5 lần × ít nhất 10.000 yêu cầu mỗi cấu hình, thứ tự xáo trộn. OPA dùng bản sao chính sách thật cộng một cạnh cho dịch vụ thử",
+  "evidence": [
+   "evidence/E1/runs.jsonl",
+   "evidence/E1/summary.json",
+   "evidence/E1/manifest-tam.yaml",
+   "evidence/E1-rate.json"
+  ],
+  "figures": [
+   "figures/kb2-dotre.pdf"
+  ],
+  "deviation": "",
+  "summary": "mTLS thêm 1,48 ms, OPA thêm 2,65 ms ở p50; ở p99 là 2,17 và 4,67 ms",
+  "note": "Phần tăng thêm là hiệu của hai trung vị, đo trên một chặng gọi."
+ },
+ {
+  "id": "E2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T14:28:20+07:00",
+  "ended_at": "2026-12-24T15:34:43+07:00",
+  "values": [
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "p50",
+    "value": 21.2,
+    "total": 1802,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "p95",
+    "value": 28.8,
+    "total": 1802,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "p99",
+    "value": 73.7,
+    "total": 1802,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "p50",
+    "value": 20.1,
+    "total": 4503,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "p95",
+    "value": 31.3,
+    "total": 4503,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "p99",
+    "value": 91.0,
+    "total": 4503,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "p50",
+    "value": 18.7,
+    "total": 9003,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "p95",
+    "value": 191.1,
+    "total": 9003,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "p99",
+    "value": 381.9,
+    "total": 9003,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "p50",
+    "value": 19.1,
+    "total": 10770,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "p95",
+    "value": 380.4,
+    "total": 10770,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "p99",
+    "value": 607.1,
+    "total": 10770,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "p50",
+    "value": 563.1,
+    "total": 8853,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "p95",
+    "value": 2282.6,
+    "total": 8853,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "p99",
+    "value": 3588.2,
+    "total": 8853,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "p50",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "p95",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "p99",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "p50",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "p95",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "p99",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "p50",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "p95",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "p99",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "p50",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "p95",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "p99",
+    "value": null,
+    "total": 0,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 0,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 0,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 0,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 0,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 1,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "lần đo phải dừng sớm",
+    "value": 3,
+    "total": 3,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0115,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.0408,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.0462,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0248,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.0987,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.0997,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.041,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.1886,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.1695,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0518,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.2231,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.1976,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0652,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.268,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.3003,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0691,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.2554,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "90 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.3005,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0807,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.271,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "100 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.2952,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0853,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.2364,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "200 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.2994,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "CPU cao nhất của ingressgateway",
+    "value": 0.0663,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "CPU cao nhất của WAF",
+    "value": 0.3005,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "400 yêu cầu/giây",
+    "metric": "CPU cao nhất của BFF",
+    "value": 0.2993,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   }
+  ],
+  "method": "k6 constant-arrival-rate từ aws_security (ngoài hai cụm), GET /, 12 phiên, mỗi mức 3 lần × 60 giây sau 30 giây khởi động",
+  "evidence": [
+   "evidence/E2/load.jsonl",
+   "evidence/E2/summary.json",
+   "evidence/E2/tu-nhat-ky.jsonl",
+   "evidence/E1-rate.json"
+  ],
+  "figures": [
+   "figures/kb2-chiutai.pdf"
+  ],
+  "deviation": "Cổng vào là Istio ingressgateway thay cho Traefik. Các mức 100, 200, 400 chạm điều kiện dừng ngay trong giai đoạn khởi động nên không có p50, p95, p99 đo đúng cách; số liệu lấy từ nhật ký của khoảng 37 giây đó. Thêm ba mức 60, 75, 90 để tìm ngưỡng.",
+  "summary": "Giữ được 60 yêu cầu/giây (p50 19,1 ms, p95 380,4 ms). Từ 90 yêu cầu/giây, p99 vượt 5 giây nên cả ba lần đều phải dừng; ở 75 thì 1 trong 3 lần. Nghẽn ở BFF: 1 bản sao, giới hạn 0,3 nhân CPU",
+  "note": ""
+ },
+ {
+  "id": "E3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T14:28:20+07:00",
+  "ended_at": "2026-12-24T15:34:43+07:00",
+  "values": [
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "thời gian ra quyết định p50",
+    "value": 0.581,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "p95",
+    "value": 0.839,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "p99",
+    "value": 2.081,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "quyết định mỗi giây",
+    "value": 30.0,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "quyet_dinh_moi_giay"
+   },
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "CPU",
+    "value": 0.0466,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws, 10 yêu cầu/giây",
+    "metric": "bộ nhớ",
+    "value": 94.9,
+    "total": 1079,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "thời gian ra quyết định p50",
+    "value": 0.569,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "p95",
+    "value": 0.861,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "p99",
+    "value": 1.712,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "quyết định mỗi giây",
+    "value": 75.2,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "quyet_dinh_moi_giay"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "CPU",
+    "value": 0.1131,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws, 25 yêu cầu/giây",
+    "metric": "bộ nhớ",
+    "value": 95.3,
+    "total": 2706,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "thời gian ra quyết định p50",
+    "value": 0.524,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "p95",
+    "value": 0.844,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "p99",
+    "value": 1.719,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "quyết định mỗi giây",
+    "value": 150.6,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "quyet_dinh_moi_giay"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "CPU",
+    "value": 0.2406,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws, 50 yêu cầu/giây",
+    "metric": "bộ nhớ",
+    "value": 96.2,
+    "total": 5422,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "thời gian ra quyết định p50",
+    "value": 0.515,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "p95",
+    "value": 1.23,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "p99",
+    "value": 5.804,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "quyết định mỗi giây",
+    "value": 180.0,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "quyet_dinh_moi_giay"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "CPU",
+    "value": 0.255,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws, 60 yêu cầu/giây",
+    "metric": "bộ nhớ",
+    "value": 98.0,
+    "total": 6481,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "thời gian ra quyết định p50",
+    "value": 0.504,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "p95",
+    "value": 1.529,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "p99",
+    "value": 4.087,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "quyết định mỗi giây",
+    "value": 216.0,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "quyet_dinh_moi_giay"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "CPU",
+    "value": 0.3232,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws, 75 yêu cầu/giây",
+    "metric": "bộ nhớ",
+    "value": 97.4,
+    "total": 5183,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   }
+  ],
+  "method": "trường metrics của decision log: timer_server_handler_ns và timer_rego_query_eval_ns, lấy mẫu 12 giây trong mỗi phút đo",
+  "evidence": [
+   "evidence/E3/opa-metrics.csv",
+   "evidence/E3/summary.json"
+  ],
+  "figures": [
+   "figures/kb2-opa.pdf"
+  ],
+  "deviation": "",
+  "summary": "OPA ở AWS ra một quyết định trong 0,50–0,58 ms (p50), p99 tới 5,8 ms, trong các mức tải giữ được",
+  "note": ""
+ },
+ {
+  "id": "E4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T18:46:17+07:00",
+  "ended_at": "2026-12-24T18:55:29+07:00",
+  "values": [
+   {
+    "row": "cùng cụm, crapi-web",
+    "metric": "phần đi đường p50",
+    "value": 1.0,
+    "total": 1701,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "cùng cụm, crapi-web",
+    "metric": "phần đi đường p95",
+    "value": 2.0,
+    "total": 1701,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "cùng cụm, crapi-web",
+    "metric": "phần đi đường p99",
+    "value": 2.0,
+    "total": 1701,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "cùng cụm, crapi-community",
+    "metric": "phần đi đường p50",
+    "value": 1.0,
+    "total": 1698,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "cùng cụm, crapi-community",
+    "metric": "phần đi đường p95",
+    "value": 2.0,
+    "total": 1698,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "cùng cụm, crapi-community",
+    "metric": "phần đi đường p99",
+    "value": 2.0,
+    "total": 1698,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud, crapi-identity",
+    "metric": "phần đi đường p50",
+    "value": 190.0,
+    "total": 1702,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud, crapi-identity",
+    "metric": "phần đi đường p95",
+    "value": 192.0,
+    "total": 1702,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud, crapi-identity",
+    "metric": "phần đi đường p99",
+    "value": 203.0,
+    "total": 1702,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   }
+  ],
+  "method": "ghép access log sidecar hai đầu theo mã yêu cầu, lấy thời gian bên gọi trừ bên nhận",
+  "evidence": [
+   "evidence/E4/pairs.csv",
+   "evidence/E4/summary.json",
+   "evidence/E4/rtt.txt"
+  ],
+  "figures": [
+   "figures/kb2-dotre-liencloud.pdf"
+  ],
+  "deviation": "",
+  "summary": "Phần đi đường: cùng cụm p50 1 ms, AWS sang OpenStack p50 190 ms, p95 192 ms",
+  "note": ""
+ },
+ {
+  "id": "F0",
+  "latex_label": "tab:luattuchoi",
+  "status": "CAN_NGUOI_DUNG_QUYET",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "H6 + H7",
+    "metric": "lần từ chối người dùng hợp lệ",
+    "value": 0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/F0/frozen.json",
+   "evidence/F0/history.json",
+   "evidence/F0/luat-tam-da-go.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Không có lần từ chối nào trong 94,0 giờ lưu lượng hợp lệ (H6 và H7) nên ngưỡng 5 lần trong 5 phút là giả định",
+  "note": "Bốn luật tạm `eval-*` đã gỡ lúc 04:02 UTC ngày 24/12. Từ đó cảnh báo đến từ luật chính thức của bản vá 0012: device-rejected-edge, pillar-device-posture, pillar-identity-stepup, bfla-crapi-admin-endpoint, lateral-movement-crapi, access-denied-opa-crapi. Ngưỡng vẫn là hơn 5 lần trong 5 phút, riêng di chuyển ngang báo ngay từ lần đầu."
+ },
+ {
+  "id": "F1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:59:36+07:00",
+  "ended_at": "2026-12-23T23:07:50+07:00",
+  "values": [
+   {
+    "row": "toàn khoảng",
+    "metric": "ghép được",
+    "value": 193933,
+    "total": 195608,
+    "ci95": [
+     99.1,
+     99.2
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0559ZZ",
+    "metric": "ghép được",
+    "value": 16437,
+    "total": 17075,
+    "ci95": [
+     96.0,
+     96.5
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0629ZZ",
+    "metric": "ghép được",
+    "value": 15750,
+    "total": 16476,
+    "ci95": [
+     95.3,
+     95.9
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0659ZZ",
+    "metric": "ghép được",
+    "value": 14761,
+    "total": 14943,
+    "ci95": [
+     98.6,
+     99.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0729ZZ",
+    "metric": "ghép được",
+    "value": 14917,
+    "total": 15030,
+    "ci95": [
+     99.1,
+     99.4
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0759ZZ",
+    "metric": "ghép được",
+    "value": 11316,
+    "total": 11323,
+    "ci95": [
+     99.9,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0829ZZ",
+    "metric": "ghép được",
+    "value": 7956,
+    "total": 7965,
+    "ci95": [
+     99.8,
+     99.9
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0859ZZ",
+    "metric": "ghép được",
+    "value": 7887,
+    "total": 7887,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0929ZZ",
+    "metric": "ghép được",
+    "value": 7937,
+    "total": 7937,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "0959ZZ",
+    "metric": "ghép được",
+    "value": 7851,
+    "total": 7851,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1029ZZ",
+    "metric": "ghép được",
+    "value": 7857,
+    "total": 7857,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1059ZZ",
+    "metric": "ghép được",
+    "value": 7959,
+    "total": 7959,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1129ZZ",
+    "metric": "ghép được",
+    "value": 7978,
+    "total": 7978,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1159ZZ",
+    "metric": "ghép được",
+    "value": 7823,
+    "total": 7823,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1229ZZ",
+    "metric": "ghép được",
+    "value": 7866,
+    "total": 7866,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1259ZZ",
+    "metric": "ghép được",
+    "value": 7854,
+    "total": 7854,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1329ZZ",
+    "metric": "ghép được",
+    "value": 7931,
+    "total": 7931,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1359ZZ",
+    "metric": "ghép được",
+    "value": 7812,
+    "total": 7812,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1429ZZ",
+    "metric": "ghép được",
+    "value": 7948,
+    "total": 7948,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1459ZZ",
+    "metric": "ghép được",
+    "value": 7946,
+    "total": 7946,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1529ZZ",
+    "metric": "ghép được",
+    "value": 7984,
+    "total": 7984,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "1559ZZ",
+    "metric": "ghép được",
+    "value": 2163,
+    "total": 2163,
+    "ci95": [
+     99.8,
+     100.0
+    ],
+    "unit": "dong"
+   }
+  ],
+  "method": "ghép theo (mã yêu cầu, dịch vụ đích), bỏ yêu cầu kiểm tra sức khoẻ",
+  "evidence": [
+   "evidence/F1/export-join.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "193.933/195.608 (99,14%) dòng truy cập ghép được với một quyết định; từ 08:59 UTC là 100%",
+  "note": "Phần thiếu nằm ở 05:59–08:59 UTC, gồm sự cố Loki chạm giới hạn 10.000 luồng (khoảng 06:20–07:12 UTC) do nhãn log bùng nổ. OpenStack có Promtail riêng và nhật ký về Loki ở AWS. Số đợt D7 bị loại vì thiếu nhật ký: 0/20."
+ },
+ {
+  "id": "F2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T11:04:02+07:00",
+  "ended_at": "2026-12-24T13:47:05+07:00",
+  "values": [
+   {
+    "row": "D1",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D2",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D3",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D4",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D6",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D5a",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D5b",
+    "metric": "đợt kích hoạt",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "D5c",
+    "metric": "đợt kích hoạt",
+    "value": 6,
+    "total": 6,
+    "ci95": [
+     54.1,
+     100.0
+    ],
+    "unit": "dot"
+   }
+  ],
+  "method": "chụp danh sách luật của Grafana trong lúc đo lại D",
+  "evidence": [
+   "evidence/F2/device-rejected-edge.json",
+   "evidence/F2/pillar-device-posture.json",
+   "evidence/F2/pillar-identity-stepup.json",
+   "evidence/F2/bfla-crapi-admin-endpoint.json",
+   "evidence/F2/lateral-movement-crapi.json"
+  ],
+  "figures": [
+   "figures/kb4-grafana-firing.png"
+  ],
+  "deviation": "Trụ cột Dữ liệu (BOLA) dùng mô hình chấm theo lô, không có luật Grafana.",
+  "summary": "Mỗi trụ cột (Thiết bị, Danh tính, Mạng, Ứng dụng) đều có luật chính thức chuyển sang Firing",
+  "note": ""
+ },
+ {
+  "id": "F3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": null,
+  "ended_at": null,
+  "values": [],
+  "method": "đọc điểm đã chấm một lần của D7",
+  "evidence": [
+   "evidence/F3/cua-so.csv",
+   "evidence/F3/cua-so.txt"
+  ],
+  "figures": [
+   "figures/kb4-chamdiem.png"
+  ],
+  "deviation": "",
+  "summary": "Chấm điểm **theo lô** trên máy quản trị, không có dịch vụ chạy liên tục. Đã xuất điểm mẫu, có cửa sổ vượt ngưỡng",
+  "note": ""
+ },
+ {
+  "id": "F4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T11:04:02+07:00",
+  "ended_at": "2026-12-24T13:47:05+07:00",
+  "values": [
+   {
+    "row": "thư gói bằng chứng",
+    "metric": "đủ bốn phần",
+    "value": 148,
+    "total": 148,
+    "ci95": [
+     97.5,
+     100.0
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "quyền ghi của incident-analyzer",
+    "metric": "được phép",
+    "value": 0,
+    "total": 20,
+    "ci95": [
+     0.0,
+     16.8
+    ],
+    "unit": "phep_thu"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/F4/thu.json",
+   "evidence/F4/quyen-incident-analyzer.txt",
+   "evidence/F4/k8s-doichieu.json"
+  ],
+  "figures": [
+   "figures/kb4-thu.png",
+   "figures/kb4-k8s-doichieu.png"
+  ],
+  "deviation": "Thư gói bằng chứng không ghi chủ thể; thư của Grafana thì có.",
+  "summary": "148/148 thư có đủ tóm tắt, mức ưu tiên, kỹ thuật ATT&CK và gói bằng chứng. incident-analyzer không sửa đối tượng nào (0) và không có quyền ghi (20/20 phép thử trả lời \"no\")",
+  "note": ""
+ },
+ {
+  "id": "G1",
+  "latex_label": "tab:kb4-phathien",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T11:04:02+07:00",
+  "ended_at": "2026-12-24T13:47:05+07:00",
+  "values": [
+   {
+    "row": "Thiết bị, không chứng chỉ",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Thiết bị, chứng chỉ hết hạn",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Thiết bị, trạng thái không đạt",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Danh tính, chưa OTP",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Mạng, chặn ở L4",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Mạng, chặn ở OPA",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Ứng dụng, BFLA",
+    "metric": "đợt được cảnh báo (luật chính thức)",
+    "value": 20,
+    "total": 20,
+    "ci95": [
+     83.2,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA dồn dập, mô hình final-xgb",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA chậm, mô hình final-xgb",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA xen kẽ, mô hình final-xgb",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA quét, mô hình final-xgb",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA dồn dập, mô hình h7",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA chậm, mô hình h7",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA xen kẽ, mô hình h7",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "Dữ liệu, BOLA quét, mô hình h7",
+    "metric": "đợt được phát hiện",
+    "value": 5,
+    "total": 5,
+    "ci95": [
+     47.8,
+     100.0
+    ],
+    "unit": "dot"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/G1-sau/summary.json",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/D7/ml-final-xgb.json",
+   "evidence/D7/ml-h7.json"
+  ],
+  "figures": [
+   "figures/kb4-canhbao-bfla.png",
+   "figures/kb4-canhbao-mang.png",
+   "figures/kb4-canhbao-thietbi.png",
+   "figures/kb4-canhbao-thietbi-bien.png",
+   "figures/kb4-canhbao-stepup.png",
+   "figures/kb4-canhbao-bola.png"
+  ],
+  "deviation": "Dòng Dữ liệu chấm theo lô, đo ngày 23/12 trước khi sửa hạ tầng (bản sửa không đổi cách xử lý yêu cầu được cho phép).",
+  "summary": "Thiết bị, không chứng chỉ: 20/20, Thiết bị, chứng chỉ hết hạn: 20/20, Thiết bị, trạng thái không đạt: 20/20, Danh tính, chưa OTP: 20/20, Mạng, chặn ở L4: 20/20, Mạng, chặn ở OPA: 20/20, Ứng dụng, BFLA: 20/20. Dữ liệu, BOLA: mô hình chính 20/20, mô hình H7 20/20 (chấm theo lô)",
+  "note": ""
+ },
+ {
+  "id": "G2",
+  "latex_label": "tab:kb4-phathien",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T11:04:02+07:00",
+  "ended_at": "2026-12-24T13:47:05+07:00",
+  "values": [
+   {
+    "row": "không có chứng chỉ",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 44.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ",
+    "metric": "luật kích hoạt, p95",
+    "value": 68.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 76.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 49.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 74.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "không có chứng chỉ",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 81.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 46.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "luật kích hoạt, p95",
+    "value": 72.4,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 73.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 51.3,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 77.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chứng chỉ hết hạn",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 78.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 68.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "luật kích hoạt, p95",
+    "value": 74.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 75.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 76.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 82.7,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "thiết bị không đạt posture",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 83.8,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 68.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "luật kích hoạt, p95",
+    "value": 73.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 77.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 75.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 80.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "chưa OTP",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 83.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 31.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "luật kích hoạt, p95",
+    "value": 59.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 59.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 36.1,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 64.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, chặn ở L4",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 64.3,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 30.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "luật kích hoạt, p95",
+    "value": 60.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 60.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 35.6,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 65.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "gọi ngoài đồ thị, đã mở L4",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 65.6,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "luật kích hoạt, trung vị",
+    "value": 48.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "luật kích hoạt, p95",
+    "value": 54.9,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "luật kích hoạt, lớn nhất",
+    "value": 57.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "thư gói bằng chứng, trung vị",
+    "value": 53.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "thư gói bằng chứng, p95",
+    "value": 60.2,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BFLA",
+    "metric": "thư gói bằng chứng, lớn nhất",
+    "value": 62.5,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "BOLA, mô hình final-xgb",
+    "metric": "cửa sổ báo đầu tiên, trung vị",
+    "value": 8.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "BOLA, mô hình final-xgb",
+    "metric": "cửa sổ báo đầu tiên, p95",
+    "value": 10.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "BOLA, mô hình final-xgb",
+    "metric": "cửa sổ báo đầu tiên, lớn nhất",
+    "value": 10.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "BOLA, mô hình h7",
+    "metric": "cửa sổ báo đầu tiên, trung vị",
+    "value": 8.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "BOLA, mô hình h7",
+    "metric": "cửa sổ báo đầu tiên, p95",
+    "value": 9.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   },
+   {
+    "row": "BOLA, mô hình h7",
+    "metric": "cửa sổ báo đầu tiên, lớn nhất",
+    "value": 10.0,
+    "total": 20,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phut"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/G2/summary.json",
+   "evidence/G1-sau/rounds.csv",
+   "evidence/D7/ml-final-xgb.json"
+  ],
+  "figures": [
+   "figures/kb4-thoigian.png"
+  ],
+  "deviation": "Cách phát hiện bằng mô hình chạy theo lô nên không có thời gian tới thư; con số là khi cửa sổ 5 phút đầu tiên vượt ngưỡng kết thúc, chưa gồm thời gian chờ chạy lô.",
+  "summary": "Luật từ chối: thư tới sau trung vị 35,6–76,8 giây tùy loại, lâu nhất 83,9 giây. Mô hình: cửa sổ báo đầu tiên kết thúc sau trung vị 8,0 phút",
+  "note": ""
+ },
+ {
+  "id": "G3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T19:26:31+07:00",
+  "ended_at": "2026-12-25T19:34:31+07:00",
+  "values": [
+   {
+    "row": "chạy thật, luật chính thức",
+    "metric": "cảnh báo giả",
+    "value": 392,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, luật chính thức",
+    "metric": "cảnh báo giả mỗi ngày",
+    "value": 392.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_ngay"
+   },
+   {
+    "row": "chạy thật, luật \"crAPI — BFLA: user thường gọi endpoint admin/management\"",
+    "metric": "cảnh báo giả",
+    "value": 257,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, luật \"crAPI — Lateral Movement (service→service ngoài service_acl)\"",
+    "metric": "cảnh báo giả",
+    "value": 91,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, luật \"crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần\"",
+    "metric": "cảnh báo giả",
+    "value": 44,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, mô hình final-xgb",
+    "metric": "cảnh báo giả",
+    "value": 3,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, mô hình final-xgb",
+    "metric": "cảnh báo giả mỗi ngày",
+    "value": 3.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_ngay"
+   },
+   {
+    "row": "chạy thật, mô hình h7",
+    "metric": "cảnh báo giả",
+    "value": 4,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "chạy thật, mô hình h7",
+    "metric": "cảnh báo giả mỗi ngày",
+    "value": 4.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_ngay"
+   },
+   {
+    "row": "chạy thật",
+    "metric": "lần người dùng hợp lệ bị từ chối",
+    "value": 5572,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "chạy thật",
+    "metric": "giờ hợp lệ",
+    "value": 24.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "gio"
+   },
+   {
+    "row": "tính lại trên H6 + H7",
+    "metric": "lần người dùng hợp lệ bị từ chối",
+    "value": 0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "lan"
+   },
+   {
+    "row": "tính lại trên H6 + H7",
+    "metric": "cảnh báo giả của luật từ chối",
+    "value": 0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   }
+  ],
+  "method": "quy tắc đếm viết trước trong G3/QUY-TAC.md",
+  "evidence": [
+   "evidence/G3/summary.json",
+   "evidence/G3/QUY-TAC.md",
+   "evidence/G3/QUY-TAC.sha256",
+   "evidence/G3/ml-final-xgb.json",
+   "evidence/G3/ml-h7.json",
+   "evidence/F0/history.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "24,00 giờ hợp lệ, 130.400 yêu cầu, không có tấn công: luật chính thức 392 cảnh báo giả, mô hình chính 3, mô hình H7 4",
+  "note": "Tính lại trên dữ liệu cũ: 94,0 giờ hợp lệ của H6 và H7 không có lần từ chối nào, nên 0 cảnh báo giả ở đó không nói lên nhiều. Khoảng gián đoạn: 2026-12-25T17:33:00+07:00 tới 2026-12-25T17:41:00+07:00 (bộ ghi cảnh báo ngừng)"
+ },
+ {
+  "id": "K1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T14:28:20+07:00",
+  "ended_at": "2026-12-24T15:59:11+07:00",
+  "values": [
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "dòng Loki nhận mỗi giây",
+    "value": 282.0069,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong_moi_giay"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "dung lượng Loki nhận mỗi giây",
+    "value": 230460.0595,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "byte_moi_giay"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "CPU Loki",
+    "value": 0.0192,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "bộ nhớ Loki",
+    "value": 610.2148,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "CPU Promtail (AWS)",
+    "value": 0.0508,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "10 yêu cầu/giây",
+    "metric": "bộ nhớ Promtail (AWS)",
+    "value": 166.1299,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "dòng Loki nhận mỗi giây",
+    "value": 644.4422,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong_moi_giay"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "dung lượng Loki nhận mỗi giây",
+    "value": 544152.3415,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "byte_moi_giay"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "CPU Loki",
+    "value": 0.0269,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "bộ nhớ Loki",
+    "value": 602.7139,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "CPU Promtail (AWS)",
+    "value": 0.0799,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "25 yêu cầu/giây",
+    "metric": "bộ nhớ Promtail (AWS)",
+    "value": 165.8611,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "dòng Loki nhận mỗi giây",
+    "value": 1326.4945,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong_moi_giay"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "dung lượng Loki nhận mỗi giây",
+    "value": 1136725.5106,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "byte_moi_giay"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "CPU Loki",
+    "value": 0.0377,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "bộ nhớ Loki",
+    "value": 614.943,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "CPU Promtail (AWS)",
+    "value": 0.1287,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 yêu cầu/giây",
+    "metric": "bộ nhớ Promtail (AWS)",
+    "value": 165.9609,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "dòng Loki nhận mỗi giây",
+    "value": 1561.0345,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong_moi_giay"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "dung lượng Loki nhận mỗi giây",
+    "value": 1339764.983,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "byte_moi_giay"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "CPU Loki",
+    "value": 0.0466,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "bộ nhớ Loki",
+    "value": 756.1266,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "CPU Promtail (AWS)",
+    "value": 0.1409,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "60 yêu cầu/giây",
+    "metric": "bộ nhớ Promtail (AWS)",
+    "value": 168.3666,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "dòng Loki nhận mỗi giây",
+    "value": 1873.9146,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong_moi_giay"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "dung lượng Loki nhận mỗi giây",
+    "value": 1612080.5591,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "byte_moi_giay"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "CPU Loki",
+    "value": 0.0607,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "bộ nhớ Loki",
+    "value": 723.2471,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "CPU Promtail (AWS)",
+    "value": 0.1667,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "75 yêu cầu/giây",
+    "metric": "bộ nhớ Promtail (AWS)",
+    "value": 167.9163,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 1",
+    "metric": "p50",
+    "value": 18.6,
+    "total": 5989,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 2",
+    "metric": "p50",
+    "value": 18.3,
+    "total": 5987,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 3",
+    "metric": "p50",
+    "value": 18.9,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 1",
+    "metric": "p95",
+    "value": 468.2,
+    "total": 5989,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 2",
+    "metric": "p95",
+    "value": 218.6,
+    "total": 5987,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 3",
+    "metric": "p95",
+    "value": 162.0,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 1",
+    "metric": "p99",
+    "value": 1164.2,
+    "total": 5989,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 2",
+    "metric": "p99",
+    "value": 991.2,
+    "total": 5987,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện bật, cặp 3",
+    "metric": "p99",
+    "value": 318.2,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 1",
+    "metric": "p50",
+    "value": 17.6,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 2",
+    "metric": "p50",
+    "value": 17.5,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 3",
+    "metric": "p50",
+    "value": 18.0,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 1",
+    "metric": "p95",
+    "value": 92.7,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 2",
+    "metric": "p95",
+    "value": 131.1,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 3",
+    "metric": "p95",
+    "value": 124.4,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 1",
+    "metric": "p99",
+    "value": 253.8,
+    "total": 6001,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 2",
+    "metric": "p99",
+    "value": 332.4,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "YC9, lớp phát hiện tắt, cặp 3",
+    "metric": "p99",
+    "value": 272.3,
+    "total": 6000,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   }
+  ],
+  "method": "3 cặp bật/tắt xen kẽ ở 50 yêu cầu/giây, mỗi lần 120 giây. Tắt gồm Promtail hai cụm, Grafana và incident-analyzer; chấm điểm vốn không chạy trong cụm",
+  "evidence": [
+   "evidence/E2/sampler.jsonl",
+   "evidence/E2/yc9.jsonl",
+   "evidence/K1/summary.json"
+  ],
+  "figures": [
+   "figures/kb4-chiutai-nhatky.pdf"
+  ],
+  "deviation": "",
+  "summary": "Ở 75 yêu cầu/giây Loki nhận 1.874 dòng/giây, không loại dòng nào. **YC9:** bật lớp phát hiện làm p50 tăng 0,8–1,1 ms và p95 tăng 38–376 ms trong cả 3 cặp",
+  "note": "Bật lại xong, nhật ký chạy bình thường: cửa sổ bật cuối cùng có đủ 7.502 dòng WAF. Nhưng nhật ký sinh ra trong lúc tắt Promtail không được gửi bù đủ. Số dòng WAF trong ba cửa sổ tắt là 6.287, 1.209, 7.501, còn khi bật là 7.489, 7.488, 7.502. Số quyết định OPA khi tắt là 8.319, 7.833, 4.626, còn khi bật là 22.751, 22.784, 22.811."
+ },
+ {
+  "id": "K2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": null,
+  "ended_at": null,
+  "values": [
+   {
+    "row": "12 người dùng",
+    "metric": "thời gian một cửa sổ",
+    "value": 1.221,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "12 người dùng",
+    "metric": "phần dự đoán",
+    "value": 0.0075,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "12 người dùng",
+    "metric": "cửa sổ mỗi giây",
+    "value": 819.2,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cua_so_moi_giay"
+   },
+   {
+    "row": "12 người dùng",
+    "metric": "số người dùng tối đa",
+    "value": 49152,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nguoi"
+   },
+   {
+    "row": "50 người dùng",
+    "metric": "thời gian một cửa sổ",
+    "value": 1.102,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "50 người dùng",
+    "metric": "phần dự đoán",
+    "value": 0.0053,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "50 người dùng",
+    "metric": "cửa sổ mỗi giây",
+    "value": 907.4,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cua_so_moi_giay"
+   },
+   {
+    "row": "50 người dùng",
+    "metric": "số người dùng tối đa",
+    "value": 54444,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nguoi"
+   },
+   {
+    "row": "100 người dùng",
+    "metric": "thời gian một cửa sổ",
+    "value": 1.06,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "100 người dùng",
+    "metric": "phần dự đoán",
+    "value": 0.0053,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "100 người dùng",
+    "metric": "cửa sổ mỗi giây",
+    "value": 943.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cua_so_moi_giay"
+   },
+   {
+    "row": "100 người dùng",
+    "metric": "số người dùng tối đa",
+    "value": 56580,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nguoi"
+   },
+   {
+    "row": "500 người dùng",
+    "metric": "thời gian một cửa sổ",
+    "value": 1.111,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "500 người dùng",
+    "metric": "phần dự đoán",
+    "value": 0.0049,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "500 người dùng",
+    "metric": "cửa sổ mỗi giây",
+    "value": 899.9,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cua_so_moi_giay"
+   },
+   {
+    "row": "500 người dùng",
+    "metric": "số người dùng tối đa",
+    "value": 53994,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nguoi"
+   },
+   {
+    "row": "1000 người dùng",
+    "metric": "thời gian một cửa sổ",
+    "value": 1.14,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "1000 người dùng",
+    "metric": "phần dự đoán",
+    "value": 0.0049,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "1000 người dùng",
+    "metric": "cửa sổ mỗi giây",
+    "value": 876.8,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cua_so_moi_giay"
+   },
+   {
+    "row": "1000 người dùng",
+    "metric": "số người dùng tối đa",
+    "value": 52608,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nguoi"
+   }
+  ],
+  "method": "một giờ nhật ký thật của H7, nhân bản người dùng; mỗi mức 3 lần; một luồng",
+  "evidence": [
+   "evidence/K2/k2.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Chấm một cửa sổ mất 1,14 ms ở 1000 người dùng, trong đó dự đoán 0,005 ms. Một luồng CPU đủ cho khoảng 52.608 người dùng",
+  "note": "Máy đo: Intel(R) Xeon(R) CPU @ 2.80GHz, 1 luồng trong 8 vCPU, là máy quản trị nằm ngoài hai cụm và cũng chạy các máy ảo OpenStack."
+ },
+ {
+  "id": "K3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T18:59:01+07:00",
+  "ended_at": "2026-12-24T19:05:51+07:00",
+  "values": [
+   {
+    "row": "1 đồng thời",
+    "metric": "đã xử lý",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "gói bằng chứng",
+    "value": 100.0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "goi"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "bị mất",
+    "value": 0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "thời gian xử lý trung vị",
+    "value": 1.13,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "p95",
+    "value": 1.15,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "lớn nhất",
+    "value": 2.89,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "đã xử lý",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "gói bằng chứng",
+    "value": 100.0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "goi"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "bị mất",
+    "value": 0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "thời gian xử lý trung vị",
+    "value": 2.27,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "p95",
+    "value": 5.5,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "lớn nhất",
+    "value": 5.85,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "đã xử lý",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "gói bằng chứng",
+    "value": 100.0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "goi"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "bị mất",
+    "value": 0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "thời gian xử lý trung vị",
+    "value": 1.96,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "p95",
+    "value": 6.05,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "lớn nhất",
+    "value": 6.15,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "đã xử lý",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "gói bằng chứng",
+    "value": 100.0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "goi"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "bị mất",
+    "value": 0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "thời gian xử lý trung vị",
+    "value": 4.48,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "p95",
+    "value": 7.33,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "lớn nhất",
+    "value": 7.34,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "đã xử lý",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "gói bằng chứng",
+    "value": 100.0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "goi"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "bị mất",
+    "value": 0,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "thời gian xử lý trung vị",
+    "value": 7.2,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "p95",
+    "value": 7.27,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "lớn nhất",
+    "value": 7.29,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "giay"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "thư gói bằng chứng",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "cảnh báo xử lý mỗi giây",
+    "value": 0.91,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_giay"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "CPU cao nhất",
+    "value": 0.0577,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "1 đồng thời",
+    "metric": "bộ nhớ",
+    "value": 92.0117,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "thư gói bằng chứng",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "cảnh báo xử lý mỗi giây",
+    "value": 1.82,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_giay"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "CPU cao nhất",
+    "value": 0.1151,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "5 đồng thời",
+    "metric": "bộ nhớ",
+    "value": 101.7852,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "thư gói bằng chứng",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "cảnh báo xử lý mỗi giây",
+    "value": 3.19,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_giay"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "CPU cao nhất",
+    "value": 0.1384,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "10 đồng thời",
+    "metric": "bộ nhớ",
+    "value": 111.4805,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "thư gói bằng chứng",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "cảnh báo xử lý mỗi giây",
+    "value": 4.12,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_giay"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "CPU cao nhất",
+    "value": 0.2066,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "20 đồng thời",
+    "metric": "bộ nhớ",
+    "value": 141.0977,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "thư gói bằng chứng",
+    "value": 100,
+    "total": 100,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "thu"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "cảnh báo xử lý mỗi giây",
+    "value": 6.85,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "canh_bao_moi_giay"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "CPU cao nhất",
+    "value": 0.3044,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "50 đồng thời",
+    "metric": "bộ nhớ",
+    "value": 219.6367,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "MiB"
+   }
+  ],
+  "method": "100 cảnh báo giả lập định dạng webhook của Grafana ở mỗi mức",
+  "evidence": [
+   "evidence/K3/levels.jsonl",
+   "evidence/K3/summary.json"
+  ],
+  "figures": [
+   "figures/kb4-chiutai-canhbao.pdf"
+  ],
+  "deviation": "",
+  "summary": "500 cảnh báo ở 5 mức đồng thời: 500 được xử lý, 0 bị mất, 500 thư gói bằng chứng. Trung vị 1,13 giây ở mức 1 và 7,20 giây ở mức 50",
+  "note": "Ở mức 1 MailHog nhận thêm 1 thư của luật kiểm tra sức khỏe, không phải thư của phép thử."
+ },
+ {
+  "id": "L1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T16:02:58+07:00",
+  "ended_at": "2026-12-24T18:55:29+07:00",
+  "values": [
+   {
+    "row": "mTLS + OPA, một chặng",
+    "metric": "p50",
+    "value": 4.136,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "mTLS + OPA, một chặng",
+    "metric": "p95",
+    "value": 5.3,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "mTLS + OPA, một chặng",
+    "metric": "p99",
+    "value": 6.841,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud trừ cùng cụm",
+    "metric": "p50",
+    "value": 189.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud trừ cùng cụm",
+    "metric": "p95",
+    "value": 190.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   },
+   {
+    "row": "liên cloud trừ cùng cụm",
+    "metric": "p99",
+    "value": 201.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "ms"
+   }
+  ],
+  "method": "lấy từ E1 và E4",
+  "evidence": [
+   "evidence/E1/summary.json",
+   "evidence/E4/summary.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Trong một chặng: mTLS và OPA thêm 4,14 ms (p50). Sang cloud khác: thêm 189 ms đường đi (p50)",
+  "note": ""
+ },
+ {
+  "id": "L2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/L2/raw.txt"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "OPA 3 bản sao mỗi cụm; mọi thành phần khác 1 bản sao",
+  "note": "Keycloak, SPIRE Server, istiod, Vault, Loki, BFF, WAF, ingressgateway đều chỉ có 1 bản sao, là điểm hỏng đơn."
+ },
+ {
+  "id": "L3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-24T19:26:31+07:00",
+  "ended_at": "2026-12-25T19:34:31+07:00",
+  "values": [
+   {
+    "row": "aws",
+    "metric": "sidecars",
+    "value": 9.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "sidecar"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_cpu_mean",
+    "value": 0.0299,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_cpu_max",
+    "value": 0.04391,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_mem_mib_mean",
+    "value": 510.7,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "aws",
+    "metric": "pods_cpu_mean",
+    "value": 0.1982,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws",
+    "metric": "pods_mem_mib_mean",
+    "value": 3199.4,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "aws",
+    "metric": "node_cpu_mean",
+    "value": 0.5388,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws",
+    "metric": "node_mem_mib_mean",
+    "value": 9136.8,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "aws",
+    "metric": "capacity_cpu",
+    "value": 6.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "aws",
+    "metric": "capacity_mem_mib",
+    "value": 19378.1,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_pods_cpu",
+    "value": 15.1,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_pods_mem",
+    "value": 16.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_node_cpu",
+    "value": 5.5,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_node_mem",
+    "value": 5.6,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_capacity_cpu",
+    "value": 0.5,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "aws",
+    "metric": "sidecar_share_of_capacity_mem",
+    "value": 2.64,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecars",
+    "value": 5.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "sidecar"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_cpu_mean",
+    "value": 0.0199,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_cpu_max",
+    "value": 0.02948,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_mem_mib_mean",
+    "value": 203.9,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "openstack",
+    "metric": "pods_cpu_mean",
+    "value": 0.1582,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "openstack",
+    "metric": "pods_mem_mib_mean",
+    "value": 1702.7,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "openstack",
+    "metric": "node_cpu_mean",
+    "value": 0.5316,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "openstack",
+    "metric": "node_mem_mib_mean",
+    "value": 6430.7,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "openstack",
+    "metric": "capacity_cpu",
+    "value": 6.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "nhan"
+   },
+   {
+    "row": "openstack",
+    "metric": "capacity_mem_mib",
+    "value": 11735.4,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "mib"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_pods_cpu",
+    "value": 12.6,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_pods_mem",
+    "value": 12.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_node_cpu",
+    "value": 3.7,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_node_mem",
+    "value": 3.2,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_capacity_cpu",
+    "value": 0.33,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "openstack",
+    "metric": "sidecar_share_of_capacity_mem",
+    "value": 1.74,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "phan_tram"
+   },
+   {
+    "row": "Loki",
+    "metric": "dung lượng nhận",
+    "value": 4.674,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "GiB"
+   },
+   {
+    "row": "Loki",
+    "metric": "số dòng nhận",
+    "value": 8343935.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong"
+   },
+   {
+    "row": "Loki",
+    "metric": "số dòng bị loại",
+    "value": 5.0,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "dong"
+   }
+  ],
+  "method": "metrics-server mỗi 60 giây; bộ đếm của Loki",
+  "evidence": [
+   "evidence/L3/summary.json",
+   "evidence/L3/sampler.jsonl"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Sidecar dùng 0,030 nhân và 511 MiB ở AWS (5,5% CPU, 5,6% bộ nhớ đang dùng của cụm); 0,020 nhân và 204 MiB ở OpenStack. Loki nhận 4,67 GiB trong 24,1 giờ, lưu giữ 720 giờ",
+  "note": ""
+ },
+ {
+  "id": "L4",
+  "latex_label": "",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "AWS, 17/12",
+    "metric": "chi phí một ngày",
+    "value": 11.48,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "USD"
+   },
+   {
+    "row": "máy chủ",
+    "metric": "chi phí một ngày",
+    "value": 9.68,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "USD"
+   },
+   {
+    "row": "đĩa",
+    "metric": "chi phí một ngày",
+    "value": 1.55,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "USD"
+   },
+   {
+    "row": "IPv4 công khai",
+    "metric": "chi phí một ngày",
+    "value": 0.24,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "USD"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/L4/aws-cost.txt"
+  ],
+  "figures": [],
+  "deviation": "30 ngày là phép nhân từ một ngày đo thật. OpenStack chạy trên máy GCP, không có quyền đọc hoá đơn nên KHONG_DO_DUOC.",
+  "summary": "AWS 11,48 USD một ngày khi chạy đủ 24 giờ (17/12), tương đương khoảng 344 USD cho 30 ngày",
+  "note": ""
+ },
+ {
+  "id": "M1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:05:11+07:00",
+  "ended_at": "2026-12-23T13:06:12+07:00",
+  "values": [
+   {
+    "row": "ngoài đồ thị",
+    "metric": "bị từ chối",
+    "value": 50,
+    "total": 50,
+    "ci95": [
+     92.9,
+     100.0
+    ],
+    "unit": "yeu_cau"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/M1/requests.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "50/50 yêu cầu ngoài đồ thị dịch vụ bị từ chối",
+  "note": ""
+ },
+ {
+  "id": "M2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "NetworkPolicy",
+    "metric": "sai lệch với kho mã",
+    "value": 0,
+    "total": 14,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "policy"
+   },
+   {
+    "row": "ma trận kết nối",
+    "metric": "đúng như policy",
+    "value": 14,
+    "total": 22,
+    "ci95": [
+     40.7,
+     82.8
+    ],
+    "unit": "o"
+   },
+   {
+    "row": "pod lạ vào Postgres, gồm vòng qua NodePort",
+    "metric": "lọt",
+    "value": 12,
+    "total": 12,
+    "ci95": [
+     73.5,
+     100.0
+    ],
+    "unit": "duong"
+   },
+   {
+    "row": "NetworkPolicy (sau khi sửa)",
+    "metric": "sai lệch với kho mã",
+    "value": 0,
+    "total": 16,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "policy"
+   },
+   {
+    "row": "ma trận kết nối (sau khi sửa)",
+    "metric": "đúng như policy",
+    "value": 22,
+    "total": 22,
+    "ci95": [
+     84.6,
+     100.0
+    ],
+    "unit": "o"
+   },
+   {
+    "row": "NodePort tới Postgres (sau khi sửa)",
+    "metric": "lọt",
+    "value": 0,
+    "total": 12,
+    "ci95": [
+     0.0,
+     26.5
+    ],
+    "unit": "duong"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/M2/raw.txt",
+   "evidence/M2/live.json",
+   "evidence/suahatang/netpol-matrix-truoc.txt",
+   "evidence/suahatang/nodeport-probe-truoc.txt",
+   "evidence/M2/raw-sau.txt",
+   "evidence/M2/live-sau.json",
+   "evidence/suahatang/netpol-matrix-sau-44c.txt",
+   "evidence/suahatang/nodeport-probe-sau.txt"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Rego giống nhau trên hai cụm; 16 NetworkPolicy, 0 sai lệch với kho mã; ma trận kết nối 14/22 trước khi sửa, 22/22 sau khi sửa; đường NodePort tới Postgres 12/12 lọt trước, 0/12 sau",
+  "note": "Khai báo khớp nhau không có nghĩa là được thực thi: kube-router bỏ qua phần địa chỉ khi một policy có cả hai chiều. Đã sửa ở mục 4 (sau khi sửa 22/22 và 0/12). Ô A2-03 của ma trận trước khi sửa đo bằng pod có sidecar nên có thể đọc nhầm; 7 ô sai còn lại không bị ảnh hưởng, vậy chắc chắn có ít nhất 7 ô hở."
+ },
+ {
+  "id": "M3",
+  "latex_label": "",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [
+   {
+    "row": "lịch sử git",
+    "metric": "phát hiện",
+    "value": 103,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "cho"
+   },
+   {
+    "row": "lịch sử git",
+    "metric": "commit liên quan",
+    "value": 13,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "commit"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/M3/findings-no-values.json",
+   "evidence/M3/phan-loai-24-12.md",
+   "evidence/M3/device-ca-sau.txt"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "gitleaks báo 103 chỗ trong 13 commit: 85 là mã băm SHA-256, 14 là mẫu trong tài liệu môn học cũ, 3 là mã cặp khoá AWS (không phải khoá bí mật), 1 là chữ thường. Khoá ký JWT nội bộ của crAPI nằm trong kho mã và đang dùng. Vault đã ký được chứng chỉ thiết bị; bản khoá trên đĩa chờ xoá",
+  "note": "YC11 ghi là \"Vault đã ký, bản trên đĩa chờ xóa\", chưa đạt cho tới khi người dùng tự cất bản ngoại tuyến và xoá. Không có khoá mở Vault hay root token nào trong lịch sử git."
+ },
+ {
+  "id": "M4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T13:00:00+07:00",
+  "ended_at": "2026-12-23T13:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/M4/raw.txt"
+  ],
+  "figures": [],
+  "deviation": "Chỉ đọc cấu hình, chưa thử tắt OPA thật.",
+  "summary": "failOpen: false, timeout 1 giây: OPA không trả lời thì yêu cầu bị chặn",
+  "note": ""
+ },
+ {
+  "id": "N1",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/n-extract.txt",
+   "evidence/PREP/campaign-dirs.txt"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Bảng tên gọi các đợt thu ở phần dưới",
+  "note": ""
+ },
+ {
+  "id": "N2",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/nguon/h6-test-10-mo-hinh.csv",
+   "evidence/N/nguon/h7-test.csv"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "H6: XGBoost đóng băng 86/86 đợt, 1,92 cảnh báo giả/ngày (có đặc trưng rò kích thước). H7: học máy riêng 33/36 đợt, 3,09/ngày",
+  "note": ""
+ },
+ {
+  "id": "N3",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/n-extract.txt"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Mô hình chính 16 đặc trưng, H7 17, H6 20. Kích thước và thời gian phản hồi có trong mô hình H6 và các đợt phát triển, đã bỏ từ H7",
+  "note": ""
+ },
+ {
+  "id": "N4",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/nguon/h6-FROZEN.json",
+   "evidence/N/nguon/h7-FROZEN.json",
+   "evidence/N/nguon/final-xgb-FROZEN.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Có mã băm và giờ đóng băng cho H6, H7 và mô hình chính",
+  "note": ""
+ },
+ {
+  "id": "N5",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/nguon/h6-test-10-mo-hinh.csv"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Đủ 10 mô hình trên H6 (7 có giám sát, 3 một lớp)",
+  "note": ""
+ },
+ {
+  "id": "N6",
+  "latex_label": "",
+  "status": "DO_MOT_PHAN",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [],
+  "method": "",
+  "evidence": [
+   "evidence/N/nguon/shap_final_xgb.csv"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Đã có SHAP cho mô hình chính. Phép thêm dần từng nhóm đặc trưng chỉ có bản so nhóm hoạt động với toàn bộ",
+  "note": ""
+ },
+ {
+  "id": "N7",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [
+   {
+    "row": "nền 23/12",
+    "metric": "yêu cầu qua WAF mỗi giờ",
+    "value": 4439,
+    "total": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "unit": "yeu_cau_moi_gio"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/N/n7-luu-luong-nen.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "4.439 yêu cầu/giờ qua WAF (23/12, 08:59–15:59 UTC)",
+  "note": ""
+ },
+ {
+  "id": "N8",
+  "latex_label": "",
+  "status": "DA_DO",
+  "started_at": "2026-12-23T12:50:00+07:00",
+  "ended_at": "2026-12-24T10:15:00+07:00",
+  "values": [
+   {
+    "row": "H6",
+    "metric": "đợt được báo",
+    "value": 0,
+    "total": 86,
+    "ci95": [
+     0.0,
+     4.2
+    ],
+    "unit": "dot"
+   },
+   {
+    "row": "H7",
+    "metric": "đợt được báo",
+    "value": 0,
+    "total": 36,
+    "ci95": [
+     0.0,
+     9.7
+    ],
+    "unit": "dot"
+   }
+  ],
+  "method": "",
+  "evidence": [
+   "evidence/F0/history.json"
+  ],
+  "figures": [],
+  "deviation": "",
+  "summary": "Chỉ Zero Trust: 0/86 đợt H6 và 0/36 đợt H7 được báo",
+  "note": ""
+ }
+]

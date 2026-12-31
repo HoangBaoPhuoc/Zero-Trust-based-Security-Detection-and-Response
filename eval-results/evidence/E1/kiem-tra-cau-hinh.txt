@@ -1,0 +1,5 @@
+svc0: 20 yeu cau, ma ['200'], 1 container, quyet dinh OPA moi 0 -> DAT
+svc1: 20 yeu cau, ma ['200'], 2 container, quyet dinh OPA moi 0 -> DAT
+svc2: 20 yeu cau, ma ['200'], 2 container, quyet dinh OPA moi 20 -> DAT
+client0 (khong sidecar) -> svc1: [('0', ''), ('0', ''), ('0', '')] -> DAT, mTLS STRICT
+SVID cua svc1: ['spiffe://ztlab.local/eval/svc']

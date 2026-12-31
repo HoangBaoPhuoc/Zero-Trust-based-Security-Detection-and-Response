@@ -1,0 +1,403 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-crapi-allow-baseline","namespace":"crapi"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":80,"protocol":"TCP"},{"port":6379,"protocol":"TCP"},{"port":8000,"protocol":"TCP"},{"port":8080,"protocol":"TCP"},{"port":8087,"protocol":"TCP"},{"port":8181,"protocol":"TCP"},{"port":9191,"protocol":"TCP"},{"port":15006,"protocol":"TCP"},{"port":27017,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"crapi"}}}]},{"ports":[{"port":3100,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"plg-stack"}}}]},{"ports":[{"port":15012,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"istio-system"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.43.0.1/32"}}]},{"ports":[{"port":6443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.10.1.0/24"}}]},{"ports":[{"port":30090,"protocol":"TCP"},{"port":30091,"protocol":"TCP"},{"port":30432,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"192.168.101.0/24"}}]}],"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"istio-system"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"monitoring"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"spire"}}}],"ports":[{"port":8181,"protocol":"TCP"}]}],"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-21T09:20:43Z"
+    generation: 1
+    name: aws-crapi-allow-baseline
+    namespace: crapi
+    resourceVersion: "1313"
+    uid: 965c57e3-c720-4432-9839-57f620e0785d
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 80
+        protocol: TCP
+      - port: 6379
+        protocol: TCP
+      - port: 8000
+        protocol: TCP
+      - port: 8080
+        protocol: TCP
+      - port: 8087
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+      - port: 9191
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+      - port: 27017
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: crapi
+    - ports:
+      - port: 3100
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: plg-stack
+    - ports:
+      - port: 15012
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: istio-system
+    - ports:
+      - port: 443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.43.0.1/32
+    - ports:
+      - port: 6443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.10.1.0/24
+    - ports:
+      - port: 30090
+        protocol: TCP
+      - port: 30091
+        protocol: TCP
+      - port: 30432
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 192.168.101.0/24
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: istio-system
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: spire
+      ports:
+      - port: 8181
+        protocol: TCP
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-bff","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"waf"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"bff"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:44Z"
+    generation: 1
+    name: aws-pod-bff
+    namespace: crapi
+    resourceVersion: "4593"
+    uid: fdb3d883-718e-4ca7-bd38-1d6684679d9b
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: waf
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: bff
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-crapi-community","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"bff"}}}],"ports":[{"port":8087,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"crapi-community"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:45Z"
+    generation: 1
+    name: aws-pod-crapi-community
+    namespace: crapi
+    resourceVersion: "4594"
+    uid: d8362f8c-cedb-440c-aac6-88252a7c421f
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: bff
+      ports:
+      - port: 8087
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: crapi-community
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-crapi-web","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"bff"}}}],"ports":[{"port":80,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"crapi-web"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:46Z"
+    generation: 1
+    name: aws-pod-crapi-web
+    namespace: crapi
+    resourceVersion: "4595"
+    uid: a2d05533-a609-4845-a20a-2ba30faddec3
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: bff
+      ports:
+      - port: 80
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: crapi-web
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-crapi-workshop","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"bff"}}}],"ports":[{"port":8000,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"crapi-workshop"}}}],"ports":[{"port":8000,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"crapi-workshop"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:47Z"
+    generation: 1
+    name: aws-pod-crapi-workshop
+    namespace: crapi
+    resourceVersion: "4596"
+    uid: 22800121-76e6-4a0c-a938-f1d7fae0b63f
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: bff
+      ports:
+      - port: 8000
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-workshop
+      ports:
+      - port: 8000
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: crapi-workshop
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-mongodb","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"crapi-community"}}}],"ports":[{"port":27017,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"crapi-workshop"}}}],"ports":[{"port":27017,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mongodb"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:48Z"
+    generation: 1
+    name: aws-pod-mongodb
+    namespace: crapi
+    resourceVersion: "4602"
+    uid: acea4cff-32a9-43cd-93be-da1151564efb
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-community
+      ports:
+      - port: 27017
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-workshop
+      ports:
+      - port: 27017
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mongodb
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-opa","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"bff"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"waf"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"crapi-web"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"crapi-community"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"app":"crapi-workshop"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"opa"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:49Z"
+    generation: 1
+    name: aws-pod-opa
+    namespace: crapi
+    resourceVersion: "4605"
+    uid: ac8db6d8-0b6f-44d7-aab5-83fa8e1b2eba
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: bff
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: waf
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-web
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-community
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-workshop
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: opa
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-redis","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"bff"}}}],"ports":[{"port":6379,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"redis"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:50Z"
+    generation: 1
+    name: aws-pod-redis
+    namespace: crapi
+    resourceVersion: "4606"
+    uid: 0161f8c1-4974-4a92-b95d-b68f3e21194e
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: bff
+      ports:
+      - port: 6379
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: redis
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"aws-pod-waf","namespace":"crapi"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"istio-system"}},"podSelector":{"matchLabels":{"app":"istio-ingressgateway-service-account"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"waf"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-21T09:44:51Z"
+    generation: 1
+    name: aws-pod-waf
+    namespace: crapi
+    resourceVersion: "4608"
+    uid: d7a67a94-3934-49db-a5e8-3d62735d2346
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: istio-system
+        podSelector:
+          matchLabels:
+            app: istio-ingressgateway-service-account
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: waf
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

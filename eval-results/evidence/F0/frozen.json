@@ -1,0 +1,32 @@
+{
+ "frozen_at": "2026-12-23T06:05:07Z",
+ "window_s": 300,
+ "rules": [
+  {
+   "uid": "eval-device",
+   "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"device_trust_denied\" [5m]))",
+   "threshold": 5,
+   "subject": "username"
+  },
+  {
+   "uid": "eval-identity",
+   "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"step_up_required\" [5m]))",
+   "threshold": 5,
+   "subject": "username"
+  },
+  {
+   "uid": "eval-app",
+   "expr": "sum by (username) (count_over_time({job=\"bff-audit\"} | json | event=\"rbac_denied\" [5m]))",
+   "threshold": 5,
+   "subject": "username"
+  },
+  {
+   "uid": "eval-network",
+   "expr": "sum by (source_principal) (count_over_time({job=\"opa-decisions\", opa_result=~\".*\\\"allowed\\\":false.*\", source_principal=~\".+\", source_principal!~\".*/aws/bff\"} [5m]))",
+   "threshold": 1,
+   "subject": "source_principal"
+  }
+ ],
+ "basis": "0 refusals of legitimate users in 94.0 h (H6+H7): no data basis; 5 in 5 min is an assumption",
+ "sha256": "8e8be9091f891656051a0131eab41eccf029b4ccfc6a1064718cc229ed3e98c2"
+}

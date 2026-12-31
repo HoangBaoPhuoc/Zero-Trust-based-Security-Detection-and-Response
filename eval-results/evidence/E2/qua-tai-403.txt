@@ -1,0 +1,5 @@
+Mức 400 yêu cầu/giây, lần 2: WAF sidecar ghi 98 dòng HTTP 403.
+52 dòng có cờ UAEX (Envoy không nhận được quyết định cho phép từ dịch vụ kiểm tra quyền), 46 dòng không có cờ.
+Cùng khoảng thời gian, decision log của OPA ở AWS có 0 quyết định allowed = false.
+Suy ra: khi quá tải, bước kiểm tra quyền không trả lời kịp thì yêu cầu bị từ chối, không được cho qua.
+Cách lấy: truy vấn Loki job envoy-access, pod waf, response_code 403, và job opa-decisions, opa_result false, lúc 12:2x UTC 24/12.

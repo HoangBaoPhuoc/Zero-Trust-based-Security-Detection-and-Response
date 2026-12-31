@@ -1,0 +1,25 @@
+# 2026-12-25 12:43:50 UTC, testuser01
+$ kubectl --context ctx-openstack -n crapi get deploy,sts
+NAME             KIND          READY   WANT
+crapi-identity   Deployment    1       1
+mailhog          Deployment    1       1
+opa-server       Deployment    3       3
+postgresdb       StatefulSet   1       1
+
+$ kubectl --context ctx-aws -n crapi get deploy,sts
+NAME              KIND          READY   WANT
+redis             Deployment    1       1
+crapi-web         Deployment    1       1
+opa-server        Deployment    3       3
+waf               Deployment    1       1
+crapi-workshop    Deployment    1       1
+crapi-community   Deployment    1       1
+bff               Deployment    1       1
+mongodb           StatefulSet   1       1
+
+Mã trả về trước và sau khi đăng nhập Keycloak (cùng trình duyệt, chứng chỉ test-compliant)
+401  ->  200   GET /identity/api/v2/user/dashboard   (194 byte)
+401  ->  200   GET /identity/api/v2/vehicle/vehicles   (2 byte)
+401  ->  200   GET /workshop/api/shop/products   (221 byte)
+401  ->  200   GET /community/api/v2/community/posts/recent   (10651 byte)
+Trang sau đăng nhập: https://crapi.ztlab.local:18444/login

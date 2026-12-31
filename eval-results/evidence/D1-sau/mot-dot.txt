@@ -1,0 +1,18 @@
+# D1 dot 1 (khong co chung chi), 04:04:02-04:04:33 UTC: 10/10 bi tu choi, 10 dong log, 0 dong HTTP
+  {"ben_goi": "SSLError: [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required
+  (_ssl.c:2571)"}
+[log ingressgateway, edge_connection]
+  {"tls_failure": "TLS_error:|268435648:SSL_routines:OPENSSL_internal:PEER_DID_NOT_RETURN_A_CERTIFICATE:TL
+  S_error_end:TLS_error_end", "timestamp": "2026-12-24T04:04:02.545Z", "log_type": "edge_connection",
+  "peer_issuer": null, "peer_subject": null, "peer_serial": null, "peer_san": null, "source_ip":
+  "127.0.0.1"}
+
+# D2 dot 1 (chung chi het han), 04:04:04-04:04:35 UTC: 10/10 bi tu choi, 10 dong log, 0 dong HTTP
+  {"ben_goi": "SSLError: [SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED] sslv3 alert certificate expired
+  (_ssl.c:2571)"}
+[log ingressgateway, edge_connection]
+  {"peer_issuer": "CN=ZTLab Device CA,OU=device-identity,O=ZT-Lab,C=VN", "peer_san":
+  "spiffe://ztlab.local/device/test-compliant", "timestamp": "2026-12-24T04:04:04.447Z", "log_type":
+  "edge_connection", "peer_subject": "CN=test-compliant,OU=posture:compliant,O=ZT-Lab,C=VN",
+  "peer_serial": "772abd7bc2389d3bbb3d2e070740fe775dd03dd2", "tls_failure": "TLS_error:|268435581:SSL_rout
+  ines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:TLS_error_end:TLS_error_end", "source_ip": "127.0.0.1"}

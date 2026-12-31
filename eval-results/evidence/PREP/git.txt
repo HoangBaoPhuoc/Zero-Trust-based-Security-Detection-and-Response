@@ -1,0 +1,105 @@
+0fc31629c6a70a4c60777d0fefa4e489c93a15fe
+0fc31629
+0fc31629 Lab changes: raise Loki memory limit, BFF auto-login bridge
+abe321bf Add analysis, supplementary campaign and training code (H5, H5b, v8 env2, 10-model comparison)
+65d1ffc5 Add restore script and guide for rebuilding the lab on a new machine
+MM ansible/inventory/hosts.yml
+MM ansible/inventory/hosts.yml.bak
+ M k8s/crapi/opa.yaml
+ M scripts/deploy-all.sh
+ M scripts/deploy-crapi.sh
+ M scripts/push_results_to_github.sh
+ M scripts/run_ab_confirmation.sh
+ M scripts/run_b_directions_confirmation.sh
+ M scripts/run_b_directions_pilot.sh
+ M scripts/run_b_timing_confirmation.sh
+ M scripts/run_bola_confirmation2.sh
+ M scripts/run_candidate_confirmation.sh
+ M scripts/run_pair_session_collection.sh
+ M scripts/run_pair_session_pilot.sh
+ M scripts/run_thesis_verification.sh
+ M scripts/spire-entries.generated.sh
+ M scripts/sync-app-images.sh
+ M services/bff/main.py
+M  spire/root-ca/ca.crt
+ M v6/DEPLOY-STATUS-OS.txt
+ M v6/DEPLOY-STATUS.txt
+?? docs/H6-SUA-DOI-2026-12-18.md
+?? docs/KE-HOACH-H6-2026-12-15.md
+?? docs/KHAI-BAO-HAI-TANG-2026-12-18.md
+?? docs/KHAI-BAO-HAI-TANG-2026-12-18.sha256
+?? docs/KHAI-BAO-NHANH-UNKNOWN-2026-12-18.md
+?? docs/KHAI-BAO-NHANH-UNKNOWN-2026-12-18.sha256
+?? eval-results/
+?? ml-dataset/kltn-dataset-final.csv.gz
+?? ml-dataset/kltn-merged-20261215.csv.gz
+?? ml/authz_rule.py
+?? ml/conflict_rank.py
+?? ml/owner_fix.py
+?? ml/ownership_first.py
+?? ml/posthoc_creator_order_20261218.py
+?? ml/posthoc_h6_authz_first_20261219.py
+?? ml/posthoc_h6_authz_rule_20261221.py
+?? ml/posthoc_h6_behaviour_only_20261219.py
+?? ml/posthoc_h6_creator_check_20261221.py
+?? ml/posthoc_h6_creator_rule_20261221.py
+?? ml/posthoc_h6_creator_rule_v2_20261221.py
+?? ml/posthoc_h6_gate_ablation_20261222.py
+?? ml/posthoc_h6_no_size_20261219.py
+?? ml/posthoc_h6_report_size_20261219.py
+?? ml/posthoc_h6_rule_vs_ml_20261222.py
+?? ml/posthoc_h6_specialist_audit_20261219.py
+?? ml/posthoc_leave_one_campaign_20261222.py
+?? ml/posthoc_loco_subsets_20261222.py
+?? ml/report_v6_numbers_20261222.py
+?? ml/two_tier.py
+?? ml/unknown_branch.py
+?? scripts/check_v6.sh
+?? scripts/destroy_after_h6.sh
+?? scripts/finish_h6.sh
+?? scripts/finish_h7.sh
+?? scripts/freeze_h6.sh
+?? scripts/freeze_h7.sh
+?? scripts/h7_autopilot.sh
+?? scripts/launch_h6.sh
+?? scripts/launch_h7.sh
+?? scripts/post_h6.sh
+?? scripts/push_h6_live.sh
+?? scripts/push_h6_once.sh
+?? scripts/push_h7_live.sh
+?? scripts/run_h6.sh
+?? scripts/watch_h6.py
+?? tests/campaign_adapter_h7.py
+?? tests/campaign_attacks_h6.py
+?? tests/campaign_attacks_h7.py
+?? tests/campaign_hardbenign_h7.py
+?? tests/crapi_bfla_opa_direct.sh
+?? train/adapt.py
+?? train/clean.log
+?? train/clean.py
+?? train/clean/
+?? train/h6-check/
+?? train/h6.py
+?? train/h6/
+?? train/h7-check/
+?? train/h7.py
+?? train/h7/
+?? train/models/
+?? train/pure_ml.py
+?? train/pure_ml/
+?? train/rolling.py
+?? train/rolling.sh
+?? train/rolling/
+?? train/shadow.py
+?? train/shadow_pure_ml.py
+?? train/time/
+?? train/time_split.py
+?? train/time_strict.py
+?? train/time_strict/
+?? v6/backup-20261129T150853Z/
+?? v6/backup-20261129T151146Z/
+?? v6/backup-20261211T061905Z/
+?? v6/backup-20261216T105759Z/
+?? v6/backup-os-20261129T151435Z/
+?? v6/backup-os-20261211T062241Z/
+?? v6/backup-os-20261211T062357Z/

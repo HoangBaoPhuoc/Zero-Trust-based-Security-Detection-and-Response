@@ -1,0 +1,59 @@
+apiVersion: v1
+items:
+- apiVersion: networking.istio.io/v1alpha3
+  kind: EnvoyFilter
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.istio.io/v1alpha3","kind":"EnvoyFilter","metadata":{"annotations":{},"name":"edge-gateway-device-cert-header","namespace":"istio-system"},"spec":{"configPatches":[{"applyTo":"HTTP_FILTER","match":{"context":"GATEWAY","listener":{"filterChain":{"filter":{"name":"envoy.filters.network.http_connection_manager"}}}},"patch":{"operation":"INSERT_BEFORE","value":{"name":"envoy.filters.http.lua","typed_config":{"@type":"type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua","inlineCode":"function envoy_on_request(request_handle)\n  local ssl = request_handle:connection():ssl()\n  if ssl ~= nil and ssl:peerCertificatePresented() then\n    local subject = ssl:subjectPeerCertificate() or \"\"\n    local uris = ssl:uriSanPeerCertificate()\n    local uri = \"\"\n    if uris ~= nil and #uris \u003e 0 then\n      uri = uris[1]\n    end\n    request_handle:headers():remove(\"x-device-cert-info\")\n    request_handle:headers():add(\"x-device-cert-info\",\n      \"Subject=\\\"\" .. subject .. \"\\\";URI=\\\"\" .. uri .. \"\\\"\")\n  end\n  -- waf's nginx ghi đè X-Forwarded-Proto về scheme của chính nó\n  -- (luôn http — TLS đã kết thúc ở Gateway) nên BFF không tin\n  -- được header chuẩn để dựng redirect_uri OIDC (services/bff/\n  -- main.py::_external_base). Header riêng này không bị nginx\n  -- đụng tới, y hệt cơ chế X-Edge-Scheme cũ của Traefik Middleware\n  -- edge-marker (nay đã xoá) — cố định \"https\" vì Gateway server\n  -- này CHỈ nhận HTTPS (k8s/crapi/edge-gateway.yaml).\n  request_handle:headers():remove(\"x-edge-scheme\")\n  request_handle:headers():add(\"x-edge-scheme\", \"https\")\nend\n"}}}}],"workloadSelector":{"labels":{"istio":"ingressgateway"}}}}
+    creationTimestamp: "2026-12-21T09:58:32Z"
+    generation: 1
+    name: edge-gateway-device-cert-header
+    namespace: istio-system
+    resourceVersion: "6520"
+    uid: d6ec8e1f-bfde-4825-8dc9-f3836914af0e
+  spec:
+    configPatches:
+    - applyTo: HTTP_FILTER
+      match:
+        context: GATEWAY
+        listener:
+          filterChain:
+            filter:
+              name: envoy.filters.network.http_connection_manager
+      patch:
+        operation: INSERT_BEFORE
+        value:
+          name: envoy.filters.http.lua
+          typed_config:
+            '@type': type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+            inlineCode: |
+              function envoy_on_request(request_handle)
+                local ssl = request_handle:connection():ssl()
+                if ssl ~= nil and ssl:peerCertificatePresented() then
+                  local subject = ssl:subjectPeerCertificate() or ""
+                  local uris = ssl:uriSanPeerCertificate()
+                  local uri = ""
+                  if uris ~= nil and #uris > 0 then
+                    uri = uris[1]
+                  end
+                  request_handle:headers():remove("x-device-cert-info")
+                  request_handle:headers():add("x-device-cert-info",
+                    "Subject=\"" .. subject .. "\";URI=\"" .. uri .. "\"")
+                end
+                -- waf's nginx ghi đè X-Forwarded-Proto về scheme của chính nó
+                -- (luôn http — TLS đã kết thúc ở Gateway) nên BFF không tin
+                -- được header chuẩn để dựng redirect_uri OIDC (services/bff/
+                -- main.py::_external_base). Header riêng này không bị nginx
+                -- đụng tới, y hệt cơ chế X-Edge-Scheme cũ của Traefik Middleware
+                -- edge-marker (nay đã xoá) — cố định "https" vì Gateway server
+                -- này CHỈ nhận HTTPS (k8s/crapi/edge-gateway.yaml).
+                request_handle:headers():remove("x-edge-scheme")
+                request_handle:headers():add("x-edge-scheme", "https")
+              end
+    workloadSelector:
+      labels:
+        istio: ingressgateway
+kind: List
+metadata:
+  resourceVersion: ""

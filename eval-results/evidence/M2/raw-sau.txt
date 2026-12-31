@@ -1,0 +1,10 @@
+# Sau khi sua, commit 911dc468, 2026-12-24T05:15:21Z
+sinh lai 4 dau ra tu service graph: 0 tep khac kho ma
+test_generated_files_match_source_of_truth PASSED [ 16%]
+test_every_business_edge_present_in_both_layers PASSED [ 33%]
+test_every_l7_workload_has_spire_entry_and_real_spiffe PASSED [ 50%]
+test_baseline_egress_covers_every_intra_namespace_edge_port PASSED [ 66%]
+test_no_policy_mixes_ingress_and_egress PASSED [ 83%]
+test_no_ingress_from_whole_pod_network PASSED [100%]
+============================== 6 passed in 0.79s ===============================
+so voi cum: live-sau.json; ma tran ket noi: ../suahatang/netpol-matrix-{truoc,sau-44c}.txt; NodePort: ../suahatang/nodeport-probe-{truoc,sau}.txt

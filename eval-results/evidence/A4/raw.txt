@@ -1,0 +1,24 @@
+$ kubectl --context ctx-aws get ingressroute,tlsoption -A
+No resources found
+
+$ kubectl --context ctx-aws -n crapi get gateway crapi-edge-gateway -o yaml   # spec
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - hosts:
+    - crapi.ztlab.local
+    port:
+      name: https-device-mtls
+      number: 8443
+      protocol: HTTPS
+    tls:
+      credentialName: edge-gateway-tls
+      minProtocolVersion: TLSV1_2
+      mode: MUTUAL
+
+$ kubectl --context ctx-aws get pods -A -l "app in (istio-ingressgateway,waf,bff)"
+NAMESPACE      NAME                                    STATUS    NODE
+istio-system   istio-ingressgateway-74d5cf7c8f-rpskv   Running   ip-10-10-1-11
+crapi          bff-794f479dc5-47fjp                    Running   ip-10-10-1-10
+crapi          waf-64976b9857-cq5jw                    Running   ip-10-10-1-11

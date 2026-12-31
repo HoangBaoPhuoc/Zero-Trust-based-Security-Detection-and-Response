@@ -1,0 +1,723 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1442Z-DRY.runtime.json",
+  "StartLine": 5,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1442Z-DRY.runtime.json",
+  "StartLine": 7,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1442Z-DRY.runtime.json",
+  "StartLine": 10,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1442Z-DRY.runtime.json",
+  "StartLine": 12,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 5,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 6,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 8,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 11,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 12,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261129T1518Z-DRY.runtime.json",
+  "StartLine": 14,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 6,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 8,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 11,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-20261129T1521Z.runtime.json",
+  "StartLine": 14,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 6,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 8,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 11,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-ENV2-SUPP-20261129T1625Z.runtime.json",
+  "StartLine": 14,
+  "Commit": "abe321bf901842d3a5051c0717cb5a88e09759d6",
+  "Date": "2026-12-15T03:25:51Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-20261117T1007Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-20261117T1007Z.runtime.json",
+  "StartLine": 7,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-20261117T1007Z.runtime.json",
+  "StartLine": 10,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-20261117T1007Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-V2-DRAFT-20261117T0905Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-V2-DRAFT-20261117T0905Z.runtime.json",
+  "StartLine": 7,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-V2-DRAFT-20261117T0905Z.runtime.json",
+  "StartLine": 10,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-B-AUTHZ-V2-DRAFT-20261117T0905Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 8,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 11,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V7-20261118T1249Z.runtime.json",
+  "StartLine": 14,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 8,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 11,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261120T0133Z.runtime.json",
+  "StartLine": 14,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 8,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 11,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1129Z-DRY.runtime.json",
+  "StartLine": 14,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 8,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 11,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1132Z.runtime.json",
+  "StartLine": 14,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 5,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 8,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 11,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 12,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "docs/FREEZE-V8-20261124T1122Z-DRY.runtime.json",
+  "StartLine": 14,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 6,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 7,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 9,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 63,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 64,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 65,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 66,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 67,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 73,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 74,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 76,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 77,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 78,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 88,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 89,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 91,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 115,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 116,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 117,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 120,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 123,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 124,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 128,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 129,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "v8/rebuild-20261124/runtime-now.json",
+  "StartLine": 130,
+  "Commit": "6d5ee588834c773ca25551e3ceb39383f1beb730",
+  "Date": "2026-11-27T08:58:32Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "baocao-ml-dl/BAOCAO-SUA-GANNHAN-C1.md",
+  "StartLine": 369,
+  "Commit": "c952bab17035aa410fae21c25f65695659e89fc3",
+  "Date": "2026-10-22T14:51:15Z"
+ },
+ {
+  "RuleID": "curl-auth-user",
+  "File": "tests/lib/crapi_common.sh",
+  "StartLine": 159,
+  "Commit": "3388d5f69f065c1a0bad6e68243e3f86ab73df78",
+  "Date": "2026-10-04T02:14:30Z"
+ },
+ {
+  "RuleID": "curl-auth-header",
+  "File": "DEMO_FLOW_CHITIET.md",
+  "StartLine": 453,
+  "Commit": "ccc78dafc9e6c885a3d366094cd9bab233352461",
+  "Date": "2026-08-14T18:46:10Z"
+ },
+ {
+  "RuleID": "curl-auth-header",
+  "File": "DEMO_FLOW_CHITIET.md",
+  "StartLine": 451,
+  "Commit": "4dc0475a839b8fca0b3044a4c99ec64ebc6b06ba",
+  "Date": "2026-06-28T06:21:28Z"
+ },
+ {
+  "RuleID": "curl-auth-header",
+  "File": "DEMO_FLOW_CHITIET.md",
+  "StartLine": 451,
+  "Commit": "4c99637dcc05ce25ed156e1d620e071376c0223a",
+  "Date": "2026-06-28T06:21:28Z"
+ },
+ {
+  "RuleID": "curl-auth-user",
+  "File": "HUONG_DAN.md",
+  "StartLine": 670,
+  "Commit": "890d03b605a54ee3c469d8d6a404acf19f52bc39",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "HUONG_DAN.md",
+  "StartLine": 827,
+  "Commit": "890d03b605a54ee3c469d8d6a404acf19f52bc39",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "HUONG_DAN.md",
+  "StartLine": 1138,
+  "Commit": "890d03b605a54ee3c469d8d6a404acf19f52bc39",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "tests/scenario_20_replay_attack.sh",
+  "StartLine": 20,
+  "Commit": "890d03b605a54ee3c469d8d6a404acf19f52bc39",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "curl-auth-user",
+  "File": "HUONG_DAN.md",
+  "StartLine": 670,
+  "Commit": "73b9f00bf1aa94375a653ebdea1f4bf105c2d803",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "HUONG_DAN.md",
+  "StartLine": 827,
+  "Commit": "73b9f00bf1aa94375a653ebdea1f4bf105c2d803",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "HUONG_DAN.md",
+  "StartLine": 1138,
+  "Commit": "73b9f00bf1aa94375a653ebdea1f4bf105c2d803",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "jwt",
+  "File": "tests/scenario_20_replay_attack.sh",
+  "StartLine": 20,
+  "Commit": "73b9f00bf1aa94375a653ebdea1f4bf105c2d803",
+  "Date": "2026-06-12T10:18:53Z"
+ },
+ {
+  "RuleID": "curl-auth-header",
+  "File": "HUONG_DAN.md",
+  "StartLine": 380,
+  "Commit": "806813ac676f36b45fe4afa851718fca79f43560",
+  "Date": "2026-06-05T20:11:12Z"
+ },
+ {
+  "RuleID": "curl-auth-header",
+  "File": "HUONG_DAN.md",
+  "StartLine": 380,
+  "Commit": "b95a954af978a975fd71081a73a2b4e45b8e44a3",
+  "Date": "2026-06-05T20:11:12Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "terraform/aws/terraform.tfstate",
+  "StartLine": 1609,
+  "Commit": "77df59a673a6ca3133587fcdec069fb4e3288e94",
+  "Date": "2026-04-14T16:21:27Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "terraform/aws/terraform.tfstate",
+  "StartLine": 1609,
+  "Commit": "db46cd68777cad9306a5fb6d614d56a3978612d8",
+  "Date": "2026-04-13T17:19:30Z"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "File": "terraform/aws/terraform.tfstate.backup",
+  "StartLine": 1609,
+  "Commit": "db46cd68777cad9306a5fb6d614d56a3978612d8",
+  "Date": "2026-04-13T17:19:30Z"
+ }
+]

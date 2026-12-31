@@ -1,0 +1,219 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"os-crapi-allow-baseline","namespace":"crapi"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]},{"ports":[{"port":1025,"protocol":"TCP"},{"port":5432,"protocol":"TCP"},{"port":8025,"protocol":"TCP"},{"port":8080,"protocol":"TCP"},{"port":8181,"protocol":"TCP"},{"port":9191,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"crapi"}}}]},{"ports":[{"port":15012,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"istio-system"}}}]},{"ports":[{"port":13099,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.10.10.1/32"}},{"ipBlock":{"cidr":"172.10.10.1/32"}}]},{"ports":[{"port":31025,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"10.10.1.0/24"}}]}],"ingress":[{"from":[{"ipBlock":{"cidr":"10.10.1.0/24"}},{"ipBlock":{"cidr":"10.10.0.0/24"}},{"ipBlock":{"cidr":"10.200.0.0/24"}},{"ipBlock":{"cidr":"10.42.0.0/16"}},{"ipBlock":{"cidr":"192.168.101.0/24"}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":5432,"protocol":"TCP"},{"port":15006,"protocol":"TCP"},{"port":8181,"protocol":"TCP"},{"port":9191,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"monitoring"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"spire"}}}],"ports":[{"port":8181,"protocol":"TCP"}]}],"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-11-29T11:25:43Z"
+    generation: 1
+    name: os-crapi-allow-baseline
+    namespace: crapi
+    resourceVersion: "1023"
+    uid: 397ee496-695d-4f18-8554-1cfba9c30bf1
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    - ports:
+      - port: 1025
+        protocol: TCP
+      - port: 5432
+        protocol: TCP
+      - port: 8025
+        protocol: TCP
+      - port: 8080
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+      - port: 9191
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: crapi
+    - ports:
+      - port: 15012
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: istio-system
+    - ports:
+      - port: 13099
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.10.10.1/32
+      - ipBlock:
+          cidr: 172.10.10.1/32
+    - ports:
+      - port: 31025
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 10.10.1.0/24
+    ingress:
+    - from:
+      - ipBlock:
+          cidr: 10.10.1.0/24
+      - ipBlock:
+          cidr: 10.10.0.0/24
+      - ipBlock:
+          cidr: 10.200.0.0/24
+      - ipBlock:
+          cidr: 10.42.0.0/16
+      - ipBlock:
+          cidr: 192.168.101.0/24
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 5432
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+      - port: 9191
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: spire
+      ports:
+      - port: 8181
+        protocol: TCP
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"os-pod-crapi-identity","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"crapi-seed"}}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]},{"from":[{"ipBlock":{"cidr":"0.0.0.0/0"}}],"ports":[{"port":8080,"protocol":"TCP"},{"port":15006,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"crapi-identity"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-29T12:10:58Z"
+    generation: 1
+    name: os-pod-crapi-identity
+    namespace: crapi
+    resourceVersion: "3589"
+    uid: d19d6e85-3f49-493f-ba92-323dba707a35
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-seed
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    - from:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+      ports:
+      - port: 8080
+        protocol: TCP
+      - port: 15006
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: crapi-identity
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"os-pod-opa","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"crapi-identity"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"identity"}},"podSelector":{"matchLabels":{"app":"keycloak"}}}],"ports":[{"port":9191,"protocol":"TCP"},{"port":8181,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"opa"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-29T12:10:58Z"
+    generation: 1
+    name: os-pod-opa
+    namespace: crapi
+    resourceVersion: "3591"
+    uid: be2aea68-e194-4843-9a5c-ebd6f5df99b9
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-identity
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: identity
+        podSelector:
+          matchLabels:
+            app: keycloak
+      ports:
+      - port: 9191
+        protocol: TCP
+      - port: 8181
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: opa
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"os-pod-postgresdb","namespace":"crapi"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"crapi-identity"}}}],"ports":[{"port":5432,"protocol":"TCP"}]},{"from":[{"ipBlock":{"cidr":"0.0.0.0/0"}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"postgresdb"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-29T12:10:58Z"
+    generation: 1
+    name: os-pod-postgresdb
+    namespace: crapi
+    resourceVersion: "3592"
+    uid: 8f936727-4e3c-4bb4-ba77-240e752ab2cd
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: crapi-identity
+      ports:
+      - port: 5432
+        protocol: TCP
+    - from:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: postgresdb
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

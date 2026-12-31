@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-23T06:09:31.847Z","svid":null,"response_time":0,"method":null,"upstream_cluster":null,"response_flags":"NR","upstream":null,"path":null,"response_code":0,"bytes_sent":0,"upstream_service_time":null,"transport_failure":null,"trace_id":null,"source_ip":"10.42.1.240"}
+{"method":null,"upstream_service_time":null,"transport_failure":null,"path":null,"bytes_sent":0,"source_ip":"10.42.1.240","trace_id":null,"response_time":0,"response_code":0,"upstream_cluster":null,"svid":null,"timestamp":"2026-12-23T06:09:31.848Z","upstream":null,"response_flags":"NR"}

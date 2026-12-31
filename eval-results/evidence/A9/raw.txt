@@ -1,0 +1,19 @@
+$ kubectl --context ctx-aws -n istio-system get cm istio -o yaml   # extensionProviders
+extensionProviders:
+- envoyExtAuthzGrpc:
+    failOpen: false
+    port: "9191"
+    service: opa-service.crapi.svc.cluster.local
+    timeout: 1s
+  name: opa-ext-authz
+
+$ kubectl --context ctx-aws -n crapi get authorizationpolicy crapi-workshop-opa-authz -o yaml   # spec
+spec:
+  action: CUSTOM
+  provider:
+    name: opa-ext-authz
+  rules:
+  - {}
+  selector:
+    matchLabels:
+      app: crapi-workshop

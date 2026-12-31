@@ -1,0 +1,32 @@
+{
+ "cung_cum": {
+  "n": 1701,
+  "caller_only": 0,
+  "net_p50": 1.0,
+  "net_p95": 2.0,
+  "net_p99": 2.0,
+  "caller_p50": 4.0,
+  "callee_p50": 3.0,
+  "negative": 0
+ },
+ "cung_cum_community": {
+  "n": 1698,
+  "caller_only": 0,
+  "net_p50": 1.0,
+  "net_p95": 2.0,
+  "net_p99": 2.0,
+  "caller_p50": 1342.0,
+  "callee_p50": 1341.0,
+  "negative": 0
+ },
+ "lien_cloud": {
+  "n": 1702,
+  "caller_only": 0,
+  "net_p50": 190.0,
+  "net_p95": 192.0,
+  "net_p99": 203.0,
+  "caller_p50": 207.0,
+  "callee_p50": 17.0,
+  "negative": 0
+ }
+}

@@ -1,0 +1,5 @@
+[crapi_step_up_otp] A. login thường → [200 https://crapi.ztlab.local:18444/] otp_prompts=1; POST orders → 401
+[crapi_step_up_otp] B. login step-up → [200 https://crapi.ztlab.local:18444/] otp_prompts=1
+[crapi_step_up_otp] B. phiên step-up: POST orders → 400
+[crapi_step_up_otp] BFF audit user_login stepup-demo stepup=true trong lần chạy: 1
+[crapi_step_up_otp] PASS: crapi_step_up_otp — thường: 401 (step_up_required); sau OTP: 400 (không còn bị đòi step-up)

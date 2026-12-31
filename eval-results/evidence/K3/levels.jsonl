@@ -1,0 +1,5 @@
+{"concurrency": 1, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 101, "lost": 0, "wall_s": 110.3, "p50": 1.13, "p95": 1.15, "max": 2.89, "start": 1798113541.2727814, "end": 1798113651.5955346}
+{"concurrency": 5, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 55.0, "p50": 2.27, "p95": 5.5, "max": 5.85, "start": 1798113695.3925002, "end": 1798113750.4217963}
+{"concurrency": 10, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 31.3, "p50": 1.96, "p95": 6.05, "max": 6.15, "start": 1798113794.2232344, "end": 1798113825.5332973}
+{"concurrency": 20, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 24.3, "p50": 4.48, "p95": 7.33, "max": 7.34, "start": 1798113869.2182934, "end": 1798113893.4798472}
+{"concurrency": 50, "sent": 100, "processed": 100, "email_ok": 100, "errors": [], "bundles": 100.0, "mails": 100, "lost": 0, "wall_s": 14.6, "p50": 7.2, "p95": 7.27, "max": 7.29, "start": 1798113937.1921833, "end": 1798113951.7810967}

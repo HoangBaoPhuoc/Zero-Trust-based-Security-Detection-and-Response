@@ -1,0 +1,11 @@
+auth_group: name
+auth_permission: name,codename
+auth_user: first_name,username,email,last_name
+django_migrations: name
+otp_phone_number_change: old_phone,new_phone
+otp_token: old_email,email_token,new_email
+product: name
+profile_video: video_name
+user_details: name
+user_login: email,number
+vehicle_company: name

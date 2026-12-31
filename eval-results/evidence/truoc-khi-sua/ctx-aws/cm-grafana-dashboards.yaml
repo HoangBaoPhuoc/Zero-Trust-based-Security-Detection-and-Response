@@ -1,0 +1,804 @@
+apiVersion: v1
+data:
+  crapi-attack-surface.json: "{\n  \"uid\": \"crapi-attack-surface\",\n  \"title\"\
+    : \"crAPI — Attack Surface & Zero-Trust Enforcement\",\n  \"schemaVersion\": 39,\n\
+    \  \"version\": 1,\n  \"refresh\": \"30s\",\n  \"tags\": [\n    \"ztlab\",\n \
+    \   \"crapi\",\n    \"zero-trust\",\n    \"security\"\n  ],\n  \"time\": {\n \
+    \   \"from\": \"now-1h\",\n    \"to\": \"now\"\n  },\n  \"templating\": {\n  \
+    \  \"list\": []\n  },\n  \"panels\": [\n    {\n      \"type\": \"row\",\n    \
+    \  \"title\": \"Enforcement — OPA ext_authz (mТLS SVID + service_acl + RBAC)\"\
+    ,\n      \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\"\
+    : 0,\n        \"y\": 0\n      },\n      \"id\": 1\n    },\n    {\n      \"id\"\
+    : 2,\n      \"type\": \"timeseries\",\n      \"title\": \"OPA quyết định (allow\
+    \ / deny) — cả 2 cluster\",\n      \"datasource\": {\n        \"type\": \"loki\"\
+    ,\n        \"uid\": \"Loki\"\n      },\n      \"gridPos\": {\n        \"h\": 8,\n\
+    \        \"w\": 12,\n        \"x\": 0,\n        \"y\": 1\n      },\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {\n          \"custom\": {\n            \"drawStyle\"\
+    : \"line\",\n            \"fillOpacity\": 20,\n            \"stacking\": {\n \
+    \             \"mode\": \"normal\"\n            }\n          }\n        }\n  \
+    \    },\n      \"targets\": [\n        {\n          \"datasource\": {\n      \
+    \      \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n    \
+    \      \"expr\": \"sum by (opa_result) (count_over_time({job=\\\"opa-decisions\\\
+    \"} | json [1m]))\",\n          \"refId\": \"A\",\n          \"legendFormat\"\
+    : \"result={{opa_result}}\"\n        }\n      ]\n    },\n    {\n      \"id\":\
+    \ 3,\n      \"type\": \"timeseries\",\n      \"title\": \"OPA DENY theo path nghiệp\
+    \ vụ (lateral movement / BFLA / unauthorized)\",\n      \"datasource\": {\n  \
+    \      \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 1\n      },\n      \"targets\": [\n        {\n          \"datasource\": {\n\
+    \            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n\
+    \          \"expr\": \"sum by (request_path) (count_over_time({job=\\\"opa-decisions\\\
+    \", opa_result=\\\"false\\\", request_path=~\\\"/(workshop|community|identity)/api/.*\\\
+    \"} [5m]))\",\n          \"refId\": \"A\",\n          \"legendFormat\": \"{{request_path}}\"\
+    \n        }\n      ]\n    },\n    {\n      \"type\": \"row\",\n      \"title\"\
+    : \"Kịch bản tấn công\",\n      \"gridPos\": {\n        \"h\": 1,\n        \"\
+    w\": 24,\n        \"x\": 0,\n        \"y\": 9\n      },\n      \"id\": 10\n  \
+    \  },\n    {\n      \"id\": 11,\n      \"type\": \"stat\",\n      \"title\": \"\
+    Lateral Movement (OPA deny, /workshop|/community)\",\n      \"datasource\": {\n\
+    \        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"gridPos\"\
+    : {\n        \"h\": 6,\n        \"w\": 5,\n        \"x\": 0,\n        \"y\": 10\n\
+    \      },\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"thresholds\"\
+    : {\n            \"steps\": [\n              {\n                \"color\": \"\
+    green\",\n                \"value\": null\n              },\n              {\n\
+    \                \"color\": \"red\",\n                \"value\": 1\n         \
+    \     }\n            ]\n          }\n        }\n      },\n      \"targets\": [\n\
+    \        {\n          \"datasource\": {\n            \"type\": \"loki\",\n   \
+    \         \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"opa-decisions\\\", opa_result=\\\"false\\\", request_path=~\\\"/(workshop|community)/api/.*\\\
+    \"} != \\\"/identity/api/auth/verify\\\" [10m]))\",\n          \"refId\": \"A\"\
+    \n        }\n      ]\n    },\n    {\n      \"id\": 12,\n      \"type\": \"stat\"\
+    ,\n      \"title\": \"BFLA — BFF rbac_denied\",\n      \"datasource\": {\n   \
+    \     \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"gridPos\"\
+    : {\n        \"h\": 6,\n        \"w\": 5,\n        \"x\": 5,\n        \"y\": 10\n\
+    \      },\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"thresholds\"\
+    : {\n            \"steps\": [\n              {\n                \"color\": \"\
+    green\",\n                \"value\": null\n              },\n              {\n\
+    \                \"color\": \"orange\",\n                \"value\": 1\n      \
+    \        }\n            ]\n          }\n        }\n      },\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"bff-audit\\\"} | json | event=\\\"rbac_denied\\\" [10m]))\",\n          \"refId\"\
+    : \"A\"\n        }\n      ]\n    },\n    {\n      \"id\": 13,\n      \"type\"\
+    : \"stat\",\n      \"title\": \"Step-up bắt buộc (hành động nhạy cảm)\",\n   \
+    \   \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n\
+    \      },\n      \"gridPos\": {\n        \"h\": 6,\n        \"w\": 5,\n      \
+    \  \"x\": 10,\n        \"y\": 10\n      },\n      \"fieldConfig\": {\n       \
+    \ \"defaults\": {\n          \"thresholds\": {\n            \"steps\": [\n   \
+    \           {\n                \"color\": \"green\",\n                \"value\"\
+    : null\n              },\n              {\n                \"color\": \"blue\"\
+    ,\n                \"value\": 1\n              }\n            ]\n          }\n\
+    \        }\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"sum(count_over_time({job=\\\"bff-audit\\\"} | json\
+    \ | event=\\\"step_up_required\\\" [10m]))\",\n          \"refId\": \"A\"\n  \
+    \      }\n      ]\n    },\n    {\n      \"id\": 14,\n      \"type\": \"stat\"\
+    ,\n      \"title\": \"Brute force — Keycloak LOGIN_ERROR\",\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    gridPos\": {\n        \"h\": 6,\n        \"w\": 4,\n        \"x\": 15,\n     \
+    \   \"y\": 10\n      },\n      \"fieldConfig\": {\n        \"defaults\": {\n \
+    \         \"thresholds\": {\n            \"steps\": [\n              {\n     \
+    \           \"color\": \"green\",\n                \"value\": null\n         \
+    \     },\n              {\n                \"color\": \"red\",\n             \
+    \   \"value\": 10\n              }\n            ]\n          }\n        }\n  \
+    \    },\n      \"targets\": [\n        {\n          \"datasource\": {\n      \
+    \      \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n    \
+    \      \"expr\": \"sum(count_over_time({namespace=\\\"identity\\\", app=\\\"keycloak\\\
+    \"} |~ \\\"(?i)login_error|invalid_user_credentials\\\" [5m]))\",\n          \"\
+    refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"id\": 15,\n      \"\
+    type\": \"stat\",\n      \"title\": \"Device-trust từ chối (suspicious → write)\"\
+    ,\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\
+    \n      },\n      \"gridPos\": {\n        \"h\": 6,\n        \"w\": 5,\n     \
+    \   \"x\": 19,\n        \"y\": 10\n      },\n      \"fieldConfig\": {\n      \
+    \  \"defaults\": {\n          \"thresholds\": {\n            \"steps\": [\n  \
+    \            {\n                \"color\": \"green\",\n                \"value\"\
+    : null\n              },\n              {\n                \"color\": \"orange\"\
+    ,\n                \"value\": 1\n              }\n            ]\n          }\n\
+    \        }\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"sum(count_over_time({job=\\\"bff-audit\\\"} | json\
+    \ | event=\\\"device_trust_denied\\\" [10m]))\",\n          \"refId\": \"A\"\n\
+    \        }\n      ]\n    },\n    {\n      \"type\": \"row\",\n      \"title\"\
+    : \"Zero-Trust nền tảng — mТLS / SPIRE SVID / cross-cloud\",\n      \"gridPos\"\
+    : {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\":\
+    \ 16\n      },\n      \"id\": 20\n    },\n    {\n      \"id\": 21,\n      \"type\"\
+    : \"timeseries\",\n      \"title\": \"Hop nội mesh: có SVID vs svid:null (envoy-access)\"\
+    ,\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\
+    \n      },\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n    \
+    \    \"x\": 0,\n        \"y\": 17\n      },\n      \"targets\": [\n        {\n\
+    \          \"datasource\": {\n            \"type\": \"loki\",\n            \"\
+    uid\": \"Loki\"\n          },\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"envoy-access\\\", namespace=\\\"crapi\\\"} | json | svid != \\\"\\\" [1m]))\"\
+    ,\n          \"refId\": \"A\",\n          \"legendFormat\": \"SVID present (mТLS\
+    \ ok)\"\n        },\n        {\n          \"datasource\": {\n            \"type\"\
+    : \"loki\",\n            \"uid\": \"Loki\"\n          },\n          \"expr\":\
+    \ \"sum(count_over_time({job=\\\"envoy-access\\\", namespace=\\\"crapi\\\"} |\
+    \ json | svid = \\\"\\\" [1m]))\",\n          \"refId\": \"B\",\n          \"\
+    legendFormat\": \"svid:null (mТLS BROKEN)\"\n        }\n      ]\n    },\n    {\n\
+    \      \"id\": 22,\n      \"type\": \"timeseries\",\n      \"title\": \"Cross-cloud\
+    \ → crapi-identity (bff / community / workshop) — mã HTTP\",\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n    \
+    \    \"y\": 17\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"sum by (response_code) (count_over_time({job=\\\"\
+    envoy-access\\\", namespace=\\\"crapi\\\"} | json | path=~\\\"/identity/.*\\\"\
+    \ [1m]))\",\n          \"refId\": \"A\",\n          \"legendFormat\": \"HTTP {{response_code}}\"\
+    \n        }\n      ]\n    },\n    {\n      \"type\": \"row\",\n      \"title\"\
+    : \"Phát hiện — evidence bundles / audit\",\n      \"gridPos\": {\n        \"\
+    h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\": 25\n      },\n\
+    \      \"id\": 30\n    },\n    {\n      \"id\": 31,\n      \"type\": \"logs\"\
+    ,\n      \"title\": \"Evidence bundles (job=incident-analyzer)\",\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    gridPos\": {\n        \"h\": 9,\n        \"w\": 12,\n        \"x\": 0,\n     \
+    \   \"y\": 26\n      },\n      \"options\": {\n        \"showTime\": true,\n \
+    \       \"wrapLogMessage\": true,\n        \"sortOrder\": \"Descending\"\n   \
+    \   },\n      \"targets\": [\n        {\n          \"datasource\": {\n       \
+    \     \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n     \
+    \     \"expr\": \"{job=\\\"incident-analyzer\\\"} |= \\\"evidence_bundle\\\"\"\
+    ,\n          \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"id\"\
+    : 32,\n      \"type\": \"timeseries\",\n      \"title\": \"BFF audit events theo\
+    \ loại\",\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\"\
+    : \"Loki\"\n      },\n      \"gridPos\": {\n        \"h\": 9,\n        \"w\":\
+    \ 12,\n        \"x\": 12,\n        \"y\": 26\n      },\n      \"targets\": [\n\
+    \        {\n          \"datasource\": {\n            \"type\": \"loki\",\n   \
+    \         \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by (event)\
+    \ (count_over_time({job=\\\"bff-audit\\\"} | json [5m]))\",\n          \"refId\"\
+    : \"A\",\n          \"legendFormat\": \"{{event}}\"\n        }\n      ]\n    },\n\
+    \    {\n      \"type\": \"row\",\n      \"id\": 40,\n      \"title\": \"WAF —\
+    \ ModSecurity/CRS (DetectionOnly) — đối chứng theo luận điểm\",\n      \"gridPos\"\
+    : {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\":\
+    \ 35\n      }\n    },\n    {\n      \"id\": 41,\n      \"type\": \"timeseries\"\
+    ,\n      \"title\": \"CRS ghi nhận theo lớp tấn công (không chặn — DetectionOnly)\"\
+    ,\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\
+    \n      },\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n    \
+    \    \"x\": 0,\n        \"y\": 36\n      },\n      \"targets\": [\n        {\n\
+    \          \"datasource\": {\n            \"type\": \"loki\",\n            \"\
+    uid\": \"Loki\"\n          },\n          \"refId\": \"A\",\n          \"legendFormat\"\
+    : \"SQLi (942xxx)\",\n          \"expr\": \"sum(count_over_time({job=\\\"waf-audit\\\
+    \"} |~ \\\"attack-sqli\\\" [5m]))\"\n        },\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"refId\": \"B\",\n          \"legendFormat\": \"XSS (941xxx)\"\
+    ,\n          \"expr\": \"sum(count_over_time({job=\\\"waf-audit\\\"} |~ \\\"attack-xss\\\
+    \" [5m]))\"\n        },\n        {\n          \"datasource\": {\n            \"\
+    type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n          \"refId\"\
+    : \"C\",\n          \"legendFormat\": \"LFI/RCE (930/932)\",\n          \"expr\"\
+    : \"sum(count_over_time({job=\\\"waf-audit\\\"} |~ \\\"attack-(lfi|rce)\\\" [5m]))\"\
+    \n        },\n        {\n          \"datasource\": {\n            \"type\": \"\
+    loki\",\n            \"uid\": \"Loki\"\n          },\n          \"refId\": \"\
+    D\",\n          \"legendFormat\": \"CRS tổng (audited)\",\n          \"expr\"\
+    : \"sum(count_over_time({job=\\\"waf-audit\\\"} |~ \\\"\\\\\\\"transaction\\\\\
+    \\\"\\\" [5m]))\"\n        }\n      ]\n    },\n    {\n      \"id\": 42,\n    \
+    \  \"type\": \"timeseries\",\n      \"title\": \"CRS ghi nhận vs OPA deny — cùng\
+    \ khung thời gian\",\n      \"datasource\": {\n        \"type\": \"loki\",\n \
+    \       \"uid\": \"Loki\"\n      },\n      \"gridPos\": {\n        \"h\": 8,\n\
+    \        \"w\": 12,\n        \"x\": 12,\n        \"y\": 36\n      },\n      \"\
+    targets\": [\n        {\n          \"datasource\": {\n            \"type\": \"\
+    loki\",\n            \"uid\": \"Loki\"\n          },\n          \"refId\": \"\
+    A\",\n          \"legendFormat\": \"CRS audited\",\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"waf-audit\\\"} |~ \\\"\\\\\\\"transaction\\\\\\\"\\\" [5m]))\"\n        },\n\
+    \        {\n          \"datasource\": {\n            \"type\": \"loki\",\n   \
+    \         \"uid\": \"Loki\"\n          },\n          \"refId\": \"B\",\n     \
+    \     \"legendFormat\": \"OPA deny\",\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"opa-decisions\\\", opa_result=\\\"false\\\"} [5m]))\"\n        }\n      ]\n\
+    \    },\n    {\n      \"id\": 43,\n      \"type\": \"stat\",\n      \"title\"\
+    : \"CRS hit trên request BOLA (vehicle/{id}/location) — KỲ VỌNG = 0\",\n     \
+    \ \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n\
+    \      },\n      \"gridPos\": {\n        \"h\": 6,\n        \"w\": 8,\n      \
+    \  \"x\": 0,\n        \"y\": 44\n      },\n      \"options\": {\n        \"reduceOptions\"\
+    : {\n          \"calcs\": [\n            \"lastNotNull\"\n          ]\n      \
+    \  },\n        \"colorMode\": \"background\"\n      },\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {\n          \"thresholds\": {\n            \"steps\"\
+    : [\n              {\n                \"color\": \"green\",\n                \"\
+    value\": null\n              },\n              {\n                \"color\": \"\
+    red\",\n                \"value\": 1\n              }\n            ]\n       \
+    \   }\n        }\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"refId\": \"A\",\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"waf-audit\\\"} |~ \\\"vehicle/[^/]+/location\\\" [1h]))\"\n        }\n     \
+    \ ]\n    },\n    {\n      \"id\": 44,\n      \"type\": \"stat\",\n      \"title\"\
+    : \"CRS hit trên kịch bản BFLA (/user/videos, mechanic mgmt) — KỲ VỌNG = 0\",\n\
+    \      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\
+    \n      },\n      \"gridPos\": {\n        \"h\": 6,\n        \"w\": 8,\n     \
+    \   \"x\": 8,\n        \"y\": 44\n      },\n      \"options\": {\n        \"reduceOptions\"\
+    : {\n          \"calcs\": [\n            \"lastNotNull\"\n          ]\n      \
+    \  },\n        \"colorMode\": \"background\"\n      },\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {\n          \"thresholds\": {\n            \"steps\"\
+    : [\n              {\n                \"color\": \"green\",\n                \"\
+    value\": null\n              },\n              {\n                \"color\": \"\
+    red\",\n                \"value\": 1\n              }\n            ]\n       \
+    \   }\n        }\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"refId\": \"A\",\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"waf-audit\\\"} |~ \\\"(videos/|/workshop/api/management|/identity/api/v2/admin)\\\
+    \" [1h]))\"\n        }\n      ]\n    },\n    {\n      \"id\": 45,\n      \"type\"\
+    : \"stat\",\n      \"title\": \"CRS hit trên kịch bản injection (SQLi/XSS/LFI)\
+    \ — kỳ vọng > 0\",\n      \"datasource\": {\n        \"type\": \"loki\",\n   \
+    \     \"uid\": \"Loki\"\n      },\n      \"gridPos\": {\n        \"h\": 6,\n \
+    \       \"w\": 8,\n        \"x\": 16,\n        \"y\": 44\n      },\n      \"options\"\
+    : {\n        \"reduceOptions\": {\n          \"calcs\": [\n            \"lastNotNull\"\
+    \n          ]\n        }\n      },\n      \"targets\": [\n        {\n        \
+    \  \"datasource\": {\n            \"type\": \"loki\",\n            \"uid\": \"\
+    Loki\"\n          },\n          \"refId\": \"A\",\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"waf-audit\\\"} |~ \\\"attack-(sqli|xss|lfi|rce)\\\" [1h]))\"\n        }\n  \
+    \    ]\n    },\n    {\n      \"id\": 46,\n      \"type\": \"logs\",\n      \"\
+    title\": \"WAF audit — bản ghi CRS gần nhất (rule id + msg)\",\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    gridPos\": {\n        \"h\": 9,\n        \"w\": 24,\n        \"x\": 0,\n     \
+    \   \"y\": 50\n      },\n      \"options\": {\n        \"showTime\": true,\n \
+    \       \"wrapLogMessage\": true,\n        \"sortOrder\": \"Descending\"\n   \
+    \   },\n      \"targets\": [\n        {\n          \"datasource\": {\n       \
+    \     \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n     \
+    \     \"refId\": \"A\",\n          \"expr\": \"{job=\\\"waf-audit\\\"} |~ \\\"\
+    \\\\\\\"transaction\\\\\\\"\\\"\"\n        }\n      ]\n    }\n  ]\n}"
+  envoy-access-logs.json: "{\n  \"uid\": \"ztlab-envoy-access-logs\",\n  \"title\"\
+    : \"Envoy Access Logs\",\n  \"schemaVersion\": 39,\n  \"version\": 2,\n  \"refresh\"\
+    : \"30s\",\n  \"tags\": [\n    \"ztlab\",\n    \"security\"\n  ],\n  \"time\"\
+    : {\n    \"from\": \"now-6h\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n \
+    \   {\n      \"id\": 1,\n      \"title\": \"Request Rate by Cloud\",\n      \"\
+    type\": \"timeseries\",\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\"\
+    : 0,\n        \"w\": 8,\n        \"h\": 4\n      },\n      \"datasource\": {\n\
+    \        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by (cloud)\
+    \ (rate({job=\\\"envoy-access\\\"}[1m]))\",\n          \"refId\": \"A\"\n    \
+    \    }\n      ],\n      \"options\": {},\n      \"fieldConfig\": {\n        \"\
+    defaults\": {},\n        \"overrides\": []\n      }\n    },\n    {\n      \"id\"\
+    : 2,\n      \"title\": \"Error Rate\",\n      \"type\": \"timeseries\",\n    \
+    \  \"gridPos\": {\n        \"x\": 8,\n        \"y\": 0,\n        \"w\": 8,\n \
+    \       \"h\": 4\n      },\n      \"datasource\": {\n        \"type\": \"loki\"\
+    ,\n        \"uid\": \"Loki\"\n      },\n      \"targets\": [\n        {\n    \
+    \      \"datasource\": {\n            \"type\": \"loki\",\n            \"uid\"\
+    : \"Loki\"\n          },\n          \"expr\": \"sum(rate({job=\\\"envoy-access\\\
+    \"} | json | response_code >= 400 [5m])) / sum(rate({job=\\\"envoy-access\\\"\
+    }[5m]))\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"options\"\
+    : {},\n      \"fieldConfig\": {\n        \"defaults\": {},\n        \"overrides\"\
+    : []\n      }\n    },\n    {\n      \"id\": 3,\n      \"title\": \"P95 Response\
+    \ Time by Cloud\",\n      \"type\": \"timeseries\",\n      \"gridPos\": {\n  \
+    \      \"x\": 16,\n        \"y\": 0,\n        \"w\": 8,\n        \"h\": 4\n  \
+    \    },\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\"\
+    : \"Loki\"\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"quantile_over_time(0.95, {job=\\\"envoy-access\\\"\
+    } | json | unwrap response_time [5m]) by (cloud)\",\n          \"refId\": \"A\"\
+    \n        }\n      ],\n      \"options\": {},\n      \"fieldConfig\": {\n    \
+    \    \"defaults\": {},\n        \"overrides\": []\n      }\n    },\n    {\n  \
+    \    \"id\": 4,\n      \"title\": \"Recent Envoy Logs\",\n      \"type\": \"logs\"\
+    ,\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 4,\n        \"w\":\
+    \ 24,\n        \"h\": 8\n      },\n      \"datasource\": {\n        \"type\":\
+    \ \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\": [\n     \
+    \   {\n          \"datasource\": {\n            \"type\": \"loki\",\n        \
+    \    \"uid\": \"Loki\"\n          },\n          \"expr\": \"{job=\\\"envoy-access\\\
+    \"}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"options\": {},\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {},\n        \"overrides\": []\n\
+    \      }\n    }\n  ]\n}\n"
+  incident-evidence-dashboard.json: "{\n  \"__inputs\": [],\n  \"__requires\": [],\n\
+    \  \"annotations\": {\n    \"list\": []\n  },\n  \"description\": \"ZTLab SOAR\
+    \ Dashboard — Anomaly Detection, IP Blocks, Security Alerts, Playbook Actions\"\
+    ,\n  \"editable\": true,\n  \"fiscalYearStartMonth\": 0,\n  \"graphTooltip\":\
+    \ 1,\n  \"id\": null,\n  \"links\": [],\n  \"panels\": [\n    {\n      \"collapsed\"\
+    : false,\n      \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n      \
+    \  \"x\": 0,\n        \"y\": 8\n      },\n      \"id\": 310,\n      \"title\"\
+    : \"\U0001F6A8 Active Alerts & Security Events\",\n      \"type\": \"row\"\n \
+    \   },\n    {\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"\
+    uid\": \"Loki\"\n      },\n      \"description\": \"Real-time security alerts\
+    \ — fraud, blocks, denied, attacks detected\",\n      \"gridPos\": {\n       \
+    \ \"h\": 12,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\": 9\n      },\n\
+    \      \"id\": 311,\n      \"options\": {\n        \"dedupStrategy\": \"signature\"\
+    ,\n        \"enableLogDetails\": true,\n        \"prettifyLogMessage\": false,\n\
+    \        \"showCommonLabels\": false,\n        \"showLabels\": true,\n       \
+    \ \"showTime\": true,\n        \"sortOrder\": \"Descending\",\n        \"wrapLogMessage\"\
+    : true\n      },\n      \"title\": \"\U0001F534 Security Alert Logs (live)\",\n\
+    \      \"type\": \"logs\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"{namespace=~\\\"crapi|plg-stack\\\"} |~ \\\"(?i)(fraud_gate_bypass|payment_blocked|ip_blocked|brute_force|lateral_movement|port_scan|exploit_probe|credential_stuffing|evidence_bundle|blocked_fraud|email_sent)\\\
+    \"\",\n          \"legendFormat\": \"\",\n          \"refId\": \"A\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"collapsed\": false,\n      \"gridPos\": {\n\
+    \        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\": 21\n\
+    \      },\n      \"id\": 320,\n      \"title\": \"\U0001F9FE Evidence Bundles\"\
+    ,\n      \"type\": \"row\"\n    },\n    {\n      \"datasource\": {\n        \"\
+    type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"description\"\
+    : \"SOAR engine tự động phản ứng với các cuộc tấn công\",\n      \"gridPos\":\
+    \ {\n        \"h\": 12,\n        \"w\": 14,\n        \"x\": 0,\n        \"y\"\
+    : 22\n      },\n      \"id\": 321,\n      \"options\": {\n        \"dedupStrategy\"\
+    : \"none\",\n        \"enableLogDetails\": true,\n        \"prettifyLogMessage\"\
+    : true,\n        \"showCommonLabels\": false,\n        \"showLabels\": false,\n\
+    \        \"showTime\": true,\n        \"sortOrder\": \"Descending\",\n       \
+    \ \"wrapLogMessage\": true\n      },\n      \"title\": \"\U0001F9FE Evidence Bundle\
+    \ Log\",\n      \"type\": \"logs\",\n      \"targets\": [\n        {\n       \
+    \   \"datasource\": {\n            \"type\": \"loki\",\n            \"uid\": \"\
+    Loki\"\n          },\n          \"expr\": \"{app=\\\"incident-analyzer\\\"}\"\
+    ,\n          \"legendFormat\": \"\",\n          \"refId\": \"A\"\n        }\n\
+    \      ]\n    },\n    {\n      \"datasource\": {\n        \"type\": \"loki\",\n\
+    \        \"uid\": \"Loki\"\n      },\n      \"description\": \"AI Analyzer phát\
+    \ hiện patterns trong logs\",\n      \"gridPos\": {\n        \"h\": 12,\n    \
+    \    \"w\": 10,\n        \"x\": 14,\n        \"y\": 22\n      },\n      \"id\"\
+    : 322,\n      \"options\": {\n        \"dedupStrategy\": \"none\",\n        \"\
+    enableLogDetails\": true,\n        \"prettifyLogMessage\": true,\n        \"showCommonLabels\"\
+    : false,\n        \"showLabels\": false,\n        \"showTime\": true,\n      \
+    \  \"sortOrder\": \"Descending\",\n        \"wrapLogMessage\": true\n      },\n\
+    \      \"title\": \"\U0001F9E0 Incident Analyzer Detections\",\n      \"type\"\
+    : \"logs\",\n      \"targets\": [\n        {\n          \"datasource\": {\n  \
+    \          \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n\
+    \          \"expr\": \"{app=\\\"incident-analyzer\\\"}\",\n          \"legendFormat\"\
+    : \"\",\n          \"refId\": \"A\"\n        }\n      ]\n    }\n  ],\n  \"refresh\"\
+    : \"30s\",\n  \"schemaVersion\": 38,\n  \"tags\": [\n    \"ztlab\",\n    \"soar\"\
+    ,\n    \"security\"\n  ],\n  \"templating\": {\n    \"list\": []\n  },\n  \"time\"\
+    : {\n    \"from\": \"now-1h\",\n    \"to\": \"now\"\n  },\n  \"timepicker\": {},\n\
+    \  \"timezone\": \"browser\",\n  \"title\": \"ZTLab Incident Evidence Dashboard\"\
+    ,\n  \"uid\": \"ztlab-incident-evidence\",\n  \"version\": 1\n}\n"
+  opa-decision-log.json: "{\n  \"uid\": \"ztlab-opa-decision-log\",\n  \"title\":\
+    \ \"OPA Decision Log\",\n  \"schemaVersion\": 39,\n  \"version\": 2,\n  \"refresh\"\
+    : \"30s\",\n  \"tags\": [\n    \"ztlab\",\n    \"security\"\n  ],\n  \"time\"\
+    : {\n    \"from\": \"now-6h\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n \
+    \   {\n      \"id\": 1,\n      \"title\": \"Allow vs Deny Rate\",\n      \"type\"\
+    : \"timeseries\",\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 0,\n\
+    \        \"w\": 12,\n        \"h\": 4\n      },\n      \"datasource\": {\n   \
+    \     \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by (opa_result)\
+    \ (rate({job=\\\"opa-decisions\\\"} | json [5m]))\",\n          \"refId\": \"\
+    A\"\n        }\n      ],\n      \"options\": {},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {},\n        \"overrides\": []\n      }\n    },\n    {\n\
+    \      \"id\": 2,\n      \"title\": \"Denied Paths\",\n      \"type\": \"table\"\
+    ,\n      \"gridPos\": {\n        \"x\": 12,\n        \"y\": 0,\n        \"w\"\
+    : 12,\n        \"h\": 4\n      },\n      \"datasource\": {\n        \"type\":\
+    \ \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\": [\n     \
+    \   {\n          \"datasource\": {\n            \"type\": \"loki\",\n        \
+    \    \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by (request_path)\
+    \ (count_over_time({job=\\\"opa-decisions\\\",opa_result=\\\"false\\\"} [1h]))\"\
+    ,\n          \"refId\": \"A\"\n        }\n      ],\n      \"options\": {},\n \
+    \     \"fieldConfig\": {\n        \"defaults\": {},\n        \"overrides\": []\n\
+    \      }\n    },\n    {\n      \"id\": 3,\n      \"title\": \"Recent OPA Decisions\"\
+    ,\n      \"type\": \"logs\",\n      \"gridPos\": {\n        \"x\": 0,\n      \
+    \  \"y\": 4,\n        \"w\": 24,\n        \"h\": 8\n      },\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    targets\": [\n        {\n          \"datasource\": {\n            \"type\": \"\
+    loki\",\n            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{job=\\\
+    \"opa-decisions\\\"}\",\n          \"refId\": \"A\"\n        }\n      ],\n   \
+    \   \"options\": {},\n      \"fieldConfig\": {\n        \"defaults\": {},\n  \
+    \      \"overrides\": []\n      }\n    }\n  ]\n}\n"
+  threat-intel-feed.json: "{\n  \"__inputs\": [\n    {\n      \"name\": \"DS_LOKI\"\
+    ,\n      \"label\": \"Loki\",\n      \"description\": \"\",\n      \"type\": \"\
+    datasource\",\n      \"pluginId\": \"loki\",\n      \"pluginName\": \"Loki\"\n\
+    \    }\n  ],\n  \"__requires\": [\n    {\"type\": \"panel\", \"id\": \"barchart\"\
+    , \"name\": \"Bar chart\", \"version\": \"\"},\n    {\"type\": \"panel\", \"id\"\
+    : \"piechart\", \"name\": \"Pie chart\", \"version\": \"\"},\n    {\"type\": \"\
+    panel\", \"id\": \"stat\", \"name\": \"Stat\", \"version\": \"\"},\n    {\"type\"\
+    : \"panel\", \"id\": \"table\", \"name\": \"Table\", \"version\": \"\"},\n   \
+    \ {\"type\": \"panel\", \"id\": \"timeseries\", \"name\": \"Time series\", \"\
+    version\": \"\"},\n    {\"type\": \"grafana\", \"id\": \"grafana\", \"name\":\
+    \ \"Grafana\", \"version\": \"11.3.0\"},\n    {\"type\": \"datasource\", \"id\"\
+    : \"loki\", \"name\": \"Loki\", \"version\": \"1.0.0\"}\n  ],\n  \"annotations\"\
+    : {\n    \"list\": [\n      {\n        \"builtIn\": 1,\n        \"datasource\"\
+    : {\"type\": \"grafana\", \"uid\": \"-- Grafana --\"},\n        \"enable\": true,\n\
+    \        \"hide\": true,\n        \"iconColor\": \"rgba(0, 211, 255, 1)\",\n \
+    \       \"name\": \"Annotations & Alerts\",\n        \"type\": \"dashboard\"\n\
+    \      }\n    ]\n  },\n  \"description\": \"ZTLab Threat Intelligence Feed — attack\
+    \ types, source IPs, AI verdict distribution, MITRE ATT&CK techniques\",\n  \"\
+    editable\": true,\n  \"fiscalYearStartMonth\": 0,\n  \"graphTooltip\": 1,\n  \"\
+    id\": null,\n  \"links\": [],\n  \"panels\": [\n    {\n      \"datasource\": {\"\
+    type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n      \
+    \  \"defaults\": {\"color\": {\"mode\": \"thresholds\"}, \"thresholds\": {\"mode\"\
+    : \"absolute\", \"steps\": [\n          {\"color\": \"green\", \"value\": null},\n\
+    \          {\"color\": \"yellow\", \"value\": 5},\n          {\"color\": \"red\"\
+    , \"value\": 20}\n        ]}},\n        \"overrides\": []\n      },\n      \"\
+    gridPos\": {\"h\": 4, \"w\": 4, \"x\": 0, \"y\": 0},\n      \"id\": 1,\n     \
+    \ \"options\": {\"colorMode\": \"background\", \"graphMode\": \"area\", \"justifyMode\"\
+    : \"auto\", \"orientation\": \"auto\", \"reduceOptions\": {\"calcs\": [\"lastNotNull\"\
+    ], \"fields\": \"\", \"values\": false}, \"textMode\": \"auto\"},\n      \"title\"\
+    : \"Total Attacks (24h)\",\n      \"type\": \"stat\",\n      \"targets\": [\n\
+    \        {\n          \"datasource\": {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"\
+    },\n          \"expr\": \"sum(count_over_time({job=~\\\"kubernetes-pods|envoy-access\\\
+    \"} |~ \\\"(?i)(malicious|fraud_gate_bypass|lateral_movement|port.scan|brute_force|xmrig|exploit_probe|data_exfil)\\\
+    \" [24h]))\",\n          \"instant\": true,\n          \"legendFormat\": \"Attacks\"\
+    ,\n          \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {\"color\": {\"mode\": \"thresholds\"}, \"thresholds\":\
+    \ {\"mode\": \"absolute\", \"steps\": [\n          {\"color\": \"green\", \"value\"\
+    : null},\n          {\"color\": \"red\", \"value\": 1}\n        ]}},\n       \
+    \ \"overrides\": []\n      },\n      \"gridPos\": {\"h\": 4, \"w\": 4, \"x\":\
+    \ 4, \"y\": 0},\n      \"id\": 2,\n      \"options\": {\"colorMode\": \"background\"\
+    , \"graphMode\": \"area\", \"justifyMode\": \"auto\", \"orientation\": \"auto\"\
+    , \"reduceOptions\": {\"calcs\": [\"lastNotNull\"], \"fields\": \"\", \"values\"\
+    : false}, \"textMode\": \"auto\"},\n      \"title\": \"Pending HITL Approvals\"\
+    ,\n      \"type\": \"stat\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods\\\"} |= \\\"pending_approval=\\\\\\\"true\\\\\\\"\\\" [1h]))\"\
+    ,\n          \"instant\": true,\n          \"legendFormat\": \"Pending\",\n  \
+    \        \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {\"color\": {\"mode\": \"thresholds\"}, \"thresholds\":\
+    \ {\"mode\": \"absolute\", \"steps\": [\n          {\"color\": \"green\", \"value\"\
+    : null},\n          {\"color\": \"yellow\", \"value\": 1},\n          {\"color\"\
+    : \"red\", \"value\": 5}\n        ]}},\n        \"overrides\": []\n      },\n\
+    \      \"gridPos\": {\"h\": 4, \"w\": 4, \"x\": 8, \"y\": 0},\n      \"id\": 3,\n\
+    \      \"options\": {\"colorMode\": \"background\", \"graphMode\": \"area\", \"\
+    justifyMode\": \"auto\", \"orientation\": \"auto\", \"reduceOptions\": {\"calcs\"\
+    : [\"lastNotNull\"], \"fields\": \"\", \"values\": false}, \"textMode\": \"auto\"\
+    },\n      \"title\": \"Critical Alerts (1h)\",\n      \"type\": \"stat\",\n  \
+    \    \"targets\": [\n        {\n          \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods\\\"} |= \\\"severity=\\\\\\\"critical\\\\\\\"\\\" [1h]))\",\n\
+    \          \"instant\": true,\n          \"legendFormat\": \"Critical\",\n   \
+    \       \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {\"color\": {\"mode\": \"thresholds\"}, \"thresholds\":\
+    \ {\"mode\": \"absolute\", \"steps\": [\n          {\"color\": \"green\", \"value\"\
+    : null},\n          {\"color\": \"yellow\", \"value\": 1}\n        ]}},\n    \
+    \    \"overrides\": []\n      },\n      \"gridPos\": {\"h\": 4, \"w\": 4, \"x\"\
+    : 12, \"y\": 0},\n      \"id\": 4,\n      \"options\": {\"colorMode\": \"background\"\
+    , \"graphMode\": \"area\", \"justifyMode\": \"auto\", \"orientation\": \"auto\"\
+    , \"reduceOptions\": {\"calcs\": [\"lastNotNull\"], \"fields\": \"\", \"values\"\
+    : false}, \"textMode\": \"auto\"},\n      \"title\": \"OPA Denials (1h)\",\n \
+    \     \"type\": \"stat\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"opa-decisions|envoy-access\\\"} |~ \\\"(?i)(denied|deny|403)\\\" [1h]))\",\n\
+    \          \"instant\": true,\n          \"legendFormat\": \"Denials\",\n    \
+    \      \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {\"color\": {\"mode\": \"thresholds\"}, \"thresholds\":\
+    \ {\"mode\": \"absolute\", \"steps\": [\n          {\"color\": \"green\", \"value\"\
+    : null},\n          {\"color\": \"yellow\", \"value\": 3}\n        ]}},\n    \
+    \    \"overrides\": []\n      },\n      \"gridPos\": {\"h\": 4, \"w\": 4, \"x\"\
+    : 16, \"y\": 0},\n      \"id\": 5,\n      \"options\": {\"colorMode\": \"background\"\
+    , \"graphMode\": \"area\", \"justifyMode\": \"auto\", \"orientation\": \"auto\"\
+    , \"reduceOptions\": {\"calcs\": [\"lastNotNull\"], \"fields\": \"\", \"values\"\
+    : false}, \"textMode\": \"auto\"},\n      \"title\": \"SOAR Actions (24h)\",\n\
+    \      \"type\": \"stat\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({app=\\\
+    \"incident-analyzer\\\"} |= \\\"evidence_bundle\\\" [24h]))\",\n          \"instant\"\
+    : true,\n          \"legendFormat\": \"Actions\",\n          \"refId\": \"A\"\n\
+    \        }\n      ]\n    },\n    {\n      \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\"defaults\": {}, \"overrides\"\
+    : []},\n      \"gridPos\": {\"h\": 8, \"w\": 12, \"x\": 0, \"y\": 4},\n      \"\
+    id\": 10,\n      \"options\": {\n        \"legend\": {\"displayMode\": \"list\"\
+    , \"placement\": \"bottom\", \"showLegend\": true},\n        \"tooltip\": {\"\
+    mode\": \"multi\", \"sort\": \"none\"}\n      },\n      \"title\": \"Critical\
+    \ / High Alert Timeline\",\n      \"type\": \"timeseries\",\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"\
+    },\n          \"expr\": \"sum by (app) (count_over_time({job=~\\\"kubernetes-pods\\\
+    \"} |~ \\\"(?i)(severity=.critical|critical.*alert|CRITICAL)\\\" [$__interval]))\"\
+    ,\n          \"legendFormat\": \"Critical — {{app}}\",\n          \"refId\": \"\
+    A\"\n        },\n        {\n          \"datasource\": {\"type\": \"loki\", \"\
+    uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum by (app) (count_over_time({job=~\\\
+    \"kubernetes-pods\\\"} |~ \\\"(?i)(severity=.high|high.*alert|fraud_gate_bypass|lateral_movement)\\\
+    \" [$__interval]))\",\n          \"legendFormat\": \"High — {{app}}\",\n     \
+    \     \"refId\": \"B\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\"defaults\"\
+    : {}, \"overrides\": []},\n      \"gridPos\": {\"h\": 8, \"w\": 12, \"x\": 12,\
+    \ \"y\": 4},\n      \"id\": 11,\n      \"options\": {\n        \"legend\": {\"\
+    displayMode\": \"list\", \"placement\": \"bottom\", \"showLegend\": true},\n \
+    \       \"pieType\": \"pie\",\n        \"tooltip\": {\"mode\": \"multi\", \"sort\"\
+    : \"none\"}\n      },\n      \"title\": \"SOAR Case Distribution\",\n      \"\
+    type\": \"piechart\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({app=\\\
+    \"incident-analyzer\\\"} |= \\\"evidence_bundle\\\" [$__range]))\",\n        \
+    \  \"instant\": true,\n          \"legendFormat\": \"Executed\",\n          \"\
+    refId\": \"A\"\n        },\n        {\n          \"datasource\": {\"type\": \"\
+    loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({app=\\\
+    \"incident-analyzer\\\"} |= \\\"\\\\\\\"status\\\\\\\": \\\\\\\"skipped\\\\\\\"\
+    \\\" [$__range]))\",\n          \"instant\": true,\n          \"legendFormat\"\
+    : \"Skipped\",\n          \"refId\": \"B\"\n        },\n        {\n          \"\
+    datasource\": {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\"\
+    : \"sum(count_over_time({app=\\\"incident-analyzer\\\"} |= \\\"\\\\\\\"status\\\
+    \\\\\": \\\\\\\"failed\\\\\\\"\\\" [$__range]))\",\n          \"instant\": true,\n\
+    \          \"legendFormat\": \"Failed\",\n          \"refId\": \"C\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"datasource\": {\"type\": \"loki\", \"uid\"\
+    : \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n        \"defaults\": {\n      \
+    \    \"color\": {\"mode\": \"palette-classic\"},\n          \"custom\": {\"axisCenteredZero\"\
+    : false, \"axisColorMode\": \"text\", \"axisLabel\": \"\", \"axisPlacement\":\
+    \ \"auto\", \"fillOpacity\": 80, \"gradientMode\": \"none\", \"hideFrom\": {\"\
+    legend\": false, \"tooltip\": false, \"viz\": false}, \"lineWidth\": 1, \"scaleDistribution\"\
+    : {\"type\": \"linear\"}, \"thresholdsStyle\": {\"mode\": \"off\"}},\n       \
+    \   \"mappings\": [],\n          \"thresholds\": {\"mode\": \"absolute\", \"steps\"\
+    : [{\"color\": \"green\", \"value\": null}, {\"color\": \"red\", \"value\": 5}]}\n\
+    \        },\n        \"overrides\": []\n      },\n      \"gridPos\": {\"h\": 8,\
+    \ \"w\": 12, \"x\": 0, \"y\": 12},\n      \"id\": 20,\n      \"options\": {\n\
+    \        \"barRadius\": 0.1,\n        \"barWidth\": 0.7,\n        \"fullHighlight\"\
+    : false,\n        \"groupWidth\": 0.7,\n        \"legend\": {\"displayMode\":\
+    \ \"list\", \"placement\": \"bottom\", \"showLegend\": true},\n        \"orientation\"\
+    : \"horizontal\",\n        \"showValue\": \"auto\",\n        \"stacking\": \"\
+    none\",\n        \"tooltip\": {\"mode\": \"multi\", \"sort\": \"none\"},\n   \
+    \     \"xTickLabelRotation\": 0,\n        \"xTickLabelSpacing\": 100\n      },\n\
+    \      \"title\": \"MITRE ATT&CK Technique Frequency\",\n      \"type\": \"barchart\"\
+    ,\n      \"targets\": [\n        {\n          \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |= \\\"brute_force\\\" [$__range]))\",\n \
+    \         \"instant\": true, \"legendFormat\": \"T1110 Brute Force\", \"refId\"\
+    : \"A\"\n        },\n        {\n          \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |~ \\\"lateral_movement|invalid_svid\\\" [$__range]))\"\
+    ,\n          \"instant\": true, \"legendFormat\": \"T1021 Lateral Movement\",\
+    \ \"refId\": \"B\"\n        },\n        {\n          \"datasource\": {\"type\"\
+    : \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |= \\\"port scan\\\" [$__range]))\",\n   \
+    \       \"instant\": true, \"legendFormat\": \"T1046 Port Scan\", \"refId\": \"\
+    C\"\n        },\n        {\n          \"datasource\": {\"type\": \"loki\", \"\
+    uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\"\
+    kubernetes-pods|envoy-access\\\"} |~ \\\"privilege.escal|setuid|cap_sys_admin\\\
+    \" [$__range]))\",\n          \"instant\": true, \"legendFormat\": \"T1068 Privesc\"\
+    , \"refId\": \"D\"\n        },\n        {\n          \"datasource\": {\"type\"\
+    : \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |~ \\\"xmrig|cryptomin\\\" [$__range]))\"\
+    ,\n          \"instant\": true, \"legendFormat\": \"T1496 Cryptomining\", \"refId\"\
+    : \"E\"\n        },\n        {\n          \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |~ \\\"bytes_sent|data_exfil|data_staging\\\
+    \" [$__range]))\",\n          \"instant\": true, \"legendFormat\": \"T1041 Exfiltration\"\
+    , \"refId\": \"F\"\n        },\n        {\n          \"datasource\": {\"type\"\
+    : \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |~ \\\"sqlmap|union.select|sql.inject\\\"\
+    \ [$__range]))\",\n          \"instant\": true, \"legendFormat\": \"T1190 SQL\
+    \ Injection\", \"refId\": \"G\"\n        },\n        {\n          \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"sum(count_over_time({job=~\\\
+    \"kubernetes-pods|envoy-access\\\"} |~ \\\"jwt_replay|stolen_token|token_reuse\\\
+    \" [$__range]))\",\n          \"instant\": true, \"legendFormat\": \"T1539 Token\
+    \ Replay\", \"refId\": \"H\"\n        }\n      ]\n    },\n    {\n      \"datasource\"\
+    : {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\n \
+    \       \"defaults\": {\"custom\": {\"align\": \"auto\", \"cellOptions\": {\"\
+    type\": \"auto\"}, \"inspect\": false}, \"mappings\": [], \"thresholds\": {\"\
+    mode\": \"absolute\", \"steps\": [{\"color\": \"green\", \"value\": null}, {\"\
+    color\": \"red\", \"value\": 10}]}},\n        \"overrides\": [\n          {\"\
+    matcher\": {\"id\": \"byName\", \"options\": \"Count\"}, \"properties\": [{\"\
+    id\": \"custom.cellOptions\", \"value\": {\"type\": \"color-background\"}}, {\"\
+    id\": \"thresholds\", \"value\": {\"mode\": \"absolute\", \"steps\": [{\"color\"\
+    : \"green\", \"value\": null}, {\"color\": \"yellow\", \"value\": 5}, {\"color\"\
+    : \"red\", \"value\": 20}]}}]}\n        ]\n      },\n      \"gridPos\": {\"h\"\
+    : 8, \"w\": 12, \"x\": 12, \"y\": 12},\n      \"id\": 30,\n      \"options\":\
+    \ {\"cellHeight\": \"sm\", \"footer\": {\"countRows\": false, \"fields\": \"\"\
+    , \"reducer\": [\"sum\"], \"show\": false}, \"showHeader\": true, \"sortBy\":\
+    \ [{\"desc\": true, \"displayName\": \"Count\"}]},\n      \"title\": \"Top Attack\
+    \ Source IPs\",\n      \"type\": \"table\",\n      \"targets\": [\n        {\n\
+    \          \"datasource\": {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n  \
+    \        \"expr\": \"{job=~\\\"kubernetes-pods|envoy-access\\\"} |~ \\\"(?i)(denied|unauthorized|403|fraud_gate_bypass|lateral|malicious|brute_force)\\\
+    \" | logfmt | line_format \\\"{{.source_ip}}\\\" != \\\"\\\"\",\n          \"\
+    instant\": false,\n          \"legendFormat\": \"\",\n          \"refId\": \"\
+    A\"\n        }\n      ],\n      \"transformations\": [\n        {\"id\": \"extractFields\"\
+    , \"options\": {\"format\": \"auto\", \"replace\": false, \"source\": \"labels\"\
+    }},\n        {\"id\": \"groupBy\", \"options\": {\"fields\": {\"source_ip\": {\"\
+    aggregations\": [\"count\"], \"operation\": \"groupby\"}}}},\n        {\"id\"\
+    : \"organize\", \"options\": {\"excludeByName\": {}, \"indexByName\": {}, \"renameByName\"\
+    : {\"source_ip\": \"Source IP\", \"source_ip count\": \"Count\"}}},\n        {\"\
+    id\": \"sortBy\", \"options\": {\"fields\": [{\"desc\": true, \"displayName\"\
+    : \"Count\"}]}}\n      ]\n    },\n    {\n      \"datasource\": {\"type\": \"loki\"\
+    , \"uid\": \"${DS_LOKI}\"},\n      \"fieldConfig\": {\"defaults\": {}, \"overrides\"\
+    : []},\n      \"gridPos\": {\"h\": 8, \"w\": 24, \"x\": 0, \"y\": 20},\n     \
+    \ \"id\": 40,\n      \"options\": {\n        \"dedupStrategy\": \"none\",\n  \
+    \      \"enableLogDetails\": true,\n        \"prettifyLogMessage\": false,\n \
+    \       \"showCommonLabels\": false,\n        \"showLabels\": true,\n        \"\
+    showTime\": true,\n        \"sortOrder\": \"Descending\",\n        \"wrapLogMessage\"\
+    : false\n      },\n      \"title\": \"Live Security Event Stream\",\n      \"\
+    type\": \"logs\",\n      \"targets\": [\n        {\n          \"datasource\":\
+    \ {\"type\": \"loki\", \"uid\": \"${DS_LOKI}\"},\n          \"expr\": \"{job=~\\\
+    \"kubernetes-pods|envoy-access|opa-decisions\\\"} |~ \\\"(?i)(malicious|suspicious|denied|fraud_gate_bypass|lateral_movement|port.scan|privilege.escal|xmrig|bytes_sent|brute_force|jwt_replay|sql.inject|container_escape)\\\
+    \"\",\n          \"legendFormat\": \"\",\n          \"refId\": \"A\"\n       \
+    \ }\n      ]\n    }\n  ],\n  \"refresh\": \"30s\",\n  \"schemaVersion\": 39,\n\
+    \  \"tags\": [\"ztlab\", \"security\", \"threat-intel\", \"siem\"],\n  \"templating\"\
+    : {\n    \"list\": [\n      {\n        \"current\": {},\n        \"hide\": 0,\n\
+    \        \"includeAll\": false,\n        \"multi\": false,\n        \"name\":\
+    \ \"DS_LOKI\",\n        \"options\": [],\n        \"query\": \"loki\",\n     \
+    \   \"refresh\": 1,\n        \"type\": \"datasource\",\n        \"label\": \"\
+    Loki datasource\"\n      }\n    ]\n  },\n  \"time\": {\"from\": \"now-24h\", \"\
+    to\": \"now\"},\n  \"timepicker\": {},\n  \"timezone\": \"browser\",\n  \"title\"\
+    : \"ZTLab — Threat Intelligence Feed\",\n  \"uid\": \"ztlab-threat-intel\",\n\
+    \  \"version\": 1,\n  \"weekStart\": \"\"\n}\n"
+  zta-security-overview.json: "{\n  \"uid\": \"ztlab-security-overview\",\n  \"title\"\
+    : \"ZTLab Security Overview\",\n  \"schemaVersion\": 39,\n  \"version\": 2,\n\
+    \  \"refresh\": \"30s\",\n  \"tags\": [\n    \"ztlab\",\n    \"security\"\n  ],\n\
+    \  \"time\": {\n    \"from\": \"now-6h\",\n    \"to\": \"now\"\n  },\n  \"panels\"\
+    : [\n    {\n      \"id\": 1,\n      \"title\": \"OPA Denials / 24h\",\n      \"\
+    type\": \"stat\",\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 0,\n\
+    \        \"w\": 6,\n        \"h\": 4\n      },\n      \"datasource\": {\n    \
+    \    \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum(count_over_time({job=\\\
+    \"opa-decisions\\\",opa_result=\\\"false\\\"} [24h]))\",\n          \"refId\"\
+    : \"A\"\n        }\n      ],\n      \"options\": {},\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {},\n        \"overrides\": []\n      }\n    },\n    {\n\
+    \      \"id\": 2,\n      \"title\": \"JWT Failures / min\",\n      \"type\": \"\
+    timeseries\",\n      \"gridPos\": {\n        \"x\": 6,\n        \"y\": 0,\n  \
+    \      \"w\": 9,\n        \"h\": 4\n      },\n      \"datasource\": {\n      \
+    \  \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum(rate({job=\\\
+    \"envoy-access\\\"} | json | response_code=\\\"401\\\" [1m]))\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"options\": {},\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {},\n        \"overrides\": []\n      }\n    },\n \
+    \   {\n      \"id\": 3,\n      \"title\": \"Large OpenStack Responses\",\n   \
+    \   \"type\": \"logs\",\n      \"gridPos\": {\n        \"x\": 15,\n        \"\
+    y\": 0,\n        \"w\": 9,\n        \"h\": 8\n      },\n      \"datasource\":\
+    \ {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    targets\": [\n        {\n          \"datasource\": {\n            \"type\": \"\
+    loki\",\n            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{job=\\\
+    \"envoy-access\\\", cloud=\\\"openstack\\\"} | json | bytes_sent > 1048576\",\n\
+    \          \"refId\": \"A\"\n        }\n      ],\n      \"options\": {},\n   \
+    \   \"fieldConfig\": {\n        \"defaults\": {},\n        \"overrides\": []\n\
+    \      }\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Fraud Gate Bypass\
+    \ Events\",\n      \"type\": \"logs\",\n      \"gridPos\": {\n        \"x\": 0,\n\
+    \        \"y\": 4,\n        \"w\": 12,\n        \"h\": 6\n      },\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    targets\": [\n        {\n          \"datasource\": {\n            \"type\": \"\
+    loki\",\n            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{job=\\\
+    \"opa-decisions\\\",opa_result=\\\"false\\\",request_path=\\\"/transactions/execute\\\
+    \"}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"options\": {},\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {},\n        \"overrides\": []\n\
+    \      }\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Top Denied SVID\
+    \ / Path\",\n      \"type\": \"table\",\n      \"gridPos\": {\n        \"x\":\
+    \ 12,\n        \"y\": 8,\n        \"w\": 12,\n        \"h\": 6\n      },\n   \
+    \   \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n\
+    \      },\n      \"targets\": [\n        {\n          \"datasource\": {\n    \
+    \        \"type\": \"loki\",\n            \"uid\": \"Loki\"\n          },\n  \
+    \        \"expr\": \"topk(10, sum by (request_path, method) (count_over_time({job=\\\
+    \"opa-decisions\\\",opa_result=\\\"false\\\"} [1h])))\",\n          \"refId\"\
+    : \"A\"\n        }\n      ],\n      \"options\": {},\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {},\n        \"overrides\": []\n      }\n    }\n  ]\n}\n"
+  ztlab-full-logs.json: "{\n  \"__inputs\": [],\n  \"__requires\": [],\n  \"annotations\"\
+    : {\n    \"list\": []\n  },\n  \"description\": \"ZTLab — Full System Logs từ\
+    \ tất cả namespaces qua Loki\",\n  \"editable\": true,\n  \"fiscalYearStartMonth\"\
+    : 0,\n  \"graphTooltip\": 1,\n  \"id\": null,\n  \"links\": [],\n  \"panels\"\
+    : [\n    {\n      \"collapsed\": false,\n      \"gridPos\": {\n        \"h\":\
+    \ 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\": 0\n      },\n    \
+    \  \"id\": 200,\n      \"title\": \"\U0001F50D Full System Logs — All Namespaces\"\
+    ,\n      \"type\": \"row\"\n    },\n    {\n      \"datasource\": {\n        \"\
+    type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"description\"\
+    : \"Logs từ Grafana, Loki, Prometheus, SOAR Engine, AI Analyzer\",\n      \"gridPos\"\
+    : {\n        \"h\": 10,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\"\
+    : 13\n      },\n      \"id\": 202,\n      \"options\": {\n        \"dedupStrategy\"\
+    : \"none\",\n        \"enableLogDetails\": true,\n        \"prettifyLogMessage\"\
+    : false,\n        \"showCommonLabels\": false,\n        \"showLabels\": true,\n\
+    \        \"showTime\": true,\n        \"sortOrder\": \"Descending\",\n       \
+    \ \"wrapLogMessage\": false\n      },\n      \"title\": \"\U0001F4CA PLG Stack\
+    \ Logs (Grafana, Loki, SOAR, AI)\",\n      \"type\": \"logs\",\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{namespace=\\\
+    \"plg-stack\\\"}\",\n          \"legendFormat\": \"\",\n          \"refId\": \"\
+    A\"\n        }\n      ]\n    },\n    {\n      \"datasource\": {\n        \"type\"\
+    : \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"description\": \"Logs\
+    \ từ Keycloak (identity namespace)\",\n      \"gridPos\": {\n        \"h\": 10,\n\
+    \        \"w\": 12,\n        \"x\": 12,\n        \"y\": 13\n      },\n      \"\
+    id\": 203,\n      \"options\": {\n        \"dedupStrategy\": \"none\",\n     \
+    \   \"enableLogDetails\": true,\n        \"prettifyLogMessage\": false,\n    \
+    \    \"showCommonLabels\": false,\n        \"showLabels\": true,\n        \"showTime\"\
+    : true,\n        \"sortOrder\": \"Descending\",\n        \"wrapLogMessage\": false\n\
+    \      },\n      \"title\": \"\U0001F511 Identity Logs (Keycloak)\",\n      \"\
+    type\": \"logs\",\n      \"targets\": [\n        {\n          \"datasource\":\
+    \ {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"{namespace=\\\"identity\\\"}\",\n          \"legendFormat\"\
+    : \"\",\n          \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n     \
+    \ \"collapsed\": false,\n      \"gridPos\": {\n        \"h\": 1,\n        \"w\"\
+    : 24,\n        \"x\": 0,\n        \"y\": 23\n      },\n      \"id\": 210,\n  \
+    \    \"title\": \"⚠️ Security Events & Anomalies\",\n      \"type\": \"row\"\n\
+    \    },\n    {\n      \"datasource\": {\n        \"type\": \"loki\",\n       \
+    \ \"uid\": \"Loki\"\n      },\n      \"description\": \"Log các sự kiện bất thường:\
+    \ fraud, blocked, denied, error\",\n      \"gridPos\": {\n        \"h\": 12,\n\
+    \        \"w\": 24,\n        \"x\": 0,\n        \"y\": 24\n      },\n      \"\
+    id\": 211,\n      \"options\": {\n        \"dedupStrategy\": \"signature\",\n\
+    \        \"enableLogDetails\": true,\n        \"prettifyLogMessage\": false,\n\
+    \        \"showCommonLabels\": false,\n        \"showLabels\": true,\n       \
+    \ \"showTime\": true,\n        \"sortOrder\": \"Descending\",\n        \"wrapLogMessage\"\
+    : true\n      },\n      \"title\": \"\U0001F6A8 Security Anomaly Logs (fraud |\
+    \ blocked | denied | attack | error)\",\n      \"type\": \"logs\",\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{namespace=~\\\
+    \"crapi|plg-stack|identity\\\"} |~ \\\"(?i)(fraud|blocked|denied|attack|anomaly|error|401|403|malicious|bypass|injection|xmrig|brute.force|lateral|port.scan|credential.stuffing|evidence_bundle)\\\
+    \"\",\n          \"legendFormat\": \"\",\n          \"refId\": \"A\"\n       \
+    \ }\n      ]\n    },\n    {\n      \"datasource\": {\n        \"type\": \"loki\"\
+    ,\n        \"uid\": \"Loki\"\n      },\n      \"description\": \"SOAR engine action\
+    \ logs\",\n      \"gridPos\": {\n        \"h\": 10,\n        \"w\": 12,\n    \
+    \    \"x\": 0,\n        \"y\": 36\n      },\n      \"id\": 212,\n      \"options\"\
+    : {\n        \"dedupStrategy\": \"none\",\n        \"enableLogDetails\": true,\n\
+    \        \"prettifyLogMessage\": true,\n        \"showCommonLabels\": false,\n\
+    \        \"showLabels\": true,\n        \"showTime\": true,\n        \"sortOrder\"\
+    : \"Descending\",\n        \"wrapLogMessage\": true\n      },\n      \"title\"\
+    : \"\U0001F916 SOAR Actions Log\",\n      \"type\": \"logs\",\n      \"targets\"\
+    : [\n        {\n          \"datasource\": {\n            \"type\": \"loki\",\n\
+    \            \"uid\": \"Loki\"\n          },\n          \"expr\": \"{app=\\\"\
+    incident-analyzer\\\"} |= \\\"evidence_bundle\\\"\",\n          \"legendFormat\"\
+    : \"\",\n          \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n     \
+    \ \"collapsed\": false,\n      \"gridPos\": {\n        \"h\": 1,\n        \"w\"\
+    : 24,\n        \"x\": 0,\n        \"y\": 46\n      },\n      \"id\": 220,\n  \
+    \    \"title\": \"\U0001F4C8 Log Volume Stats\",\n      \"type\": \"row\"\n  \
+    \  },\n    {\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"\
+    uid\": \"Loki\"\n      },\n      \"description\": \"Số lượng log entries theo\
+    \ namespace theo thời gian\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"color\": {\n            \"mode\": \"palette-classic\"\n     \
+    \     },\n          \"custom\": {\n            \"lineWidth\": 2,\n           \
+    \ \"fillOpacity\": 10\n          }\n        }\n      },\n      \"gridPos\": {\n\
+    \        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\": 47\n\
+    \      },\n      \"id\": 221,\n      \"options\": {\n        \"legend\": {\n \
+    \         \"calcs\": [],\n          \"displayMode\": \"list\",\n          \"placement\"\
+    : \"bottom\"\n        },\n        \"tooltip\": {\n          \"mode\": \"multi\"\
+    \n        }\n      },\n      \"title\": \"Log Volume by Namespace\",\n      \"\
+    type\": \"timeseries\",\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"sum by (namespace) (rate({namespace=~\\\"crapi|plg-stack|identity|monitoring\\\
+    \"}[5m]))\",\n          \"legendFormat\": \"{{namespace}}\",\n          \"refId\"\
+    : \"A\"\n        }\n      ]\n    },\n    {\n      \"datasource\": {\n        \"\
+    type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"description\"\
+    : \"Số lượng error/warn logs theo service\",\n      \"fieldConfig\": {\n     \
+    \   \"defaults\": {\n          \"color\": {\n            \"mode\": \"palette-classic\"\
+    \n          },\n          \"custom\": {\n            \"lineWidth\": 2,\n     \
+    \       \"fillOpacity\": 10\n          }\n        }\n      },\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 47\n      },\n      \"id\": 222,\n      \"options\": {\n        \"legend\":\
+    \ {\n          \"calcs\": [],\n          \"displayMode\": \"list\",\n        \
+    \  \"placement\": \"bottom\"\n        },\n        \"tooltip\": {\n          \"\
+    mode\": \"multi\"\n        }\n      },\n      \"title\": \"Error/Warning Rate\
+    \ by Service\",\n      \"type\": \"timeseries\",\n      \"targets\": [\n     \
+    \   {\n          \"datasource\": {\n            \"type\": \"loki\",\n        \
+    \    \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by (app) (rate({namespace=~\\\
+    \"crapi|plg-stack\\\"} |~ \\\"(?i)(error|warn|denied|fraud|blocked)\\\" [5m]))\"\
+    ,\n          \"legendFormat\": \"{{app}}\",\n          \"refId\": \"A\"\n    \
+    \    }\n      ]\n    }\n  ],\n  \"refresh\": \"30s\",\n  \"schemaVersion\": 38,\n\
+    \  \"tags\": [\n    \"ztlab\",\n    \"logs\",\n    \"loki\"\n  ],\n  \"templating\"\
+    : {\n    \"list\": []\n  },\n  \"time\": {\n    \"from\": \"now-1h\",\n    \"\
+    to\": \"now\"\n  },\n  \"timepicker\": {},\n  \"timezone\": \"browser\",\n  \"\
+    title\": \"ZTLab Full Logs\",\n  \"uid\": \"ztlab-full-logs\",\n  \"version\"\
+    : 1\n}\n"
+  ztlab-security-overview.json: "{\n  \"__inputs\": [],\n  \"__requires\": [],\n \
+    \ \"annotations\": {\n    \"list\": []\n  },\n  \"description\": \"ZTLab Zero\
+    \ Trust Security Overview — Anomaly Score, Logs, Fraud, Multi-Cloud\",\n  \"editable\"\
+    : true,\n  \"fiscalYearStartMonth\": 0,\n  \"graphTooltip\": 1,\n  \"id\": null,\n\
+    \  \"links\": [],\n  \"panels\": [\n    {\n      \"collapsed\": false,\n     \
+    \ \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n \
+    \       \"y\": 7\n      },\n      \"id\": 101,\n      \"title\": \"\U0001F4CA\
+    \ Logs & Events\",\n      \"type\": \"row\"\n    },\n    {\n      \"datasource\"\
+    : {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"\
+    gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n    \
+    \    \"y\": 8\n      },\n      \"id\": 11,\n      \"options\": {\n        \"dedupStrategy\"\
+    : \"none\",\n        \"enableLogDetails\": true,\n        \"showTime\": true,\n\
+    \        \"sortOrder\": \"Descending\"\n      },\n      \"title\": \"OPA Decisions\
+    \ — Deny Events\",\n      \"type\": \"logs\",\n      \"targets\": [\n        {\n\
+    \          \"datasource\": {\n            \"type\": \"loki\",\n            \"\
+    uid\": \"Loki\"\n          },\n          \"expr\": \"{job=~\\\"opa-decisions|envoy-access\\\
+    \"} |~ \\\"(?i)(deny|denied|forbidden|403)\\\"\",\n          \"refId\": \"A\"\n\
+    \        }\n      ]\n    },\n    {\n      \"collapsed\": false,\n      \"gridPos\"\
+    : {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\":\
+    \ 30\n      },\n      \"id\": 103,\n      \"title\": \"\U0001F6E1 Zero Trust Controls\"\
+    ,\n      \"type\": \"row\"\n    },\n    {\n      \"datasource\": {\n        \"\
+    type\": \"loki\",\n        \"uid\": \"Loki\"\n      },\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {\n          \"color\": {\n            \"mode\": \"\
+    palette-classic\"\n          },\n          \"custom\": {\n            \"lineWidth\"\
+    : 2,\n            \"fillOpacity\": 8\n          }\n        }\n      },\n     \
+    \ \"gridPos\": {\n        \"h\": 7,\n        \"w\": 12,\n        \"x\": 0,\n \
+    \       \"y\": 31\n      },\n      \"id\": 30,\n      \"title\": \"OPA Decisions:\
+    \ Allow vs Deny\",\n      \"type\": \"timeseries\",\n      \"targets\": [\n  \
+    \      {\n          \"datasource\": {\n            \"type\": \"loki\",\n     \
+    \       \"uid\": \"Loki\"\n          },\n          \"expr\": \"sum by(decision)\
+    \ (count_over_time({job=\\\"opa-decisions\\\"}[5m]))\",\n          \"legendFormat\"\
+    : \"OPA: {{decision}}\",\n          \"refId\": \"A\"\n        }\n      ]\n   \
+    \ },\n    {\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"\
+    uid\": \"Loki\"\n      },\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"color\": {\n            \"mode\": \"palette-classic\"\n         \
+    \ },\n          \"custom\": {\n            \"lineWidth\": 2,\n            \"fillOpacity\"\
+    : 8\n          }\n        }\n      },\n      \"gridPos\": {\n        \"h\": 7,\n\
+    \        \"w\": 12,\n        \"x\": 12,\n        \"y\": 31\n      },\n      \"\
+    id\": 31,\n      \"title\": \"Envoy Access: HTTP Status Codes\",\n      \"type\"\
+    : \"timeseries\",\n      \"targets\": [\n        {\n          \"datasource\":\
+    \ {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"sum by(response_code) (count_over_time({job=\\\"\
+    envoy-access\\\"}[5m]))\",\n          \"legendFormat\": \"HTTP {{response_code}}\"\
+    ,\n          \"refId\": \"A\"\n        }\n      ]\n    },\n    {\n      \"collapsed\"\
+    : false,\n      \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n      \
+    \  \"x\": 0,\n        \"y\": 38\n      },\n      \"id\": 104,\n      \"title\"\
+    : \"☁ Multi-Cloud Status\",\n      \"type\": \"row\"\n    },\n    {\n      \"\
+    datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"Loki\"\n    \
+    \  },\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 24,\n        \"\
+    x\": 0,\n        \"y\": 46\n      },\n      \"id\": 41,\n      \"options\": {\n\
+    \        \"dedupStrategy\": \"none\",\n        \"enableLogDetails\": true,\n \
+    \       \"showLabels\": true,\n        \"showTime\": true,\n        \"sortOrder\"\
+    : \"Descending\"\n      },\n      \"title\": \"SOAR Engine Events\",\n      \"\
+    type\": \"logs\",\n      \"targets\": [\n        {\n          \"datasource\":\
+    \ {\n            \"type\": \"loki\",\n            \"uid\": \"Loki\"\n        \
+    \  },\n          \"expr\": \"{app=\\\"incident-analyzer\\\"}\",\n          \"\
+    refId\": \"A\"\n        }\n      ]\n    }\n  ],\n  \"refresh\": \"30s\",\n  \"\
+    schemaVersion\": 38,\n  \"tags\": [\n    \"ztlab\",\n    \"zero-trust\",\n   \
+    \ \"security\",\n    \"banking\"\n  ],\n  \"templating\": {\n    \"list\": []\n\
+    \  },\n  \"time\": {\n    \"from\": \"now-1h\",\n    \"to\": \"now\"\n  },\n \
+    \ \"timepicker\": {},\n  \"timezone\": \"Asia/Ho_Chi_Minh\",\n  \"title\": \"\
+    ZTLab — Zero Trust Security Overview\",\n  \"uid\": \"ztlab-security-v2\",\n \
+    \ \"version\": 2\n}\n"
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: plg-stack

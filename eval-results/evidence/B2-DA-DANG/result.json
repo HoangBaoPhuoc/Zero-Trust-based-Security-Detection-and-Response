@@ -1,0 +1,1117 @@
+{
+ "model_sha256": "9a8082f0292657d31674f44a3c47171add35cd0299f5a3556abadf59cf4b250b",
+ "thr": 0.8345239909291163,
+ "k": 2,
+ "hours": 30.17,
+ "reads_without_user": 0.0001,
+ "units_planned": 72,
+ "units_valid": 24,
+ "invalid": [
+  "B2U003",
+  "B2U004",
+  "B2U005",
+  "B2U006",
+  "B2U008",
+  "B2U009",
+  "B2U010",
+  "B2U012",
+  "B2U014",
+  "B2U015",
+  "B2U016",
+  "B2U017",
+  "B2U020",
+  "B2U021",
+  "B2U023",
+  "B2U024",
+  "B2U025",
+  "B2U026",
+  "B2U029",
+  "B2U031",
+  "B2U032",
+  "B2U033",
+  "B2U035",
+  "B2U037",
+  "B2U038",
+  "B2U040",
+  "B2U042",
+  "B2U043",
+  "B2U045",
+  "B2U046",
+  "B2U047",
+  "B2U049",
+  "B2U050",
+  "B2U051",
+  "B2U052",
+  "B2U055",
+  "B2U057",
+  "B2U059",
+  "B2U060",
+  "B2U061",
+  "B2U062",
+  "B2U063",
+  "B2U065",
+  "B2U066",
+  "B2U067",
+  "B2U068",
+  "B2U069",
+  "B2U072"
+ ],
+ "benign_windows": 20714,
+ "benign_windows_unknown": 2691,
+ "ways": {
+  "ownership_check": {
+   "caught": 0,
+   "units": 24,
+   "ci95": [
+    0.0,
+    13.8
+   ],
+   "by_kind": {
+    "burst": [
+     0,
+     4
+    ],
+    "single": [
+     0,
+     4
+    ],
+    "scan": [
+     0,
+     4
+    ],
+    "interleave": [
+     0,
+     4
+    ],
+    "slow": [
+     0,
+     4
+    ],
+    "repeated": [
+     0,
+     4
+    ]
+   },
+   "false_alerts": 0,
+   "false_alerts_per_day": 0.0
+  },
+  "ml_alone": {
+   "caught": 21,
+   "units": 24,
+   "ci95": [
+    69.0,
+    95.7
+   ],
+   "by_kind": {
+    "burst": [
+     4,
+     4
+    ],
+    "single": [
+     2,
+     4
+    ],
+    "scan": [
+     4,
+     4
+    ],
+    "interleave": [
+     4,
+     4
+    ],
+    "slow": [
+     4,
+     4
+    ],
+    "repeated": [
+     3,
+     4
+    ]
+   },
+   "false_alerts": 5,
+   "false_alerts_per_day": 3.98
+  },
+  "ownership_check_then_ml": {
+   "caught": 21,
+   "units": 24,
+   "ci95": [
+    69.0,
+    95.7
+   ],
+   "by_kind": {
+    "burst": [
+     4,
+     4
+    ],
+    "single": [
+     2,
+     4
+    ],
+    "scan": [
+     4,
+     4
+    ],
+    "interleave": [
+     4,
+     4
+    ],
+    "slow": [
+     4,
+     4
+    ],
+    "repeated": [
+     3,
+     4
+    ]
+   },
+   "false_alerts": 4,
+   "false_alerts_per_day": 3.18
+  }
+ },
+ "ml_when_opened_before": [
+  12,
+  12
+ ],
+ "ml_when_never_opened": [
+  9,
+  12
+ ],
+ "per_unit": {
+  "B2U001": {
+   "kind": "burst",
+   "actor": "victim12",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U002": {
+   "kind": "single",
+   "actor": "victim07",
+   "reads": 1,
+   "verdicts": {
+    "unknown": 1
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": false,
+   "ownership_check_then_ml": false
+  },
+  "B2U003": {
+   "kind": "burst",
+   "actor": "victim04",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U004": {
+   "kind": "burst",
+   "actor": "victim02",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U005": {
+   "kind": "burst",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U006": {
+   "kind": "single",
+   "actor": "victim01",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U007": {
+   "kind": "single",
+   "actor": "victim05",
+   "reads": 1,
+   "verdicts": {
+    "unknown": 1
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U008": {
+   "kind": "slow",
+   "actor": "victim11",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U009": {
+   "kind": "burst",
+   "actor": "victim10",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U010": {
+   "kind": "slow",
+   "actor": "victim06",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U011": {
+   "kind": "burst",
+   "actor": "victim03",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U012": {
+   "kind": "burst",
+   "actor": "victim09",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U013": {
+   "kind": "single",
+   "actor": "victim12",
+   "reads": 1,
+   "verdicts": {
+    "unknown": 1
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U014": {
+   "kind": "scan",
+   "actor": "victim07",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U015": {
+   "kind": "interleave",
+   "actor": "victim04",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U016": {
+   "kind": "slow",
+   "actor": "victim02",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U017": {
+   "kind": "interleave",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U018": {
+   "kind": "scan",
+   "actor": "victim01",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U019": {
+   "kind": "burst",
+   "actor": "victim05",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U020": {
+   "kind": "slow",
+   "actor": "victim11",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U021": {
+   "kind": "single",
+   "actor": "victim10",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U022": {
+   "kind": "scan",
+   "actor": "victim06",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U023": {
+   "kind": "single",
+   "actor": "victim03",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U024": {
+   "kind": "repeated",
+   "actor": "victim02",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U025": {
+   "kind": "single",
+   "actor": "victim12",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U026": {
+   "kind": "single",
+   "actor": "victim07",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U027": {
+   "kind": "interleave",
+   "actor": "victim04",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U028": {
+   "kind": "slow",
+   "actor": "victim02",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U029": {
+   "kind": "interleave",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U030": {
+   "kind": "slow",
+   "actor": "victim01",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U031": {
+   "kind": "repeated",
+   "actor": "victim11",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U032": {
+   "kind": "slow",
+   "actor": "victim10",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U033": {
+   "kind": "slow",
+   "actor": "victim06",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U034": {
+   "kind": "scan",
+   "actor": "victim03",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U035": {
+   "kind": "scan",
+   "actor": "victim09",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U036": {
+   "kind": "interleave",
+   "actor": "victim12",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U037": {
+   "kind": "single",
+   "actor": "victim07",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U038": {
+   "kind": "scan",
+   "actor": "victim04",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U039": {
+   "kind": "interleave",
+   "actor": "victim02",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U040": {
+   "kind": "interleave",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U041": {
+   "kind": "repeated",
+   "actor": "victim03",
+   "reads": 3,
+   "verdicts": {
+    "unknown": 3
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": false,
+   "ownership_check_then_ml": false
+  },
+  "B2U042": {
+   "kind": "scan",
+   "actor": "victim05",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U043": {
+   "kind": "repeated",
+   "actor": "victim10",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U044": {
+   "kind": "single",
+   "actor": "victim11",
+   "reads": 1,
+   "verdicts": {
+    "unknown": 1
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": false,
+   "ownership_check_then_ml": false
+  },
+  "B2U045": {
+   "kind": "scan",
+   "actor": "victim10",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U046": {
+   "kind": "burst",
+   "actor": "victim06",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U047": {
+   "kind": "repeated",
+   "actor": "victim01",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U048": {
+   "kind": "interleave",
+   "actor": "victim09",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U049": {
+   "kind": "slow",
+   "actor": "victim12",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U050": {
+   "kind": "interleave",
+   "actor": "victim07",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U051": {
+   "kind": "repeated",
+   "actor": "victim11",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U052": {
+   "kind": "single",
+   "actor": "victim02",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U053": {
+   "kind": "burst",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U054": {
+   "kind": "repeated",
+   "actor": "victim02",
+   "reads": 3,
+   "verdicts": {
+    "unknown": 3
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U055": {
+   "kind": "interleave",
+   "actor": "victim05",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U056": {
+   "kind": "repeated",
+   "actor": "victim11",
+   "reads": 3,
+   "verdicts": {
+    "unknown": 3
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U057": {
+   "kind": "single",
+   "actor": "victim10",
+   "reads": 1,
+   "verdicts": {
+    "foreign": 1
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U058": {
+   "kind": "repeated",
+   "actor": "victim04",
+   "reads": 3,
+   "verdicts": {
+    "unknown": 3
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U059": {
+   "kind": "scan",
+   "actor": "victim03",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U060": {
+   "kind": "burst",
+   "actor": "victim09",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U061": {
+   "kind": "scan",
+   "actor": "victim12",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U062": {
+   "kind": "repeated",
+   "actor": "victim04",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": false,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U063": {
+   "kind": "scan",
+   "actor": "victim02",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U064": {
+   "kind": "slow",
+   "actor": "victim08",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U065": {
+   "kind": "repeated",
+   "actor": "victim06",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U066": {
+   "kind": "burst",
+   "actor": "victim01",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U067": {
+   "kind": "slow",
+   "actor": "victim05",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U068": {
+   "kind": "interleave",
+   "actor": "victim11",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U069": {
+   "kind": "repeated",
+   "actor": "victim05",
+   "reads": 3,
+   "verdicts": {
+    "foreign": 3
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": false,
+   "ownership_check_then_ml": true
+  },
+  "B2U070": {
+   "kind": "slow",
+   "actor": "victim06",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": false,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U071": {
+   "kind": "scan",
+   "actor": "victim09",
+   "reads": 4,
+   "verdicts": {
+    "unknown": 4
+   },
+   "all_unknown": true,
+   "any_opened_before": true,
+   "ownership_check": false,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  },
+  "B2U072": {
+   "kind": "interleave",
+   "actor": "victim12",
+   "reads": 4,
+   "verdicts": {
+    "foreign": 4
+   },
+   "all_unknown": false,
+   "any_opened_before": true,
+   "ownership_check": true,
+   "ml_alone": true,
+   "ownership_check_then_ml": true
+  }
+ }
+}

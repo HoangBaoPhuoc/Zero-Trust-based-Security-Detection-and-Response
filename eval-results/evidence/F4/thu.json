@@ -1,0 +1,77 @@
+{
+ "crAPI — BFLA: user thường gọi endpoint admin/management — evidence bundle": {
+  "n": 21,
+  "tom_tat": 21,
+  "uu_tien": 21,
+  "mitre": 21,
+  "goi_bang_chung": 21,
+  "thu_co_dong_log": 21,
+  "dong_log_trung_vi": {
+   "bff-audit": 25,
+   "envoy-access": 25,
+   "exact": 25,
+   "opa-decisions": 25,
+   "waf-audit": 25
+  }
+ },
+ "crAPI — Gọi thẳng thao tác nhạy cảm khi chưa xác thực tăng cường — evidence bundle": {
+  "n": 21,
+  "tom_tat": 21,
+  "uu_tien": 21,
+  "mitre": 21,
+  "goi_bang_chung": 21,
+  "thu_co_dong_log": 21,
+  "dong_log_trung_vi": {
+   "bff-audit": 25,
+   "envoy-access": 25,
+   "exact": 25,
+   "opa-decisions": 25,
+   "waf-audit": 25
+  }
+ },
+ "crAPI — Lateral Movement (service→service ngoài service_acl) — evidence bundle": {
+  "n": 46,
+  "tom_tat": 46,
+  "uu_tien": 46,
+  "mitre": 46,
+  "goi_bang_chung": 46,
+  "thu_co_dong_log": 46,
+  "dong_log_trung_vi": {
+   "bff-audit": 25,
+   "envoy-access": 25,
+   "exact": 10,
+   "opa-decisions": 25,
+   "waf-audit": 20
+  }
+ },
+ "crAPI — Thiết bị không có chứng chỉ hợp lệ bị từ chối ở biên — evidence bundle": {
+  "n": 40,
+  "tom_tat": 40,
+  "uu_tien": 40,
+  "mitre": 40,
+  "goi_bang_chung": 40,
+  "thu_co_dong_log": 40,
+  "dong_log_trung_vi": {
+   "bff-audit": 0,
+   "envoy-access": 0,
+   "exact": 20,
+   "opa-decisions": 0,
+   "waf-audit": 0
+  }
+ },
+ "crAPI — Thiết bị không đạt trạng thái an toàn, bị từ chối nhiều lần — evidence bundle": {
+  "n": 20,
+  "tom_tat": 20,
+  "uu_tien": 20,
+  "mitre": 20,
+  "goi_bang_chung": 20,
+  "thu_co_dong_log": 20,
+  "dong_log_trung_vi": {
+   "bff-audit": 25,
+   "envoy-access": 25,
+   "exact": 0,
+   "opa-decisions": 25,
+   "waf-audit": 25
+  }
+ }
+}

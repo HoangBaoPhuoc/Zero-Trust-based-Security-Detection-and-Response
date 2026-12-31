@@ -1,0 +1,547 @@
+apiVersion: v1
+data:
+  crosscloud_crapi.rego: |
+    package zta.crapi.crosscloud
+
+    # PDP cho crapi-identity (cluster OpenStack). Envoy ext_authz path
+    # `zta/crapi/crosscloud/allow`. Guard: chỉ bff / crapi-community / crapi-workshop
+    # (theo service_acl) được gọi identity. Không có fraud-gate / device-trust
+    # (identity không phải đích hành động nhạy cảm — step-up gate ở tầng bff/AWS OPA).
+
+    import future.keywords.if
+    import future.keywords.in
+
+    default allow := false
+
+    headers := object.get(input.attributes.request.http, "headers", {})
+    method  := input.attributes.request.http.method
+    path    := input.attributes.request.http.path
+    source_principal      := object.get(input.attributes.source, "principal", "")
+    destination_principal := object.get(input.attributes.destination, "principal", "")
+
+    service_acl := data.zta.crapi.generated.service_acl
+
+    allowed_by_acl if {
+      allowed_paths := service_acl[source_principal][destination_principal][method]
+      some p in allowed_paths
+      startswith(path, p)
+    }
+
+    posture_compliant if { not headers["x-device-posture"] }
+    posture_compliant if { headers["x-device-posture"] == "compliant" }
+
+    allow if { public_path }
+    allow if {
+      startswith(source_principal, "spiffe://ztlab.local/")
+      allowed_by_acl
+      posture_compliant
+    }
+
+    public_path if { path in ["/health", "/ready", "/metrics", "/identity/health_check"] }
+    public_path if { startswith(path, "/metrics") }
+    public_path if {
+      method == "POST"
+      some p in [
+        "/identity/api/auth/signup", "/identity/api/auth/login",
+        "/identity/api/auth/forget-password", "/identity/api/auth/v2/check-otp",
+        "/identity/api/auth/v3/check-otp", "/identity/api/auth/verify",
+        "/identity/api/auth/v2.7/user/login-with-token",
+        "/identity/api/auth/v4.0/user/login-with-token",
+        "/identity/api/auth/reset-test-users",
+      ]
+      startswith(path, p)
+    }
+    public_path if { method == "GET"; startswith(path, "/identity/api/auth/jwks.json") }
+
+    audit_log := {
+      "timestamp": time.now_ns(), "action": method, "resource": path,
+      "decision": allow, "svid": source_principal,
+    }
+  object_authz_v6_crosscloud.rego: |
+    package zta.crapi.crosscloud
+
+    # v6 cho OPA OpenStack (PDP của crapi-identity, hop bff -> identity). Cùng ý nghĩa với object_authz_v6.rego (AWS) nhưng:
+    #   - package zta.crapi.crosscloud (file này THÊM vào, không sửa crosscloud_crapi.rego);
+    #   - token người dùng lấy từ header x-access-token (JWT Keycloak), tự kiểm chữ ký bằng data.kc_oidc.jwks_raw
+    #     (ConfigMap opa-jwks-data, volume đã có và optional; v6 ghi cả kc_oidc lẫn zta_owners vào data.json);
+    #   - chỉ request đọc vehicle location và mechanic report, như v5.
+    # Chế độ SHADOW: `allowed` = `allow` của crosscloud_crapi.rego, không đổi; verdict chỉ để ghi log.
+
+    import future.keywords.if
+    import future.keywords.in
+
+    _path_parts := split(path, "?")
+
+    _path_only := _path_parts[0]
+
+    _query := _path_parts[1] if { count(_path_parts) > 1 }
+
+    default _query := ""
+
+    object_ref := ["vehicle", lower(m[0][1])] if {
+      method == "GET"
+      m := regex.find_all_string_submatch_n(`^/identity/api/v2/vehicle/([0-9a-fA-F-]{36})/location$`, _path_only, 1)
+      count(m) == 1
+    }
+
+    object_ref := ["report", sprintf("%d", [to_number(ids[0])])] if {
+      method == "GET"
+      _path_only == "/workshop/api/mechanic/mechanic_report"
+      ids := [v |
+        some p in split(_query, "&")
+        startswith(p, "report_id=")
+        v := substring(p, 10, -1)
+        regex.match(`^[0-9]{1,18}$`, v)
+      ]
+      count(ids) == 1
+    }
+
+    # ── Người gọi: JWT Keycloak đã xác thực chữ ký ──────────────────────────────
+    default _expected_issuer := "http://keycloak.ztlab.local:8180/realms/ztlab"
+
+    _expected_issuer := iss if {
+      iss := data.kc_oidc.issuer
+      iss != ""
+    }
+
+    _kc_token := headers["x-access-token"] if { headers["x-access-token"] != "" }
+
+    _kc_verify := io.jwt.decode_verify(_kc_token, {
+      "cert": data.kc_oidc.jwks_raw,
+      "iss": _expected_issuer,
+      "aud": "crapi-bff",
+    }) if {
+      data.kc_oidc.jwks_raw != ""
+    }
+
+    kc_payload := _kc_verify[2] if { _kc_verify[0] == true }
+
+    kc_valid if {
+      kc_payload.iss == _expected_issuer
+      kc_payload.exp > time.now_ns() / 1000000000
+    }
+
+    default object_caller := ""
+
+    object_caller := lower(kc_payload.preferred_username) if {
+      kc_valid
+      is_string(kc_payload.preferred_username)
+    }
+
+    # ── Chủ sở hữu theo dữ liệu của PDP (data.zta_owners, top-level: không đệ quy vào package này) ─
+    default _owners_doc := {}
+
+    _owners_doc := data.zta_owners
+
+    object_owners := {u |
+      some u in object.get(object.get(_owners_doc, object_ref[0], {}), object_ref[1], [])
+    }
+
+    _verdict := "unknown" if { object_caller == "" }
+
+    _verdict := "unknown" if {
+      object_caller != ""
+      count(object_owners) == 0
+    }
+
+    _verdict := "owner" if {
+      object_caller != ""
+      object_caller in object_owners
+    }
+
+    _verdict := "foreign" if {
+      object_caller != ""
+      count(object_owners) > 0
+      not object_caller in object_owners
+    }
+
+    object_verdict := _verdict if { object_ref }
+
+    default object_shadow_deny := false
+
+    object_shadow_deny if { object_verdict == "foreign" }
+
+    default _logged_verdict := "none"
+
+    _logged_verdict := object_verdict
+
+    default _logged_kind := "none"
+
+    _logged_kind := object_ref[0]
+
+    decision := {
+      "allowed": allow,
+      "object_kind": _logged_kind,
+      "object_verdict": _logged_verdict,
+      "object_shadow_deny": object_shadow_deny,
+    }
+  service_acl.rego: |
+    package zta.crapi.generated
+
+    # GENERATED FILE — KHÔNG SỬA TAY. Nguồn: policy/service-graph-crapi.yaml
+    # Sinh lại: python3 scripts/gen-rego-acl.py
+    #
+    # Ma trận phân quyền service-to-service (L7) cho crAPI — import bởi
+    # opa/crapi-policies/{zta_crapi,crosscloud_crapi}.rego qua data.zta.crapi.generated.
+
+    service_acl := {
+      "spiffe://ztlab.local/aws/bff": {
+        "spiffe://ztlab.local/openstack/crapi-identity": {
+          "GET": ["/identity/api", "/identity/health_check"],
+          "POST": ["/identity/api"],
+          "PUT": ["/identity/api"],
+          "DELETE": ["/identity/api"],
+        },
+        "spiffe://ztlab.local/aws/crapi-community": {
+          "GET": ["/community/api"],
+          "POST": ["/community/api"],
+        },
+        "spiffe://ztlab.local/aws/crapi-workshop": {
+          "GET": ["/workshop/api"],
+          "POST": ["/workshop/api"],
+          "PUT": ["/workshop/api"],
+        },
+        "spiffe://ztlab.local/aws/crapi-web": {
+          "GET": ["/", "/static", "/images", "/index.html", "/favicon"],
+        },
+        "spiffe://ztlab.local/openstack/keycloak": {
+          "GET": ["/realms", "/resources", "/js"],
+          "POST": ["/realms"],
+        },
+      },
+      "spiffe://ztlab.local/aws/crapi-community": {
+        "spiffe://ztlab.local/openstack/crapi-identity": {
+          "POST": ["/identity/api/auth/verify"],
+          "GET": ["/identity/health_check"],
+        },
+      },
+      "spiffe://ztlab.local/aws/crapi-workshop": {
+        "spiffe://ztlab.local/openstack/crapi-identity": {
+          "POST": ["/identity/api/auth/verify"],
+          "GET": ["/identity/health_check"],
+        },
+        "spiffe://ztlab.local/aws/crapi-workshop": {
+          "GET": ["/workshop/api/mechanic/receive_report?"],
+        },
+      },
+      "spiffe://ztlab.local/aws/edge-gateway": {
+        "spiffe://ztlab.local/aws/waf": {
+          "GET": ["/"],
+          "POST": ["/"],
+          "PUT": ["/"],
+          "DELETE": ["/"],
+          "PATCH": ["/"],
+          "HEAD": ["/"],
+          "OPTIONS": ["/"],
+        },
+      },
+      "spiffe://ztlab.local/aws/opa": {
+        "spiffe://ztlab.local/openstack/keycloak": {
+          "GET": ["/realms"],
+        },
+      },
+      "spiffe://ztlab.local/aws/opa-jwks-fetcher": {
+        "spiffe://ztlab.local/openstack/keycloak": {
+          "GET": ["/realms"],
+        },
+      },
+      "spiffe://ztlab.local/aws/waf": {
+        "spiffe://ztlab.local/aws/bff": {
+          "GET": ["/"],
+          "POST": ["/"],
+          "PUT": ["/"],
+          "DELETE": ["/"],
+          "PATCH": ["/"],
+          "HEAD": ["/"],
+          "OPTIONS": ["/"],
+        },
+      },
+      "spiffe://ztlab.local/openstack/crapi-seed": {
+        "spiffe://ztlab.local/openstack/crapi-identity": {
+          "GET": ["/identity/api/v2/vehicle/vehicles"],
+          "POST": ["/identity/api/v2/vehicle/resend_email", "/identity/api/v2/vehicle/add_vehicle"],
+        },
+      },
+      "spiffe://ztlab.local/openstack/kc-admin-setup": {
+        "spiffe://ztlab.local/openstack/keycloak": {
+          "GET": ["/"],
+          "POST": ["/"],
+          "PUT": ["/"],
+          "DELETE": ["/"],
+        },
+      },
+    }
+  zta_crapi.rego: |
+    package zta.crapi.authz
+
+    # PDP cho ứng dụng mục tiêu crAPI (cluster AWS). Envoy ext_authz path
+    # `zta/crapi/authz/allow`. Xem KE-HOACH-CRAPI.md Phase 3 + TARGET-CRAPI.md §5.
+    #
+    # Khác opa/policies/zta_policy.rego (finance):
+    #   - Token Keycloak người dùng đọc từ header `X-Access-Token` (bff đặt); header
+    #     `Authorization` mang token crAPI-native (crAPI cần) nên KHÔNG dùng để authz.
+    #   - `aud` = "crapi-bff".
+    #   - RBAC map sang path crAPI (crapi-user/mechanic/admin/soc-analyst).
+    #   - GIỮ: device posture + device trust + step-up (theo LOẠI hành động).
+    #   - BỎ: fraud-gate score, ngưỡng VND, daily_cumulative, /transactions/execute.
+    #   - `internal_service_request` (chống lateral movement) — GIỮ nguyên cơ chế,
+    #     dữ liệu từ data.zta.crapi.generated.service_acl.
+
+    import future.keywords.if
+    import future.keywords.in
+
+    default allow := false
+
+    headers          := input.attributes.request.http.headers
+    method           := input.attributes.request.http.method
+    path             := input.attributes.request.http.path
+    source_principal := object.get(
+      object.get(input.attributes, "source", {}), "principal",
+      object.get(object.get(input, "source", {}), "principal", ""))
+
+    # ── JWT Keycloak (X-Access-Token; fallback Authorization cho client test) ────
+    bearer_token := t if {
+      raw := headers["x-access-token"]
+      raw != ""
+      t := raw
+    }
+
+    bearer_token := t if {
+      not headers["x-access-token"]
+      raw := headers["authorization"]
+      startswith(raw, "Bearer ")
+      t := substring(raw, 7, -1)
+    }
+
+    # Giai đoạn B §1.1: JWKS/discovery nay đọc TỪ DATA DOCUMENT CỤC BỘ, KHÔNG còn
+    # http.send trên đường quyết định. Lý do: http.send(force_cache 300s) cross-cloud
+    # làm OPA nạp lại JWKS/discovery qua WAN mỗi 300s → đỉnh p99 100–410ms, một thành
+    # phần tuần hoàn chu kỳ 300s trong toàn bộ telemetry (nhiễu hệ thống, không liên
+    # quan tấn công). CronJob k8s/crapi/opa-jwks-cronjob.yaml fetch JWKS + OIDC
+    # discovery mỗi 5 phút và ghi ConfigMap `opa-jwks-data` (key data.json) →
+    # mount /policies-data → OPA nạp thành data.zta.crapi.kc (OPA chạy với --watch
+    # nên đọc tươi khi CronJob ghi đè). Chỉ AWS PDP cần cái này; OpenStack crosscloud
+    # không verify token nên volume để optional (opa.yaml dùng chung 2 cluster).
+    #
+    # HẠN CHẾ (ghi vào baocao-hatang/HAN-CHE-VA-HUONG-PHAT-TRIEN.md): nếu Keycloak xoay khoá ký
+    # giữa hai lần CronJob (≤5 phút), token ký bằng khoá mới bị từ chối tới khi
+    # đồng bộ. Chấp nhận được trong lab (Keycloak không tự xoay khoá theo lịch).
+    # Data document mout ngoài package này (data.kc_oidc.*, do opa-jwks-cronjob.yaml
+    # ghi). KHÔNG dùng data.zta.crapi.* vì package này LÀ zta.crapi.authz — tham
+    # chiếu data.zta.crapi kéo cả package vào → OPA báo rego_recursion_error.
+    default expected_issuer := "http://keycloak.ztlab.local:8180/realms/ztlab"
+
+    expected_issuer := iss if {
+      iss := data.kc_oidc.issuer
+      iss != ""
+    }
+
+    jwt_verify_result := io.jwt.decode_verify(bearer_token, {
+      "cert": data.kc_oidc.jwks_raw,
+      "iss": expected_issuer,
+      "aud": "crapi-bff",
+    }) if {
+      data.kc_oidc.jwks_raw != ""
+    }
+
+    jwt_signature_valid if { jwt_verify_result[0] == true }
+
+    jwt_payload := jwt_verify_result[2] if { jwt_signature_valid }
+
+    valid_jwt if {
+      jwt_signature_valid
+      jwt_payload.iss == expected_issuer
+      jwt_payload.exp > time.now_ns() / 1000000000
+    }
+
+    realm_roles := jwt_payload.realm_access.roles if { jwt_signature_valid }
+    default realm_roles := []
+
+    # ── RBAC: role Keycloak → (method, path-prefix crAPI) ───────────────────────
+    # soc-analyst: chỉ đọc. crapi-user: đọc + hành động cơ bản. crapi-mechanic:
+    # thêm mechanic endpoints. crapi-admin: thêm admin/management.
+    role_read_ok if {
+      some r in realm_roles
+      r in {"crapi-user", "crapi-mechanic", "crapi-admin", "soc-analyst"}
+      method in ["GET", "OPTIONS", "HEAD"]
+      not admin_path
+    }
+
+    role_read_ok if {
+      "crapi-admin" in realm_roles
+      method in ["GET", "OPTIONS", "HEAD"]
+      admin_path
+    }
+
+    role_write_ok if {
+      some r in realm_roles
+      r in {"crapi-user", "crapi-mechanic", "crapi-admin"}
+      method in ["POST", "PUT", "PATCH", "DELETE"]
+      not admin_path
+      not mechanic_only_path
+    }
+
+    role_write_ok if {
+      some r in realm_roles
+      r in {"crapi-mechanic", "crapi-admin"}
+      method in ["POST", "PUT", "PATCH", "DELETE"]
+      mechanic_only_path
+    }
+
+    role_write_ok if {
+      "crapi-admin" in realm_roles
+      method in ["POST", "PUT", "PATCH", "DELETE"]
+    }
+
+    admin_path if { startswith(path, "/identity/api/v2/admin") }
+    admin_path if { startswith(path, "/workshop/api/management") }
+    mechanic_only_path if { startswith(path, "/workshop/api/mechanic/service_requests") }
+    mechanic_only_path if { startswith(path, "/workshop/api/mechanic/mechanic_report") }
+
+    role_permits_action if { role_read_ok }
+    role_permits_action if { role_write_ok }
+
+    # ── Device posture / trust (bff đặt header) ─────────────────────────────────
+    posture_compliant if { not headers["x-device-posture"] }
+    posture_compliant if { headers["x-device-posture"] == "compliant" }
+
+    device_trust_compliant if { not headers["x-device-trust"] }
+    device_trust_compliant if { headers["x-device-trust"] != "suspicious" }
+
+    # ── Step-up: hành động nhạy cảm cần acr=high (theo LOẠI, không theo số tiền) ─
+    sensitive_crapi_action if {
+      method == "POST"
+      some p in [
+        "/workshop/api/shop/orders",
+        "/workshop/api/shop/orders/return_order",
+        "/identity/api/v2/user/reset-password",
+        "/identity/api/v2/user/change-email",
+      ]
+      startswith(path, p)
+    }
+
+    step_up_satisfied if { jwt_payload.acr == "high" }
+
+    # ── service_acl (chống lateral movement — GIỮ cơ chế finance) ───────────────
+    service_acl := data.zta.crapi.generated.service_acl
+
+    allowed_by_acl if {
+      allowed_paths := service_acl[source_principal][destination_principal][method]
+      some p in allowed_paths
+      startswith(path, p)
+    }
+
+    destination_principal := object.get(
+      object.get(input.attributes, "destination", {}), "principal",
+      object.get(object.get(input, "destination", {}), "principal", ""))
+
+    valid_svid if { startswith(source_principal, "spiffe://ztlab.local/") }
+
+    # ── Quyết định ─────────────────────────────────────────────────────────────
+    allow if { public_path }
+    allow if { internal_service_request }
+
+    public_path if { path in ["/health", "/ready", "/metrics", "/identity/health_check"] }
+    public_path if { startswith(path, "/metrics") }
+    # crAPI public auth endpoints (signup/login/OTP) — không cần Keycloak token
+    public_path if {
+      method == "POST"
+      some p in [
+        "/identity/api/auth/signup",
+        "/identity/api/auth/login",
+        "/identity/api/auth/forget-password",
+        "/identity/api/auth/v2/check-otp",
+        "/identity/api/auth/v3/check-otp",
+        "/identity/api/auth/v2.7/user/login-with-token",
+        "/identity/api/auth/v4.0/user/login-with-token",
+        "/identity/api/auth/verify",
+        "/workshop/api/mechanic/signup",
+      ]
+      startswith(path, p)
+    }
+    public_path if { method == "GET"; startswith(path, "/identity/api/auth/jwks.json") }
+    # BFF OIDC bootstrap (services/bff/main.py) — điểm vào DUY NHẤT của crAPI, phải
+    # vào được TRƯỚC KHI có session/token. Áp cho cả hop Traefik→waf (A3 — không có
+    # source_principal vì Traefik không trong mesh) lẫn waf→bff — thiếu rule này thì
+    # public_path/internal_service_request đều fail (không SVID) và OPA chặn luôn
+    # bước đăng nhập đầu tiên, trước khi có cơ hội kiểm token/device/RBAC.
+    public_path if {
+      method in ["GET", "POST"]
+      some p in ["/auth/start", "/auth/callback", "/auth/logout", "/login", "/kc"]
+      startswith(path, p)
+    }
+    # Phần 1.3 (remediation 2026-09) — biên Traefik→waf (không SPIFFE, dựa vào
+    # X-Edge-Marker) đã bị THÁO BỎ. Biên mới là Istio IngressGateway
+    # (spiffe://ztlab.local/aws/edge-gateway, k8s/crapi/edge-gateway.yaml) →
+    # waf, hop này có source_principal THẬT và được service_acl (generated)
+    # cho phép qua edge `aws/edge-gateway -> aws/waf` — internal_service_request
+    # ở dưới xử lý hop này như mọi hop mТLS khác, không cần rule public_path
+    # riêng nào nữa. (Không còn X-Edge-Marker/EDGE_MARKER ở đâu trong codebase.)
+
+    # crapi-web static — bff → crapi-web GET
+    public_path if {
+      method in ["GET", "HEAD"]
+      startswith(source_principal, "spiffe://ztlab.local/aws/bff")
+      destination_principal == "spiffe://ztlab.local/aws/crapi-web"
+    }
+
+    internal_service_request if {
+      valid_svid
+      allowed_by_acl
+      keycloak_gate
+    }
+
+    # Với hop bff→backend, Keycloak token của người dùng cuối (X-Access-Token) là
+    # lớp authz người-dùng thật; hop community/workshop→identity là service-to-
+    # service (không có token người dùng ở header đó) — cho qua theo service_acl.
+    keycloak_gate if {
+      not startswith(source_principal, "spiffe://ztlab.local/aws/bff")
+    }
+
+    keycloak_gate if {
+      startswith(source_principal, "spiffe://ztlab.local/aws/bff")
+      valid_jwt
+      role_permits_action
+      posture_ok
+      device_trust_ok
+      step_up_ok
+    }
+
+    # Device posture + device trust là tín hiệu "dynamic policy" (tenet 7) — áp cho
+    # hành động GHI và hành động nhạy cảm, KHỚP với BFF `_rbac_ok` (chỉ chặn
+    # suspicious device ở POST/PUT/PATCH/DELETE) và KE-HOACH-CRAPI.md §3.2
+    # ("áp cho sensitive_crapi_action"). Đọc thường (GET/HEAD, không nhạy cảm) vẫn
+    # đủ mạnh bằng valid_jwt + RBAC + valid_svid + mТLS.
+    strong_control_required if { method in ["POST", "PUT", "PATCH", "DELETE"] }
+    strong_control_required if { sensitive_crapi_action }
+
+    posture_ok if { not strong_control_required }
+    posture_ok if { strong_control_required; posture_compliant }
+
+    device_trust_ok if { not strong_control_required }
+    device_trust_ok if { strong_control_required; device_trust_compliant }
+
+    step_up_ok if { not sensitive_crapi_action }
+    step_up_ok if { sensitive_crapi_action; step_up_satisfied }
+
+    # ── Audit ──────────────────────────────────────────────────────────────────
+    audit_log := {
+      "timestamp":      time.now_ns(),
+      "action":         method,
+      "resource":       path,
+      "decision":       allow,
+      "svid":           source_principal,
+      "device_posture": object.get(headers, "x-device-posture", "not_reported"),
+      "device_trust":   object.get(headers, "x-device-trust", "not_reported"),
+      "step_up":        object.get(jwt_payload, "acr", "none"),
+    }
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"crosscloud_crapi.rego":"package zta.crapi.crosscloud\n\n# PDP cho crapi-identity (cluster OpenStack). Envoy ext_authz path\n# `zta/crapi/crosscloud/allow`. Guard: chỉ bff / crapi-community / crapi-workshop\n# (theo service_acl) được gọi identity. Không có fraud-gate / device-trust\n# (identity không phải đích hành động nhạy cảm — step-up gate ở tầng bff/AWS OPA).\n\nimport future.keywords.if\nimport future.keywords.in\n\ndefault allow := false\n\nheaders := object.get(input.attributes.request.http, \"headers\", {})\nmethod  := input.attributes.request.http.method\npath    := input.attributes.request.http.path\nsource_principal      := object.get(input.attributes.source, \"principal\", \"\")\ndestination_principal := object.get(input.attributes.destination, \"principal\", \"\")\n\nservice_acl := data.zta.crapi.generated.service_acl\n\nallowed_by_acl if {\n  allowed_paths := service_acl[source_principal][destination_principal][method]\n  some p in allowed_paths\n  startswith(path, p)\n}\n\nposture_compliant if { not headers[\"x-device-posture\"] }\nposture_compliant if { headers[\"x-device-posture\"] == \"compliant\" }\n\nallow if { public_path }\nallow if {\n  startswith(source_principal, \"spiffe://ztlab.local/\")\n  allowed_by_acl\n  posture_compliant\n}\n\npublic_path if { path in [\"/health\", \"/ready\", \"/metrics\", \"/identity/health_check\"] }\npublic_path if { startswith(path, \"/metrics\") }\npublic_path if {\n  method == \"POST\"\n  some p in [\n    \"/identity/api/auth/signup\", \"/identity/api/auth/login\",\n    \"/identity/api/auth/forget-password\", \"/identity/api/auth/v2/check-otp\",\n    \"/identity/api/auth/v3/check-otp\", \"/identity/api/auth/verify\",\n    \"/identity/api/auth/v2.7/user/login-with-token\",\n    \"/identity/api/auth/v4.0/user/login-with-token\",\n    \"/identity/api/auth/reset-test-users\",\n  ]\n  startswith(path, p)\n}\npublic_path if { method == \"GET\"; startswith(path, \"/identity/api/auth/jwks.json\") }\n\naudit_log := {\n  \"timestamp\": time.now_ns(), \"action\": method, \"resource\": path,\n  \"decision\": allow, \"svid\": source_principal,\n}\n","object_authz_v6_crosscloud.rego":"package zta.crapi.crosscloud\n\n# v6 cho OPA OpenStack (PDP của crapi-identity, hop bff -\u003e identity). Cùng ý nghĩa với object_authz_v6.rego (AWS) nhưng:\n#   - package zta.crapi.crosscloud (file này THÊM vào, không sửa crosscloud_crapi.rego);\n#   - token người dùng lấy từ header x-access-token (JWT Keycloak), tự kiểm chữ ký bằng data.kc_oidc.jwks_raw\n#     (ConfigMap opa-jwks-data, volume đã có và optional; v6 ghi cả kc_oidc lẫn zta_owners vào data.json);\n#   - chỉ request đọc vehicle location và mechanic report, như v5.\n# Chế độ SHADOW: `allowed` = `allow` của crosscloud_crapi.rego, không đổi; verdict chỉ để ghi log.\n\nimport future.keywords.if\nimport future.keywords.in\n\n_path_parts := split(path, \"?\")\n\n_path_only := _path_parts[0]\n\n_query := _path_parts[1] if { count(_path_parts) \u003e 1 }\n\ndefault _query := \"\"\n\nobject_ref := [\"vehicle\", lower(m[0][1])] if {\n  method == \"GET\"\n  m := regex.find_all_string_submatch_n(`^/identity/api/v2/vehicle/([0-9a-fA-F-]{36})/location$`, _path_only, 1)\n  count(m) == 1\n}\n\nobject_ref := [\"report\", sprintf(\"%d\", [to_number(ids[0])])] if {\n  method == \"GET\"\n  _path_only == \"/workshop/api/mechanic/mechanic_report\"\n  ids := [v |\n    some p in split(_query, \"\u0026\")\n    startswith(p, \"report_id=\")\n    v := substring(p, 10, -1)\n    regex.match(`^[0-9]{1,18}$`, v)\n  ]\n  count(ids) == 1\n}\n\n# ── Người gọi: JWT Keycloak đã xác thực chữ ký ──────────────────────────────\ndefault _expected_issuer := \"http://keycloak.ztlab.local:8180/realms/ztlab\"\n\n_expected_issuer := iss if {\n  iss := data.kc_oidc.issuer\n  iss != \"\"\n}\n\n_kc_token := headers[\"x-access-token\"] if { headers[\"x-access-token\"] != \"\" }\n\n_kc_verify := io.jwt.decode_verify(_kc_token, {\n  \"cert\": data.kc_oidc.jwks_raw,\n  \"iss\": _expected_issuer,\n  \"aud\": \"crapi-bff\",\n}) if {\n  data.kc_oidc.jwks_raw != \"\"\n}\n\nkc_payload := _kc_verify[2] if { _kc_verify[0] == true }\n\nkc_valid if {\n  kc_payload.iss == _expected_issuer\n  kc_payload.exp \u003e time.now_ns() / 1000000000\n}\n\ndefault object_caller := \"\"\n\nobject_caller := lower(kc_payload.preferred_username) if {\n  kc_valid\n  is_string(kc_payload.preferred_username)\n}\n\n# ── Chủ sở hữu theo dữ liệu của PDP (data.zta_owners, top-level: không đệ quy vào package này) ─\ndefault _owners_doc := {}\n\n_owners_doc := data.zta_owners\n\nobject_owners := {u |\n  some u in object.get(object.get(_owners_doc, object_ref[0], {}), object_ref[1], [])\n}\n\n_verdict := \"unknown\" if { object_caller == \"\" }\n\n_verdict := \"unknown\" if {\n  object_caller != \"\"\n  count(object_owners) == 0\n}\n\n_verdict := \"owner\" if {\n  object_caller != \"\"\n  object_caller in object_owners\n}\n\n_verdict := \"foreign\" if {\n  object_caller != \"\"\n  count(object_owners) \u003e 0\n  not object_caller in object_owners\n}\n\nobject_verdict := _verdict if { object_ref }\n\ndefault object_shadow_deny := false\n\nobject_shadow_deny if { object_verdict == \"foreign\" }\n\ndefault _logged_verdict := \"none\"\n\n_logged_verdict := object_verdict\n\ndefault _logged_kind := \"none\"\n\n_logged_kind := object_ref[0]\n\ndecision := {\n  \"allowed\": allow,\n  \"object_kind\": _logged_kind,\n  \"object_verdict\": _logged_verdict,\n  \"object_shadow_deny\": object_shadow_deny,\n}\n","service_acl.rego":"package zta.crapi.generated\n\n# GENERATED FILE — KHÔNG SỬA TAY. Nguồn: policy/service-graph-crapi.yaml\n# Sinh lại: python3 scripts/gen-rego-acl.py\n#\n# Ma trận phân quyền service-to-service (L7) cho crAPI — import bởi\n# opa/crapi-policies/{zta_crapi,crosscloud_crapi}.rego qua data.zta.crapi.generated.\n\nservice_acl := {\n  \"spiffe://ztlab.local/aws/bff\": {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"GET\": [\"/identity/api\", \"/identity/health_check\"],\n      \"POST\": [\"/identity/api\"],\n      \"PUT\": [\"/identity/api\"],\n      \"DELETE\": [\"/identity/api\"],\n    },\n    \"spiffe://ztlab.local/aws/crapi-community\": {\n      \"GET\": [\"/community/api\"],\n      \"POST\": [\"/community/api\"],\n    },\n    \"spiffe://ztlab.local/aws/crapi-workshop\": {\n      \"GET\": [\"/workshop/api\"],\n      \"POST\": [\"/workshop/api\"],\n      \"PUT\": [\"/workshop/api\"],\n    },\n    \"spiffe://ztlab.local/aws/crapi-web\": {\n      \"GET\": [\"/\", \"/static\", \"/images\", \"/index.html\", \"/favicon\"],\n    },\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/realms\", \"/resources\", \"/js\"],\n      \"POST\": [\"/realms\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/crapi-community\": {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"POST\": [\"/identity/api/auth/verify\"],\n      \"GET\": [\"/identity/health_check\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/crapi-workshop\": {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"POST\": [\"/identity/api/auth/verify\"],\n      \"GET\": [\"/identity/health_check\"],\n    },\n    \"spiffe://ztlab.local/aws/crapi-workshop\": {\n      \"GET\": [\"/workshop/api/mechanic/receive_report?\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/edge-gateway\": {\n    \"spiffe://ztlab.local/aws/waf\": {\n      \"GET\": [\"/\"],\n      \"POST\": [\"/\"],\n      \"PUT\": [\"/\"],\n      \"DELETE\": [\"/\"],\n      \"PATCH\": [\"/\"],\n      \"HEAD\": [\"/\"],\n      \"OPTIONS\": [\"/\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/opa\": {\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/realms\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/opa-jwks-fetcher\": {\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/realms\"],\n    },\n  },\n  \"spiffe://ztlab.local/aws/waf\": {\n    \"spiffe://ztlab.local/aws/bff\": {\n      \"GET\": [\"/\"],\n      \"POST\": [\"/\"],\n      \"PUT\": [\"/\"],\n      \"DELETE\": [\"/\"],\n      \"PATCH\": [\"/\"],\n      \"HEAD\": [\"/\"],\n      \"OPTIONS\": [\"/\"],\n    },\n  },\n  \"spiffe://ztlab.local/openstack/crapi-seed\": {\n    \"spiffe://ztlab.local/openstack/crapi-identity\": {\n      \"GET\": [\"/identity/api/v2/vehicle/vehicles\"],\n      \"POST\": [\"/identity/api/v2/vehicle/resend_email\", \"/identity/api/v2/vehicle/add_vehicle\"],\n    },\n  },\n  \"spiffe://ztlab.local/openstack/kc-admin-setup\": {\n    \"spiffe://ztlab.local/openstack/keycloak\": {\n      \"GET\": [\"/\"],\n      \"POST\": [\"/\"],\n      \"PUT\": [\"/\"],\n      \"DELETE\": [\"/\"],\n    },\n  },\n}\n","zta_crapi.rego":"package zta.crapi.authz\n\n# PDP cho ứng dụng mục tiêu crAPI (cluster AWS). Envoy ext_authz path\n# `zta/crapi/authz/allow`. Xem KE-HOACH-CRAPI.md Phase 3 + TARGET-CRAPI.md §5.\n#\n# Khác opa/policies/zta_policy.rego (finance):\n#   - Token Keycloak người dùng đọc từ header `X-Access-Token` (bff đặt); header\n#     `Authorization` mang token crAPI-native (crAPI cần) nên KHÔNG dùng để authz.\n#   - `aud` = \"crapi-bff\".\n#   - RBAC map sang path crAPI (crapi-user/mechanic/admin/soc-analyst).\n#   - GIỮ: device posture + device trust + step-up (theo LOẠI hành động).\n#   - BỎ: fraud-gate score, ngưỡng VND, daily_cumulative, /transactions/execute.\n#   - `internal_service_request` (chống lateral movement) — GIỮ nguyên cơ chế,\n#     dữ liệu từ data.zta.crapi.generated.service_acl.\n\nimport future.keywords.if\nimport future.keywords.in\n\ndefault allow := false\n\nheaders          := input.attributes.request.http.headers\nmethod           := input.attributes.request.http.method\npath             := input.attributes.request.http.path\nsource_principal := object.get(\n  object.get(input.attributes, \"source\", {}), \"principal\",\n  object.get(object.get(input, \"source\", {}), \"principal\", \"\"))\n\n# ── JWT Keycloak (X-Access-Token; fallback Authorization cho client test) ────\nbearer_token := t if {\n  raw := headers[\"x-access-token\"]\n  raw != \"\"\n  t := raw\n}\n\nbearer_token := t if {\n  not headers[\"x-access-token\"]\n  raw := headers[\"authorization\"]\n  startswith(raw, \"Bearer \")\n  t := substring(raw, 7, -1)\n}\n\n# Giai đoạn B §1.1: JWKS/discovery nay đọc TỪ DATA DOCUMENT CỤC BỘ, KHÔNG còn\n# http.send trên đường quyết định. Lý do: http.send(force_cache 300s) cross-cloud\n# làm OPA nạp lại JWKS/discovery qua WAN mỗi 300s → đỉnh p99 100–410ms, một thành\n# phần tuần hoàn chu kỳ 300s trong toàn bộ telemetry (nhiễu hệ thống, không liên\n# quan tấn công). CronJob k8s/crapi/opa-jwks-cronjob.yaml fetch JWKS + OIDC\n# discovery mỗi 5 phút và ghi ConfigMap `opa-jwks-data` (key data.json) →\n# mount /policies-data → OPA nạp thành data.zta.crapi.kc (OPA chạy với --watch\n# nên đọc tươi khi CronJob ghi đè). Chỉ AWS PDP cần cái này; OpenStack crosscloud\n# không verify token nên volume để optional (opa.yaml dùng chung 2 cluster).\n#\n# HẠN CHẾ (ghi vào baocao-hatang/HAN-CHE-VA-HUONG-PHAT-TRIEN.md): nếu Keycloak xoay khoá ký\n# giữa hai lần CronJob (≤5 phút), token ký bằng khoá mới bị từ chối tới khi\n# đồng bộ. Chấp nhận được trong lab (Keycloak không tự xoay khoá theo lịch).\n# Data document mout ngoài package này (data.kc_oidc.*, do opa-jwks-cronjob.yaml\n# ghi). KHÔNG dùng data.zta.crapi.* vì package này LÀ zta.crapi.authz — tham\n# chiếu data.zta.crapi kéo cả package vào → OPA báo rego_recursion_error.\ndefault expected_issuer := \"http://keycloak.ztlab.local:8180/realms/ztlab\"\n\nexpected_issuer := iss if {\n  iss := data.kc_oidc.issuer\n  iss != \"\"\n}\n\njwt_verify_result := io.jwt.decode_verify(bearer_token, {\n  \"cert\": data.kc_oidc.jwks_raw,\n  \"iss\": expected_issuer,\n  \"aud\": \"crapi-bff\",\n}) if {\n  data.kc_oidc.jwks_raw != \"\"\n}\n\njwt_signature_valid if { jwt_verify_result[0] == true }\n\njwt_payload := jwt_verify_result[2] if { jwt_signature_valid }\n\nvalid_jwt if {\n  jwt_signature_valid\n  jwt_payload.iss == expected_issuer\n  jwt_payload.exp \u003e time.now_ns() / 1000000000\n}\n\nrealm_roles := jwt_payload.realm_access.roles if { jwt_signature_valid }\ndefault realm_roles := []\n\n# ── RBAC: role Keycloak → (method, path-prefix crAPI) ───────────────────────\n# soc-analyst: chỉ đọc. crapi-user: đọc + hành động cơ bản. crapi-mechanic:\n# thêm mechanic endpoints. crapi-admin: thêm admin/management.\nrole_read_ok if {\n  some r in realm_roles\n  r in {\"crapi-user\", \"crapi-mechanic\", \"crapi-admin\", \"soc-analyst\"}\n  method in [\"GET\", \"OPTIONS\", \"HEAD\"]\n  not admin_path\n}\n\nrole_read_ok if {\n  \"crapi-admin\" in realm_roles\n  method in [\"GET\", \"OPTIONS\", \"HEAD\"]\n  admin_path\n}\n\nrole_write_ok if {\n  some r in realm_roles\n  r in {\"crapi-user\", \"crapi-mechanic\", \"crapi-admin\"}\n  method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"]\n  not admin_path\n  not mechanic_only_path\n}\n\nrole_write_ok if {\n  some r in realm_roles\n  r in {\"crapi-mechanic\", \"crapi-admin\"}\n  method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"]\n  mechanic_only_path\n}\n\nrole_write_ok if {\n  \"crapi-admin\" in realm_roles\n  method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"]\n}\n\nadmin_path if { startswith(path, \"/identity/api/v2/admin\") }\nadmin_path if { startswith(path, \"/workshop/api/management\") }\nmechanic_only_path if { startswith(path, \"/workshop/api/mechanic/service_requests\") }\nmechanic_only_path if { startswith(path, \"/workshop/api/mechanic/mechanic_report\") }\n\nrole_permits_action if { role_read_ok }\nrole_permits_action if { role_write_ok }\n\n# ── Device posture / trust (bff đặt header) ─────────────────────────────────\nposture_compliant if { not headers[\"x-device-posture\"] }\nposture_compliant if { headers[\"x-device-posture\"] == \"compliant\" }\n\ndevice_trust_compliant if { not headers[\"x-device-trust\"] }\ndevice_trust_compliant if { headers[\"x-device-trust\"] != \"suspicious\" }\n\n# ── Step-up: hành động nhạy cảm cần acr=high (theo LOẠI, không theo số tiền) ─\nsensitive_crapi_action if {\n  method == \"POST\"\n  some p in [\n    \"/workshop/api/shop/orders\",\n    \"/workshop/api/shop/orders/return_order\",\n    \"/identity/api/v2/user/reset-password\",\n    \"/identity/api/v2/user/change-email\",\n  ]\n  startswith(path, p)\n}\n\nstep_up_satisfied if { jwt_payload.acr == \"high\" }\n\n# ── service_acl (chống lateral movement — GIỮ cơ chế finance) ───────────────\nservice_acl := data.zta.crapi.generated.service_acl\n\nallowed_by_acl if {\n  allowed_paths := service_acl[source_principal][destination_principal][method]\n  some p in allowed_paths\n  startswith(path, p)\n}\n\ndestination_principal := object.get(\n  object.get(input.attributes, \"destination\", {}), \"principal\",\n  object.get(object.get(input, \"destination\", {}), \"principal\", \"\"))\n\nvalid_svid if { startswith(source_principal, \"spiffe://ztlab.local/\") }\n\n# ── Quyết định ─────────────────────────────────────────────────────────────\nallow if { public_path }\nallow if { internal_service_request }\n\npublic_path if { path in [\"/health\", \"/ready\", \"/metrics\", \"/identity/health_check\"] }\npublic_path if { startswith(path, \"/metrics\") }\n# crAPI public auth endpoints (signup/login/OTP) — không cần Keycloak token\npublic_path if {\n  method == \"POST\"\n  some p in [\n    \"/identity/api/auth/signup\",\n    \"/identity/api/auth/login\",\n    \"/identity/api/auth/forget-password\",\n    \"/identity/api/auth/v2/check-otp\",\n    \"/identity/api/auth/v3/check-otp\",\n    \"/identity/api/auth/v2.7/user/login-with-token\",\n    \"/identity/api/auth/v4.0/user/login-with-token\",\n    \"/identity/api/auth/verify\",\n    \"/workshop/api/mechanic/signup\",\n  ]\n  startswith(path, p)\n}\npublic_path if { method == \"GET\"; startswith(path, \"/identity/api/auth/jwks.json\") }\n# BFF OIDC bootstrap (services/bff/main.py) — điểm vào DUY NHẤT của crAPI, phải\n# vào được TRƯỚC KHI có session/token. Áp cho cả hop Traefik→waf (A3 — không có\n# source_principal vì Traefik không trong mesh) lẫn waf→bff — thiếu rule này thì\n# public_path/internal_service_request đều fail (không SVID) và OPA chặn luôn\n# bước đăng nhập đầu tiên, trước khi có cơ hội kiểm token/device/RBAC.\npublic_path if {\n  method in [\"GET\", \"POST\"]\n  some p in [\"/auth/start\", \"/auth/callback\", \"/auth/logout\", \"/login\", \"/kc\"]\n  startswith(path, p)\n}\n# Phần 1.3 (remediation 2026-09) — biên Traefik→waf (không SPIFFE, dựa vào\n# X-Edge-Marker) đã bị THÁO BỎ. Biên mới là Istio IngressGateway\n# (spiffe://ztlab.local/aws/edge-gateway, k8s/crapi/edge-gateway.yaml) →\n# waf, hop này có source_principal THẬT và được service_acl (generated)\n# cho phép qua edge `aws/edge-gateway -\u003e aws/waf` — internal_service_request\n# ở dưới xử lý hop này như mọi hop mТLS khác, không cần rule public_path\n# riêng nào nữa. (Không còn X-Edge-Marker/EDGE_MARKER ở đâu trong codebase.)\n\n# crapi-web static — bff → crapi-web GET\npublic_path if {\n  method in [\"GET\", \"HEAD\"]\n  startswith(source_principal, \"spiffe://ztlab.local/aws/bff\")\n  destination_principal == \"spiffe://ztlab.local/aws/crapi-web\"\n}\n\ninternal_service_request if {\n  valid_svid\n  allowed_by_acl\n  keycloak_gate\n}\n\n# Với hop bff→backend, Keycloak token của người dùng cuối (X-Access-Token) là\n# lớp authz người-dùng thật; hop community/workshop→identity là service-to-\n# service (không có token người dùng ở header đó) — cho qua theo service_acl.\nkeycloak_gate if {\n  not startswith(source_principal, \"spiffe://ztlab.local/aws/bff\")\n}\n\nkeycloak_gate if {\n  startswith(source_principal, \"spiffe://ztlab.local/aws/bff\")\n  valid_jwt\n  role_permits_action\n  posture_ok\n  device_trust_ok\n  step_up_ok\n}\n\n# Device posture + device trust là tín hiệu \"dynamic policy\" (tenet 7) — áp cho\n# hành động GHI và hành động nhạy cảm, KHỚP với BFF `_rbac_ok` (chỉ chặn\n# suspicious device ở POST/PUT/PATCH/DELETE) và KE-HOACH-CRAPI.md §3.2\n# (\"áp cho sensitive_crapi_action\"). Đọc thường (GET/HEAD, không nhạy cảm) vẫn\n# đủ mạnh bằng valid_jwt + RBAC + valid_svid + mТLS.\nstrong_control_required if { method in [\"POST\", \"PUT\", \"PATCH\", \"DELETE\"] }\nstrong_control_required if { sensitive_crapi_action }\n\nposture_ok if { not strong_control_required }\nposture_ok if { strong_control_required; posture_compliant }\n\ndevice_trust_ok if { not strong_control_required }\ndevice_trust_ok if { strong_control_required; device_trust_compliant }\n\nstep_up_ok if { not sensitive_crapi_action }\nstep_up_ok if { sensitive_crapi_action; step_up_satisfied }\n\n# ── Audit ──────────────────────────────────────────────────────────────────\naudit_log := {\n  \"timestamp\":      time.now_ns(),\n  \"action\":         method,\n  \"resource\":       path,\n  \"decision\":       allow,\n  \"svid\":           source_principal,\n  \"device_posture\": object.get(headers, \"x-device-posture\", \"not_reported\"),\n  \"device_trust\":   object.get(headers, \"x-device-trust\", \"not_reported\"),\n  \"step_up\":        object.get(jwt_payload, \"acr\", \"none\"),\n}\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"opa-policies-crapi","namespace":"crapi"}}
+  creationTimestamp: "2026-11-29T12:10:11Z"
+  name: opa-policies-crapi
+  namespace: crapi
+  resourceVersion: "3530970"
+  uid: 01f52468-0cdd-464d-993a-91ca570a0a93

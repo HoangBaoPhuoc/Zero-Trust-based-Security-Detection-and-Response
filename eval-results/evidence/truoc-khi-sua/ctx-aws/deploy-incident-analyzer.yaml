@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: '1'
+    kubectl.kubernetes.io/last-applied-configuration: '{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"incident-analyzer"},"name":"incident-analyzer","namespace":"plg-stack"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"incident-analyzer"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"incident-analyzer","ztlab.io/nonroot-enforced":"true"}},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["/bin/sh","-c","exec
+      python -m uvicorn main:app --host 0.0.0.0 --port 8080"],"env":[{"name":"LOKI_URL","value":"http://loki.plg-stack.svc.cluster.local:3100"},{"name":"EVIDENCE_STORE_PATH","value":"/data/evidence.jsonl"},{"name":"EVIDENCE_WINDOW_SECONDS","value":"300"},{"name":"SMTP_HOST","value":"mailhog.plg-stack.svc.cluster.local"},{"name":"SMTP_PORT","value":"1025"},{"name":"SMTP_STARTTLS","value":"false"},{"name":"MAIL_FROM","value":"incident-analyzer@ztlab.local"},{"name":"MAIL_TO","value":"soc@ztlab.local"}],"image":"ztlab/incident-analyzer:repair-20261116-2","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":15,"periodSeconds":20},"name":"incident-analyzer","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"400m","memory":"384Mi"},"requests":{"cpu":"50m","memory":"96Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"runAsNonRoot":true,"runAsUser":1000},"volumeMounts":[{"mountPath":"/data","name":"data"}]}],"securityContext":{"fsGroup":1000},"serviceAccountName":"incident-analyzer","volumes":[{"name":"data","persistentVolumeClaim":{"claimName":"incident-analyzer-data"}}]}}}}
+
+      '
+  labels:
+    app: incident-analyzer
+  name: incident-analyzer
+  namespace: plg-stack
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: incident-analyzer
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: incident-analyzer
+        ztlab.io/nonroot-enforced: 'true'
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/sh
+        - -c
+        - exec python -m uvicorn main:app --host 0.0.0.0 --port 8080
+        env:
+        - name: LOKI_URL
+          value: http://loki.plg-stack.svc.cluster.local:3100
+        - name: EVIDENCE_STORE_PATH
+          value: /data/evidence.jsonl
+        - name: EVIDENCE_WINDOW_SECONDS
+          value: '300'
+        - name: SMTP_HOST
+          value: mailhog.plg-stack.svc.cluster.local
+        - name: SMTP_PORT
+          value: '1025'
+        - name: SMTP_STARTTLS
+          value: 'false'
+        - name: MAIL_FROM
+          value: incident-analyzer@ztlab.local
+        - name: MAIL_TO
+          value: soc@ztlab.local
+        image: ztlab/incident-analyzer:repair-20261116-2
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: incident-analyzer
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 400m
+            memory: 384Mi
+          requests:
+            cpu: 50m
+            memory: 96Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data
+          name: data
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+      serviceAccount: incident-analyzer
+      serviceAccountName: incident-analyzer
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: incident-analyzer-data

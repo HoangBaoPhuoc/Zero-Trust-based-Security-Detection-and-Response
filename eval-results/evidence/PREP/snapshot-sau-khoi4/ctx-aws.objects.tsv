@@ -1,0 +1,806 @@
+configmaps	kube-system	extension-apiserver-authentication	a156145c-ff6c-4cf2-9066-f45c8b05deb2	26	
+configmaps	kube-system	kube-apiserver-legacy-service-account-token-tracking	43716e99-3ad4-4b30-92a8-758fba7f6c36	33	
+configmaps	kube-system	cluster-dns	de5c6b7f-6be5-4ffd-9b36-a8e92ffd9741	237	
+configmaps	kube-system	local-path-config	e93dfa59-4483-4d4d-b796-7c771c7e181e	272	
+configmaps	kube-system	chart-content-traefik	ef5644da-7ffd-4ec7-910f-dd7db1d50ee5	364	
+configmaps	kube-system	chart-content-traefik-crd	15792eab-4cc7-4279-8094-621cbfb7ffff	365	
+configmaps	default	kube-root-ca.crt	b7175855-cce5-4322-9921-5f48d57dd966	410	
+configmaps	kube-node-lease	kube-root-ca.crt	1b16d330-3d3f-4e14-b92d-7dcf2c3a8875	415	
+configmaps	kube-public	kube-root-ca.crt	65a1aad9-e575-4f8b-add0-742097d34bf6	419	
+configmaps	kube-system	kube-root-ca.crt	38cfb0c1-a540-442d-b804-da6401edcd08	424	
+configmaps	kube-system	coredns	7f2f1700-4c92-4769-9db7-592896f16f5b	745	
+configmaps	crapi	kube-root-ca.crt	e21ed06b-f7f6-4dcb-99e0-1390cdd97dde	1295	
+configmaps	spire	kube-root-ca.crt	51c615bd-86d2-4d80-880e-999c4a8a7dd0	1298	
+configmaps	identity	kube-root-ca.crt	5d32b7ca-dd0a-47f7-91f6-c03272e77263	1301	
+configmaps	monitoring	kube-root-ca.crt	5d5ea530-715e-4bb5-b6a0-2d86afd0b4f1	1306	
+configmaps	plg-stack	kube-root-ca.crt	ef12a681-b2bb-4bf3-93de-92b2846b4447	1310	
+configmaps	gatekeeper-system	kube-root-ca.crt	521b5642-ba1d-4426-8059-25b0963e2f9c	1316	
+configmaps	spire	spire-server-config	6102b943-1824-4322-89fd-25cccfbe927c	1612	
+configmaps	spire	spire-agent-config	ed317799-dbba-46a0-9606-0268c362033f	1613	
+configmaps	spire	spire-bundle	3e046c2a-e982-4c8f-ab64-ecd6d34e907a	1616	
+configmaps	istio-system	kube-root-ca.crt	24c6587b-dcc5-455c-b3ea-f5e0d29edb78	1842	
+configmaps	istio-system	istio	a0e61ef4-680b-4164-99e0-c3616e3e540d	1914	
+configmaps	istio-system	istio-sidecar-injector	d17e6ece-3bac-4354-9524-d3cf3ccdbc47	1915	
+configmaps	plg-stack	istio-ca-root-cert	e0f843c4-7b66-49c1-a277-d98f6b77f871	1954	
+configmaps	crapi	istio-ca-root-cert	793b99be-b047-4257-a687-ae68874c421d	1955	
+configmaps	gatekeeper-system	istio-ca-root-cert	875f38d0-a2ea-487e-81d9-ccef00e8f75c	1956	
+configmaps	istio-system	istio-ca-root-cert	ac87ac10-7ee5-4b8e-83cb-813a4d2d19e2	1957	
+configmaps	kube-system	istio-ca-root-cert	6f91f38d-974a-41f6-ae61-85b0d4b89d70	1958	
+configmaps	monitoring	istio-ca-root-cert	42ce0a9e-fad4-43b6-acbe-cdf38b4645ae	1959	
+configmaps	spire	istio-ca-root-cert	ddc52d43-367b-40c2-b45a-1c98dde05a9a	1960	
+configmaps	default	istio-ca-root-cert	b23ea92d-5d06-4b2a-8ce9-ce79e84711a3	1961	
+configmaps	identity	istio-ca-root-cert	f9c3b7d0-4e1a-41ba-a380-910c17cb9d45	1962	
+configmaps	crapi	crapi-identity-configmap	a57abed4-162f-4d3d-8d08-c861a385affc	2259	
+configmaps	crapi	crapi-community-configmap	45ee5049-659f-4258-8686-91a636483e90	2265	
+configmaps	crapi	crapi-workshop-configmap	c8a9bc9b-77af-4670-a293-dfaaf44d5396	2267	
+configmaps	crapi	crapi-web-configmap	14885558-708a-44ff-8ec6-47d425256fbf	2272	
+configmaps	crapi	postgres-config	3d3fafcb-3d8c-4e44-a86b-76cb7d16b2ee	2274	
+configmaps	crapi	mongodb-config	e430d217-03e8-4dd7-800a-e8e45dfb3370	2275	
+configmaps	crapi	mailhog-configmap	6e50f8dc-d84a-4515-a3bf-bd69a4fca48d	2276	
+configmaps	crapi	opa-config	9478f326-6a76-4889-8653-4d0f30147a03	3776	
+configmaps	crapi	device-revocation-list	5eb0fc1b-175b-4554-9409-b75e6213e8ae	6228	
+configmaps	crapi	waf-crs-exclusions	21456a7d-d729-44e0-8232-429e9a9e2cb2	6288	
+configmaps	crapi	waf-proxy-backend-conf	a2e59098-0536-43d5-a37a-ba78626783fe	6292	
+configmaps	vault	istio-ca-root-cert	15c43d7c-c9c9-4ce0-8bc8-fd6f806d66be	8509	
+configmaps	vault	kube-root-ca.crt	a7bacdc8-5af3-4c81-89b3-395106401557	8510	
+configmaps	vault	vault-config	4bd47a22-5dce-4e05-b318-d2feb64cd5db	8512	
+configmaps	plg-stack	grafana-datasources	591ba657-c2ae-4587-8b7b-314bb2819e4e	8929	
+configmaps	plg-stack	grafana-dashboard-provider	73de294d-0c03-4523-9578-7b35f9977db4	8931	
+configmaps	monitoring	prometheus-config	7e2f5f6f-d7af-45e1-a891-b7ff2ffa5bc5	9221	
+configmaps	plg-stack	loki-config	5673cdee-4fa1-4653-b9f7-5dd0f37421b7	422677	
+configmaps	plg-stack	promtail-config	99958d70-752f-44e9-8e67-e799a781472f	422682	
+configmaps	plg-stack	grafana-alerting	e2638eb4-5331-4d60-833e-bfdf319f5f19	422686	
+configmaps	plg-stack	grafana-dashboards	aed587a8-7074-4b75-a059-cab3c8ea370f	422700	
+configmaps	crapi	opa-policies-crapi	9cc38c73-85ac-4e8f-9f7a-d9e6d95b8cc7	500984	
+configmaps	crapi	opa-jwks-data	e5a373cd-49f9-406a-8dbd-9d88d93e44f6	761020	
+configmaps	crapi	opa-owners-data	c64945f8-f1c1-41bc-874a-48193094f50c	761414	
+configmaps	istio-system	istio-leader	13a352d3-a630-4e5f-9275-ad7d486c8698	761596	
+configmaps	istio-system	istio-namespace-controller-election	b0718761-5390-4634-abf3-6fe4e62ed1b9	761597	
+configmaps	istio-system	istio-gateway-status-leader	46add849-0401-47f3-8c42-d725d6cc04bc	761646	
+endpoints	default	kubernetes	958b35ed-a41d-44b9-89fc-e70f6b10ea95	195	
+endpoints	kube-system	kube-dns	0cf3098c-9f15-4a66-8b4a-41a72c3cf66b	497	
+endpoints	kube-system	traefik	0ee53635-d194-461e-90d7-b7f061776343	662	
+endpoints	kube-system	metrics-server	8a6990e7-a504-44eb-bc68-e4b432cb5af2	671	
+endpoints	gatekeeper-system	gatekeeper-webhook-service	c1d52f16-aba6-41e2-8eb3-7432ec9837e4	1482	
+endpoints	spire	spire-server	bceecf7b-0201-4fe0-8149-671ae42f6b40	1705	
+endpoints	istio-system	istiod	b881dd96-3836-4fcb-8935-a32aac78b823	1970	
+endpoints	crapi	mongodb	97f5d66a-9f67-4fa5-ba41-9374916d0da7	2428	
+endpoints	crapi	crapi-identity-openstack	3bb87060-3e5b-4128-9ee4-d9b9fc142a82	2546	
+endpoints	crapi	postgresdb-openstack	9ce6cf4e-02bd-41a4-bdb2-64ae34d491b2	2580	
+endpoints	crapi	keycloak-openstack	06cdb3b0-f449-41b7-8c15-03f5c0e671cb	2594	
+endpoints	crapi	redis	425f3c73-463a-4117-afdd-7106ff015327	6573	
+endpoints	crapi	crapi-web	632b4c65-a633-4b22-bdcf-356369a5023a	6676	
+endpoints	crapi	opa-service	8983421f-b345-45a7-8723-b1a03664bf06	6861	
+endpoints	crapi	waf	7ff9e1df-c482-4db1-ba28-28c913a04175	8249	
+endpoints	vault	vault	490584e2-05fa-46e5-bf88-36072b6a857d	8616	
+endpoints	crapi	crapi-workshop	220bb783-dc7e-4339-8503-df3b268bdf66	8834	
+endpoints	crapi	crapi-community	599c03bf-c0d7-4a38-8b53-b796537cf9f6	9378	
+endpoints	monitoring	prometheus	40e5a9eb-8f57-4181-b58b-5eb7be6f0083	9385	
+endpoints	plg-stack	loki	529d72f7-72f1-463a-b66f-2a2a70e5481a	422891	
+endpoints	istio-system	istio-ingressgateway	a6085caa-cf53-41ec-aa5c-47892bdfdd82	543119	
+endpoints	crapi	bff	164928a8-51fc-4923-a6fc-1e8259ab7038	545788	
+endpoints	plg-stack	grafana	9a54172c-c4b8-4173-9576-5d554641acf3	549399	
+endpoints	plg-stack	incident-analyzer	b75cbf85-6966-42a8-a862-6fa58dfb2536	549404	
+endpoints	plg-stack	mailhog	d6d5afbd-8c2e-4ac1-a7bf-62a3aa9fed3e	623943	
+namespaces	-	kube-system	21973e2b-50dd-453c-9595-8a57a16f72f4	12	
+namespaces	-	kube-public	abc561e5-0acc-4876-847b-7c09139f721f	25	
+namespaces	-	kube-node-lease	7cb0f9a7-70a4-4a18-85a3-726725eae29e	37	
+namespaces	-	default	ac080e5b-a919-4e0b-ab9f-6acd70ed6ea2	40	
+namespaces	-	spire	1e437923-2e0c-4cfc-b8a0-7080a56ddd2f	1296	
+namespaces	-	identity	ba0b9eb7-466b-492d-b921-fad88c565272	1300	
+namespaces	-	monitoring	e73464b8-6820-4c56-8c5b-a75952647d98	1304	
+namespaces	-	plg-stack	e2d3cd4a-96c7-403f-8f8a-0757582714b4	1307	
+namespaces	-	gatekeeper-system	a0a69b2f-edfd-4be1-9034-a2ab35cd0a70	1314	
+namespaces	-	istio-system	994c1a3a-80eb-4e21-bc6f-9ec1e675bb5d	1841	
+namespaces	-	crapi	d046c9a2-d942-4735-b9e6-8cfa5de12cdc	5821	
+namespaces	-	vault	b4233a4b-f0e6-450c-9d1c-75a5432f71e9	8508	
+nodes	-	ip-10-10-1-12	beff0522-e532-4c03-9c4d-bef7e940fb3d	761460	
+nodes	-	ip-10-10-1-10	df89e925-8d2b-47a6-88f0-09721019b2e8	761562	
+nodes	-	ip-10-10-1-11	06a4f404-d48f-446e-8d5a-531de7360a83	761563	
+persistentvolumeclaims	crapi	mongodb-pvc	4df99d4c-ceeb-4c33-bae3-98e91007833b	2354	
+persistentvolumeclaims	crapi	redis-pvc	c1d016ce-e00e-4bbc-919a-ee081c40c302	2361	
+persistentvolumeclaims	vault	data-vault-0	893a08c0-0102-4f48-ad0d-2d60686214c6	8584	
+persistentvolumeclaims	plg-stack	loki-data-pvc	ce5753ee-38cf-4f7e-9737-8ab0b3da4f1a	8772	
+persistentvolumeclaims	plg-stack	grafana-data-pvc	39018a7a-7eee-462d-adb1-79821a050656	8982	
+persistentvolumeclaims	plg-stack	incident-analyzer-data	1195888d-6930-4f66-98bb-f111f405ba2a	9169	
+persistentvolumeclaims	monitoring	prometheus-data-pvc	3d2ab359-a585-49ff-833d-81d77f5af2d1	9264	
+persistentvolumes	-	pvc-4df99d4c-ceeb-4c33-bae3-98e91007833b	2c8e4821-b3a8-411c-8459-60857eb87aeb	2351	
+persistentvolumes	-	pvc-c1d016ce-e00e-4bbc-919a-ee081c40c302	71a21d03-9932-4818-b92a-d17f3da41631	2358	
+persistentvolumes	-	pvc-893a08c0-0102-4f48-ad0d-2d60686214c6	e5eb303b-0fb9-44e6-bbdc-13c944c764a6	8581	
+persistentvolumes	-	pvc-ce5753ee-38cf-4f7e-9737-8ab0b3da4f1a	7c158aac-bcc0-4b49-9b0f-0eef3310e70d	8769	
+persistentvolumes	-	pvc-39018a7a-7eee-462d-adb1-79821a050656	a9c557c2-323c-4aa5-9f9c-ec6d402c986b	8979	
+persistentvolumes	-	pvc-1195888d-6930-4f66-98bb-f111f405ba2a	e14bb6c7-cf9d-4b44-b468-e16e3a2e1355	9166	
+persistentvolumes	-	pvc-3d2ab359-a585-49ff-833d-81d77f5af2d1	6f9f9c82-0b6e-4ffe-9c76-c3b3bf70a6ea	9261	
+pods	kube-system	local-path-provisioner-6c86858495-cm74p	f0375959-bc87-418d-8899-6739c1c799ff	487	
+pods	kube-system	coredns-6799fbcd5-j2sjr	793bd99b-b661-4b80-b0c7-baada2cb1798	496	
+pods	kube-system	helm-install-traefik-crd-rj8sh	49982473-7693-41fc-b6c8-b5f0ce19878c	632	
+pods	kube-system	helm-install-traefik-pwvpk	e3f3a5b3-a4ea-454e-aa80-07bb2733aa46	639	
+pods	kube-system	svclb-traefik-4c2c9345-csxn2	942321c2-2a66-4fcf-9fc6-9b33e957d49b	649	
+pods	kube-system	traefik-f4564c4f4-l6652	1781d3c4-1c5a-47b9-846a-6fd343d7c0a5	661	
+pods	kube-system	metrics-server-54fd9b65b-zcgcb	121a2f95-c972-4e17-ba2c-a972b54efa29	670	
+pods	kube-system	svclb-traefik-4c2c9345-9vhb7	06308944-dd54-4c01-9b1d-a763ba16b1e2	762	
+pods	kube-system	svclb-traefik-4c2c9345-wn9ct	12c99614-8866-4425-8b1c-164d874bb6c5	772	
+pods	gatekeeper-system	gatekeeper-controller-manager-7bcc8b9f98-c8bvx	8c31886e-8640-4be1-8973-513f3d728f6e	1458	
+pods	gatekeeper-system	gatekeeper-controller-manager-7bcc8b9f98-4h6mp	e3c917aa-a29c-452d-929b-1613e282139c	1470	
+pods	gatekeeper-system	gatekeeper-controller-manager-7bcc8b9f98-5m74p	db542be8-f3cc-4532-aa87-0e2a9f9a88fc	1479	
+pods	gatekeeper-system	gatekeeper-audit-5598947bfd-tjgx9	b538b0d2-5555-4bba-bc6e-6442560d6c57	1512	
+pods	spire	spire-server-7f6b494f74-8v4f5	9ae7b251-e775-40f9-93c9-7ee2a0494390	1701	
+pods	spire	spire-agent-qcjms	9e297ee5-3306-444c-9514-fb1f88b68cd1	1801	
+pods	spire	spire-agent-6shtq	17067835-f1e2-4f5a-82cf-65fe3cd0703d	1806	
+pods	spire	spire-agent-mgwfr	f143629e-7c8f-46ab-84f3-7a2c45e420a2	1808	
+pods	istio-system	istiod-68659fc5b5-qnmmt	b249a67c-6713-42e2-9141-68d60f4971a9	1967	
+pods	istio-system	istio-ingressgateway-74d5cf7c8f-rpskv	781d4e8e-4f85-4350-ac98-8c2a2d1dd58e	2013	
+pods	crapi	mongodb-0	46334a99-3779-44ba-98c4-6acf47d2f201	2424	
+pods	spire	security-healthcheck-29964097-x94qs	ba309928-7ae1-4055-94d5-f06d761ee29c	3548	
+pods	spire	security-healthcheck-29964098-k9449	70582ba0-43d9-49c3-8ef6-c73df97eb808	3651	
+pods	spire	security-healthcheck-29964099-7qk7p	1628a499-c476-460e-b876-7fd4da56bb5f	3750	
+pods	crapi	opa-jwks-fetcher-29964100-grjqb	b7a50477-7c12-4f39-92ac-8ec8c050535a	4034	
+pods	crapi	opa-jwks-fetcher-29964100-gmgsn	76a8a44f-3859-44f4-a786-0e314750fa15	4125	
+pods	crapi	opa-jwks-fetcher-29964105-9mz5g	17907130-0773-47a9-8ade-1222627c9e5f	4690	
+pods	crapi	opa-jwks-fetcher-29964105-fdk6p	5a8b79a3-6d38-43f7-b5f3-7b5b6f7aba7d	4744	
+pods	crapi	opa-jwks-fetcher-29964110-q94ds	c5ca48e1-69ab-43fd-8c91-68a6f935e497	5312	
+pods	crapi	opa-jwks-fetcher-29964110-zbl5n	f1706b60-2d1f-42bc-8a4d-b9f7a88cf400	5366	
+pods	crapi	redis-67bf598c44-f92fl	a2cb27fc-df38-4fa7-a2ae-ad8f5097a062	6562	
+pods	crapi	crapi-web-868b8497b6-p5dn6	9c3fe329-00e1-466d-b863-95c412f886c9	6663	
+pods	crapi	opa-server-978bbdf78-zgvxm	ada630bf-67fb-4470-b770-5536dceafbb4	6725	
+pods	crapi	opa-server-978bbdf78-vqc25	eb0bf5cb-6adf-4388-8eb3-2ac28abfca6b	6775	
+pods	crapi	opa-server-978bbdf78-tzpqw	91317f95-3a6a-4591-be96-356d5aef1e87	6848	
+pods	crapi	waf-64976b9857-cq5jw	096e77c0-e55f-4b09-b45e-b56c8225d9e4	8242	
+pods	vault	vault-0	42776a7d-f845-409f-9493-bf708574bee9	8613	
+pods	crapi	crapi-workshop-75c44897f-w8kpg	33edbbeb-49da-4268-9f9e-a8b09d08a299	8824	
+pods	crapi	crapi-community-5fccf469bb-dvhxq	7be41d07-41bc-4626-bccc-0e07babe941f	9365	
+pods	monitoring	prometheus-69c94b9877-6f9c8	2fd483ab-f94f-415e-b709-d23c33de77a4	9380	
+pods	plg-stack	loki-8458f849cd-d8vkl	d937bf8b-7ade-4efc-9ec9-bf7e2cfb73b5	422889	
+pods	crapi	bff-68d646975b-mtsbl	a6af7673-db55-4c1b-a304-b7f0a394babb	545785	
+pods	plg-stack	promtail-2pp5g	6698e303-078d-4130-ba2b-d0502e3d294a	549340	
+pods	plg-stack	promtail-5qdfq	56b1a203-5f71-42f2-aad6-cf99582cd07e	549342	
+pods	plg-stack	promtail-pv9hl	0f9f49cc-2d01-455c-a3eb-31ccc87a789e	549344	
+pods	plg-stack	grafana-768d69d88-hzb55	79e773a0-90f2-4593-b592-c555438d1de0	549395	
+pods	plg-stack	incident-analyzer-b55b4cf44-hdzd8	aebd193a-a92d-463f-8e53-38b1941aa01c	549401	
+pods	plg-stack	mailhog-66f6f8cb69-r5v94	c8925913-5993-452a-abdc-210d6903999a	623939	
+pods	crapi	opa-jwks-fetcher-29970035-cr6lx	7e6d7516-da72-437f-81e5-c043329d4118	760401	
+pods	crapi	opa-jwks-fetcher-29970040-9d8nw	e6c33b0b-8653-4a8e-8c1a-74b6cafbaa05	761049	
+pods	crapi	posture-agent-29970042-bh4p8	d385eae7-a9b4-4871-bcff-61f24930dbbe	761276	
+pods	spire	security-healthcheck-29970043-qgvbj	b5b994b5-3591-4e52-a20d-eec24f22f158	761399	
+pods	crapi	posture-agent-29970044-d8ll8	8cd1f606-f152-4fd4-a366-c83811e212e1	761513	
+pods	spire	security-healthcheck-29970044-zkxxw	8c30997c-a535-4115-a774-f28e43e3ef6b	761528	
+pods	spire	security-healthcheck-29970045-mpdp5	d997eb42-037e-4031-b5f7-c0af5f13a85d	761661	
+pods	crapi	opa-jwks-fetcher-29970045-fqb26	0ac3581e-6b53-4d86-80d1-25b52c1d17b3	761674	
+resourcequotas	gatekeeper-system	gatekeeper-critical-pods	53288669-bfe9-4104-b358-310495ac2575	1418	
+secrets	kube-system	k3s-serving	16c1d3af-7180-42e9-a9ea-1edb62ff404a	215	
+secrets	kube-system	ip-10-10-1-10.node-password.k3s	1f439558-7e58-4ddf-bfe4-788490686ff3	294	
+secrets	kube-system	chart-values-traefik-crd	d3a8677d-6475-46ff-bf35-ebff4c84e4a0	361	
+secrets	kube-system	chart-values-traefik	cf72f933-3bcc-4242-ae30-03c608a07786	362	
+secrets	kube-system	sh.helm.release.v1.traefik-crd.v1	f55ab7e5-a5f2-4bc0-9496-011b4428e295	543	
+secrets	kube-system	sh.helm.release.v1.traefik.v1	f143814b-2f69-4ded-b771-1a0670dbec34	613	
+secrets	kube-system	ip-10-10-1-11.node-password.k3s	150a1897-4462-465f-9a5e-65029f9625c5	686	
+secrets	kube-system	ip-10-10-1-12.node-password.k3s	2d908d32-dd42-49a8-986f-45274b31c9d2	687	
+secrets	gatekeeper-system	gatekeeper-webhook-server-cert	1ceb48bf-5da4-49e1-a30d-b299d53b1668	1464	
+secrets	spire	spire-upstream-ca	e4728cfa-bfbf-4c79-b6f7-be34ee33709e	1600	
+secrets	istio-system	istio-ca-secret	391d1127-8fa4-4374-853e-a6e00333cbc4	1946	
+secrets	crapi	device-ca-cert	a1e60566-f471-477a-8f87-fdaad6fa4ae7	2079	
+secrets	istio-system	edge-gateway-tls	2a604db0-54b8-436c-819c-eb30f0f46f98	2081	
+secrets	crapi	crapi-jwt-key	e8ab79ce-21cd-4b3b-af57-57338d3c6c5b	2254	
+secrets	crapi	redis-auth	1f27a188-2677-447a-9596-e776f1f737cd	2306	
+secrets	crapi	bff-secret	4dbc6af1-3f09-4de7-b578-bf60e0f29ed7	6236	
+secrets	vault	vault-unseal-keys	ca44b9ab-e136-4dda-b537-938b5d8f10e2	8632	
+secrets	plg-stack	grafana-smtp-secret	c8e6e501-fa3a-4321-884d-729de003c827	8921	
+secrets	plg-stack	grafana-admin-secret	a0e37f38-f4ac-452c-95cf-44632c15b76e	8923	
+serviceaccounts	kube-system	pvc-protection-controller	f2cc86b3-d1ec-44f7-8a92-226007eb3c1a	227	
+serviceaccounts	kube-system	daemon-set-controller	ee94cc48-5a84-4863-995b-23ff083845d5	228	
+serviceaccounts	kube-system	replicaset-controller	43727802-261c-4f4d-b1e4-6e249bf3d5e1	229	
+serviceaccounts	kube-system	horizontal-pod-autoscaler	8b051dc9-569c-4807-87e6-cfd9ca9374e3	230	
+serviceaccounts	kube-system	certificate-controller	446cfdec-a43c-4f61-b3a0-20aba5cacb2c	231	
+serviceaccounts	kube-system	endpoint-controller	d834be70-6100-4eb5-8967-a9bf21da6be8	232	
+serviceaccounts	kube-system	pv-protection-controller	6ff5e492-709e-4879-89cd-a4b3fbb597e1	233	
+serviceaccounts	kube-system	resourcequota-controller	e0d5dd81-376c-4484-b92e-514279bc709d	235	
+serviceaccounts	kube-system	disruption-controller	cc0fa015-aeb7-424f-97f2-5ae17b33190e	236	
+serviceaccounts	kube-system	statefulset-controller	1c7b0ac3-5f39-4cd0-b606-c0446aa37766	238	
+serviceaccounts	kube-system	token-cleaner	df4010df-f086-4a81-a265-3ba1308e10b0	239	
+serviceaccounts	kube-system	clusterrole-aggregation-controller	88eebb45-416d-41d3-9d03-fcb3be73ce5a	240	
+serviceaccounts	kube-system	root-ca-cert-publisher	3c1b1825-aa66-4574-ad71-63b515fa4118	242	
+serviceaccounts	kube-system	pod-garbage-collector	70673a0a-1add-40d0-8d24-8e9c9d84c10a	243	
+serviceaccounts	kube-system	generic-garbage-collector	68d0f7ac-996e-45bc-a83c-862fa3a6bbec	244	
+serviceaccounts	kube-system	coredns	29da0d38-c479-43d4-993d-9d9e18e7f3ea	255	
+serviceaccounts	kube-system	job-controller	c599d4a3-c166-42c1-9105-a196ddeb5e72	265	
+serviceaccounts	kube-system	local-path-provisioner-service-account	0c69df10-5e74-4bdf-ab84-5b5b040f83ed	267	
+serviceaccounts	kube-system	deployment-controller	6b88aadb-0e86-4091-b4b5-33a315cebb0f	289	
+serviceaccounts	kube-system	legacy-service-account-token-cleaner	c43df45b-7f9e-499a-b5d3-169d5fa2bd17	296	
+serviceaccounts	kube-system	expand-controller	83e39b48-ec6f-4a18-8ceb-35fca0b03dd0	298	
+serviceaccounts	kube-system	endpointslicemirroring-controller	1bcf6dac-5030-48c8-8d91-6b52e9e14970	301	
+serviceaccounts	kube-system	metrics-server	c1316381-15d5-4b14-893e-4200b9968891	304	
+serviceaccounts	kube-system	replication-controller	0ead82ac-8d60-47d5-a12f-a15ea82fe348	306	
+serviceaccounts	kube-system	cronjob-controller	512f4ff8-ddd4-4dd3-a293-4afa008e235f	309	
+serviceaccounts	kube-system	persistent-volume-binder	9ed24428-af54-4cee-b1bc-df47274e9fd1	311	
+serviceaccounts	kube-system	svclb	0b72c036-496e-420d-a27f-b372d6dd8df7	316	
+serviceaccounts	kube-system	attachdetach-controller	4e7a3b57-f8a2-499e-8b73-63ab6e2820f6	317	
+serviceaccounts	kube-system	node-controller	9d74b755-c187-4a37-a056-8bf9c21e26c8	322	
+serviceaccounts	kube-system	endpointslice-controller	85545187-6833-4e05-af24-16a1b4652d17	327	
+serviceaccounts	kube-system	namespace-controller	6ff1fb95-2a68-4eeb-a8e2-437c6e646874	329	
+serviceaccounts	kube-system	helm-traefik	c328570c-67d3-4dc7-ac73-0de02c6dca61	366	
+serviceaccounts	kube-system	helm-traefik-crd	96e22f53-5fe6-4fa5-b974-45ef39318684	367	
+serviceaccounts	kube-system	ttl-after-finished-controller	ac1fb87f-9cf1-4d2f-a942-7a08424340f4	385	
+serviceaccounts	kube-system	service-account-controller	98d7fc3a-6632-43dc-9e1f-380c819c2963	386	
+serviceaccounts	kube-system	ttl-controller	aa3eea68-ed3e-45bd-910c-363766588629	387	
+serviceaccounts	kube-system	ephemeral-volume-controller	fba0c3e7-32bb-40ad-a055-a00e17f910ee	388	
+serviceaccounts	default	default	4dc49dcf-2b99-4890-b3eb-22a2b6d9b505	416	
+serviceaccounts	kube-node-lease	default	8bd2f20b-d577-4cac-929e-8b6707cf250b	421	
+serviceaccounts	kube-public	default	08a8b06f-5c91-4046-b91c-d648af911c13	423	
+serviceaccounts	kube-system	default	fd343f32-8c57-4ddc-b268-88ce73abc94d	427	
+serviceaccounts	kube-system	traefik	a14ed675-5056-4c4d-be24-71df909164a0	584	
+serviceaccounts	crapi	default	18b38d0d-1160-41c9-822b-92d2c4202f4d	1294	
+serviceaccounts	spire	default	ef1f76d9-66ba-4643-a8d8-91fca98fdb5d	1297	
+serviceaccounts	identity	default	77fabb22-2ff1-4ad9-b80a-b07906c707da	1302	
+serviceaccounts	monitoring	default	0af21804-2ce2-41ca-9e15-d8965a10f2dd	1305	
+serviceaccounts	plg-stack	default	ee0f2915-6145-4bb4-8151-4bcfc461f500	1309	
+serviceaccounts	gatekeeper-system	default	ae181e3b-ee88-4416-a4ba-099e73f5ea20	1315	
+serviceaccounts	gatekeeper-system	gatekeeper-admin	a19af8de-ddd7-48f5-8869-ec1200f519c7	1378	
+serviceaccounts	spire	spire-server	bfa5425c-bfd4-4aa6-b256-10a0fa590986	1603	
+serviceaccounts	spire	spire-agent	697e99d7-d3ff-49ac-ae3b-ccc42aad9ad9	1604	
+serviceaccounts	istio-system	default	4df5be34-93b0-48ed-85b3-1374fc3349e9	1843	
+serviceaccounts	istio-system	istio-reader-service-account	c2011bbd-c316-4cf9-9def-08d736d78871	1898	
+serviceaccounts	istio-system	istiod	fbda92d7-dd5c-4d48-ab99-c7c8a7d2038d	1904	
+serviceaccounts	istio-system	istio-ingressgateway-service-account	7869081b-af32-4049-b663-80406db3e137	1975	
+serviceaccounts	spire	security-healthcheck	05f5d218-2485-41d6-aa93-10a1133c8c7d	2203	
+serviceaccounts	crapi	crapi-web	b6521c12-b429-44c1-b595-2fbb67258801	2435	
+serviceaccounts	crapi	crapi-community	bbdbe5a5-6b99-4982-a485-9d51b02403c4	2436	
+serviceaccounts	crapi	crapi-workshop	231b81bd-ccfd-45e1-992d-ecd98276fa8e	2441	
+serviceaccounts	crapi	posture-agent	a93777f8-2668-430a-82b6-2d10185dd4f6	3625	
+serviceaccounts	crapi	opa	280f6c70-fddc-46e9-929b-1f082cc34846	3786	
+serviceaccounts	crapi	opa-jwks-fetcher	9aea9d09-91b8-4905-a7f7-0a904e0db4a8	3877	
+serviceaccounts	crapi	bff	2faaedc8-08cc-48e2-b76a-bea44a6ee0b7	6231	
+serviceaccounts	crapi	waf	954c0a6c-23cc-4907-b92a-eebe5ccb6182	6285	
+serviceaccounts	vault	default	786945e4-904c-4288-bf87-6cfb4fc4920c	8511	
+serviceaccounts	vault	vault	82d89c54-f54e-413f-83af-36f7b2caf708	8540	
+serviceaccounts	plg-stack	promtail	9e96a130-c300-451a-bde6-aad767bf12d0	9054	
+serviceaccounts	plg-stack	incident-analyzer	eadbde83-8ae6-4574-a7aa-95f44b1d6e54	9113	
+serviceaccounts	monitoring	prometheus	aed02afd-80c2-4a2d-9622-82d638139fd9	9223	
+services	default	kubernetes	c60bbd7c-27dc-4538-993c-f89103c03df7	193	
+services	kube-system	kube-dns	3d1c9113-4e9c-4630-8a97-06a092a83319	261	
+services	kube-system	metrics-server	ba15cd77-5d83-473e-9652-53fb4d5815b2	314	
+services	kube-system	traefik	4c2c9345-f88a-4696-8597-b3bf1af1256b	774	
+services	gatekeeper-system	gatekeeper-webhook-service	e45dce42-1a2f-438b-aa63-920674478879	1388	
+services	spire	spire-server	a4944646-d0fb-4921-8ee4-bfc886c9fb2a	1637	
+services	istio-system	istiod	3ecefb04-b239-4588-8539-dbd24ea932a5	1939	
+services	istio-system	istio-ingressgateway	7af49fb0-c045-47e9-8f61-7b33b158cbd7	1996	
+services	crapi	mongodb	3831f4ce-31b6-49a6-b60f-a37960dda4e2	2303	
+services	crapi	redis	57c7eb41-88d4-4ffb-903d-8cb30eed473d	2339	
+services	crapi	crapi-web	693ba65f-90f7-4ae3-b086-fa83ee7f48c2	2459	
+services	crapi	crapi-community	083e0078-4234-4d1a-a940-f6a34ddd1293	2489	
+services	crapi	crapi-workshop	495ecbe4-a25d-4704-9162-de08ff8f489c	2524	
+services	crapi	crapi-identity-openstack	3f2c87d4-ef1a-44dc-b5a2-846f65edec02	2535	
+services	crapi	postgresdb-openstack	c1886e89-c37e-418b-9784-d182e58c6a42	2574	
+services	crapi	keycloak-openstack	67a66bf0-82e8-4fc3-9ade-9158caf0e1a1	2593	
+services	crapi	opa-service	97b1acbc-af20-47ce-84ac-2484ee3c2266	3828	
+services	crapi	bff	0953fe75-62ac-436a-bc38-65e1f21a6a4f	6262	
+services	crapi	waf	f20f826e-4398-47d9-92b2-3786bf5d11d0	6315	
+services	vault	vault	01cb44ff-3078-44ae-82f0-8f044f0c1de6	8534	
+services	plg-stack	loki	13a04a00-1a35-4899-848d-6cb8294f426d	8748	
+services	plg-stack	grafana	ccd2b1d2-a2c1-4c17-9b77-6103207dce20	8965	
+services	plg-stack	incident-analyzer	772cf721-3b3d-4f2e-8a7c-05c5dbdc90ed	9138	
+services	plg-stack	mailhog	868632f1-42d5-4122-9a9e-0cdf56fd7812	9159	
+services	monitoring	prometheus	493bd975-4b8b-473a-9f51-6b05ba7289d3	9250	
+mutatingwebhookconfigurations.admissionregistration.k8s.io	-	gatekeeper-mutating-webhook-configuration	5c944e6e-4107-4f7e-9fa1-418d3fc157b6	1466	2
+mutatingwebhookconfigurations.admissionregistration.k8s.io	-	istio-revision-tag-default	35bb92d6-c20f-44d7-a53e-f875017128b9	2036	1
+mutatingwebhookconfigurations.admissionregistration.k8s.io	-	istio-sidecar-injector	a5637e7d-29b2-4dd9-a7f8-c6a69a5e98f8	6483	7
+validatingwebhookconfigurations.admissionregistration.k8s.io	-	gatekeeper-validating-webhook-configuration	2ff91e97-12b6-454c-9290-74aacc9c067e	1465	2
+validatingwebhookconfigurations.admissionregistration.k8s.io	-	istiod-default-validator	c88ff6d3-7a2a-4453-8c7b-016221b87dd7	2038	2
+validatingwebhookconfigurations.admissionregistration.k8s.io	-	istio-validator-istio-system	65da64a0-b691-41b3-a2b5-e5fa18ab991c	6405	7
+customresourcedefinitions.apiextensions.k8s.io	-	addons.k3s.cattle.io	364d7db7-d720-448c-9515-28d5edf06647	200	1
+customresourcedefinitions.apiextensions.k8s.io	-	etcdsnapshotfiles.k3s.cattle.io	429e8192-370a-4580-a4be-56bffee0d609	203	1
+customresourcedefinitions.apiextensions.k8s.io	-	helmcharts.helm.cattle.io	422494e3-9408-4095-8082-a14ed2d36e57	207	1
+customresourcedefinitions.apiextensions.k8s.io	-	helmchartconfigs.helm.cattle.io	bc7d7f14-fef5-4aa7-8f2f-d610241acb64	210	1
+customresourcedefinitions.apiextensions.k8s.io	-	traefikservices.traefik.containo.us	5d83740f-1b66-4e0e-b93e-829a09d28113	536	1
+customresourcedefinitions.apiextensions.k8s.io	-	serverstransporttcps.traefik.io	85621036-9174-4889-98e5-61a8fa2cb8f4	539	1
+customresourcedefinitions.apiextensions.k8s.io	-	middlewaretcps.traefik.containo.us	56d19ee5-269d-4041-a58e-8522fd601eba	540	1
+customresourcedefinitions.apiextensions.k8s.io	-	serverstransports.traefik.io	504a975d-3ac4-4a75-b9ea-05084092826c	541	1
+customresourcedefinitions.apiextensions.k8s.io	-	middlewares.traefik.containo.us	6d217ce4-e91c-47b4-a30a-2a4b386fe49f	544	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressrouteudps.traefik.containo.us	da768044-6f86-4b4d-ac2f-3ffc84e74b77	546	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressroutes.traefik.containo.us	0d3e65bd-b825-4a6b-bbbd-5876e43b60a6	549	1
+customresourcedefinitions.apiextensions.k8s.io	-	serverstransports.traefik.containo.us	8d458353-891b-4109-b44b-72112650bdf4	551	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressroutetcps.traefik.containo.us	8ec17cfa-86ba-4455-afb0-247f5d81ff70	553	1
+customresourcedefinitions.apiextensions.k8s.io	-	tlsstores.traefik.containo.us	545649b6-925a-4312-b366-e4bae16ffeb0	555	1
+customresourcedefinitions.apiextensions.k8s.io	-	traefikservices.traefik.io	586a8932-e073-4b30-ad8a-4b2b3f7aefce	558	1
+customresourcedefinitions.apiextensions.k8s.io	-	tlsstores.traefik.io	68bfa2b9-fdd0-440b-9aea-53f88be783ec	559	1
+customresourcedefinitions.apiextensions.k8s.io	-	tlsoptions.traefik.io	8c5a9900-13a5-4004-9279-98ab6c9c937f	564	1
+customresourcedefinitions.apiextensions.k8s.io	-	tlsoptions.traefik.containo.us	208cb193-9626-4f42-a0fd-9e325734709d	566	1
+customresourcedefinitions.apiextensions.k8s.io	-	middlewaretcps.traefik.io	895db4b5-d5b3-415e-9d20-9d25a243b328	567	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressroutetcps.traefik.io	5f62eebf-48e6-45fb-98a3-0380b945a935	569	1
+customresourcedefinitions.apiextensions.k8s.io	-	middlewares.traefik.io	93277b3c-b96b-48a7-ae53-4d53d682b7a1	571	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressroutes.traefik.io	a11131a4-4d00-4c79-9c29-17a3a4962388	573	1
+customresourcedefinitions.apiextensions.k8s.io	-	ingressrouteudps.traefik.io	5ab3157a-134a-41f1-b04d-06c342b6c165	574	1
+customresourcedefinitions.apiextensions.k8s.io	-	assign.mutations.gatekeeper.sh	e5d1fb00-626e-4a0f-8d65-bfc7afe1f681	1325	1
+customresourcedefinitions.apiextensions.k8s.io	-	assignimage.mutations.gatekeeper.sh	3d83e1ec-5856-4fd5-b848-bc98a5ea0229	1329	1
+customresourcedefinitions.apiextensions.k8s.io	-	assignmetadata.mutations.gatekeeper.sh	4493b159-c840-4410-aa79-a2c3f1c3b19c	1332	1
+customresourcedefinitions.apiextensions.k8s.io	-	configs.config.gatekeeper.sh	2cffe9fc-0793-4a77-b3a5-4799b8e062cc	1336	1
+customresourcedefinitions.apiextensions.k8s.io	-	constraintpodstatuses.status.gatekeeper.sh	a2525dea-eae9-49b6-a255-7e4ad763909b	1341	1
+customresourcedefinitions.apiextensions.k8s.io	-	constrainttemplatepodstatuses.status.gatekeeper.sh	b9411551-c9ca-4003-b6ea-7ac17136f412	1344	1
+customresourcedefinitions.apiextensions.k8s.io	-	constrainttemplates.templates.gatekeeper.sh	ad9fa634-fce0-4f70-8fb2-2e938273f858	1352	1
+customresourcedefinitions.apiextensions.k8s.io	-	expansiontemplate.expansion.gatekeeper.sh	5691c07d-0cf0-403a-9acf-9295601ed851	1357	1
+customresourcedefinitions.apiextensions.k8s.io	-	expansiontemplatepodstatuses.status.gatekeeper.sh	1e188783-70dc-4a1a-a841-53059ed37d41	1360	1
+customresourcedefinitions.apiextensions.k8s.io	-	modifyset.mutations.gatekeeper.sh	706dc27f-7faf-4bc6-9a1b-0db93057f0be	1363	1
+customresourcedefinitions.apiextensions.k8s.io	-	mutatorpodstatuses.status.gatekeeper.sh	8c3a2abf-5bbd-4f67-bdf2-d05475ab7c6a	1366	1
+customresourcedefinitions.apiextensions.k8s.io	-	providers.externaldata.gatekeeper.sh	46fd2ebe-05a9-4b89-af29-27abdc6ad451	1371	1
+customresourcedefinitions.apiextensions.k8s.io	-	syncsets.syncset.gatekeeper.sh	7243ebf5-f0e5-4cdb-8f93-fdecf5f94ead	1376	1
+customresourcedefinitions.apiextensions.k8s.io	-	ztlabrequirenonroot.constraints.gatekeeper.sh	c026c4ed-e069-4176-900e-af41742698ec	1524	1
+customresourcedefinitions.apiextensions.k8s.io	-	ztlabrequireimagepolicy.constraints.gatekeeper.sh	b4dbd73c-a886-4d92-a4c2-369a75cb0804	1548	1
+customresourcedefinitions.apiextensions.k8s.io	-	authorizationpolicies.security.istio.io	f8b75225-fe99-4e26-8ba8-ef697616fb34	1848	1
+customresourcedefinitions.apiextensions.k8s.io	-	destinationrules.networking.istio.io	19774713-f56f-440c-af5c-a3161a36d16c	1854	1
+customresourcedefinitions.apiextensions.k8s.io	-	envoyfilters.networking.istio.io	6ba47c58-4697-4430-85ab-f62606d2f4ac	1858	1
+customresourcedefinitions.apiextensions.k8s.io	-	gateways.networking.istio.io	d3d973f9-c24e-445c-a35f-47c99e284a39	1861	1
+customresourcedefinitions.apiextensions.k8s.io	-	peerauthentications.security.istio.io	4b589c85-dbaa-42cc-8a3f-b43f008e9b6e	1864	1
+customresourcedefinitions.apiextensions.k8s.io	-	proxyconfigs.networking.istio.io	61d7b2ba-cea9-4038-b791-8ba9d985efe4	1867	1
+customresourcedefinitions.apiextensions.k8s.io	-	requestauthentications.security.istio.io	9925a125-7b69-46ab-b505-4d7389d6d6df	1870	1
+customresourcedefinitions.apiextensions.k8s.io	-	serviceentries.networking.istio.io	b444126e-44a4-4e3d-8623-91c905d3e5ed	1874	1
+customresourcedefinitions.apiextensions.k8s.io	-	sidecars.networking.istio.io	cbe916f0-6593-473c-9f23-b40a088cbbd2	1877	1
+customresourcedefinitions.apiextensions.k8s.io	-	telemetries.telemetry.istio.io	85a2a323-70b8-4301-b847-7eb8e39448bc	1882	1
+customresourcedefinitions.apiextensions.k8s.io	-	virtualservices.networking.istio.io	5e3242e3-aa14-4cae-a5fe-7a038738de70	1886	1
+customresourcedefinitions.apiextensions.k8s.io	-	wasmplugins.extensions.istio.io	f81a982e-2a9e-4540-99b8-ace971251186	1890	1
+customresourcedefinitions.apiextensions.k8s.io	-	workloadentries.networking.istio.io	4d5a213e-28f4-40e9-b715-ddb1de80ec82	1893	1
+customresourcedefinitions.apiextensions.k8s.io	-	workloadgroups.networking.istio.io	a4982ca2-7503-4d71-8b79-b9858b72f228	1897	1
+apiservices.apiregistration.k8s.io	-	v1.apps	43f147aa-78dd-4a61-870b-55da08827925	7	
+apiservices.apiregistration.k8s.io	-	v1.	88702003-554b-463b-9960-20c8c6675818	8	
+apiservices.apiregistration.k8s.io	-	v1.authentication.k8s.io	03682a86-7246-441c-8634-6f6aacf667a5	9	
+apiservices.apiregistration.k8s.io	-	v1.admissionregistration.k8s.io	53d36284-3dcb-46ef-9925-86bd9fcf3d1b	10	
+apiservices.apiregistration.k8s.io	-	v1.apiextensions.k8s.io	6ac99664-41fe-4c1c-b536-431e30eb0a98	11	
+apiservices.apiregistration.k8s.io	-	v1.batch	bdd6e4d1-922c-4e95-a3a8-0124768ab291	14	
+apiservices.apiregistration.k8s.io	-	v1.authorization.k8s.io	816770e6-c237-4608-88b5-bf3316ccd09f	15	
+apiservices.apiregistration.k8s.io	-	v1.certificates.k8s.io	ab2834ad-da4f-4777-980a-f1e9a8b9f9e7	16	
+apiservices.apiregistration.k8s.io	-	v1.autoscaling	25ebe989-c761-483e-b539-b57e68fb6f59	17	
+apiservices.apiregistration.k8s.io	-	v2.autoscaling	059f9dd8-9b1a-4849-88b9-c918be4b73e0	18	
+apiservices.apiregistration.k8s.io	-	v1.flowcontrol.apiserver.k8s.io	03d0fa9f-65a2-4624-b32b-47820ce58f38	20	
+apiservices.apiregistration.k8s.io	-	v1beta3.flowcontrol.apiserver.k8s.io	e37ae432-eb64-49a5-b6c6-291e184f41df	21	
+apiservices.apiregistration.k8s.io	-	v1.coordination.k8s.io	86fd3f37-f571-491b-b9d0-6263d2786dc9	22	
+apiservices.apiregistration.k8s.io	-	v1.discovery.k8s.io	794153a8-6f37-4c2b-ba78-c351ca78b2e1	23	
+apiservices.apiregistration.k8s.io	-	v1.events.k8s.io	45938126-1fe4-46b3-b634-20f879acc5f8	24	
+apiservices.apiregistration.k8s.io	-	v1.rbac.authorization.k8s.io	eef0c74e-6bde-49d3-869d-6dee1ee585b6	28	
+apiservices.apiregistration.k8s.io	-	v1.scheduling.k8s.io	273eca65-1340-4590-9939-cf1a0b4a1815	29	
+apiservices.apiregistration.k8s.io	-	v1.networking.k8s.io	dc199e39-caff-482e-98ba-0f4657584f2e	30	
+apiservices.apiregistration.k8s.io	-	v1.node.k8s.io	5cf689a3-2c9d-4971-85b6-a35f9728126c	31	
+apiservices.apiregistration.k8s.io	-	v1.policy	84d7948b-2048-4d53-ab69-0e69b96072e5	32	
+apiservices.apiregistration.k8s.io	-	v1.storage.k8s.io	2f5536c7-3dca-46fb-8479-d288cd39dfe1	36	
+apiservices.apiregistration.k8s.io	-	v1.k3s.cattle.io	fea36532-8aeb-41a6-8a2a-91d6adaca485	198	
+apiservices.apiregistration.k8s.io	-	v1.helm.cattle.io	ab8d4298-500f-4c05-9bd1-c843c058f6de	205	
+apiservices.apiregistration.k8s.io	-	v1alpha1.traefik.containo.us	fe376bd7-f299-42c3-8efd-77a82a9e5737	516	
+apiservices.apiregistration.k8s.io	-	v1alpha1.traefik.io	ad295c20-bfde-4d7c-b1b3-5b93723cf7f1	530	
+apiservices.apiregistration.k8s.io	-	v1beta1.metrics.k8s.io	bd3351d1-9751-4770-b487-c88d7f3cb74d	675	
+apiservices.apiregistration.k8s.io	-	v1beta1.mutations.gatekeeper.sh	06be97b6-91f0-4551-a12a-e957d6a06bf3	1321	
+apiservices.apiregistration.k8s.io	-	v1alpha1.mutations.gatekeeper.sh	526f5fb8-36bb-4eda-9f5d-63847a99ce70	1322	
+apiservices.apiregistration.k8s.io	-	v1.mutations.gatekeeper.sh	81b525d4-ea98-45d9-8670-beb425f4d8a1	1323	
+apiservices.apiregistration.k8s.io	-	v1alpha1.config.gatekeeper.sh	b8597b03-cbf5-4864-b307-c4c93deeef3b	1334	
+apiservices.apiregistration.k8s.io	-	v1beta1.status.gatekeeper.sh	ea1fd9e9-03e5-448b-95cc-3d33636fffb6	1339	
+apiservices.apiregistration.k8s.io	-	v1.templates.gatekeeper.sh	ee71dd6d-6f40-4cfa-9731-5fdec5f04c41	1348	
+apiservices.apiregistration.k8s.io	-	v1beta1.templates.gatekeeper.sh	09d1a055-2d03-4556-8fe0-a90f3e0cf39d	1349	
+apiservices.apiregistration.k8s.io	-	v1alpha1.templates.gatekeeper.sh	55c7ac2e-3a89-4b7e-9276-2e76d56b47ab	1350	
+apiservices.apiregistration.k8s.io	-	v1beta1.expansion.gatekeeper.sh	6f29b8a4-eff9-4367-ba4f-8f7c37f2be93	1354	
+apiservices.apiregistration.k8s.io	-	v1alpha1.expansion.gatekeeper.sh	435de31d-4b27-4511-9089-c1868e8b6ec4	1355	
+apiservices.apiregistration.k8s.io	-	v1alpha1.externaldata.gatekeeper.sh	f3a40059-eed1-4eb6-996b-0c6c333a1d7b	1368	
+apiservices.apiregistration.k8s.io	-	v1beta1.externaldata.gatekeeper.sh	e533691e-25ba-4f93-82ef-fabe14ac41d3	1369	
+apiservices.apiregistration.k8s.io	-	v1alpha1.syncset.gatekeeper.sh	d2f8bd9e-8dcb-453a-8b0c-89ddefde3b20	1374	
+apiservices.apiregistration.k8s.io	-	v1beta1.constraints.gatekeeper.sh	8bf4abeb-a87a-4b70-97dd-da9ce121a498	1523	
+apiservices.apiregistration.k8s.io	-	v1alpha1.constraints.gatekeeper.sh	bf427733-9bed-4768-89ae-7eee53effa40	1527	
+apiservices.apiregistration.k8s.io	-	v1.security.istio.io	c0d75abb-61f7-4b2a-8517-51ac772b5121	1845	
+apiservices.apiregistration.k8s.io	-	v1beta1.security.istio.io	a218f198-aeaf-4e78-bb4f-bbc13d6b9f89	1847	
+apiservices.apiregistration.k8s.io	-	v1alpha3.networking.istio.io	2ef83ea9-b2d8-41ec-874e-94ff215f30f5	1850	
+apiservices.apiregistration.k8s.io	-	v1.networking.istio.io	a49a9e0c-19a2-4c59-9888-ee3663bd5dd5	1851	
+apiservices.apiregistration.k8s.io	-	v1beta1.networking.istio.io	4e39cf6d-aac1-416b-8202-5a25a42804b1	1852	
+apiservices.apiregistration.k8s.io	-	v1alpha1.telemetry.istio.io	37916ab4-59eb-4acc-842d-8784b4260180	1879	
+apiservices.apiregistration.k8s.io	-	v1.telemetry.istio.io	70b11201-a9ef-4351-b81a-2db75bf3f257	1881	
+apiservices.apiregistration.k8s.io	-	v1alpha1.extensions.istio.io	6f555029-8c41-48c0-8607-2e5a9806899c	1889	
+controllerrevisions.apps	kube-system	svclb-traefik-4c2c9345-74c94585d6	dbd85aec-1a28-49ff-8c29-50e928258d7b	608	
+controllerrevisions.apps	spire	spire-agent-74c4bf5c7d	5f3ccf0f-9f7f-45db-bcf4-216c0f5687d6	1683	
+controllerrevisions.apps	spire	spire-agent-76f6cf5df4	bc27c714-2707-4207-8130-d0ba816f3e4a	1711	
+controllerrevisions.apps	crapi	mongodb-76bcd845ff	f7d8838c-d3c1-4bc6-ad0c-aefe805a2c57	2287	
+controllerrevisions.apps	vault	vault-6c7df476	69fb3011-4669-4260-bd8a-3a703a79959c	8515	
+controllerrevisions.apps	plg-stack	promtail-67449d9fb8	39f96962-34fb-48c8-add3-5f245619fdae	9061	
+controllerrevisions.apps	plg-stack	promtail-85f9cfccbc	f12e0b8d-fc48-43d2-a966-f22d32db9e87	548809	
+controllerrevisions.apps	plg-stack	promtail-68d854b564	56a85c1b-7482-4de2-bdd3-d55317c0afc3	549311	
+daemonsets.apps	kube-system	svclb-traefik-4c2c9345	8ae135cd-ea10-4052-8450-5f5be3917137	773	1
+daemonsets.apps	spire	spire-agent	90a08bc8-c680-4fc4-8386-dfd01e15d433	1809	2
+daemonsets.apps	plg-stack	promtail	34ccdb6b-65a0-4687-b7fb-8a2938f28333	549345	8
+deployments.apps	kube-system	local-path-provisioner	3fac9e8c-b09f-4ce9-93f6-df4b46859042	489	1
+deployments.apps	kube-system	coredns	5f205eb4-7aaa-433b-b98d-39f190a3c56a	500	1
+deployments.apps	kube-system	traefik	ed541657-6e2c-4077-b132-ed00b8cbfaea	665	1
+deployments.apps	kube-system	metrics-server	394a54a3-b68d-4713-a739-da2ffcdf3d71	674	1
+deployments.apps	gatekeeper-system	gatekeeper-controller-manager	811e780d-c6d8-4191-bb24-f2aadca087c1	1484	1
+deployments.apps	gatekeeper-system	gatekeeper-audit	5432c798-8989-4913-be09-faf926a68fcb	1514	1
+deployments.apps	spire	spire-server	651941d4-9ad7-4f12-a614-38524e7ed3f4	1704	2
+deployments.apps	istio-system	istiod	f7096ae6-98da-4b1d-b672-367e74ee8f77	1971	1
+deployments.apps	crapi	redis	0d09f936-1279-43ec-ba16-28cc4cad6fd4	6576	2
+deployments.apps	crapi	crapi-web	f83edefd-9560-4b82-a3f1-d96e829cfc05	6677	2
+deployments.apps	crapi	opa-server	8ba0e54c-dbd3-460e-882d-833f6fac72bd	6865	2
+deployments.apps	crapi	waf	21320674-a6bb-4ee9-a1a0-2f095bc0d9e6	8257	2
+deployments.apps	crapi	crapi-workshop	82746107-3563-4d4f-bde9-a7b33ffe38cf	8838	3
+deployments.apps	crapi	crapi-community	cec80139-70e2-4ba2-9121-0ea7a65e97be	9381	3
+deployments.apps	monitoring	prometheus	42dc613d-1942-45e6-bb9f-656657b14086	9384	1
+deployments.apps	plg-stack	loki	efd57f41-b8f6-443b-830b-db5adb04440e	422893	2
+deployments.apps	istio-system	istio-ingressgateway	f0b28036-6e70-4e17-9ac4-e6fc2bf075f4	543125	5
+deployments.apps	crapi	bff	a768e138-7078-429f-ac18-4da6cbeae762	545789	5
+deployments.apps	plg-stack	grafana	87ac978e-b03e-4407-9100-bdae0f1fd75a	549398	8
+deployments.apps	plg-stack	incident-analyzer	8db51527-3dc1-4338-b5eb-67113b2a32d0	549405	8
+deployments.apps	plg-stack	mailhog	f949ce57-6d56-40b9-8fe3-f9e1052cd227	623942	1
+replicasets.apps	kube-system	local-path-provisioner-6c86858495	f998ba74-2d98-4a37-ba8e-1fc208756783	488	1
+replicasets.apps	kube-system	coredns-6799fbcd5	7170fe41-4797-4d1d-8cb3-fbfcbccea33b	499	1
+replicasets.apps	kube-system	traefik-f4564c4f4	be3905eb-4f50-4501-aa86-1285cb9066d2	664	1
+replicasets.apps	kube-system	metrics-server-54fd9b65b	117fba96-2270-47bf-8cf6-1d6a09c1239d	673	1
+replicasets.apps	gatekeeper-system	gatekeeper-controller-manager-7bcc8b9f98	18706776-f377-4ebb-92e9-9be743f843ef	1483	1
+replicasets.apps	gatekeeper-system	gatekeeper-audit-5598947bfd	80a1b2b3-02e9-43ac-8393-d6df22ded5a0	1513	1
+replicasets.apps	spire	spire-server-bbc97b8f6	5adb0371-ab2f-4ede-82bb-af3da3aa6efc	1650	2
+replicasets.apps	spire	spire-server-7f6b494f74	aa7bb064-c69c-44a5-9bef-215c041c304f	1702	1
+replicasets.apps	istio-system	istiod-68659fc5b5	e521e985-f33f-4f6b-956a-ee2b32d691dd	1969	1
+replicasets.apps	crapi	crapi-community-7cbcb66bcc	4bd78be6-81d6-46b0-9fdc-586968770711	5655	2
+replicasets.apps	crapi	crapi-workshop-66ffb67bf5	7919e944-4a63-4a4d-b2a6-b0be443fe0c1	5691	2
+replicasets.apps	crapi	redis-67bf598c44	e87a8de8-1173-4a7e-abfe-5d3caed9b42b	6563	1
+replicasets.apps	crapi	redis-69bdc44c	4f2a2e71-2f70-4abd-9c28-ac28e6c26b15	6572	2
+replicasets.apps	crapi	crapi-web-868b8497b6	a01e53b6-38af-4367-a994-d03a5ae324fd	6664	1
+replicasets.apps	crapi	crapi-web-5bb486c474	b03bbff8-e0c7-4331-b78b-2db9a409edff	6673	2
+replicasets.apps	crapi	opa-server-978bbdf78	cdece0e6-aa98-4968-a779-54f02562342a	6850	3
+replicasets.apps	crapi	opa-server-5c69d776c4	a6e98cbe-7fb4-470d-a7b1-c91712641e06	6864	4
+replicasets.apps	crapi	bff-7fcc8d75bd	aed1d7f5-fe96-459d-b91b-7b778048e7e8	8126	2
+replicasets.apps	crapi	waf-64976b9857	3889cba5-48f6-42fd-97b2-10c9854ed167	8243	1
+replicasets.apps	crapi	waf-6d47958bfb	3c96fff8-0887-4b44-af1e-f02c15da20ef	8255	2
+replicasets.apps	crapi	crapi-workshop-75c44897f	34afe68d-8140-4c2a-aeb8-72bf8cd2a916	8825	1
+replicasets.apps	crapi	crapi-workshop-79965c6cb4	6e7c802b-ddaa-411b-b4f0-e515eb95ab2a	8837	2
+replicasets.apps	crapi	crapi-community-5fccf469bb	46240a7e-4aa2-43d4-b248-4595a28c1299	9366	1
+replicasets.apps	crapi	crapi-community-678cbc4d8d	e2ad2fb1-0377-4ab1-8a15-9fadd87d9b9e	9377	2
+replicasets.apps	monitoring	prometheus-69c94b9877	3335670b-c39d-438c-8c8f-ddafc772db73	9382	1
+replicasets.apps	plg-stack	loki-549b774f7d	623dab59-d13e-48a3-955f-fb8ef3d1e75b	422710	2
+replicasets.apps	plg-stack	loki-8458f849cd	68514c18-2124-45c9-8ddf-1cb562eef667	422890	1
+replicasets.apps	plg-stack	grafana-559c84f444	3c745d9f-7723-4270-885d-1cb7eb019a34	422909	2
+replicasets.apps	plg-stack	incident-analyzer-66f6db9b79	1deda3d8-84cf-4b8a-bf6e-dc525aa8b3ff	422957	2
+replicasets.apps	crapi	bff-6468bb5b69	fc732aa6-cfc2-4be5-984f-d503b794edcb	509872	2
+replicasets.apps	crapi	bff-794f479dc5	b63bf1ff-0ae7-4bac-8997-a44c21a25a0b	509935	2
+replicasets.apps	crapi	bff-8649f655d6	8011eaea-8ce8-4d7a-9066-83a5ab526335	510166	3
+replicasets.apps	istio-system	istio-ingressgateway-74d5cf7c8f	7b721ae7-3863-493c-83fc-d02ffb5311d4	543122	5
+replicasets.apps	crapi	bff-68d646975b	d1103696-b096-4a70-9930-31a5e3dc9634	545786	1
+replicasets.apps	plg-stack	grafana-768d69d88	458a7a88-3c17-47d6-9641-36aee973c851	549397	7
+replicasets.apps	plg-stack	incident-analyzer-b55b4cf44	9539bb0f-c1ef-44ad-8d3e-3f5ef9767dd6	549402	7
+replicasets.apps	plg-stack	mailhog-66f6f8cb69	0f39034a-2c7d-4e65-a45e-b758f4e94756	623940	1
+statefulsets.apps	crapi	mongodb	f0424f82-37b7-45e3-a430-9de2fe1b3ec8	2425	1
+statefulsets.apps	vault	vault	23666395-2b86-4521-a9d8-b6df5051891c	8615	1
+horizontalpodautoscalers.autoscaling	istio-system	istio-ingressgateway	2c899a0d-910e-4920-92d3-88dedb044c05	761704	
+horizontalpodautoscalers.autoscaling	istio-system	istiod	8e3c1b3e-a1be-4c8c-8d63-84fc02dde93b	761705	
+cronjobs.batch	crapi	posture-agent	d05f23a9-a435-4cb9-a2a4-4b0a11aded35	761512	1
+cronjobs.batch	spire	security-healthcheck	942e4280-8471-499e-b891-da6d80a0b2b5	761668	1
+cronjobs.batch	crapi	opa-jwks-fetcher	7cf3f7cf-54d0-457d-aec2-7cf474c4d235	761688	1
+jobs.batch	kube-system	helm-install-traefik-crd	95ebd809-804d-44be-a0b9-040286a90f99	633	1
+jobs.batch	kube-system	helm-install-traefik	205f7a47-b671-4659-9318-debdc4da9f8e	640	1
+jobs.batch	spire	security-healthcheck-29964097	08667328-ec9e-4377-824d-11f913658706	3549	1
+jobs.batch	spire	security-healthcheck-29964098	9abf9bcb-2985-49e8-b35e-05eb4502defa	3652	1
+jobs.batch	spire	security-healthcheck-29964099	0bacaec5-c4f1-4927-a47e-82b20374728d	3751	1
+jobs.batch	crapi	opa-jwks-fetcher-29964100	b32d0015-7d89-4549-a6e0-7c8458a31e30	4126	1
+jobs.batch	crapi	opa-jwks-fetcher-29964105	65474302-146b-4924-9b84-df21178e0ed7	4745	1
+jobs.batch	crapi	opa-jwks-fetcher-29964110	75632f57-bf10-4afe-b069-cb1dc87f7a45	5367	1
+jobs.batch	crapi	opa-jwks-fetcher-29970040	8fb10c5b-606b-4b19-af47-374def37634f	761050	1
+jobs.batch	crapi	posture-agent-29970042	07ad28b4-23f0-4e3e-832f-cb88386c5b0f	761269	1
+jobs.batch	spire	security-healthcheck-29970043	ba7325bd-d0d7-4f39-baa0-8f73a83e5a6b	761401	1
+jobs.batch	crapi	posture-agent-29970044	6d935e75-082d-4ef7-a776-e654e0f45b73	761506	1
+jobs.batch	spire	security-healthcheck-29970044	f2b5a1dd-68a4-48d0-95b4-8d3e22e2f87a	761529	1
+jobs.batch	spire	security-healthcheck-29970045	7af53a55-615f-4aeb-805d-d2e1de80887b	761662	1
+jobs.batch	crapi	opa-jwks-fetcher-29970045	3306e0ad-e982-4386-924f-5a0795b8230f	761683	1
+ztlabrequireimagepolicy.constraints.gatekeeper.sh	-	crapi-require-image-policy	7f71af07-eae0-4807-99cb-91df1e60c5f4	761575	1
+ztlabrequirenonroot.constraints.gatekeeper.sh	-	selfbuilt-require-nonroot-deny	13ef3cd8-c47e-4913-933f-1015eb96c4f3	761718	1
+ztlabrequirenonroot.constraints.gatekeeper.sh	-	crapi-require-nonroot	02d53b11-a41a-477f-8f56-ff577f8cf02a	761719	1
+leases.coordination.k8s.io	istio-system	istio-gateway-deployment-default	400ea29f-998a-4525-8e15-b15055caa1d9	761710	
+leases.coordination.k8s.io	kube-node-lease	ip-10-10-1-11	07182e59-281b-4e5e-a183-89a72e755063	761712	
+leases.coordination.k8s.io	kube-node-lease	ip-10-10-1-12	159b9817-aba0-4fdc-99cf-5dc446ad4f45	761715	
+leases.coordination.k8s.io	kube-system	apiserver-kl7aopovgvllj4b5zaplilc7gi	54257a69-ed3e-4f48-a43e-1d6466b6c035	761717	
+leases.coordination.k8s.io	kube-node-lease	ip-10-10-1-10	b744d778-c2d4-4fb9-a005-40d60f188b5a	761721	
+endpointslices.discovery.k8s.io	default	kubernetes	d19b1757-5727-456c-a068-c9fef0fe8a4e	196	1
+endpointslices.discovery.k8s.io	kube-system	kube-dns-h68c9	450a6650-13fb-4988-8972-1038b81b802f	498	3
+endpointslices.discovery.k8s.io	kube-system	traefik-7tp5b	46f0423f-8952-48a0-99ea-37e29951696e	663	3
+endpointslices.discovery.k8s.io	kube-system	metrics-server-hcwlw	19bad306-2097-484a-9d00-4b8f1d0e1194	672	3
+endpointslices.discovery.k8s.io	gatekeeper-system	gatekeeper-webhook-service-k94rp	edd149ba-8f55-4620-a99e-90f7b5cc1d3b	1480	6
+endpointslices.discovery.k8s.io	spire	spire-server-q7vz2	cd548ada-e274-4f14-9cc1-5de51fef1739	1703	6
+endpointslices.discovery.k8s.io	istio-system	istiod-l4v24	72c296c3-af2e-498d-bf5a-554822d563fd	1972	3
+endpointslices.discovery.k8s.io	crapi	mongodb-t2qdz	c8c75155-475d-4d21-9534-b78f4e20c185	2427	3
+endpointslices.discovery.k8s.io	crapi	crapi-identity-openstack-xb9zg	18503713-2de9-4c46-b21b-3bbeccb135c9	2549	1
+endpointslices.discovery.k8s.io	crapi	postgresdb-openstack-fzzh9	166ec614-4b41-492f-895a-c5204f314a15	2581	1
+endpointslices.discovery.k8s.io	crapi	keycloak-openstack-8wm8s	15a1dda2-0567-4032-a7c9-c2628c5f23a7	2595	1
+endpointslices.discovery.k8s.io	crapi	redis-t85t4	d91032ff-b785-4db9-87ef-a07fa53e8019	6578	7
+endpointslices.discovery.k8s.io	crapi	crapi-web-nspj6	9fd35400-e60f-404d-ac4d-f1dfe1e0088c	6887	8
+endpointslices.discovery.k8s.io	crapi	opa-service-ck7t9	5a2e2562-f4e2-4673-bf71-5de670572988	6904	18
+endpointslices.discovery.k8s.io	crapi	waf-4zq5j	070cce7c-d177-4ef2-9d11-b1c9a2b1a708	8267	6
+endpointslices.discovery.k8s.io	vault	vault-jqqzd	b3604890-14ef-406d-b686-b7d255cc653a	8614	3
+endpointslices.discovery.k8s.io	crapi	crapi-workshop-fnhrg	2f596d85-18f3-4982-9211-d8bda0f325bc	8916	11
+endpointslices.discovery.k8s.io	monitoring	prometheus-mzw7p	b69bdff4-7e5b-4d5b-8132-6cd6547abd3c	9383	3
+endpointslices.discovery.k8s.io	crapi	crapi-community-ht2dj	8229c4ea-16b8-4cf1-950f-cee005310f3a	9397	9
+endpointslices.discovery.k8s.io	plg-stack	loki-5jbxt	03faa7d8-9c51-4aa5-85a4-f539f8a78d7a	422892	8
+endpointslices.discovery.k8s.io	istio-system	istio-ingressgateway-jpmbx	9d8446fd-fd51-4172-866b-1b24ca962712	543142	11
+endpointslices.discovery.k8s.io	crapi	bff-w4wgf	2de8e1ea-7a7d-4f50-bf27-4438536ee1a0	545787	38
+endpointslices.discovery.k8s.io	plg-stack	grafana-5klbb	45e1f177-969d-47b6-b186-2256ee443cec	549396	19
+endpointslices.discovery.k8s.io	plg-stack	incident-analyzer-t7cm7	0e2c2483-1134-4f80-a7f7-6c23a67a5fba	549403	19
+endpointslices.discovery.k8s.io	plg-stack	mailhog-2466t	53670f3b-af72-4bad-ae88-bacbe0332102	623941	5
+flowschemas.flowcontrol.apiserver.k8s.io	-	system-nodes	597ca10a-535e-4b3a-8c0e-2240121ef88c	42	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	system-node-high	6191032f-1885-448b-b726-c429277b81aa	43	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	system-leader-election	b8a4a602-4c18-458b-aff9-94305dc1c713	47	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	workload-leader-election	513d367c-3263-4e04-a530-bc60c62e1ae6	49	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	endpoint-controller	f722dde3-2b73-4778-a60f-b8c6e00c8de5	51	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	kube-controller-manager	bb26d664-a242-4287-8228-b1f91857f546	53	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	kube-scheduler	9c14fbbf-d594-44ef-9906-01d157c773f9	55	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	kube-system-service-accounts	133a1821-5add-48cb-87e3-5b45c3dec40f	57	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	service-accounts	ba793d7e-0488-4cf0-ace7-eec80d795684	59	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	global-default	30060230-c3e7-4282-87e4-c1dfc20b6d94	62	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	probes	401e5c3d-1517-4a3e-9b33-f7c58e22c459	65	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	exempt	909b5543-6003-4a7e-aa05-2f363a8125c4	66	1
+flowschemas.flowcontrol.apiserver.k8s.io	-	catch-all	95a24ebe-e548-4b3f-8e9a-5a1fcef93aa4	68	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	system	75a8f978-d0b3-4cfa-b56b-a80a7c4415e0	4	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	node-high	53de0158-f162-4a03-85fa-9861ecf68d00	13	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	leader-election	48eec4fb-604a-4694-bd30-5f111cd6ee63	19	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	workload-high	8ca6b482-9773-4e4a-bbbb-92a6f5ab621b	27	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	workload-low	7501d28c-9aa1-4e3f-a2f4-06663adf011c	35	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	global-default	d739cbc0-7486-4b6a-aa65-26b0f6a1d5dc	38	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	catch-all	9071183e-84c2-4f62-b2de-10282fccbbd2	61	1
+prioritylevelconfigurations.flowcontrol.apiserver.k8s.io	-	exempt	80797280-571a-4266-9b66-89c3fb36e881	63	1
+helmcharts.helm.cattle.io	kube-system	traefik-crd	c83d66b4-e6fd-4a9f-be91-4fc2b2fd925a	372	3
+helmcharts.helm.cattle.io	kube-system	traefik	5e1f03eb-8aaf-4845-b00a-ef86d4191b6e	373	3
+addons.k3s.cattle.io	kube-system	ccm	dd716e80-19df-403d-9873-4100dcff1c75	252	2
+addons.k3s.cattle.io	kube-system	coredns	ea4a9558-6512-4089-a1eb-ff22e908cf1e	262	2
+addons.k3s.cattle.io	kube-system	local-storage	a0f5b824-a5c0-4034-a7d5-d7e796e513e9	274	2
+addons.k3s.cattle.io	kube-system	aggregated-metrics-reader	69538eff-6df2-409a-b1b7-64128536dc1f	279	2
+addons.k3s.cattle.io	kube-system	auth-delegator	a67748ed-d537-4077-b533-9b341a42e39c	284	2
+addons.k3s.cattle.io	kube-system	auth-reader	0d76f4df-3c42-443c-9c18-7f8b1b40ba0f	288	2
+addons.k3s.cattle.io	kube-system	metrics-apiservice	e6fe6105-36fb-4a8e-9957-77979a872ac5	299	2
+addons.k3s.cattle.io	kube-system	metrics-server-deployment	79daf837-e901-4c1e-a56d-eacd9bb82afd	308	2
+addons.k3s.cattle.io	kube-system	metrics-server-service	fcd83e46-edd7-4d16-bb9a-74fc2736961d	319	2
+addons.k3s.cattle.io	kube-system	resource-reader	eb065ea1-4d47-45b1-a4f3-9ce3090838d1	330	2
+addons.k3s.cattle.io	kube-system	rolebindings	9041a139-5db1-4560-9f88-ccef7f83cfe5	339	2
+addons.k3s.cattle.io	kube-system	runtimes	bf6e8c96-d3b6-45cd-b9b0-eb25d143e2fb	353	2
+addons.k3s.cattle.io	kube-system	traefik	0a2fecb0-d376-4739-bf5f-902ad27212d5	380	2
+destinationrules.networking.istio.io	crapi	crapi-identity-openstack-mtls	8594eabd-c84f-4155-bcc2-b6efe9c26a81	2562	1
+destinationrules.networking.istio.io	crapi	postgresdb-openstack-plaintext	0c267ec2-e89b-44c6-89a7-1b6348be2a5f	2589	1
+destinationrules.networking.istio.io	crapi	keycloak-openstack-mtls	c80c6558-6bf1-405a-9d02-aa9e4a5b2c3d	2604	1
+destinationrules.networking.istio.io	crapi	opa-service-mtls	a701224e-ee17-4053-ba2a-c34baa5bc6e1	3835	1
+destinationrules.networking.istio.io	crapi	bff-custom-san	db247751-e4ab-4062-8548-bac7b54566e2	6280	1
+destinationrules.networking.istio.io	crapi	waf-custom-san	2c7fb25a-036b-44e0-80eb-64a06d21a4f7	6333	1
+destinationrules.networking.istio.io	crapi	crapi-web-custom-san	df60f337-99b4-44f2-8e55-2d645d020231	6494	1
+destinationrules.networking.istio.io	crapi	crapi-community-custom-san	6fa3f7c5-456c-4f1b-b76a-33519e39284c	6500	1
+destinationrules.networking.istio.io	crapi	crapi-workshop-custom-san	db025979-b957-4a49-82a5-8014f4d95184	6501	1
+destinationrules.networking.istio.io	crapi	crapi-identity-custom-san	06855e25-6c6d-49d9-9bd5-74339c3752a4	6502	1
+destinationrules.networking.istio.io	crapi	mailhog-plaintext	25f86c25-70c1-4ffe-8726-6eb0bc0507e8	6511	1
+envoyfilters.networking.istio.io	istio-system	edge-gateway-device-cert-header	d6ec8e1f-bfde-4825-8dc9-f3836914af0e	6520	1
+envoyfilters.networking.istio.io	crapi	waf-strip-forged-device-cert-header	7d86bc19-9955-4b12-86e2-5ed7c12b2f5f	6523	1
+envoyfilters.networking.istio.io	istio-system	edge-gateway-connection-log	1f1c778a-afac-412a-bff3-e52b28188d61	501438	1
+gateways.networking.istio.io	crapi	crapi-edge-gateway	ddcedf7b-245c-45e1-bcd9-2029e7d5130c	6518	1
+virtualservices.networking.istio.io	crapi	crapi-edge-gateway	4a0fa59c-7654-43cc-82c8-cd26ec62d6ec	6519	1
+ingressclasses.networking.k8s.io	-	traefik	b65b42fe-217f-40a3-9306-b335e777e175	596	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-bff	fdb3d883-718e-4ca7-bd38-1d6684679d9b	4593	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-crapi-community	d8362f8c-cedb-440c-aac6-88252a7c421f	4594	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-crapi-web	a2d05533-a609-4845-a20a-2ba30faddec3	4595	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-crapi-workshop	22800121-76e6-4a0c-a938-f1d7fae0b63f	4596	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-mongodb	acea4cff-32a9-43cd-93be-da1151564efb	4602	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-opa	ac8db6d8-0b6f-44d7-aab5-83fa8e1b2eba	4605	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-redis	0161f8c1-4974-4a92-b95d-b68f3e21194e	4606	1
+networkpolicies.networking.k8s.io	crapi	aws-crapi-allow-baseline-ingress	bb228ed2-9fe5-439b-9717-1995590490d1	501648	1
+networkpolicies.networking.k8s.io	crapi	aws-crapi-allow-baseline-egress	e62931e5-9594-438f-8d6f-66d1cd113012	501649	1
+networkpolicies.networking.k8s.io	crapi	aws-pod-waf	d7a67a94-3934-49db-a5e8-3d62735d2346	501653	2
+runtimeclasses.node.k8s.io	-	crun	8e8e0d89-4018-49f7-9a43-f0ad66ffacb6	342	
+runtimeclasses.node.k8s.io	-	lunatic	3f286ad4-4176-4aab-a098-51abf7c40b9d	343	
+runtimeclasses.node.k8s.io	-	nvidia	13faa618-52da-4bcc-a4af-0072ac1c1626	344	
+runtimeclasses.node.k8s.io	-	nvidia-experimental	0c7b82fd-8e4c-44b9-b07e-a9d8b7aa7003	345	
+runtimeclasses.node.k8s.io	-	slight	2a6b43c2-ced1-4a04-a86e-e3a9ac8b0363	346	
+runtimeclasses.node.k8s.io	-	spin	0574aa4f-5a89-42c3-95a4-99a0f67e728b	347	
+runtimeclasses.node.k8s.io	-	wasmedge	9447956f-8ee3-4219-a7d7-daaefe126378	348	
+runtimeclasses.node.k8s.io	-	wasmer	13858bd7-81e5-44cb-b516-33e9e6ee4d05	349	
+runtimeclasses.node.k8s.io	-	wasmtime	5a0c7041-d2ad-4526-8967-73f58cb3d907	350	
+runtimeclasses.node.k8s.io	-	wws	278fcae8-f41d-4164-ba2f-158381dad2fc	352	
+poddisruptionbudgets.policy	gatekeeper-system	gatekeeper-controller-manager	f0a90b1e-e4f8-4595-9241-91ca88a5ddcc	1481	1
+poddisruptionbudgets.policy	istio-system	istiod	e87433ef-8647-4faf-8e8e-8ea47cbef1bf	1968	1
+poddisruptionbudgets.policy	crapi	opa-server	5951ff97-03d5-49d6-95f2-3e5a240a2db1	6908	1
+poddisruptionbudgets.policy	istio-system	istio-ingressgateway	d0e11e0a-436b-4b7f-9399-66cd5bb61ca1	543146	1
+clusterrolebindings.rbac.authorization.k8s.io	-	cluster-admin	df6b3868-0863-4d3c-836f-fec6d2107435	134	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:monitoring	60188bb8-a568-458a-89d9-2832e6570869	135	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:discovery	603e0988-16a7-4c61-97f2-be44aedda748	136	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:basic-user	bec5af8b-5109-4870-9266-1261927ad444	137	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:public-info-viewer	16292a5d-780b-4e28-9508-91c8661e634a	138	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:node-proxier	e56784c1-2eb5-46ac-9f37-729776718b50	139	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:kube-controller-manager	2c921652-fc32-4fe6-9f5b-c340babd16a4	140	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:kube-dns	5f0c3ac5-c1cb-46fa-8755-1507bb639f91	141	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:kube-scheduler	d1b074c9-6627-42ab-833c-cdb8f67fad5d	142	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:volume-scheduler	0e2d42cd-e964-4f6b-8fc0-77790fe78c8f	143	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:node	06b7d638-5871-4e87-af19-46a920640d06	144	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:service-account-issuer-discovery	a0232ec4-a316-478d-a695-61bfe587cd70	145	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:attachdetach-controller	422bec82-443c-4db5-bf08-2cb71727623c	146	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:clusterrole-aggregation-controller	fbe05f68-2687-4f5e-863b-b6ed93f3b132	147	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:cronjob-controller	946b83ed-f721-4b7b-ad75-dfc1ca8fe020	148	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:daemon-set-controller	7948096b-f900-4280-9c1a-f6a39d8fbd91	149	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:deployment-controller	ee83e7d7-5ec4-415d-8611-af8640c26681	150	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:disruption-controller	cf3747b0-b28b-41ad-b803-9817d7f29165	151	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:endpoint-controller	deaa5c6f-ca7a-4d30-93fc-a1b1b8ac9d58	152	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:endpointslice-controller	95b2999b-1c4b-4a33-aad2-45027b57252c	153	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:endpointslicemirroring-controller	ad9f555f-b668-4436-8f68-87d020b03c74	154	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:expand-controller	77d91072-fb2b-483b-849c-33ce7204e468	155	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:ephemeral-volume-controller	daf28046-5e1f-4b33-938d-e0a2c459b2a2	156	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:generic-garbage-collector	5eadd859-9ed4-4960-8325-5121aa1c844d	157	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:horizontal-pod-autoscaler	acc66647-a729-4fd1-bc3f-0dd7738852fa	158	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:job-controller	2b98e057-5769-42cc-a8c5-930b12c4ea11	159	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:namespace-controller	151f90af-92be-49e5-881a-78b335450013	160	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:node-controller	ebd6e7ab-f8cc-46ca-896d-4827700a0edb	161	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:persistent-volume-binder	e154df7e-bac4-45ba-b2b6-a1d75f735d37	162	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:pod-garbage-collector	2ac1276c-36ac-4a76-b695-302fb50b33ee	163	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:replicaset-controller	ad2c4cd9-348b-47da-96fb-14cb0c74e5a5	164	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:replication-controller	68dc4dd6-3a05-4477-beb1-08640f85e863	165	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:resourcequota-controller	b0f3576a-3f03-4fb1-bec6-575c144965db	166	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:route-controller	cb9e9965-6c3c-4763-9c6b-2d31d48db002	167	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:service-account-controller	3cd46474-5658-441a-8c1b-0650e80680b4	168	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:service-controller	efc87f20-9ced-4f33-89df-75d514367638	169	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:statefulset-controller	dce276d9-4875-414f-876f-98ec22808b07	170	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:ttl-controller	cb92089a-b50b-4c95-95e8-08af80af5ead	171	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:certificate-controller	466156ac-db17-4a1a-b621-df0df6001a73	172	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:pvc-protection-controller	59735ee2-36ea-4fd4-a491-869d9c7f4466	173	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:pv-protection-controller	0ba88a1d-30fe-4a7e-a13a-a7d7b0ddc555	174	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:ttl-after-finished-controller	238c8b22-77d6-404d-97e5-52fd0a41f6c3	175	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:root-ca-cert-publisher	3f0c6138-7985-41de-a413-58aeb7a90d8b	176	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:controller:legacy-service-account-token-cleaner	bcd27eea-498c-4598-92e7-7e6923e247e0	177	
+clusterrolebindings.rbac.authorization.k8s.io	-	k3s-cloud-controller-manager	22b2323d-c669-4343-8322-751e4ad90403	248	
+clusterrolebindings.rbac.authorization.k8s.io	-	k3s-cloud-controller-manager-auth-delegator	d47c8be9-0265-4697-894f-229251da8532	249	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:coredns	16a13245-ba9d-461a-a343-f80a9ea9e4ab	257	
+clusterrolebindings.rbac.authorization.k8s.io	-	local-path-provisioner-bind	dd9f3c27-5aee-4035-9af6-96e2aa06919c	269	
+clusterrolebindings.rbac.authorization.k8s.io	-	metrics-server:system:auth-delegator	fe87684b-5267-4717-af2a-4bdf9f457c92	282	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:metrics-server	173950bd-d59d-4735-bdbd-c846d280ac77	326	
+clusterrolebindings.rbac.authorization.k8s.io	-	clustercidrs-node	208b11d2-d881-4857-995a-082f0ecda1b5	333	
+clusterrolebindings.rbac.authorization.k8s.io	-	kube-apiserver-kubelet-admin	28dcced8-fa45-45bd-a75c-db2892823032	334	
+clusterrolebindings.rbac.authorization.k8s.io	-	system:k3s-controller	266f9833-0404-439e-a6d7-161bf80f2089	335	
+clusterrolebindings.rbac.authorization.k8s.io	-	helm-kube-system-traefik	19eb9515-2139-4de3-ad6c-9f8e54969e55	368	
+clusterrolebindings.rbac.authorization.k8s.io	-	helm-kube-system-traefik-crd	f5121812-3b39-4fb2-bdd5-25d7cb4bf345	369	
+clusterrolebindings.rbac.authorization.k8s.io	-	traefik-kube-system	7ebd718d-5f52-4344-9b71-bf0baeadaf0e	586	
+clusterrolebindings.rbac.authorization.k8s.io	-	gatekeeper-manager-rolebinding	84cfc6b3-155d-4dd7-8547-f11854610e5c	1384	
+clusterrolebindings.rbac.authorization.k8s.io	-	spire-server	6dfa19f6-3891-4089-adb5-28e18437d98e	1606	
+clusterrolebindings.rbac.authorization.k8s.io	-	spire-agent	260ec860-8a8d-4516-9755-e1676f4ff062	1609	
+clusterrolebindings.rbac.authorization.k8s.io	-	istio-reader-clusterrole-istio-system	8f42252d-1022-407c-8003-c4b4934fa6e0	1909	
+clusterrolebindings.rbac.authorization.k8s.io	-	istiod-clusterrole-istio-system	936b8167-b20b-4715-a88e-55390e70cbc5	1910	
+clusterrolebindings.rbac.authorization.k8s.io	-	istiod-gateway-controller-istio-system	9fdb0705-b852-428e-a3e0-b1d508ae9fa8	1912	
+clusterrolebindings.rbac.authorization.k8s.io	-	security-healthcheck-nodes	6871e563-4130-4337-99ab-62495c19a0ba	2218	
+clusterrolebindings.rbac.authorization.k8s.io	-	vault-token-review	89f77535-6a77-4fc6-8e28-59c07bca9d71	8546	
+clusterrolebindings.rbac.authorization.k8s.io	-	promtail	c91bb3f0-eed0-4d9d-9af9-ab8e31d08623	9058	
+clusterroles.rbac.authorization.k8s.io	-	cluster-admin	3431e19a-69d3-458c-91a0-dadb4fa1f71f	71	
+clusterroles.rbac.authorization.k8s.io	-	system:discovery	ab06e47d-436f-4b0f-b9fb-e866d7488db8	72	
+clusterroles.rbac.authorization.k8s.io	-	system:monitoring	f87c3360-be5e-4f7c-971c-029c60863d4a	73	
+clusterroles.rbac.authorization.k8s.io	-	system:basic-user	7e8a0fff-cae7-4b0d-8131-5a058853583f	74	
+clusterroles.rbac.authorization.k8s.io	-	system:public-info-viewer	96270354-9ec4-4da1-b8c5-2778fc7a8cbf	75	
+clusterroles.rbac.authorization.k8s.io	-	system:aggregate-to-admin	f73b9ac8-0236-47c8-a6cc-148f8d288acc	79	
+clusterroles.rbac.authorization.k8s.io	-	system:aggregate-to-edit	6f0eeac6-1772-4686-97ae-aa295fa6074f	80	
+clusterroles.rbac.authorization.k8s.io	-	system:aggregate-to-view	4ca5ed89-862d-431b-ba0e-90a17fa94b08	81	
+clusterroles.rbac.authorization.k8s.io	-	system:heapster	3c50708f-3178-47e3-8000-5dc39c7c75cf	82	
+clusterroles.rbac.authorization.k8s.io	-	system:node	70bcf8f9-56d2-47a2-b0c6-14456a4e76ab	83	
+clusterroles.rbac.authorization.k8s.io	-	system:node-problem-detector	63242c74-a6f8-44a7-8ac9-9d2f83bc8e7c	84	
+clusterroles.rbac.authorization.k8s.io	-	system:kubelet-api-admin	57d1cf30-8c96-45f2-91fc-4a5711677247	85	
+clusterroles.rbac.authorization.k8s.io	-	system:node-bootstrapper	2a334912-7e2c-40dc-82cd-bcec714084ba	86	
+clusterroles.rbac.authorization.k8s.io	-	system:auth-delegator	e37ad874-47a1-49df-840e-067e73c0d6e8	87	
+clusterroles.rbac.authorization.k8s.io	-	system:kube-aggregator	dffdb59c-256e-4fb6-9298-45021d310c29	88	
+clusterroles.rbac.authorization.k8s.io	-	system:kube-controller-manager	57b346a4-06a5-4cbe-8cc3-44a6afa2daf8	89	
+clusterroles.rbac.authorization.k8s.io	-	system:kube-dns	d2e7eace-259d-4727-9c6e-2729e8a0d612	90	
+clusterroles.rbac.authorization.k8s.io	-	system:persistent-volume-provisioner	05c4e1d3-a18e-40bd-831b-0f9ef4d1ad53	91	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:certificatesigningrequests:nodeclient	31f3f9f0-cddd-48e1-becc-93fa4ab791b7	92	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:certificatesigningrequests:selfnodeclient	9e7365a8-68b0-43d9-ad84-3dd5f9416c9f	93	
+clusterroles.rbac.authorization.k8s.io	-	system:volume-scheduler	a74bb2c7-4132-4086-bf4b-9b4bd3a68fed	94	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:legacy-unknown-approver	57e6fb04-e044-4a4d-a208-e35fdc246b2f	95	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:kubelet-serving-approver	b2d02fdb-25d6-43de-9250-bba2a92cffcd	96	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:kube-apiserver-client-approver	7dcb7259-38dc-409e-94ee-96063f466440	97	
+clusterroles.rbac.authorization.k8s.io	-	system:certificates.k8s.io:kube-apiserver-client-kubelet-approver	dc0c330c-d807-47ae-a318-a3c935fc1900	98	
+clusterroles.rbac.authorization.k8s.io	-	system:service-account-issuer-discovery	8ae54368-d62a-4f71-a33e-6edf430f71c8	99	
+clusterroles.rbac.authorization.k8s.io	-	system:node-proxier	99a05d44-7ffd-437a-9062-e49517243d18	100	
+clusterroles.rbac.authorization.k8s.io	-	system:kube-scheduler	fa1f0851-ca3e-4e00-8796-17c591397346	101	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:attachdetach-controller	d1e34420-e52b-496f-af61-a4263f6bd181	102	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:clusterrole-aggregation-controller	8aba6ba5-7bb2-462c-b7c8-d45ca28a4814	103	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:cronjob-controller	98597e21-dd45-4f55-91b4-7c567e30c119	104	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:daemon-set-controller	270039ab-8955-4025-bdfb-c274fd33d55c	105	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:deployment-controller	b20fa793-03fd-4965-bbbb-49ee2b74ced3	106	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:disruption-controller	b4b35811-57e8-42be-8c1e-a0571b81ac2c	107	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:endpoint-controller	8eac5525-1fc6-46f8-90d2-3639db432164	108	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:endpointslice-controller	4ab1feb4-f7f8-40a3-b439-6024b4b3560b	109	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:endpointslicemirroring-controller	ea1f93d9-e959-4cb9-8346-8fb5a7b7279d	110	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:expand-controller	0a9a2388-e7f0-4fd2-94f9-135ae5f8a57f	111	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:ephemeral-volume-controller	82aa71bf-ac95-4eda-a1a3-7d14c74861d6	112	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:generic-garbage-collector	6fa4d06b-daec-4187-a783-ae4d91555472	113	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:horizontal-pod-autoscaler	eba872b7-63ed-4ed0-a79a-cd6d6d2e8efb	114	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:job-controller	61388ab0-7459-419c-baa4-baf1cabb1fde	115	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:namespace-controller	cd2a1853-1f3f-4ab9-8b9e-77d9ef95ad7e	116	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:node-controller	c8684762-4c54-4463-b6f0-470877bb8137	117	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:persistent-volume-binder	d16c061d-373a-465a-8f8e-3ac9c86e96d1	118	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:pod-garbage-collector	bef2d5f3-f0c2-41f3-9051-84ded9a43c17	119	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:replicaset-controller	de7511ae-fc1b-4ca0-af6e-227ab2dc18d9	120	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:replication-controller	ba2dbf5c-9362-486d-a8f8-6fb3ca7fdcc5	121	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:resourcequota-controller	ef260bf9-06ad-480a-9ccb-469dfb011c53	122	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:route-controller	6dade7c8-7b38-404a-a465-f4084ea9983f	123	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:service-account-controller	d50680be-1b9b-4345-b8e8-2a529f0d7daf	124	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:service-controller	118ce161-3991-40a9-93fb-5cb757047def	125	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:statefulset-controller	569a5163-e208-4969-aab8-c0c2d8ee021e	126	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:ttl-controller	21eecf06-bc8c-490e-b729-1b49fbff201b	127	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:certificate-controller	fc42cd0c-9cb3-4f8c-bb1b-2895a434fe19	128	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:pvc-protection-controller	0691e7d7-fe18-4359-b7f6-9237522824f6	129	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:pv-protection-controller	722b8de4-3f92-4fed-ae73-a605e9fb54db	130	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:ttl-after-finished-controller	eebc7ffd-b53d-429d-99ec-9c67f9b05610	131	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:root-ca-cert-publisher	f2d51ac0-3672-471c-840d-8c6401791029	132	
+clusterroles.rbac.authorization.k8s.io	-	system:controller:legacy-service-account-token-cleaner	9b96e194-c61b-4d97-b677-334b1b28d83d	133	
+clusterroles.rbac.authorization.k8s.io	-	k3s-cloud-controller-manager	6e3d9246-e49d-4c4b-90c4-aa81cd1d7e0a	247	
+clusterroles.rbac.authorization.k8s.io	-	system:coredns	44ad57cd-ae2c-4230-8473-1e3266761980	256	
+clusterroles.rbac.authorization.k8s.io	-	local-path-provisioner-role	d1c3dd4c-ee2c-4228-a18a-41e7453edcdb	268	
+clusterroles.rbac.authorization.k8s.io	-	system:aggregated-metrics-reader	a18757d7-d6a1-4b03-9388-a7712d870c90	277	
+clusterroles.rbac.authorization.k8s.io	-	system:metrics-server	759809e4-f7ee-401c-8039-73949e0cd9c3	325	
+clusterroles.rbac.authorization.k8s.io	-	clustercidrs-node	41853973-cee4-4e49-bfad-92831bef48dd	336	
+clusterroles.rbac.authorization.k8s.io	-	system:k3s-controller	10f872fe-1719-4db7-9d46-a0f44e0b1004	337	
+clusterroles.rbac.authorization.k8s.io	-	view	ddd533c6-2d3d-46c2-b33c-33c29a448d4d	429	
+clusterroles.rbac.authorization.k8s.io	-	edit	32cf9dda-5cc5-41cb-900e-8688f909bf8a	431	
+clusterroles.rbac.authorization.k8s.io	-	admin	3785e152-2375-47d3-9720-994eda127f11	433	
+clusterroles.rbac.authorization.k8s.io	-	traefik-kube-system	d471d022-982f-4ef8-a08e-90fa066e45cf	585	
+clusterroles.rbac.authorization.k8s.io	-	gatekeeper-manager-role	30cb3672-6690-4db7-89d1-2deda4bcd273	1380	
+clusterroles.rbac.authorization.k8s.io	-	spire-server	2edd623a-089c-443f-8f05-5691e7caffe9	1605	
+clusterroles.rbac.authorization.k8s.io	-	spire-agent	c2ff0eb8-f8d9-46d4-a3c3-e36e02aa583b	1608	
+clusterroles.rbac.authorization.k8s.io	-	istio-reader-clusterrole-istio-system	5a809cbd-def5-4557-8fb0-67b16afe005e	1906	
+clusterroles.rbac.authorization.k8s.io	-	istiod-clusterrole-istio-system	c9878a94-68d7-4329-a901-763117906c8b	1907	
+clusterroles.rbac.authorization.k8s.io	-	istiod-gateway-controller-istio-system	e202f9c6-b905-4256-bba9-4da5f0a138bc	1908	
+clusterroles.rbac.authorization.k8s.io	-	security-healthcheck-nodes	d4d0b725-1964-4e64-8641-67fb28f26122	2213	
+clusterroles.rbac.authorization.k8s.io	-	promtail	eac0b945-bede-41e5-82d2-b6fa6d0cc8ba	9055	
+rolebindings.rbac.authorization.k8s.io	kube-public	system:controller:bootstrap-signer	16236916-35a8-4bd6-9745-419550c4dac7	185	
+rolebindings.rbac.authorization.k8s.io	kube-system	system::extension-apiserver-authentication-reader	daabf7ed-c341-4505-9e3b-2bb9902f3e76	186	
+rolebindings.rbac.authorization.k8s.io	kube-system	system::leader-locking-kube-controller-manager	2dbd1021-a833-4af9-8ee3-adf67548a65e	187	
+rolebindings.rbac.authorization.k8s.io	kube-system	system::leader-locking-kube-scheduler	aaf78ed1-7bc7-4667-8dca-056d276241e8	188	
+rolebindings.rbac.authorization.k8s.io	kube-system	system:controller:bootstrap-signer	3575a1a4-de4a-4e30-ab85-c69ced27d0e2	189	
+rolebindings.rbac.authorization.k8s.io	kube-system	system:controller:cloud-provider	aa8f5d45-8fcc-4387-86f6-e11eb04c5df7	190	
+rolebindings.rbac.authorization.k8s.io	kube-system	system:controller:token-cleaner	23169a16-c0d4-4a84-a814-5bf6a47bb30a	191	
+rolebindings.rbac.authorization.k8s.io	kube-system	k3s-cloud-controller-manager-authentication-reader	8bbc5820-4830-4bd1-9b01-ede176877ed8	250	
+rolebindings.rbac.authorization.k8s.io	kube-system	metrics-server-auth-reader	6e35759b-252c-491d-b990-70689b6e461f	287	
+rolebindings.rbac.authorization.k8s.io	gatekeeper-system	gatekeeper-manager-rolebinding	84a816c0-3074-4b91-9ebd-0c8c8e534b2c	1382	
+rolebindings.rbac.authorization.k8s.io	istio-system	istiod	ff7c7c43-6a44-44ec-b804-8acd8fe1776a	1936	
+rolebindings.rbac.authorization.k8s.io	istio-system	istio-ingressgateway-sds	c344754c-9a56-468b-86af-d0eb89b633ec	1993	
+rolebindings.rbac.authorization.k8s.io	spire	security-healthcheck	21aad968-0bb1-487d-a1f1-074a18c75e36	2212	
+rolebindings.rbac.authorization.k8s.io	crapi	posture-agent	b85cfff4-6c73-4cfa-9b8d-8c009b6bd7f0	3629	
+rolebindings.rbac.authorization.k8s.io	crapi	opa-jwks-fetcher	791eb586-9bb1-4433-9475-1406a13357f3	3890	
+roles.rbac.authorization.k8s.io	kube-system	extension-apiserver-authentication-reader	b4be81d8-ad6a-4df2-8c44-768d7320b3ce	178	
+roles.rbac.authorization.k8s.io	kube-system	system:controller:bootstrap-signer	118bf4ce-5eed-4b40-9f2d-c6996f031ab2	179	
+roles.rbac.authorization.k8s.io	kube-system	system:controller:cloud-provider	811dfa7e-87f8-4ed5-8cb1-2311331ff07e	180	
+roles.rbac.authorization.k8s.io	kube-system	system:controller:token-cleaner	8326d382-06f7-488a-a27d-71cc39825721	181	
+roles.rbac.authorization.k8s.io	kube-system	system::leader-locking-kube-controller-manager	b170c04b-a277-4abf-af43-b42aea266f68	182	
+roles.rbac.authorization.k8s.io	kube-system	system::leader-locking-kube-scheduler	73adaa08-3a50-4544-b91b-415e7eca96a2	183	
+roles.rbac.authorization.k8s.io	kube-public	system:controller:bootstrap-signer	328f9a61-fa50-4619-93e4-3470cb4dce3e	184	
+roles.rbac.authorization.k8s.io	gatekeeper-system	gatekeeper-manager-role	87b7e6fd-42fb-4d7b-9ce8-9b623274ae69	1379	
+roles.rbac.authorization.k8s.io	istio-system	istiod	599b7c43-b667-448d-a47f-6ac3f13a2d8b	1935	
+roles.rbac.authorization.k8s.io	istio-system	istio-ingressgateway-sds	c3239d28-0dde-475e-988c-7f84566c28ac	1992	
+roles.rbac.authorization.k8s.io	spire	security-healthcheck	ccaa44ec-ff1a-41c9-aa55-08cdc604cb1c	2206	
+roles.rbac.authorization.k8s.io	crapi	posture-agent	630765c6-1121-41a1-aa22-5a30a88d395e	3627	
+roles.rbac.authorization.k8s.io	crapi	opa-jwks-fetcher	b84d41d5-0e6f-44d1-8f9d-b3a9426d5d54	3887	
+priorityclasses.scheduling.k8s.io	-	system-node-critical	f8ffc867-2c6a-469e-9ec8-bb955e3e437c	69	1
+priorityclasses.scheduling.k8s.io	-	system-cluster-critical	f9ed97b9-df8d-4fa7-b8ca-843ff93212ad	70	1
+authorizationpolicies.security.istio.io	crapi	opa-inbound-allow	ae25641d-7ff2-4ae0-811f-168864446a07	3842	1
+authorizationpolicies.security.istio.io	crapi	waf-opa-authz	70c5b96c-9000-46c8-93e6-20c1dba6ec4b	6339	1
+authorizationpolicies.security.istio.io	crapi	crapi-web-opa-authz	56208378-7bab-41c1-9b44-d2c10c669c46	6503	1
+authorizationpolicies.security.istio.io	crapi	bff-opa-authz	d6c0b572-0dfe-4b24-929c-8ab10ce26a6d	6504	1
+authorizationpolicies.security.istio.io	crapi	crapi-community-opa-authz	918327a5-1bd7-4c32-9866-e98b74ccb278	6505	1
+authorizationpolicies.security.istio.io	crapi	crapi-identity-opa-authz	6c536f9c-1fdc-428f-ba52-7501ba80204b	6509	1
+authorizationpolicies.security.istio.io	crapi	crapi-workshop-opa-authz	46bd1b70-e46b-423f-a379-318efbd2b472	14991	1
+peerauthentications.security.istio.io	crapi	opa-strict	d4d5e6be-0526-4167-8d1a-d7eb4c1c76d7	3840	1
+peerauthentications.security.istio.io	crapi	bff-strict	66410044-5abf-48ec-9d24-c47e7b517c86	6275	1
+peerauthentications.security.istio.io	crapi	waf-strict	f6d71971-2f62-411b-aff0-4e54b1382444	6321	1
+peerauthentications.security.istio.io	crapi	default	0e1d3071-db92-482f-9de2-bb17ba40a97d	6490	1
+peerauthentications.security.istio.io	crapi	crapi-web-permissive	04ffb06c-9c02-44ad-a18b-65b0a0a1917e	6493	1
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--c8bvx-ztlabrequirenonroot-crapi--require--nonroot	905d98ce-13a1-4549-98f4-bce0f2ea6716	1567	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--audit--5598947bfd--tjgx9-ztlabrequirenonroot-crapi--require--nonroot	d8a47b3e-db0d-4bce-a435-c0f2194e14bb	1568	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--5m74p-ztlabrequirenonroot-crapi--require--nonroot	09b8dbbb-d52a-4ba5-a039-cbd23e893714	1569	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--4h6mp-ztlabrequirenonroot-crapi--require--nonroot	0ce96ecd-f0bf-4e23-bf13-d77cd690af63	1570	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--5m74p-ztlabrequirenonroot-selfbuilt--require--nonroot--deny	20152c92-d5c1-4987-a03e-4d5570920fde	1577	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--4h6mp-ztlabrequirenonroot-selfbuilt--require--nonroot--deny	f5d43da3-3991-459d-b640-3ca2ae4282b6	1578	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--audit--5598947bfd--tjgx9-ztlabrequirenonroot-selfbuilt--require--nonroot--deny	5032ca87-0f87-4519-9c00-eb35a66deb65	1580	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--c8bvx-ztlabrequirenonroot-selfbuilt--require--nonroot--deny	c1edef6a-40e3-4677-bee9-ce7ed2e8fa5a	1582	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--c8bvx-ztlabrequireimagepolicy-crapi--require--image--policy	bc5f15e9-0222-4f8d-9b1f-a4208444ec0a	1590	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--4h6mp-ztlabrequireimagepolicy-crapi--require--image--policy	65b4c20d-5f10-400c-b7df-f555add8b632	1591	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--audit--5598947bfd--tjgx9-ztlabrequireimagepolicy-crapi--require--image--policy	c8e5b734-450a-4932-9118-ddc9aac7c4c4	1593	2
+constraintpodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--5m74p-ztlabrequireimagepolicy-crapi--require--image--policy	8d30cf1c-9342-42ac-958a-7a0eba1a1e54	1594	2
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--5m74p-ztlabrequirenonroot	177f4ab8-508d-4284-9ba9-319882805efa	1529	2
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--4h6mp-ztlabrequirenonroot	a7917321-3703-490a-a9eb-d1bf09ab4ccd	1530	3
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--audit--5598947bfd--tjgx9-ztlabrequirenonroot	f478ad7f-cc0e-4d18-859d-b3f1352ee074	1532	3
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--c8bvx-ztlabrequirenonroot	e70d934f-8095-48d5-9d25-f71102ec9ecb	1533	3
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--4h6mp-ztlabrequireimagepolicy	3d9ee413-392e-4115-a8f0-5713599b8048	1551	2
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--c8bvx-ztlabrequireimagepolicy	333bb969-52bf-4f70-9b14-118fce23b018	1552	3
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--controller--manager--7bcc8b9f98--5m74p-ztlabrequireimagepolicy	3b01dd79-bf41-49d1-9170-ba999656721b	1553	3
+constrainttemplatepodstatuses.status.gatekeeper.sh	gatekeeper-system	gatekeeper--audit--5598947bfd--tjgx9-ztlabrequireimagepolicy	6c673322-6dc8-4c3a-9462-c99f56baed92	1554	3
+csinodes.storage.k8s.io	-	ip-10-10-1-10	769c628a-1da0-41b4-82c8-5312462ea71b	216	
+csinodes.storage.k8s.io	-	ip-10-10-1-12	2d3557b3-7142-4aae-9819-8f9a176a886d	707	
+csinodes.storage.k8s.io	-	ip-10-10-1-11	3b6a1784-888c-45f5-aa91-3a49be685a3a	730	
+storageclasses.storage.k8s.io	-	local-path	5d2026a8-7021-4f42-a7a5-45a87a06e640	271	
+constrainttemplates.templates.gatekeeper.sh	-	ztlabrequirenonroot	af768b45-bc21-4e18-8813-81e3c2488606	1535	1
+constrainttemplates.templates.gatekeeper.sh	-	ztlabrequireimagepolicy	0584ab5f-dbd2-4466-97ba-a20dcc6ac7a9	1556	1
+ingressroutes.traefik.io	kube-system	traefik-dashboard	edc64ab1-64d9-402b-a624-3f1679ee64ff	598	1
+ingressroutes.traefik.io	monitoring	prometheus	caea19ce-2a93-4997-ab8f-25ab12d006d5	9255	1
+ingressroutes.traefik.io	plg-stack	grafana	1bce470b-30df-44fe-a085-9789e93b1e42	9392	1
+ingressroutes.traefik.io	plg-stack	incident-analyzer	77682d7c-e15e-4d13-a9fc-d72663f857ee	9393	1

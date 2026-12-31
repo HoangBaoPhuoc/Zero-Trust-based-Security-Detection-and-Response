@@ -1,0 +1,88 @@
+{
+ "truoc": "2026-12-23T05:54:00Z",
+ "sau": "2026-12-24T12:18:58Z",
+ "dem": [
+  {
+   "cum": "aws",
+   "loai": "bước ở mục 4",
+   "thay_doi": "mất",
+   "so": 1
+  },
+  {
+   "cum": "aws",
+   "loai": "bước ở mục 4",
+   "thay_doi": "thêm",
+   "so": 3
+  },
+  {
+   "cum": "aws",
+   "loai": "bước ở mục 4",
+   "thay_doi": "đổi",
+   "so": 13
+  },
+  {
+   "cum": "aws",
+   "loai": "tự nhiên",
+   "thay_doi": "mất",
+   "so": 21
+  },
+  {
+   "cum": "aws",
+   "loai": "tự nhiên",
+   "thay_doi": "thêm",
+   "so": 29
+  },
+  {
+   "cum": "aws",
+   "loai": "tự nhiên",
+   "thay_doi": "đổi",
+   "so": 10
+  },
+  {
+   "cum": "openstack",
+   "loai": "bước ở mục 4",
+   "thay_doi": "mất",
+   "so": 1
+  },
+  {
+   "cum": "openstack",
+   "loai": "bước ở mục 4",
+   "thay_doi": "thêm",
+   "so": 2
+  },
+  {
+   "cum": "openstack",
+   "loai": "bước ở mục 4",
+   "thay_doi": "đổi",
+   "so": 7
+  },
+  {
+   "cum": "openstack",
+   "loai": "tự nhiên",
+   "thay_doi": "mất",
+   "so": 13
+  },
+  {
+   "cum": "openstack",
+   "loai": "tự nhiên",
+   "thay_doi": "thêm",
+   "so": 15
+  },
+  {
+   "cum": "openstack",
+   "loai": "tự nhiên",
+   "thay_doi": "đổi",
+   "so": 8
+  }
+ ],
+ "chua_ro": 0,
+ "do_incident_analyzer": 0,
+ "nguoi_ghi": {
+  "kubectl-client-side-apply": 15,
+  "kubectl-replace": 4,
+  "kubectl-rollout": 4,
+  "k3s": 24,
+  "kubectl-set": 2
+ },
+ "cach_xac_dinh": "so nội dung đối tượng của hai ảnh chụp; người ghi lấy từ metadata.managedFields; quyền ghi thử bằng kubectl auth can-i"
+}

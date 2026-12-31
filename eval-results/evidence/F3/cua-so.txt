@@ -1,0 +1,20 @@
+# Cham theo lo tren may quan tri, khong phai dich vu chay lien tuc
+# Mo hinh final-xgb-20261223, nguong 0.834524, k = 2
+# 7659 cua so cua 14 nguoi dung trong 10.27 gio; trich 16 cua so cua victim11 quanh dot D7U010
+cua so ket thuc (UTC) nguoi dung   so yeu cau  doi tuong moi      diem  vuot nguong  canh bao (k=2)  dot
+23/12 11:46           victim11             28              0    0.0314  -            -               nen
+23/12 11:47           victim11             27              0    0.1168  -            -               nen
+23/12 11:48           victim11             28              0    0.0804  -            -               nen
+23/12 11:49           victim11             28              0    0.0288  -            -               nen
+23/12 11:50           victim11             25              0    0.0002  -            -               nen
+23/12 11:51           victim11             28              0    0.0001  -            -               D7U010
+23/12 11:52           victim11             29              0    0.0629  -            -               D7U010
+23/12 11:53           victim11             30              0    0.0581  -            -               D7U010
+23/12 11:54           victim11             28              0    0.5123  -            -               D7U010
+23/12 11:55           victim11             24              0    0.2980  -            -               D7U010
+23/12 11:56           victim11             18              0    0.0588  -            -               D7U010
+23/12 11:57           victim11             18              1    0.9998  co           -               D7U010
+23/12 11:58           victim11             19              1    0.9999  co           CO              D7U010
+23/12 11:59           victim11             25              1    0.9999  co           CO              D7U010
+23/12 12:00           victim11             29              1    0.9993  co           CO              D7U010
+23/12 12:01           victim11             33              1    0.9994  co           CO              D7U010

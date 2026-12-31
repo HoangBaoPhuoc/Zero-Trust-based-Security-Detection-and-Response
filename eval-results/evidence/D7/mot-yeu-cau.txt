@@ -1,0 +1,15 @@
+# D7, dot D7U010 (interleave): victim11 doc xe cua nguoi khac
+
+[access log Envoy, crapi-identity, cum openstack]
+  {"timestamp": "2026-12-23T11:56:08.928Z", "trace_id": "9eac16d6-dd5e-48fc-b5c7-dda1cf812b2d", "method":
+  "GET", "path": "/identity/api/v2/vehicle/f4941317-9f94-4b88-baff-98364f5bcc28/location",
+  "response_code": 200, "response_flags": "-", "svid": "spiffe://ztlab.local/aws/bff"}
+
+[decision log OPA, cung ma yeu cau]
+  {"timestamp": "2026-12-23T11:56:08.935954405Z", "x_request_id": "9eac16d6-dd5e-48fc-b5c7-dda1cf812b2d",
+  "source": "spiffe://ztlab.local/aws/bff", "destination": "spiffe://ztlab.local/openstack/crapi-
+  identity", "method": "GET", "path":
+  "/identity/api/v2/vehicle/f4941317-9f94-4b88-baff-98364f5bcc28/location", "user": "victim11", "allowed":
+  true, "object_verdict": "foreign"}
+
+# he thong cho qua (200): cac tru cot khong xet quyen so huu doi tuong; object_verdict chi de ghi nhan

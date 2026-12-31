@@ -1,0 +1,15 @@
+# 1) pod khong sidecar, NetworkPolicy nguyen trang
+ConnectionResetError: [Errno 104] Connection reset by peer  10 ms
+ConnectionResetError: [Errno 104] Connection reset by peer  3 ms
+{'ConnectionResetError: [Errno 104] Connection reset by peer': 20}
+networkpolicy.networking.k8s.io/eval-tmp-c4 created
+# 2) da mo NetworkPolicy tam cho dung pod nay
+ConnectionResetError: [Errno 104] Connection reset by peer  5 ms
+ConnectionResetError: [Errno 104] Connection reset by peer  2 ms
+{'ConnectionResetError: [Errno 104] Connection reset by peer': 20}
+# 3) doi chung: cung yeu cau tu pod bff (co sidecar, mTLS)
+HTTP 403  17 ms
+HTTP 403  10 ms
+{'HTTP 403': 20}
+dong log sidecar workshop co response_flags=NR: 100
+dong co svid bff + /workshop/api/shop/products 403: 20

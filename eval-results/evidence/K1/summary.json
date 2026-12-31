@@ -1,0 +1,213 @@
+{
+ "tai": [
+  {
+   "rate": 10,
+   "lines_s": 282.0069,
+   "bytes_s": 230460.0595,
+   "read_s": 278.0455,
+   "discarded_s": {
+    "loki_discarded_bytes_total|too_far_behind": 0.0,
+    "loki_discarded_samples_total|too_far_behind": 0.0,
+    "promtail_dropped_bytes_total|ingester_error": 0.0,
+    "promtail_dropped_bytes_total|line_too_long": 0.0,
+    "promtail_dropped_bytes_total|rate_limited": 0.0,
+    "promtail_dropped_bytes_total|stream_limited": 0.0,
+    "promtail_dropped_entries_total|ingester_error": 0.0,
+    "promtail_dropped_entries_total|line_too_long": 0.0,
+    "promtail_dropped_entries_total|rate_limited": 0.0,
+    "promtail_dropped_entries_total|stream_limited": 0.0
+   },
+   "loki_cpu": 0.0192,
+   "loki_mem": 610.2148,
+   "promtail_cpu": 0.0508,
+   "promtail_mem": 166.1299,
+   "promtail_os_cpu": 0.0443,
+   "newest_age": {
+    "aws": 1.16,
+    "openstack": 30.09
+   }
+  },
+  {
+   "rate": 25,
+   "lines_s": 644.4422,
+   "bytes_s": 544152.3415,
+   "read_s": 619.0594,
+   "discarded_s": {
+    "loki_discarded_bytes_total|too_far_behind": 0.0,
+    "loki_discarded_samples_total|too_far_behind": 0.0,
+    "promtail_dropped_bytes_total|ingester_error": 0.0,
+    "promtail_dropped_bytes_total|line_too_long": 0.0,
+    "promtail_dropped_bytes_total|rate_limited": 0.0,
+    "promtail_dropped_bytes_total|stream_limited": 0.0,
+    "promtail_dropped_entries_total|ingester_error": 0.0,
+    "promtail_dropped_entries_total|line_too_long": 0.0,
+    "promtail_dropped_entries_total|rate_limited": 0.0,
+    "promtail_dropped_entries_total|stream_limited": 0.0
+   },
+   "loki_cpu": 0.0269,
+   "loki_mem": 602.7139,
+   "promtail_cpu": 0.0799,
+   "promtail_mem": 165.8611,
+   "promtail_os_cpu": 0.0463,
+   "newest_age": {
+    "aws": 0.84,
+    "openstack": 28.76
+   }
+  },
+  {
+   "rate": 50,
+   "lines_s": 1326.4945,
+   "bytes_s": 1136725.5106,
+   "read_s": 1310.1824,
+   "discarded_s": {
+    "loki_discarded_bytes_total|too_far_behind": 0.0,
+    "loki_discarded_samples_total|too_far_behind": 0.0,
+    "promtail_dropped_bytes_total|ingester_error": 0.0,
+    "promtail_dropped_bytes_total|line_too_long": 0.0,
+    "promtail_dropped_bytes_total|rate_limited": 0.0,
+    "promtail_dropped_bytes_total|stream_limited": 0.0,
+    "promtail_dropped_entries_total|ingester_error": 0.0,
+    "promtail_dropped_entries_total|line_too_long": 0.0,
+    "promtail_dropped_entries_total|rate_limited": 0.0,
+    "promtail_dropped_entries_total|stream_limited": 0.0
+   },
+   "loki_cpu": 0.0377,
+   "loki_mem": 614.943,
+   "promtail_cpu": 0.1287,
+   "promtail_mem": 165.9609,
+   "promtail_os_cpu": 0.0479,
+   "newest_age": {
+    "aws": 0.81,
+    "openstack": 32.62
+   }
+  },
+  {
+   "rate": 60,
+   "lines_s": 1561.0345,
+   "bytes_s": 1339764.983,
+   "read_s": 1554.7079,
+   "discarded_s": {
+    "loki_discarded_bytes_total|too_far_behind": 0.0,
+    "loki_discarded_samples_total|too_far_behind": 0.0,
+    "promtail_dropped_bytes_total|ingester_error": 0.0,
+    "promtail_dropped_bytes_total|line_too_long": 0.0,
+    "promtail_dropped_bytes_total|rate_limited": 0.0,
+    "promtail_dropped_bytes_total|stream_limited": 0.0,
+    "promtail_dropped_entries_total|ingester_error": 0.0,
+    "promtail_dropped_entries_total|line_too_long": 0.0,
+    "promtail_dropped_entries_total|rate_limited": 0.0,
+    "promtail_dropped_entries_total|stream_limited": 0.0
+   },
+   "loki_cpu": 0.0466,
+   "loki_mem": 756.1266,
+   "promtail_cpu": 0.1409,
+   "promtail_mem": 168.3666,
+   "promtail_os_cpu": 0.0462,
+   "newest_age": {
+    "aws": 0.805,
+    "openstack": 23.625
+   }
+  },
+  {
+   "rate": 75,
+   "lines_s": 1873.9146,
+   "bytes_s": 1612080.5591,
+   "read_s": 1829.7812,
+   "discarded_s": {
+    "loki_discarded_bytes_total|too_far_behind": 0.0,
+    "loki_discarded_samples_total|too_far_behind": 0.0,
+    "promtail_dropped_bytes_total|ingester_error": 0.0,
+    "promtail_dropped_bytes_total|line_too_long": 0.0,
+    "promtail_dropped_bytes_total|rate_limited": 0.0,
+    "promtail_dropped_bytes_total|stream_limited": 0.0,
+    "promtail_dropped_entries_total|ingester_error": 0.0,
+    "promtail_dropped_entries_total|line_too_long": 0.0,
+    "promtail_dropped_entries_total|rate_limited": 0.0,
+    "promtail_dropped_entries_total|stream_limited": 0.0
+   },
+   "loki_cpu": 0.0607,
+   "loki_mem": 723.2471,
+   "promtail_cpu": 0.1667,
+   "promtail_mem": 167.9163,
+   "promtail_os_cpu": 0.0493,
+   "newest_age": {
+    "aws": 1.12,
+    "openstack": 34.37
+   }
+  }
+ ],
+ "yc9": {
+  "on": {
+   "p50": [
+    18.64903,
+    18.324054,
+    18.926785
+   ],
+   "p95": [
+    468.2373359999987,
+    218.5712453,
+    161.951178
+   ],
+   "p99": [
+    1164.1640627999998,
+    991.163691320002,
+    318.194959
+   ],
+   "n": [
+    5989,
+    5987,
+    6001
+   ],
+   "failed_rate": [
+    0,
+    0,
+    0
+   ]
+  },
+  "off": {
+   "p50": [
+    17.593055,
+    17.526251000000002,
+    17.985605
+   ],
+   "p95": [
+    92.681976,
+    131.06103020000003,
+    124.37927415000013
+   ],
+   "p99": [
+    253.831196,
+    332.35108228000024,
+    272.2540486700004
+   ],
+   "n": [
+    6001,
+    6000,
+    6000
+   ],
+   "failed_rate": [
+    0,
+    0,
+    0
+   ]
+  },
+  "chenh": {
+   "p50": [
+    1.056,
+    0.798,
+    0.941
+   ],
+   "p95": [
+    375.555,
+    87.51,
+    37.572
+   ],
+   "p99": [
+    910.333,
+    658.813,
+    45.941
+   ]
+  }
+ },
+ "ghi_chu": "newest_age cua OpenStack khong phai do tre: duong duoc thu (/) khong toi OpenStack, dong moi nhat la kiem tra song dinh ky khoang 30 giay mot lan"
+}

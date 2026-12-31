@@ -1,0 +1,12 @@
+local System time     : 0.000010979 seconds slow of NTP time
+aws_bastion: ip-10-10-4-10 | 2cpu 913MB avail 519 | disk 7.6G 30% | System time     : 0.000000469 seconds slow of NTP time | k3s=inactive inactive 
+aws_gateway: ip-10-10-0-10 | 2cpu 913MB avail 509 | disk 7.6G 31% | System time     : 0.000003338 seconds slow of NTP time | k3s=inactive inactive 
+aws_security: ip-10-10-1-20 | 2cpu 913MB avail 499 | disk 29G 8% | System time     : 0.000000243 seconds fast of NTP time | k3s=inactive inactive 
+aws_siem: ip-10-10-2-10 | 2cpu 913MB avail 523 | disk 49G 5% | System time     : 0.000003845 seconds slow of NTP time | k3s=inactive inactive 
+aws_master: ip-10-10-1-10 | 2cpu 3816MB avail 1915 | disk 97G 11% | System time     : 0.000001556 seconds fast of NTP time | k3s=active inactive 
+aws_w1: ip-10-10-1-11 | 2cpu 7780MB avail 5855 | disk 97G 11% | System time     : 0.000000673 seconds slow of NTP time | k3s=inactive active 
+aws_w2: ip-10-10-1-12 | 2cpu 7780MB avail 4873 | disk 97G 13% | System time     : 0.000000876 seconds fast of NTP time | k3s=inactive active 
+os_gateway: os-gateway | 1cpu 957MB avail 603 | disk 20G 15% |        Offset: -566us | k3s=inactive inactive 
+os_master: os-k3s-master | 2cpu 3911MB avail 2316 | disk 39G 29% |        Offset: +495us | k3s=active inactive 
+os_w1: os-k3s-worker-1 | 2cpu 3911MB avail 2725 | disk 39G 23% |        Offset: +322us | k3s=inactive active 
+os_w2: os-k3s-worker-2 | 2cpu 3911MB avail 2221 | disk 39G 29% |        Offset: -419us | k3s=inactive active 

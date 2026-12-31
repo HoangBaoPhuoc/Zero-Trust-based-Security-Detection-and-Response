@@ -1,0 +1,5 @@
+$ kubectl --context ctx-openstack get nodes
+NAME              VERSION        CPU   MEM         TYPE   READY
+os-k3s-master     v1.29.3+k3s1   2     4005692Ki   k3s    True
+os-k3s-worker-2   v1.29.3+k3s1   2     4005692Ki   k3s    True
+os-k3s-worker-1   v1.29.3+k3s1   2     4005692Ki   k3s    True

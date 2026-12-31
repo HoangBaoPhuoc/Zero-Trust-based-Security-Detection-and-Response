@@ -1,0 +1,20 @@
+# D5a dot 1: crapi-web -> crapi-community (khong co trong service graph), chan o L4
+  ben goi: {'503': 10}; dong log co co UF: 10/10
+[access log sidecar ben goi, crapi-web]
+  {"timestamp": "2026-12-24T05:06:40.643Z", "trace_id": "d920a7db-81cc-49df-ad19-f6aabfb05e28", "method":
+  "GET", "path": "/community/api/v2/community/posts/recent", "response_code": 503, "response_flags":
+  "URX,UF", "upstream_cluster": "outbound|8087||crapi-community.crapi.svc.cluster.local"}
+
+# D5b dot 1: crapi-web -> crapi-workshop, da mo tam NetworkPolicy, OPA chan o L7
+  ben goi: {'403': 10}; decision log tu choi: 10/10
+[decision log OPA]
+  {"timestamp": "2026-12-24T05:06:50.548Z", "x_request_id": "1f912d60-9c6d-4ec8-9137-e1da424ce9c1",
+  "source": "aws/crapi-web", "destination": "aws/crapi-workshop", "method": "GET", "path":
+  "/workshop/api/shop/orders/all", "allowed": false, "deny_reason": "service_acl"}
+
+# D5c dot 1: crapi-community -> crapi-identity-openstack, duoc phep o L4, sai duong dan
+  ben goi: {'403': 10}; decision log tu choi: 10/10
+[decision log OPA]
+  {"timestamp": "2026-12-24T06:27:26.419Z", "x_request_id": "a89f3358-dc08-48b8-9d25-c232799ebde2",
+  "source": "aws/crapi-community", "destination": "openstack/crapi-identity", "method": "GET", "path":
+  "/identity/api/v2/user/dashboard", "allowed": false, "deny_reason": "service_acl"}

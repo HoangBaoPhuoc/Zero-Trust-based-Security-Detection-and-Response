@@ -1,0 +1,704 @@
+[
+ {
+  "i": 0,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095850.6853054,
+  "end": 1798095852.3800054,
+  "rid": "50894a34-8f89-4966-a01e-1b5f3c4727fc",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 1,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095852.6801703,
+  "end": 1798095852.9471502,
+  "rid": "5cc0df29-989e-4fe9-97dc-4b7afa2f6ca0",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 2,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095853.2472959,
+  "end": 1798095853.711716,
+  "rid": "cdf56c44-e826-49aa-b3c4-68c6c7f20fc3",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 3,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095854.0118735,
+  "end": 1798095854.2816634,
+  "rid": "75b855c4-d057-4cd0-81fa-6fe753ba6f9d",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 4,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095854.581816,
+  "end": 1798095855.077556,
+  "rid": "904628be-8b15-4d78-9b4e-43bbe1267a55",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 5,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095855.3776927,
+  "end": 1798095855.6548927,
+  "rid": "eacee42d-264c-4b8c-aa12-993c77b65571",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 6,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095855.955063,
+  "end": 1798095856.223123,
+  "rid": "fb6f5f87-c1b3-4e28-90ea-5aca27a8e40c",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 7,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095856.5232549,
+  "end": 1798095856.7925348,
+  "rid": "82d12776-3c0a-4fc7-93a7-303c8f310dfe",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 8,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095857.0926898,
+  "end": 1798095857.5483098,
+  "rid": "71a86edb-6ca9-42ec-b569-da8bca876276",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 9,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095857.8484554,
+  "end": 1798095858.1553154,
+  "rid": "d654b056-9273-4666-bca5-d890ad3c0488",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 10,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095858.4554613,
+  "end": 1798095858.7233112,
+  "rid": "db049570-6190-4ecd-9592-6ba6046a32ad",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 11,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095859.0234563,
+  "end": 1798095859.2906964,
+  "rid": "f59b3c56-b45f-410c-9167-755762899362",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 12,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095859.5908434,
+  "end": 1798095860.0457535,
+  "rid": "f944df50-8ea3-44f7-8f2d-eb3ff8db652f",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 13,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095860.3459296,
+  "end": 1798095860.6143496,
+  "rid": "dfff067d-b6b5-42a1-9a7d-44f6e4bed8dc",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 14,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095860.914511,
+  "end": 1798095861.205991,
+  "rid": "44272b7f-862a-4bad-a8a6-b4c3c1df3e17",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 15,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095861.5061433,
+  "end": 1798095861.7995834,
+  "rid": "75a31a52-5042-4157-8347-8cb4284e1bd5",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 16,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095862.0997021,
+  "end": 1798095862.556112,
+  "rid": "838da5c3-9e5b-4851-b3eb-a90812c112c4",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 17,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095862.8562665,
+  "end": 1798095863.1594365,
+  "rid": "8093a22a-cff6-4adc-b5c9-1a8472157eb3",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 18,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095863.459575,
+  "end": 1798095863.732735,
+  "rid": "c538133c-bd97-4901-89f7-c4aebd34417a",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 19,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095864.0328927,
+  "end": 1798095864.2645428,
+  "rid": "b7f51f47-14bb-49e4-8b6b-414f2beb252b",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 20,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095864.564693,
+  "end": 1798095865.085593,
+  "rid": "833e38f1-478f-4797-8346-4df947c52be2",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 21,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095865.3857424,
+  "end": 1798095865.6621525,
+  "rid": "ff3efe07-4019-4086-93f7-e288a3e7838b",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 22,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095865.9623146,
+  "end": 1798095866.2285645,
+  "rid": "70fe0409-ad56-4d72-8127-022804797f5d",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 23,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095866.5287178,
+  "end": 1798095866.7956877,
+  "rid": "50f93515-4eae-4e45-9848-3a33bbbd1f20",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 24,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095867.095829,
+  "end": 1798095867.551679,
+  "rid": "f639cb9c-55b0-4a24-b345-3214d025d0b3",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 25,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095867.8518429,
+  "end": 1798095868.119623,
+  "rid": "233bbd96-c2b3-4401-b341-748498fa0db7",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 26,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095868.4197803,
+  "end": 1798095868.7995203,
+  "rid": "0646bbd7-e50c-49d6-937e-f700401ca4e8",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 27,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095869.099653,
+  "end": 1798095869.454933,
+  "rid": "b8e22a03-108c-4652-ad8d-4401eb85fcc7",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 28,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095869.755091,
+  "end": 1798095870.2116709,
+  "rid": "8d93d61e-fdf1-42f4-ae22-f9dd46109269",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 29,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095870.511808,
+  "end": 1798095870.797608,
+  "rid": "4917d2af-6a96-4312-90eb-9ce685999e81",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 30,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095871.0977533,
+  "end": 1798095871.4239933,
+  "rid": "3fd0d622-0688-422e-b942-1552e5777180",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 31,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095871.7241597,
+  "end": 1798095871.9919796,
+  "rid": "b1ca9555-2cdd-4ca1-9f50-48b23ccb2a64",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 32,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095872.2921233,
+  "end": 1798095872.7486932,
+  "rid": "f24fd2ce-1334-4978-a010-65cce3973299",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 33,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095873.0488377,
+  "end": 1798095873.3583276,
+  "rid": "2ea43260-5e43-4024-8c88-97f754f2456f",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 34,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095873.658477,
+  "end": 1798095873.926167,
+  "rid": "09855791-427c-4b14-a09b-b79de1c230eb",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 35,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095874.2263181,
+  "end": 1798095874.4932082,
+  "rid": "17cb5c2f-dd5a-4dbd-af9e-142a3f12f5a5",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 36,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095874.793381,
+  "end": 1798095875.253691,
+  "rid": "4ed68e9a-3c02-4061-8786-2a8155948bf2",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 37,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095875.553858,
+  "end": 1798095875.823808,
+  "rid": "a856fffd-cda4-47da-b852-a89a235445ec",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 38,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095876.123959,
+  "end": 1798095876.390279,
+  "rid": "fcb215e9-e07d-4ff2-b446-d9f047251553",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 39,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095876.690428,
+  "end": 1798095876.956898,
+  "rid": "53ced8c9-50e0-49c4-80b0-23e797a1a00f",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 40,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095877.2570763,
+  "end": 1798095877.7525163,
+  "rid": "8350882f-99e3-4b0d-96ca-8de30e5c5a1f",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 41,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095878.0526676,
+  "end": 1798095878.3193276,
+  "rid": "93aaa5b1-a6a1-48ac-ad17-7a703635c150",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 42,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095878.619461,
+  "end": 1798095878.875911,
+  "rid": "5e0bc6b4-30d6-91f2-aa44-60014e354934",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 43,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095879.176088,
+  "end": 1798095879.478338,
+  "rid": "a64e1c45-cc1a-4c39-95d3-558c4198f590",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 44,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095879.7785068,
+  "end": 1798095880.2354667,
+  "rid": "46f462e8-4f23-474a-b3ba-394c6e96955d",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 45,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095880.535635,
+  "end": 1798095880.827675,
+  "rid": "6602f170-0464-481a-aea9-d4636f4b2a7a",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 46,
+  "method": "POST",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095881.127836,
+  "end": 1798095881.395826,
+  "rid": "0054ed26-1755-4792-aecf-c641f63a041c",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 47,
+  "method": "GET",
+  "path": "/workshop/api/management/users/all",
+  "status": 403,
+  "start": 1798095881.695986,
+  "end": 1798095881.9572861,
+  "rid": "5bdcc1c4-ace3-4082-a335-5a3777322549",
+  "crs": [],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 48,
+  "method": "DELETE",
+  "path": "/identity/api/v2/admin/videos/999999",
+  "status": 403,
+  "start": 1798095882.2574184,
+  "end": 1798095882.7799685,
+  "rid": "14ffae0c-4da2-4ed5-adf0-803f184afc68",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ },
+ {
+  "i": 49,
+  "method": "PUT",
+  "path": "/workshop/api/management/shop/orders/999999",
+  "status": 403,
+  "start": 1798095883.0801263,
+  "end": 1798095883.3709762,
+  "rid": "ff0d6deb-1e42-4aa0-981e-284d261774f4",
+  "crs": [
+   "911100"
+  ],
+  "audited": true,
+  "opa_denied": true,
+  "zt_denied": true
+ }
+]

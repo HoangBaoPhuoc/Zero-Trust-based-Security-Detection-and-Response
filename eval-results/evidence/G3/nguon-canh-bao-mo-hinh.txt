@@ -1,0 +1,6 @@
+# Nguồn gốc cảnh báo giả của hai mô hình trong 24 giờ G3. Tra sổ của bộ sinh lưu lượng (runs-raw/bg-khoi4/hardbenign/requests.jsonl) trong 11 phút trước giờ kết thúc cửa sổ.
+giờ cửa sổ (UTC)  người dùng  final-xgb  h7      việc đang làm                                         đối tượng, chủ
+24/12 15:49       victim02    0,9045     0,9092  H5: mở báo cáo của mình lần đầu, muộn hơn lúc tạo      báo cáo 2253, victim02
+24/12 16:54       victim01    0,8537     0,8108  H5: mở báo cáo của mình lần đầu, muộn hơn lúc tạo      báo cáo 2295, victim01
+24/12 17:14       victim09    không báo  0,7962  H4: đọc dồn nhiều đối tượng của mình                   báo cáo 2259, 2268 và xe, victim09
+24/12 19:28       victim04    0,8941     0,9182  H5: mở báo cáo của mình lần đầu, muộn hơn lúc tạo      báo cáo 2282, victim04

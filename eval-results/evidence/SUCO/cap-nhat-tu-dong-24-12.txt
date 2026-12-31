@@ -1,0 +1,33 @@
+# Gián đoạn 06:39:20-06:40:21 UTC ngày 24/12/2026
+## Bản cập nhật tự động trên máy quản trị (nguồn: /var/log/apt/history.log)
+Start-Date: 2026-12-24  06:39:11
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: libc6:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14), locales:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14), libc-dev-bin:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14), libc-bin:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14), libc-devtools:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14), libc6-dev:amd64 (2.39-0ubuntu8.13, 2.39-0ubuntu8.14)
+End-Date: 2026-12-24  06:39:18
+--
+Start-Date: 2026-12-24  06:40:17
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: libheif1:amd64 (1.17.6-1ubuntu4.11, 1.17.6-1ubuntu4.12), libheif-plugin-aomdec:amd64 (1.17.6-1ubuntu4.11, 1.17.6-1ubuntu4.12), libheif-plugin-aomenc:amd64 (1.17.6-1ubuntu4.11, 1.17.6-1ubuntu4.12)
+End-Date: 2026-12-24  06:40:18
+
+## Dịch vụ hệ thống bị khởi động lại (nguồn: journalctl)
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-neutron_dhcp_agent-container.service - docker kolla-neutron_dhcp_agent-container.service...
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-neutron_l3_agent-container.service - docker kolla-neutron_l3_agent-container.service...
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-neutron_metadata_agent-container.service - docker kolla-neutron_metadata_agent-container.serv
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-neutron_openvswitch_agent-container.service - docker kolla-neutron_openvswitch_agent-containe
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-neutron_server-container.service - docker kolla-neutron_server-container.service...
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-openvswitch_db-container.service - docker kolla-openvswitch_db-container.service...
+Dec 24 06:39:20 aio systemd[1]: Stopping kolla-openvswitch_vswitchd-container.service - docker kolla-openvswitch_vswitchd-container.service.
+Dec 24 06:39:20 aio systemd[1]: Stopping systemd-networkd.service - Network Configuration...
+Dec 24 06:39:21 aio systemd[1]: Started systemd-networkd.service - Network Configuration.
+Dec 24 06:39:22 aio systemd[1]: Started kolla-neutron_l3_agent-container.service - docker kolla-neutron_l3_agent-container.service.
+Dec 24 06:39:22 aio systemd[1]: Started kolla-openvswitch_db-container.service - docker kolla-openvswitch_db-container.service.
+Dec 24 06:39:22 aio systemd[1]: Started kolla-openvswitch_vswitchd-container.service - docker kolla-openvswitch_vswitchd-container.service.
+Dec 24 06:39:22 aio systemd[1]: Started kolla-neutron_metadata_agent-container.service - docker kolla-neutron_metadata_agent-container.servi
+Dec 24 06:39:31 aio systemd[1]: Started kolla-neutron_dhcp_agent-container.service - docker kolla-neutron_dhcp_agent-container.service.
+Dec 24 06:40:03 aio systemd[1]: Started kolla-neutron_openvswitch_agent-container.service - docker kolla-neutron_openvswitch_agent-container
+Dec 24 06:40:14 aio systemd[1]: Started kolla-neutron_server-container.service - docker kolla-neutron_server-container.service.
+
+## Lần chạy tự động kế tiếp
+NEXT                        LEFT LAST                           PASSED UNIT                    ACTIVATES
+Fri 2026-12-25 06:44:08 UTC  23h Thu 2026-12-24 06:38:33 UTC 43min ago apt-daily-upgrade.timer apt-daily-upgrade.service

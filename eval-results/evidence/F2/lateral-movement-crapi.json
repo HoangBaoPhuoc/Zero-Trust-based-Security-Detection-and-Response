@@ -1,0 +1,120 @@
+{
+ "t": "2026-12-24T05:19:12Z",
+ "uid": "lateral-movement-crapi",
+ "alerts": [
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "pod": "crapi-community-5fccf469bb-dvhxq",
+    "severity": "critical"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:16:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "pod": "crapi-web-868b8497b6-p5dn6",
+    "severity": "critical"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:15:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "severity": "critical",
+    "source_principal": "spiffe://ztlab.local/aws/waf"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:16:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "pod": "crapi-workshop-75c44897f-w8kpg",
+    "severity": "critical"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:17:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "severity": "critical",
+    "source_principal": "spiffe://ztlab.local/aws/crapi-workshop"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:17:50Z",
+   "value": "1e+01"
+  },
+  {
+   "labels": {
+    "alertname": "crAPI — Lateral Movement (service→service ngoài service_acl)",
+    "attack_type": "lateral_movement",
+    "category": "security",
+    "grafana_folder": "ZTLab",
+    "mitre": "T1021",
+    "severity": "critical",
+    "source_principal": "spiffe://ztlab.local/aws/crapi-web"
+   },
+   "annotations": {
+    "description": "ATT&CK T1021 — một service crAPI bị chiếm quyền cố di chuyển ngang sang service khác. OPA (SPIFFE-based service_acl) chặn: cặp gọi này không có trong policy/service-graph-crapi.yaml.\n",
+    "recommended_response": "🔎 Đề xuất cho người vận hành: cô lập workload nghi vấn (thủ công — không tự thực thi)\n",
+    "summary": "Workload crAPI cố gọi service khác ngoài ma trận service_acl (lateral movement)"
+   },
+   "state": "Alerting",
+   "activeAt": "2026-12-24T05:18:50Z",
+   "value": "1e+01"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+24/12/2026 18:41:36 UTC: container mailhog (plg-stack, cụm AWS, giới hạn bộ nhớ 192 MiB) bị OOMKilled, chạy lại sau 1 giây (18:41:37).
+Nguyên nhân: MailHog giữ mọi thư trong bộ nhớ. Lúc đó có thư của 500 cảnh báo thử ở K3 cộng khoảng 60 thư mỗi giờ của khối 4.
+Mất: các thư cũ trong MailHog. Thư dùng cho D, G2, F4, K3 đã được ghi lại từ trước (runs-raw/watch.jsonl, evidence/F4, evidence/G1-sau).
+Không ảnh hưởng G3: cảnh báo giả đếm theo trạng thái của luật trong Grafana, không đếm theo thư. Bộ ghi cảnh báo chỉ lỗi một lần đọc thư, lúc 18:41:34.
+Không đổi giới hạn bộ nhớ, vì đang trong khối 4.

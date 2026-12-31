@@ -1,0 +1,168 @@
+{
+ "summary": {
+  "pods": 14,
+  "spiffe_ok": 14,
+  "renewed": 14,
+  "requests": 7916,
+  "http200": 7916,
+  "max_gap_s": 2.0,
+  "start": 1798005664.7912812,
+  "end": 1798013579.7910743
+ },
+ "pods": [
+  {
+   "cluster": "aws",
+   "pod": "crapi-web-868b8497b6-p5dn6",
+   "spiffe": "spiffe://ztlab.local/aws/crapi-web",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "opa-server-978bbdf78-zgvxm",
+   "spiffe": "spiffe://ztlab.local/aws/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    109
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "opa-server-978bbdf78-vqc25",
+   "spiffe": "spiffe://ztlab.local/aws/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "opa-server-978bbdf78-tzpqw",
+   "spiffe": "spiffe://ztlab.local/aws/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    111
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "bff-794f479dc5-47fjp",
+   "spiffe": "spiffe://ztlab.local/aws/bff",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    109
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "waf-64976b9857-cq5jw",
+   "spiffe": "spiffe://ztlab.local/aws/waf",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "crapi-workshop-75c44897f-w8kpg",
+   "spiffe": "spiffe://ztlab.local/aws/crapi-workshop",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    112
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "crapi-community-5fccf469bb-dvhxq",
+   "spiffe": "spiffe://ztlab.local/aws/crapi-community",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    109
+   ]
+  },
+  {
+   "cluster": "openstack",
+   "pod": "opa-server-7bc6dd5fd-j4lf6",
+   "spiffe": "spiffe://ztlab.local/openstack/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "openstack",
+   "pod": "opa-server-7bc6dd5fd-dwwvr",
+   "spiffe": "spiffe://ztlab.local/openstack/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    111
+   ]
+  },
+  {
+   "cluster": "openstack",
+   "pod": "opa-server-7bc6dd5fd-zrkhk",
+   "spiffe": "spiffe://ztlab.local/openstack/opa",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    111
+   ]
+  },
+  {
+   "cluster": "openstack",
+   "pod": "crapi-identity-66c9d6bf75-wjdbs",
+   "spiffe": "spiffe://ztlab.local/openstack/crapi-identity",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "openstack",
+   "pod": "keycloak-686776d896-k87qb",
+   "spiffe": "spiffe://ztlab.local/openstack/keycloak",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    110
+   ]
+  },
+  {
+   "cluster": "aws",
+   "pod": "istio-ingressgateway-74d5cf7c8f-rpskv",
+   "spiffe": "spiffe://ztlab.local/aws/edge-gateway",
+   "dung": true,
+   "ttl_h": 4.003,
+   "so_lan_gia_han": 1,
+   "gia_han_sau_phut": [
+    111
+   ]
+  }
+ ]
+}

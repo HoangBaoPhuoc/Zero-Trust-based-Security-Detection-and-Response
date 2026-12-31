@@ -1,0 +1,18 @@
+$ kcadm.sh get realms/ztlab --fields realm,enabled,accessTokenLifespan,ssoSessionIdleTimeout,registrationAllowed,bruteForceProtected
+{  "realm" : "ztlab",  "accessTokenLifespan" : 300,  "ssoSessionIdleTimeout" : 1800,  "enabled" : true,  "registrationAllowed" : false,  "bruteForceProtected" : true}
+
+$ kcadm.sh get clients -r ztlab --fields clientId,publicClient --format csv
+crapi-bff,true
+crapi-bff-stepup,true
+$ kcadm.sh get authentication/flows/browser-stepup/executions -r ztlab
+0,Cookie,ALTERNATIVE
+0,Kerberos,DISABLED
+0,Identity Provider Redirector,ALTERNATIVE
+0,browser-stepup forms,ALTERNATIVE
+1,Username Password Form,REQUIRED
+1,browser-stepup Browser - Conditional OTP,DISABLED
+2,Condition - user configured,REQUIRED
+2,OTP Form,REQUIRED
+1,Stepup-2fa,CONDITIONAL
+2,Condition - Level of Authentication,REQUIRED
+2,OTP Form,REQUIRED

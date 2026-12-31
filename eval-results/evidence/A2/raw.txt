@@ -1,0 +1,5 @@
+$ kubectl --context ctx-aws get nodes
+NAME            VERSION        CPU   MEM         TYPE   READY
+ip-10-10-1-11   v1.29.3+k3s1   2     7967452Ki   k3s    True
+ip-10-10-1-12   v1.29.3+k3s1   2     7967444Ki   k3s    True
+ip-10-10-1-10   v1.29.3+k3s1   2     3908304Ki   k3s    True
