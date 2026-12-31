@@ -1,0 +1,37 @@
+{
+ "start": 1796149217.130008,
+ "end": 1796151017.130008,
+ "audit": {
+  "format": "verified-loki-export-v1",
+  "passed": true,
+  "start_ns": 1796149217130008000,
+  "end_ns": 1796151017130008000,
+  "streams": {
+   "envoy": {
+    "rows": 22582,
+    "queries": 144,
+    "sha256": "30964d4f41b35ea94f753160f3685a8149d4484b207246fd7503b759507d096e"
+   },
+   "opa": {
+    "rows": 14962,
+    "queries": 84,
+    "sha256": "c93e3c1a926a44fe47d5cb7625d7b9b146e8f1b326f71ddbab523bfd88594c26"
+   },
+   "bff": {
+    "rows": 121,
+    "queries": 30,
+    "sha256": "0bd1f2e48fedbf8d51520eaed442dd5c90757d887e6f3d4edd6456c42b1e4ff6"
+   }
+  },
+  "dropped_proxy_operational_lines": {
+   "envoy-access": 390
+  },
+  "dropped_lines_sha256": "72d8760c4faef9d95e2c3acaa93e7a67812f0e8bb42a96f3d24d21750b7e0e61",
+  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\\t(trace|debug|info|warn|warning|error|critical)\\t",
+  "cron_pod_prefixes": [
+   "opa-jwks-fetcher-",
+   "posture-agent-"
+  ],
+  "content_not_stored": true
+ }
+}
