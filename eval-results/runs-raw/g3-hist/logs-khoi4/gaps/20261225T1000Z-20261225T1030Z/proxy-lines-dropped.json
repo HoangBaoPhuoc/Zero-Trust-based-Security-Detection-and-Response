@@ -1,0 +1,12 @@
+{
+  "dropped_proxy_operational_lines": {
+    "envoy-access": 389
+  },
+  "dropped_lines_sha256": "90c4c31550f6dfbc1288fa65c7a20a65a52db3a47498f18337b267e5f8bd561b",
+  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\\t(trace|debug|info|warn|warning|error|critical)\\t|^app URL path = /health$",
+  "cron_pod_prefixes": [
+    "opa-jwks-fetcher-",
+    "posture-agent-"
+  ],
+  "content_not_stored": true
+}

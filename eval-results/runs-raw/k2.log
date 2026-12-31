@@ -1,0 +1,20 @@
+12:22:54 0: 238 object requests, 1915 http requests with user
+12:22:55 1: 262 object requests, 1954 http requests with user
+12:22:56 2: 240 object requests, 1917 http requests with user
+12:22:57 3: 264 object requests, 1943 http requests with user
+{'users': 12, 'rep': 1, 'requests': 3851, 'windows': 786, 'feature_s': 0.97, 'predict_s': 0.0071, 'ms_per_window': 1.243, 'predict_ms_per_window': 0.0091, 'windows_per_s': 804.8, 'max_users_1_window_per_min': 48288}
+{'users': 12, 'rep': 2, 'requests': 3851, 'windows': 786, 'feature_s': 0.887, 'predict_s': 0.0056, 'ms_per_window': 1.136, 'predict_ms_per_window': 0.0071, 'windows_per_s': 880.3, 'max_users_1_window_per_min': 52818}
+{'users': 12, 'rep': 3, 'requests': 3851, 'windows': 786, 'feature_s': 0.954, 'predict_s': 0.0059, 'ms_per_window': 1.221, 'predict_ms_per_window': 0.0075, 'windows_per_s': 819.2, 'max_users_1_window_per_min': 49152}
+{'users': 50, 'rep': 1, 'requests': 16085, 'windows': 3279, 'feature_s': 3.618, 'predict_s': 0.0175, 'ms_per_window': 1.109, 'predict_ms_per_window': 0.0053, 'windows_per_s': 902.0, 'max_users_1_window_per_min': 54120}
+{'users': 50, 'rep': 2, 'requests': 16085, 'windows': 3279, 'feature_s': 3.524, 'predict_s': 0.0298, 'ms_per_window': 1.084, 'predict_ms_per_window': 0.0091, 'windows_per_s': 922.8, 'max_users_1_window_per_min': 55368}
+{'users': 50, 'rep': 3, 'requests': 16085, 'windows': 3279, 'feature_s': 3.597, 'predict_s': 0.0167, 'ms_per_window': 1.102, 'predict_ms_per_window': 0.0051, 'windows_per_s': 907.4, 'max_users_1_window_per_min': 54444}
+{'users': 100, 'rep': 1, 'requests': 32192, 'windows': 6556, 'feature_s': 6.888, 'predict_s': 0.0355, 'ms_per_window': 1.056, 'predict_ms_per_window': 0.0054, 'windows_per_s': 946.9, 'max_users_1_window_per_min': 56814}
+{'users': 100, 'rep': 2, 'requests': 32192, 'windows': 6556, 'feature_s': 6.917, 'predict_s': 0.0347, 'ms_per_window': 1.06, 'predict_ms_per_window': 0.0053, 'windows_per_s': 943.0, 'max_users_1_window_per_min': 56580}
+{'users': 100, 'rep': 3, 'requests': 32192, 'windows': 6556, 'feature_s': 7.802, 'predict_s': 0.0329, 'ms_per_window': 1.195, 'predict_ms_per_window': 0.005, 'windows_per_s': 836.8, 'max_users_1_window_per_min': 50208}
+{'users': 500, 'rep': 1, 'requests': 161251, 'windows': 32794, 'feature_s': 36.99, 'predict_s': 0.1616, 'ms_per_window': 1.133, 'predict_ms_per_window': 0.0049, 'windows_per_s': 882.7, 'max_users_1_window_per_min': 52962}
+{'users': 500, 'rep': 2, 'requests': 161251, 'windows': 32794, 'feature_s': 35.653, 'predict_s': 0.1605, 'ms_per_window': 1.092, 'predict_ms_per_window': 0.0049, 'windows_per_s': 915.7, 'max_users_1_window_per_min': 54942}
+{'users': 500, 'rep': 3, 'requests': 161251, 'windows': 32794, 'feature_s': 36.282, 'predict_s': 0.1595, 'ms_per_window': 1.111, 'predict_ms_per_window': 0.0049, 'windows_per_s': 899.9, 'max_users_1_window_per_min': 53994}
+{'users': 1000, 'rep': 1, 'requests': 322823, 'windows': 65614, 'feature_s': 73.361, 'predict_s': 0.3526, 'ms_per_window': 1.123, 'predict_ms_per_window': 0.0054, 'windows_per_s': 890.1, 'max_users_1_window_per_min': 53406}
+{'users': 1000, 'rep': 2, 'requests': 322823, 'windows': 65614, 'feature_s': 75.61, 'predict_s': 0.3209, 'ms_per_window': 1.157, 'predict_ms_per_window': 0.0049, 'windows_per_s': 864.1, 'max_users_1_window_per_min': 51846}
+{'users': 1000, 'rep': 3, 'requests': 322823, 'windows': 65614, 'feature_s': 74.517, 'predict_s': 0.3133, 'ms_per_window': 1.14, 'predict_ms_per_window': 0.0048, 'windows_per_s': 876.8, 'max_users_1_window_per_min': 52608}
+{"machine": {"cpu": "Intel(R) Xeon(R) CPU @ 2.80GHz", "vcpu": 8, "threads_used": 1, "note": "admin host (also the hypervisor of the OpenStack VMs), outside both K3s clusters", "python": "3.12.3"}, "parse_log_s": 4.8, "pieces": 4, "predict_single_window_ms": {"p50": 0.364, "p95": 0.526}}

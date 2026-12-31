@@ -1,0 +1,30 @@
+{
+ "model": "final-xgb",
+ "thr": 0.8345239909291163,
+ "k": 2,
+ "features": 16,
+ "hours": 24.12,
+ "windows": 18205,
+ "benign_windows": 18205,
+ "benign_windows_flagged": 3,
+ "false_alerts": 3,
+ "false_alerts_per_day": 2.99,
+ "units": 0,
+ "units_detected": 0
+}
+
+{
+ "model": "h7",
+ "thr": 0.7192503803968854,
+ "k": 2,
+ "features": 17,
+ "hours": 24.12,
+ "windows": 18205,
+ "benign_windows": 18205,
+ "benign_windows_flagged": 4,
+ "false_alerts": 4,
+ "false_alerts_per_day": 3.98,
+ "units": 0,
+ "units_detected": 0
+}
+

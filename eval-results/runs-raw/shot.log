@@ -1,0 +1,11 @@
+05:13:19 lateral-movement-crapi [{'pod': 'crapi-community-5fccf469bb-dvhxq'}, {'pod': 'crapi-web-868b8497b6-p5dn6'}, {'source_principal': 'spiffe://ztlab.local/aws/crapi-web'}, {'source_principal': 'spiffe://ztlab.local/aws/waf'}, {'pod': 'crapi-workshop-75c44897f-w8kpg'}]
+list 1
+05:13:51 device-rejected-edge [{'tls_failure': 'TLS_error:|268435581:SSL_routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:TLS_error_end:TLS_error_end'}, {'tls_failure': 'TLS_error:|268435648:SSL_routines:OPENSSL_internal:PEER_DID_NOT_RETURN_A_CERTIFICATE:TLS_error_end:TLS_error_end'}]
+list 2
+05:16:46 bfla-crapi-admin-endpoint [{'user': 'testuser01'}, {'user': 'victim13'}]
+list 3
+05:17:19 pillar-device-posture [{'user': 'testuser02'}, {'user': 'victim14'}]
+05:17:28 pillar-identity-stepup [{'user': 'victim15'}]
+list 5
+05:19:12 lateral-movement-crapi [{'pod': 'crapi-community-5fccf469bb-dvhxq'}, {'pod': 'crapi-web-868b8497b6-p5dn6'}, {'source_principal': 'spiffe://ztlab.local/aws/waf'}, {'pod': 'crapi-workshop-75c44897f-w8kpg'}, {'source_principal': 'spiffe://ztlab.local/aws/crapi-workshop'}, {'source_principal': 'spiffe://ztlab.local/aws/crapi-web'}]
+05:26:12 pillar-identity-stepup [{'user': 'testuser01'}, {'user': 'victim13'}]
