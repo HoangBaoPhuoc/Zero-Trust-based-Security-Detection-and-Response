@@ -1,0 +1,37 @@
+{
+ "start": 1797653194.0,
+ "end": 1797654994.0,
+ "audit": {
+  "format": "verified-loki-export-v1",
+  "passed": true,
+  "start_ns": 1797653194000000000,
+  "end_ns": 1797654994000000000,
+  "streams": {
+   "envoy": {
+    "rows": 21988,
+    "queries": 142,
+    "sha256": "8baf09bb563e92e0e85b108046f56f6215af55f9d8f9cfaef13f45d258f0e558"
+   },
+   "opa": {
+    "rows": 14841,
+    "queries": 86,
+    "sha256": "bdbb8e81b2e54f7dc783ef1b41dcaac2384faa881463fb12901b066ba70f2b7a"
+   },
+   "bff": {
+    "rows": 123,
+    "queries": 30,
+    "sha256": "f4ea8443a30f8a2da183abac884c4de907bf5073de324c4a4f83ca2a9b590c72"
+   }
+  },
+  "dropped_proxy_operational_lines": {
+   "envoy-access": 390
+  },
+  "dropped_lines_sha256": "31b93a80f6bc01d04298d28e94551d99ae85d40051165b0f6ca57ee88062ccea",
+  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z\\t(trace|debug|info|warn|warning|error|critical)\\t|^app URL path = /health$",
+  "cron_pod_prefixes": [
+   "opa-jwks-fetcher-",
+   "posture-agent-"
+  ],
+  "content_not_stored": true
+ }
+}
