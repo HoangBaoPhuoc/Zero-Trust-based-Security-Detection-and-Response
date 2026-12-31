@@ -1,0 +1,1 @@
+const dns=require('dns'),o=dns.lookup; dns.lookup=function(h,a,c){if(typeof h==='string'&&h.endsWith('ztlab.local'))h='127.0.0.1';return o.call(this,h,a,c)}; if(dns.promises){const p=dns.promises.lookup;dns.promises.lookup=function(h,a){if(typeof h==='string'&&h.endsWith('ztlab.local'))h='127.0.0.1';return p.call(this,h,a)}}

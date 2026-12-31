@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+[allowlist]
+description = "bang ma bam SHA-256 cua mo hinh (h7-FROZEN.json dong 6 la ma bam cua ml/authz_rule.py, khong phai khoa)"
+paths = ['''FROZEN\.json$''']
+regexes = ['''sha256:[0-9a-f]{64}''', '''^[0-9a-f]{64}$''']
+regexTarget = "match"
