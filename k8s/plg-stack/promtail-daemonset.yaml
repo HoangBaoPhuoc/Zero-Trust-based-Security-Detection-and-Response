@@ -81,7 +81,9 @@ data:
             regex: ${NODE_NAME}
           - source_labels: [__meta_kubernetes_namespace]
             action: keep
-            regex: crapi|identity|plg-stack
+            # spire (server/agent: SVID issuance, attestation) and istio-system (istiod, ingress gateway) were NOT shipped before.
+            # Re-enabled 19/11 at the user's request for the v8 dataset; see docs/DATASET-SCHEMA-V8.md.
+            regex: crapi|identity|plg-stack|spire|istio-system
           - source_labels: [__meta_kubernetes_namespace]
             target_label: namespace
           - source_labels: [__meta_kubernetes_pod_name]
@@ -147,11 +149,11 @@ data:
               # .Value rỗng/thiếu -> chuỗi rỗng -> labels stage bỏ nhãn (không
               # in "<no value>").
               template: '{{ if not .Value }}{{ else if eq .Value "InboundPassthrough" }}inbound{{ else }}{{ .Value }}{{ end }}'
+          # KHÔNG đưa path và source_ip vào nhãn: mỗi path (kèm uuid, tham số) là một stream mới, làm Loki chạm
+          # giới hạn stream rồi từ chối nhận log. Cả hai vẫn nằm trong thân JSON, truy vấn bằng `| json`.
           - labels:
               method:
-              path:
               response_code:
-              source_ip:
               direction:
           - timestamp:
               source: timestamp
@@ -200,21 +202,22 @@ data:
           - json:
               expressions:
                 decision_id: decision_id
-                opa_result: result
+                # result là object {"allowed":…, "deny_reason":…}. Lấy cả object làm nhãn thì mọi luật lọc
+                # opa_result="false" không bao giờ khớp.
+                opa_result: result.allowed
+                deny_reason: result.deny_reason
                 # A5.1 — thesis feature group B ("số danh tính đích khác nhau").
                 # OPA logs the full Envoy ext_authz `input` (decision_logs.console:
                 # true), so source/destination principal are already in the log
                 # body and queryable via `| json`. Promoting them to first-class
                 # labels here makes the count directly computable and immune to a
                 # future `output:` stage rewriting the body. Cardinality is low
-                # (~a dozen SPIFFE IDs, far below `request_path`).
+                # (~a dozen SPIFFE IDs).
                 source_principal: input.attributes.source.principal
                 destination_principal: input.attributes.destination.principal
-          - regex:
-              expression: '"[:]?path":"(?P<request_path>[^"]+)"'
           - labels:
               opa_result:
-              request_path:
+              deny_reason:
               source_principal:
               destination_principal:
         relabel_configs:

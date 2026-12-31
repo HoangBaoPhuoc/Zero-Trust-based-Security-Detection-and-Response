@@ -63,7 +63,7 @@
             "type": "loki",
             "uid": "Loki"
           },
-          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} [1h]))",
+          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\",opa_result=\"false\"} | json request_path=\"input.attributes.request.http.path\" [1h]))",
           "refId": "A"
         }
       ],

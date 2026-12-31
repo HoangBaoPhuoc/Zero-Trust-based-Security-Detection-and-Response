@@ -86,7 +86,7 @@
             "type": "loki",
             "uid": "Loki"
           },
-          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\", opa_result=\"false\", request_path=~\"/(workshop|community|identity)/api/.*\"} [5m]))",
+          "expr": "sum by (request_path) (count_over_time({job=\"opa-decisions\", opa_result=\"false\"} | json request_path=\"input.attributes.request.http.path\" | request_path=~\"/(workshop|community|identity)/api/.*\" [5m]))",
           "refId": "A",
           "legendFormat": "{{request_path}}"
         }
@@ -139,7 +139,7 @@
             "type": "loki",
             "uid": "Loki"
           },
-          "expr": "sum(count_over_time({job=\"opa-decisions\", opa_result=\"false\", request_path=~\"/(workshop|community)/api/.*\"} != \"/identity/api/auth/verify\" [10m]))",
+          "expr": "sum(count_over_time({job=\"opa-decisions\", opa_result=\"false\", deny_reason=~\"service_acl|invalid_svid\"} [10m]))",
           "refId": "A"
         }
       ]

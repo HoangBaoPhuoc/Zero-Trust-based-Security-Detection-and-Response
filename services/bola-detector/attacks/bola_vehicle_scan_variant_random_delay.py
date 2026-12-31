@@ -18,6 +18,7 @@ from bola_vehicle_scan import BASE, login
 
 
 def run_attack(attacker_token: str, victim_vehicle_ids: list[str], out_meta_path: str):
+    raise RuntimeError("Unverified prototype retired; use scripts/run_thesis_collection_v5.sh")
     attack_run_id = str(uuid.uuid4())
     headers = {
         "Authorization": f"Bearer {attacker_token}",
@@ -52,6 +53,7 @@ def run_attack(attacker_token: str, victim_vehicle_ids: list[str], out_meta_path
 
 
 if __name__ == "__main__":
+    raise SystemExit("Retired unverified prototype. Use scripts/run_thesis_collection_v5.sh for vehicle/report BOLA.")
     import sys
 
     attacker_token = login("attacker@test.local", "Attacker123@")

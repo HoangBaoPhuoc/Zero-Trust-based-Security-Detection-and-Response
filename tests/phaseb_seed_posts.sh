@@ -21,15 +21,24 @@ crapi_preflight
 
 posted=0; nohave=0
 for u in "${VICTIM_POOL[@]}"; do
-  jar="$(crapi_login "$u" 'Test1234!' 2>/dev/null)" || { log "  $u: login lỗi"; continue; }
+  # 401 thoáng qua khi N1 vừa khởi động (token chưa sẵn): thử lại tối đa 3 lần, đăng nhập lại mỗi lần.
+  jar=""; for try in 1 2 3; do
+    jar="$(crapi_login "$u" 'Test1234!' 2>/dev/null)" && break; jar=""; sleep 3
+  done
+  [[ -z "$jar" ]] && { log "  $u: login lỗi"; continue; }
   # author.vehicleid trong bài chỉ có khi user ĐÃ claim xe (seed-job §B1b). Cảnh
   # báo nếu chưa có xe — vehicleid sẽ không lộ ra, bola không phát hiện được.
   own="$(curl -s -A "$BROWSER_UA" $(crapi_curl_tls_opts) -b "$jar" --max-time 20 \
         "$BFF_URL/identity/api/v2/vehicle/vehicles" 2>/dev/null \
         | grep -oE '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -1)"
   [[ -z "$own" ]] && { nohave=$((nohave+1)); log "  $u: CHƯA có xe (seed claim lỗi?) — bỏ"; rm -f "$jar"; continue; }
-  code="$(crapi_call "$jar" POST /community/api/v2/community/posts \
-        "{\"title\":\"xin chào từ $u\",\"content\":\"bài giới thiệu của $u\"}")"
+  for try in 1 2 3; do
+    code="$(crapi_call "$jar" POST /community/api/v2/community/posts \
+          "{\"title\":\"xin chào từ $u\",\"content\":\"bài giới thiệu của $u\"}")"
+    [[ "$code" == "200" || "$code" == "201" ]] && break
+    [[ "$code" == "401" ]] && { jar2="$(crapi_login "$u" 'Test1234!' 2>/dev/null)" && { rm -f "$jar"; jar="$jar2"; }; }
+    sleep 3
+  done
   [[ "$code" == "200" || "$code" == "201" ]] && { posted=$((posted+1)); log "  $u: đăng bài OK ($code)"; } \
     || log "  $u: đăng bài lỗi ($code)"
   rm -f "$jar"

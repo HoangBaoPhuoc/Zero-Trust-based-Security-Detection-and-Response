@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "role": "explicit_measurement_scope_not_whole_system_acceptance",
+  "application_HTTP": [
+    {
+      "context": "ctx-aws",
+      "namespace": "crapi",
+      "deployment": "waf"
+    },
+    {
+      "context": "ctx-aws",
+      "namespace": "crapi",
+      "deployment": "bff"
+    },
+    {
+      "context": "ctx-aws",
+      "namespace": "crapi",
+      "deployment": "crapi-web"
+    },
+    {
+      "context": "ctx-aws",
+      "namespace": "crapi",
+      "deployment": "crapi-community"
+    },
+    {
+      "context": "ctx-aws",
+      "namespace": "crapi",
+      "deployment": "crapi-workshop"
+    },
+    {
+      "context": "ctx-openstack",
+      "namespace": "crapi",
+      "deployment": "crapi-identity"
+    },
+    {
+      "context": "ctx-openstack",
+      "namespace": "identity",
+      "deployment": "keycloak"
+    }
+  ],
+  "other_enforcement": [
+    {
+      "workload": "edge-gateway",
+      "control": "client device mTLS plus workload SPIFFE"
+    },
+    {
+      "workload": "opa-service:8181",
+      "control": "REST health read exception; writes denied on mesh ingress"
+    }
+  ],
+  "excluded_from_HTTP_PDP_denominator": [
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "MailHog/SMTP",
+    "DNS",
+    "SPIRE control plane",
+    "Vault bootstrap",
+    "Kubernetes API and node management"
+  ],
+  "exceptions": [
+    "Identity outbound SMTP port 1025 bypasses sidecar",
+    "Datastores/cache are not sidecar injected; TCP and HTTP policy coverage must be measured separately"
+  ],
+  "acceptance": {
+    "scoped_HTTP_SPIFFE_and_PDP_verified": true,
+    "whole_system_100_percent_established": false,
+    "note": "7/7 application HTTP proxies is a bounded measurement, not proof that every connection in the system uses mTLS/PDP. Preserve this distinction in proposal reporting."
+  }
+}

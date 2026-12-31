@@ -335,6 +335,14 @@ if run_step 14; then
   bash scripts/open-admin-uis.sh
   ss -lnt | grep -E ':(8180|18081|3000|13100|8091|18082|18092|9090|8025)\b' || true
   ok "Seed + UI xong"
+
+  # v6: chính sách đã nằm trong deploy-crapi.sh; ở đây chỉ chạy hai vòng đồng bộ dữ liệu sở hữu.
+  # Luôn khởi động lại: vòng lặp còn sót từ cụm trước chỉ ghi khi dữ liệu đổi.
+  tmux kill-session -t =v6-owners 2>/dev/null || true
+  tmux kill-session -t =v6-owners-os 2>/dev/null || true
+  tmux new -d -s v6-owners 'bash v6/owners_sync_loop.sh 2>&1 | tee v6/owners-sync.log'
+  tmux new -d -s v6-owners-os 'bash v6/owners_sync_openstack_loop.sh 2>&1 | tee v6/owners-sync-os.log'
+  bash scripts/check_v6.sh || fail "kiểm tra v6 không đạt"
 fi
 
 ELAPSED=$(( $(date +%s) - START_TS ))

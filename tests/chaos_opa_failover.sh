@@ -3,7 +3,7 @@
 #
 # Kiểm chứng THẬT (không chỉ đọc config rồi tin): Istio CUSTOM AuthorizationPolicy
 # → `opa-ext-authz` extensionProvider thật sự **fail-closed** khi OPA không phản
-# hồi — traffic nội mesh bị chặn (503) chứ KHÔNG lọt qua (fail-open = lỗ hổng
+# hồi — traffic nội mesh bị chặn (403/503) chứ KHÔNG lọt qua (fail-open = lỗ hổng
 # nghiêm trọng).
 #
 # Gọi từ TRONG pod (kubectl exec) — KHÔNG qua port-forward: port-forward nối
@@ -46,10 +46,11 @@ kubectl --context "$CTX" -n "$NS" wait --for=delete pod -l app=opa --timeout=60s
 denied=0
 for i in 1 2 3; do
   c="$(call)"; log "  attempt $i (OPA down) → $c"
-  [[ "$c" == "503" ]] && denied=$((denied + 1))
+  # Envoy defaults to 403 on ext_authz errors; an explicit statusOnError may use 503.
+  [[ "$c" == "403" || "$c" == "503" ]] && denied=$((denied + 1))
 done
-[[ $denied -ge 2 ]] || fail "chỉ $denied/3 bị chặn khi OPA down — nghi fail-OPEN (kiểm istio-operator opa-ext-authz + AuthorizationPolicy crapi-web)"
-log "$denied/3 request → 503 khi OPA down — xác nhận **fail-closed** thật"
+[[ $denied -eq 3 ]] || fail "chỉ $denied/3 bị chặn khi OPA down; 000/timeout không chứng minh fail-closed"
+log "$denied/3 request → 403/503 khi OPA down — xác nhận **fail-closed** thật"
 
 restore
 r="$(call)"; [[ "$r" == "200" ]] || fail "sau khi phục hồi OPA, bff→crapi-web vẫn lỗi ($r)"

@@ -175,6 +175,20 @@ req() { # <profile> <jar> <method> <path> [data]  → ghi dòng + in code
   echo "$c"
 }
 
+# Giai đoạn C: người dùng lành tính LIÊN TỤC chạm đối tượng MỚI hợp lệ (mở bài đăng công
+# khai theo ID). Trước đây nền không bao giờ chạm đối tượng mới nên `n_obj_new` tách
+# được tấn công một cách tầm thường (trung vị 0 ở nền lành tính) và nhóm B không còn
+# chỗ đóng góp. Đây là hành vi thật của người dùng crAPI, không tiêm marker.
+browse_posts() { # <profile> <jar> → mở 1–2 bài trong danh sách gần đây
+  local body ids id n
+  body="$(crapi_call_body "$2" GET '/community/api/v2/community/posts/recent?limit=10' 2>/dev/null)" || return 0
+  ids="$(printf '%s' "${body%$'\n'*}" | python3 -c 'import json,random,sys
+try: p=[x["id"] for x in json.load(sys.stdin)["posts"]]
+except Exception: p=[]
+random.shuffle(p); print(" ".join(p[:random.randint(1,2)]))' 2>/dev/null)"
+  for id in $ids; do req "$1" "$2" GET "/community/api/v2/community/posts/$id" >/dev/null; rand_sleep; done
+}
+
 # §1.2: đặt đơn, nếu 400 (hết credit) thì nạp coupon rồi thử lại 1 lần.
 _COUPON_EXHAUSTED=0
 place_order() { # <profile> <jar>
@@ -224,7 +238,7 @@ run_session() { # <profile> <deadline_epoch>
                   # qua mốc 4h (H17); không cần hành vi phong phú.
       jar="$(crapi_login testuser01 'Test1234!' 2>/dev/null)" || return 0 ;;
     *) # viewer — §B1b: ~1/4 phiên là một nạn nhân (đăng bài → vehicleid lộ ra)
-      if (( RANDOM % 4 == 0 )) && [[ ${#VICTIM_POOL[@]} -gt 0 ]]; then
+      if { [[ "${FORCE_VICTIM:-0}" == 1 ]] || (( RANDOM % 4 == 0 )); } && [[ ${#VICTIM_POOL[@]} -gt 0 ]]; then
         vu="${VICTIM_POOL[RANDOM % ${#VICTIM_POOL[@]}]}"
         jar="$(crapi_login "$vu" 'Test1234!' 2>/dev/null)" || jar="$(crapi_login testuser01 'Test1234!' 2>/dev/null)" || return 0
       else
@@ -244,6 +258,7 @@ run_session() { # <profile> <deadline_epoch>
     # §B1c: xem vị trí xe CỦA CHÍNH MÌNH (hợp lệ) — tần suất tự nhiên ~1/5 vòng.
     [[ -n "$own_uuid" ]] && (( i % 5 == 0 )) && \
       req "$profile" "$jar" GET "/identity/api/v2/vehicle/$own_uuid/location" >/dev/null
+    (( i % 4 == 0 )) && browse_posts "$profile" "$jar"
     case "$profile" in
       buyer)    (( i % 8 == 0 ))  && place_order "$profile" "$jar" ;;
       long)     (( i % 12 == 0 )) && place_order "$profile" "$jar"
@@ -272,9 +287,17 @@ run_session() { # <profile> <deadline_epoch>
 
 # Worker: lặp phiên tới hard deadline, hồ sơ chọn ngẫu nhiên theo trọng số.
 worker() { # <idx> <hard_end>
-  local idx="$1" hard_end="$2"
+  local idx="$1" hard_end="$2" first=1
   while [[ $(date +%s) -lt $hard_end ]]; do
-    run_session "$(pick_profile "$idx")" "$hard_end"
+    # Cổng 1c cần N1 gọi /vehicle/location hợp lệ (chỉ phiên NẠN NHÂN có xe). Chọn ngẫu nhiên
+    # (~12,5% phiên) từng khiến 30' đầu có thể KHÔNG có phiên nạn nhân nào (xác suất ~18%) →
+    # blocker 1c ngẫu nhiên. Phiên đầu của N1_VICTIM_WORKERS worker đầu tiên LUÔN là nạn nhân.
+    if (( first )) && (( idx <= ${N1_VICTIM_WORKERS:-2} )); then
+      FORCE_VICTIM=1 run_session viewer "$hard_end"
+    else
+      run_session "$(pick_profile "$idx")" "$hard_end"
+    fi
+    first=0
     sleep $(( 2 + RANDOM % 8 ))   # nghỉ giữa 2 phiên
   done
 }

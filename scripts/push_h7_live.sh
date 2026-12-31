@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Every 2 h, push ONLY the live H7 campaign folder to the PRIVATE repo verstecktH0311/kltn-data, branch h7-live
+# (one orphan snapshot, force-pushed each time; git-dir in RAM). Waits for ~/.gh-cred-tmp. Never deletes credentials.
+# usage: push_h7_live.sh <campaign-dir> [interval-seconds]
+set -u
+OUT="$1"; EVERY="${2:-7200}"; SLUG=verstecktH0311/kltn-data; BR=h7-live; CRED="$HOME/.gh-cred-tmp"
+LOG="$OUT/push-live.log"; log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
+until [ -f "$CRED" ]; do sleep 60; done
+while :; do
+  GD="$(mktemp -d /dev/shm/h7-push.XXXXXX)"
+  GITC=(git -c credential.helper="store --file $CRED" -c user.name=h7-backup -c user.email=h7-backup@localhost -c http.postBuffer=524288000)
+  (
+    export GIT_DIR="$GD" GIT_WORK_TREE="$OUT" GIT_TERMINAL_PROMPT=0
+    git init -q && git checkout -q --orphan "$BR" && git add -f -A . \
+      && "${GITC[@]}" commit -q -m "H7 live snapshot $(date -u +%FT%TZ)" \
+      && "${GITC[@]}" push -q --force "https://github.com/$SLUG.git" "$BR:$BR"
+  ) && log "pushed $(du -sh "$OUT" | cut -f1) to $SLUG:$BR" || log "PUSH FAILED (check token/repo); will retry next round"
+  rm -rf "$GD"
+  [ -f "$OUT/STOP" ] && { log "STOP detected after final push; exiting."; break; }
+  sleep "$EVERY"
+done

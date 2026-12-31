@@ -77,6 +77,10 @@ spec:
         envoyExtAuthzGrpc:
           service: opa-service.crapi.svc.cluster.local
           port: "9191"
+          # Fail closed within an explicit lab availability budget. This ceiling
+          # is separate from the measured 20ms p99 overhead criterion.
+          timeout: 1s
+          failOpen: false
   # Phần 1.3 (remediation 2026-09) — biên vào mesh thật (thay Traefik->waf,
   # hop chưa bao giờ có source_principal — xem KIEM-KE-HOP.md nhóm (c)-1).
   # Chỉ bật trên AWS (nơi crAPI expose ra ngoài); OpenStack không cần

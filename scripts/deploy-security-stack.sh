@@ -241,7 +241,10 @@ provision_device_ca() {
   local ca_dir="$REPO_ROOT/deploy/vendor/device-ca"
   mkdir -p "$ca_dir"
 
-  if [[ ! -f "$ca_dir/device-ca.key" || ! -f "$ca_dir/device-ca.crt" ]]; then
+  # Khoá đã chuyển vào Vault PKI thì KHÔNG sinh CA mới, kể cả khi không còn khoá trên đĩa.
+  if [[ -f "$ca_dir/device-ca.crt" && ! -f "$ca_dir/device-ca.key" ]] && "$REPO_ROOT/scripts/device-ca-vault.sh" ready 2>/dev/null; then
+    log_info "Device CA nằm trong Vault PKI, dùng $ca_dir/device-ca.crt"
+  elif [[ ! -f "$ca_dir/device-ca.key" || ! -f "$ca_dir/device-ca.crt" ]]; then
     # Nếu Vault đã có khoá (redeploy giữ Vault) — kéo về để giữ nguyên CA.
     if kubectl --context "$AWS_CONTEXT" -n vault get pod vault-0 >/dev/null 2>&1 && \
        _device_ca_from_vault "$ca_dir"; then
@@ -294,7 +297,7 @@ provision_device_ca() {
     --from-file=ca.crt="$ca_dir/device-ca.crt" \
     --dry-run=client -o yaml | kubectl --context "$AWS_CONTEXT" apply -f -
 
-  chmod 600 "$ca_dir"/*.key
+  chmod 600 "$ca_dir"/*.key 2>/dev/null || true
   log_info "Device CA + edge cert ready. Client certs: scripts/issue-device-cert.sh <user> <compliant|non-compliant>"
 }
 

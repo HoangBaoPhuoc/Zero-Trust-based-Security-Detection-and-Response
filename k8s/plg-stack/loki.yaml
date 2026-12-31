@@ -58,8 +58,8 @@ spec:
           # nhỏ ~3.7Gi RAM/node dùng chung nhiều workload) — hạ request, giữ
           # limit cao để vẫn có biên burst khi ingest tăng.
           resources:
-            requests: { cpu: 100m, memory: 128Mi }
-            limits: { cpu: 1000m, memory: 1536Mi }
+            requests: { cpu: 100m, memory: 1Gi }
+            limits: { cpu: 1000m, memory: 3Gi }  # 01/12: 1536Mi bị OOMKilled khi export cuối chunk c0016
       volumes:
         - name: loki-config
           configMap:

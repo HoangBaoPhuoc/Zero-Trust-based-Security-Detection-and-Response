@@ -16,6 +16,63 @@ OS_CONTEXT="ctx-openstack"
 AWS_KEY_PAIR_NAME="${AWS_KEY_PAIR_NAME:-ztlab-key}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/${AWS_KEY_PAIR_NAME}}"
 
+# ── Backoff + cảnh báo khi đường hầm chết (sửa 30/10/2026) ───────────────────
+# Sự cố 30/10 01:45Z: bastion AWS không trả lời, vòng thử lại cứ 5 s một lần suốt
+# 8+ giờ, không ai biết cho tới khi xem tay, và log phình lên hàng chục MB.
+# Nay: (1) lùi dần 5 s → ×2 → trần TUNNEL_BACKOFF_MAX (mặc định 300 s), reset khi
+# ssh sống ≥60 s; (2) ghi trạng thái ra /tmp/ztlab-tunnel-<aws|os>.state
+# ("UP" hoặc "DOWN since ... fails=N"); (3) sau TUNNEL_ALERT_AFTER giây (mặc định
+# 300) mất kết nối thì chạy MỘT lần TUNNEL_ALERT_CMD "<thông điệp>" (tuỳ chọn, ví dụ
+# curl tới webhook), và một lần nữa khi phục hồi; (4) cắt log nếu quá
+# TUNNEL_LOG_MAX_BYTES (mặc định 10 MiB). Không đổi cách dựng đường hầm.
+TUNNEL_BACKOFF_BASE="${TUNNEL_BACKOFF_BASE:-5}"
+TUNNEL_BACKOFF_MAX="${TUNNEL_BACKOFF_MAX:-300}"
+TUNNEL_ALERT_AFTER="${TUNNEL_ALERT_AFTER:-300}"
+TUNNEL_ALERT_CMD="${TUNNEL_ALERT_CMD:-}"
+TUNNEL_LOG_MAX_BYTES="${TUNNEL_LOG_MAX_BYTES:-10485760}"
+TUNNEL_STATE_DIR="${TUNNEL_STATE_DIR:-/tmp}"
+
+_tunnel_alert() { # <label> <thông điệp>
+  echo "$(date -Is) [tunnel-alert] $1: $2"
+  [[ -n "$TUNNEL_ALERT_CMD" ]] && timeout 20 bash -c "$TUNNEL_ALERT_CMD" _ "[ztlab-tunnel $1] $2" || true
+}
+
+# gọi khi ssh THOÁT: cập nhật đếm lỗi, cảnh báo, rồi ngủ theo backoff
+_tunnel_exited() { # <label> <rc> <t0> <logfile>
+  local label="$1" rc="$2" t0="$3" log="$4" now up fails=0 since delay f
+  local base="$TUNNEL_STATE_DIR/ztlab-tunnel-$label"
+  now="$(date +%s)"; up=$(( now - t0 ))
+  [[ -f "$base.fails" ]] && fails="$(cat "$base.fails" 2>/dev/null || echo 0)"
+  if (( up >= 60 )); then fails=1; rm -f "$base.alerted"; rm -f "$base.down_since"; else fails=$(( fails + 1 )); fi
+  echo "$fails" > "$base.fails"
+  [[ -f "$base.down_since" ]] || echo "$now" > "$base.down_since"
+  since="$(cat "$base.down_since")"
+  echo "DOWN since $(date -u -d "@$since" +%FT%TZ) fails=$fails last_rc=$rc" > "$base.state"
+  if (( now - since >= TUNNEL_ALERT_AFTER )) && [[ ! -f "$base.alerted" ]]; then
+    touch "$base.alerted"
+    _tunnel_alert "$label" "đường hầm mất kết nối từ $(date -u -d "@$since" +%FT%TZ), đã thử lại $fails lần (rc=$rc)"
+  fi
+  delay=$TUNNEL_BACKOFF_BASE
+  for ((f = 1; f < fails && delay < TUNNEL_BACKOFF_MAX; f++)); do delay=$(( delay * 2 )); done
+  (( delay > TUNNEL_BACKOFF_MAX )) && delay=$TUNNEL_BACKOFF_MAX
+  if [[ -f "$log" ]] && (( $(stat -c %s "$log" 2>/dev/null || echo 0) > TUNNEL_LOG_MAX_BYTES )); then
+    tail -c 1048576 "$log" > "$log.tmp" 2>/dev/null && cat "$log.tmp" > "$log"; rm -f "$log.tmp"
+    echo "$(date -Is) log bị cắt (vượt ${TUNNEL_LOG_MAX_BYTES} byte)"
+  fi
+  echo "$(date -Is) ssh tunnel thoát (rc=$rc, sống ${up}s, lần lỗi liên tiếp=$fails) — thử lại sau ${delay} s"
+  sleep "$delay"
+}
+
+# gọi khi ssh đã sống đủ lâu (watcher 20 s sau khi chạy) → đường hầm đã nối được
+_tunnel_connected() { # <label>
+  local base="$TUNNEL_STATE_DIR/ztlab-tunnel-$1"
+  echo "UP since $(date -u +%FT%TZ)" > "$base.state"
+  if [[ -f "$base.alerted" ]]; then
+    _tunnel_alert "$1" "đường hầm đã phục hồi"
+  fi
+  rm -f "$base.alerted" "$base.down_since" "$base.fails"
+}
+
 need_cmd() {
   command -v "$1" >/dev/null 2>&1 || {
     echo "Missing required command: $1" >&2
@@ -88,9 +145,13 @@ start_tunnels() {
       # lặp lưu để `down` giết được (pkill theo chuỗi -L chỉ trúng ssh, không trúng vòng).
       ( trap '' HUP; set +e  # subshell thừa hưởng set -e: ssh rc≠0 sẽ giết cả vòng lặp
         while true; do
-          ssh -N         -i "$SSH_KEY"         -o ExitOnForwardFailure=yes         -o BatchMode=yes         -o ConnectTimeout="$SSH_CONNECT_TIMEOUT"         -o ConnectionAttempts=1         -o ServerAliveInterval=30         -o ServerAliveCountMax=3         -o UserKnownHostsFile=/dev/null         -o StrictHostKeyChecking=no         -L "127.0.0.1:${AWS_LOCAL_PORT}:127.0.0.1:6443"         -J "${SSH_USER}@${AWS_BASTION_IP}"         "${SSH_USER}@${AWS_MASTER_IP}" </dev/null
-          rc=$?; echo "$(date -Is) ssh tunnel thoát (rc=$rc) — khởi động lại sau 5 s"; sleep 5
-        done ) >"$aws_log" 2>&1 &
+          _t0="$(date +%s)"
+          ssh -N         -i "$SSH_KEY"         -o ExitOnForwardFailure=yes         -o BatchMode=yes         -o ConnectTimeout="$SSH_CONNECT_TIMEOUT"         -o ConnectionAttempts=1         -o ServerAliveInterval=30         -o ServerAliveCountMax=3         -o UserKnownHostsFile=/dev/null         -o StrictHostKeyChecking=no         -L "127.0.0.1:${AWS_LOCAL_PORT}:127.0.0.1:6443"         -J "${SSH_USER}@${AWS_BASTION_IP}"         "${SSH_USER}@${AWS_MASTER_IP}" </dev/null &
+          spid=$!
+          ( sleep 20; kill -0 "$spid" 2>/dev/null && _tunnel_connected aws ) &
+          wait "$spid"; rc=$?
+          _tunnel_exited aws "$rc" "$_t0" "$aws_log"
+        done ) >>"$aws_log" 2>&1 &
       echo $! > "/tmp/ztlab-k8s-tunnel-aws.loop.pid"
       if ! wait_for_local_port "$AWS_LOCAL_PORT" 20; then
         cat "$aws_log" >&2 2>/dev/null || true
@@ -111,9 +172,13 @@ start_tunnels() {
       # lặp lưu để `down` giết được (pkill theo chuỗi -L chỉ trúng ssh, không trúng vòng).
       ( trap '' HUP; set +e  # subshell thừa hưởng set -e: ssh rc≠0 sẽ giết cả vòng lặp
         while true; do
-          ssh -N         -i "$SSH_KEY"         -o ExitOnForwardFailure=yes         -o BatchMode=yes         -o ConnectTimeout="$SSH_CONNECT_TIMEOUT"         -o ConnectionAttempts=1         -o ServerAliveInterval=30         -o ServerAliveCountMax=3         -o UserKnownHostsFile=/dev/null         -o StrictHostKeyChecking=no         -o ProxyCommand="ssh -i ${SSH_KEY} -o BatchMode=yes -o ConnectTimeout=${SSH_CONNECT_TIMEOUT} -o ConnectionAttempts=1 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -W %h:%p ${SSH_USER}@${OS_GATEWAY_IP}"         -L "127.0.0.1:${OS_LOCAL_PORT}:127.0.0.1:6443"         "${SSH_USER}@${OS_MASTER_IP}" </dev/null
-          rc=$?; echo "$(date -Is) ssh tunnel thoát (rc=$rc) — khởi động lại sau 5 s"; sleep 5
-        done ) >"$os_log" 2>&1 &
+          _t0="$(date +%s)"
+          ssh -N         -i "$SSH_KEY"         -o ExitOnForwardFailure=yes         -o BatchMode=yes         -o ConnectTimeout="$SSH_CONNECT_TIMEOUT"         -o ConnectionAttempts=1         -o ServerAliveInterval=30         -o ServerAliveCountMax=3         -o UserKnownHostsFile=/dev/null         -o StrictHostKeyChecking=no         -o ProxyCommand="ssh -i ${SSH_KEY} -o BatchMode=yes -o ConnectTimeout=${SSH_CONNECT_TIMEOUT} -o ConnectionAttempts=1 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -W %h:%p ${SSH_USER}@${OS_GATEWAY_IP}"         -L "127.0.0.1:${OS_LOCAL_PORT}:127.0.0.1:6443"         "${SSH_USER}@${OS_MASTER_IP}" </dev/null &
+          spid=$!
+          ( sleep 20; kill -0 "$spid" 2>/dev/null && _tunnel_connected os ) &
+          wait "$spid"; rc=$?
+          _tunnel_exited os "$rc" "$_t0" "$os_log"
+        done ) >>"$os_log" 2>&1 &
       echo $! > "/tmp/ztlab-k8s-tunnel-os.loop.pid"
       if ! wait_for_local_port "$OS_LOCAL_PORT" 20; then
         cat "$os_log" >&2 2>/dev/null || true

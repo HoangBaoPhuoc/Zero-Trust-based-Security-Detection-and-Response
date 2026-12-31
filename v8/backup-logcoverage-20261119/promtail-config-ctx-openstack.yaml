@@ -1,0 +1,290 @@
+apiVersion: v1
+data:
+  promtail-config.yml: |
+    server:
+      http_listen_port: 9080
+      grpc_listen_port: 0
+
+    # Muc 1 vong 2026-09-29 (duong log ben cho Giai doan B 150h):
+    # positions tren hostPath (/var/lib/promtail, xem volumes) -> pod restart /
+    # rollout KHONG doc lai tu dau va KHONG bo qua phan chua gui. Truoc day la
+    # emptyDir: pod OpenStack restart trong luc mat mang = mat log am tham.
+    positions:
+      filename: /tmp/promtail-positions/positions.yaml
+      sync_period: 5s
+
+    # backoff: 0.5s -> 30s, 300 lan thu ~= 2.5 gio truoc khi bo batch. Trong
+    # luc client dang retry, tailer bi chan (kenh day) nen promtail NGUNG doc
+    # file -> positions khong tien -> gian doan mang (WireGuard rot, Loki
+    # restart) chi lam tre log, khong mat log. Mac dinh (max_retries 10,
+    # max_period 5m) chi chiu ~10 phut.
+    clients:
+      - url: ${LOKI_PUSH_URL}
+        batchwait: 1s
+        batchsize: 1048576
+        timeout: 20s
+        backoff_config:
+          min_period: 500ms
+          max_period: 30s
+          max_retries: 300
+
+    scrape_configs:
+
+      # kubernetes_sd_configs below deliberately omit `api_server`/`tls_config`/
+      # `authorization` — this manifest is applied verbatim to BOTH clusters
+      # (deploy-app.sh kaws/kos apply). A hardcoded api_server IP here used to
+      # point at the AWS k3s master unconditionally, so on OpenStack every pod
+      # SD lookup silently failed (`dial tcp <aws-ip>:6443: timed out`, no pods
+      # ever discovered there) — omitting these fields makes promtail fall back
+      # to its standard in-cluster autoconfig, which resolves to whichever
+      # cluster the pod actually runs in.
+      - job_name: kubernetes-pods
+        kubernetes_sd_configs:
+          - role: pod
+        pipeline_stages:
+          - cri: {}
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            action: keep
+            regex: ${NODE_NAME}
+          - source_labels: [__meta_kubernetes_namespace]
+            action: keep
+            regex: crapi|identity|plg-stack
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - source_labels: [__meta_kubernetes_pod_container_name]
+            target_label: container
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: app
+          - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+            target_label: app_kubernetes_io_name
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: service_name
+          - target_label: job
+            replacement: kubernetes-pods
+          - target_label: cloud
+            replacement: ${CLOUD_PROVIDER}
+          - target_label: env
+            replacement: ztlab
+          - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]
+            target_label: __path__
+            separator: /
+            regex: (.+)/(.+)
+            replacement: /var/log/pods/*$1/$2/*.log
+
+      # Envoy sidecar access logs — collected from kubernetes-pods stdout (JSON format)
+      - job_name: envoy-access-k8s
+        kubernetes_sd_configs:
+          - role: pod
+        pipeline_stages:
+          - cri: {}
+          - json:
+              expressions:
+                timestamp: timestamp
+                method: method
+                path: path
+                response_code: response_code
+                response_time: response_time
+                # Giai đoạn B §1.3 (H6): upstream_service_time trích vào extracted
+                # map (truy vấn `| json upstream_service_time`). CỐ Ý KHÔNG đưa
+                # vào `labels:` dưới đây — giá trị ms liên tục, cardinality cao,
+                # promote thành nhãn sẽ làm Loki sụp. Nằm trong body JSON như
+                # các field đo lường khác (response_time/bytes_sent).
+                upstream_service_time: upstream_service_time
+                upstream: upstream
+                source_ip: source_ip
+                bytes_sent: bytes_sent
+                trace_id: trace_id
+                svid: svid
+                upstream_cluster: upstream_cluster
+          # Mục 4 vòng 2026-09-29 (H2): nhãn `direction` (inbound|outbound) từ
+          # upstream_cluster ("inbound|8080||" = dòng phía server của sidecar;
+          # "outbound|..."/PassthroughCluster = phía client). Cardinality 2.
+          # Dòng không có upstream_cluster (vd NR — plaintext bị từ chối trước
+          # khi chọn được cluster) không có nhãn này.
+          - regex:
+              source: upstream_cluster
+              expression: '^(?P<direction>inbound|outbound)\|'
+          - regex:
+              source: upstream_cluster
+              expression: '^(?P<direction>InboundPassthrough)'
+          - template:
+              source: direction
+              # .Value rỗng/thiếu -> chuỗi rỗng -> labels stage bỏ nhãn (không
+              # in "<no value>").
+              template: '{{ if not .Value }}{{ else if eq .Value "InboundPassthrough" }}inbound{{ else }}{{ .Value }}{{ end }}'
+          - labels:
+              method:
+              path:
+              response_code:
+              source_ip:
+              direction:
+          - timestamp:
+              source: timestamp
+              format: RFC3339
+              action_on_failure: skip
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            action: keep
+            regex: ${NODE_NAME}
+          - source_labels: [__meta_kubernetes_namespace]
+            action: keep
+            regex: crapi
+          - source_labels: [__meta_kubernetes_pod_container_name]
+            action: keep
+            # All 8 financial services are Istio-migrated (Phase 6) — the
+            # hand-rolled "envoy" container no longer exists anywhere.
+            # istio-proxy's access log format is configured in
+            # k8s/istio/istio-operator.yaml (accessLogFormat) to match the
+            # same JSON field names this pipeline already expects, so no
+            # downstream LogQL/alert-rule changes were needed.
+            regex: istio-proxy
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: service_name
+          - target_label: job
+            replacement: envoy-access
+          - target_label: cloud
+            replacement: ${CLOUD_PROVIDER}
+          - target_label: env
+            replacement: ztlab
+          - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]
+            target_label: __path__
+            separator: /
+            regex: (.+)/(.+)
+            replacement: /var/log/pods/*$1/$2/*.log
+
+      # OPA decision logs — collected from opa container stdout (decision_logs: console: true)
+      - job_name: opa-decisions-k8s
+        kubernetes_sd_configs:
+          - role: pod
+        pipeline_stages:
+          - cri: {}
+          - json:
+              expressions:
+                decision_id: decision_id
+                opa_result: result
+                # A5.1 — thesis feature group B ("số danh tính đích khác nhau").
+                # OPA logs the full Envoy ext_authz `input` (decision_logs.console:
+                # true), so source/destination principal are already in the log
+                # body and queryable via `| json`. Promoting them to first-class
+                # labels here makes the count directly computable and immune to a
+                # future `output:` stage rewriting the body. Cardinality is low
+                # (~a dozen SPIFFE IDs, far below `request_path`).
+                source_principal: input.attributes.source.principal
+                destination_principal: input.attributes.destination.principal
+          - regex:
+              expression: '"[:]?path":"(?P<request_path>[^"]+)"'
+          - labels:
+              opa_result:
+              request_path:
+              source_principal:
+              destination_principal:
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            action: keep
+            regex: ${NODE_NAME}
+          - source_labels: [__meta_kubernetes_namespace]
+            action: keep
+            regex: crapi
+          - source_labels: [__meta_kubernetes_pod_container_name]
+            action: keep
+            regex: opa
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - target_label: job
+            replacement: opa-decisions
+          - target_label: cloud
+            replacement: ${CLOUD_PROVIDER}
+          - target_label: env
+            replacement: ztlab
+          - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]
+            target_label: __path__
+            separator: /
+            regex: (.+)/(.+)
+            replacement: /var/log/pods/*$1/$2/*.log
+
+      # A2 — ModSecurity/CRS JSON audit log from the `waf` container stdout.
+      # Engine is DetectionOnly, so a record here means CRS *flagged* the request
+      # but let it through. The full JSON transaction is shipped verbatim
+      # (queryable via `| json`); labels stay low-cardinality.
+      - job_name: waf-audit-k8s
+        kubernetes_sd_configs:
+          - role: pod
+        pipeline_stages:
+          - cri: {}
+          # ModSec audit lines are a JSON object with a top-level "transaction";
+          # nginx access lines are not — drop everything without "transaction".
+          - match:
+              selector: '{job="waf-audit"} !~ "\"transaction\""'
+              action: drop
+          # ModSec v3 JSON audit: fields live under `transaction` (not audit_data).
+          - json:
+              expressions:
+                transaction_id: transaction.unique_id
+                client_ip: transaction.client_ip
+                request_uri: transaction.request.uri
+                request_method: transaction.request.method
+                response_code: transaction.response.http_code
+                secrules_engine: transaction.producer.secrules_engine
+          - labels:
+              request_method:
+              secrules_engine:
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            action: keep
+            regex: ${NODE_NAME}
+          - source_labels: [__meta_kubernetes_namespace]
+            action: keep
+            regex: crapi
+          - source_labels: [__meta_kubernetes_pod_container_name]
+            action: keep
+            regex: waf
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - target_label: job
+            replacement: waf-audit
+          - target_label: cloud
+            replacement: ${CLOUD_PROVIDER}
+          - target_label: env
+            replacement: ztlab
+          - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]
+            target_label: __path__
+            separator: /
+            regex: (.+)/(.+)
+            replacement: /var/log/pods/*$1/$2/*.log
+
+      - job_name: system-aws
+        static_configs:
+          - targets: ["localhost"]
+            labels:
+              job: "system"
+              cloud: "aws"
+              env: "ztlab"
+              __path__: /var/log/syslog
+        pipeline_stages:
+          - regex:
+              expression: '^(?P<timestamp>\S+\s+\S+\s+\S+) (?P<hostname>\S+) (?P<program>[^\[:]+)(?:\[(?P<pid>\d+)\])?: (?P<message>.*)$'
+          - labels:
+              program:
+          - output:
+              source: message
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"promtail-config.yml":"server:\n  http_listen_port: 9080\n  grpc_listen_port: 0\n\n# Muc 1 vong 2026-09-29 (duong log ben cho Giai doan B 150h):\n# positions tren hostPath (/var/lib/promtail, xem volumes) -\u003e pod restart /\n# rollout KHONG doc lai tu dau va KHONG bo qua phan chua gui. Truoc day la\n# emptyDir: pod OpenStack restart trong luc mat mang = mat log am tham.\npositions:\n  filename: /tmp/promtail-positions/positions.yaml\n  sync_period: 5s\n\n# backoff: 0.5s -\u003e 30s, 300 lan thu ~= 2.5 gio truoc khi bo batch. Trong\n# luc client dang retry, tailer bi chan (kenh day) nen promtail NGUNG doc\n# file -\u003e positions khong tien -\u003e gian doan mang (WireGuard rot, Loki\n# restart) chi lam tre log, khong mat log. Mac dinh (max_retries 10,\n# max_period 5m) chi chiu ~10 phut.\nclients:\n  - url: ${LOKI_PUSH_URL}\n    batchwait: 1s\n    batchsize: 1048576\n    timeout: 20s\n    backoff_config:\n      min_period: 500ms\n      max_period: 30s\n      max_retries: 300\n\nscrape_configs:\n\n  # kubernetes_sd_configs below deliberately omit `api_server`/`tls_config`/\n  # `authorization` — this manifest is applied verbatim to BOTH clusters\n  # (deploy-app.sh kaws/kos apply). A hardcoded api_server IP here used to\n  # point at the AWS k3s master unconditionally, so on OpenStack every pod\n  # SD lookup silently failed (`dial tcp \u003caws-ip\u003e:6443: timed out`, no pods\n  # ever discovered there) — omitting these fields makes promtail fall back\n  # to its standard in-cluster autoconfig, which resolves to whichever\n  # cluster the pod actually runs in.\n  - job_name: kubernetes-pods\n    kubernetes_sd_configs:\n      - role: pod\n    pipeline_stages:\n      - cri: {}\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_node_name]\n        action: keep\n        regex: ${NODE_NAME}\n      - source_labels: [__meta_kubernetes_namespace]\n        action: keep\n        regex: crapi|identity|plg-stack\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n      - source_labels: [__meta_kubernetes_pod_container_name]\n        target_label: container\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        target_label: app\n      - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]\n        target_label: app_kubernetes_io_name\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        target_label: service_name\n      - target_label: job\n        replacement: kubernetes-pods\n      - target_label: cloud\n        replacement: ${CLOUD_PROVIDER}\n      - target_label: env\n        replacement: ztlab\n      - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]\n        target_label: __path__\n        separator: /\n        regex: (.+)/(.+)\n        replacement: /var/log/pods/*$1/$2/*.log\n\n  # Envoy sidecar access logs — collected from kubernetes-pods stdout (JSON format)\n  - job_name: envoy-access-k8s\n    kubernetes_sd_configs:\n      - role: pod\n    pipeline_stages:\n      - cri: {}\n      - json:\n          expressions:\n            timestamp: timestamp\n            method: method\n            path: path\n            response_code: response_code\n            response_time: response_time\n            # Giai đoạn B §1.3 (H6): upstream_service_time trích vào extracted\n            # map (truy vấn `| json upstream_service_time`). CỐ Ý KHÔNG đưa\n            # vào `labels:` dưới đây — giá trị ms liên tục, cardinality cao,\n            # promote thành nhãn sẽ làm Loki sụp. Nằm trong body JSON như\n            # các field đo lường khác (response_time/bytes_sent).\n            upstream_service_time: upstream_service_time\n            upstream: upstream\n            source_ip: source_ip\n            bytes_sent: bytes_sent\n            trace_id: trace_id\n            svid: svid\n            upstream_cluster: upstream_cluster\n      # Mục 4 vòng 2026-09-29 (H2): nhãn `direction` (inbound|outbound) từ\n      # upstream_cluster (\"inbound|8080||\" = dòng phía server của sidecar;\n      # \"outbound|...\"/PassthroughCluster = phía client). Cardinality 2.\n      # Dòng không có upstream_cluster (vd NR — plaintext bị từ chối trước\n      # khi chọn được cluster) không có nhãn này.\n      - regex:\n          source: upstream_cluster\n          expression: '^(?P\u003cdirection\u003einbound|outbound)\\|'\n      - regex:\n          source: upstream_cluster\n          expression: '^(?P\u003cdirection\u003eInboundPassthrough)'\n      - template:\n          source: direction\n          # .Value rỗng/thiếu -\u003e chuỗi rỗng -\u003e labels stage bỏ nhãn (không\n          # in \"\u003cno value\u003e\").\n          template: '{{ if not .Value }}{{ else if eq .Value \"InboundPassthrough\" }}inbound{{ else }}{{ .Value }}{{ end }}'\n      - labels:\n          method:\n          path:\n          response_code:\n          source_ip:\n          direction:\n      - timestamp:\n          source: timestamp\n          format: RFC3339\n          action_on_failure: skip\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_node_name]\n        action: keep\n        regex: ${NODE_NAME}\n      - source_labels: [__meta_kubernetes_namespace]\n        action: keep\n        regex: crapi\n      - source_labels: [__meta_kubernetes_pod_container_name]\n        action: keep\n        # All 8 financial services are Istio-migrated (Phase 6) — the\n        # hand-rolled \"envoy\" container no longer exists anywhere.\n        # istio-proxy's access log format is configured in\n        # k8s/istio/istio-operator.yaml (accessLogFormat) to match the\n        # same JSON field names this pipeline already expects, so no\n        # downstream LogQL/alert-rule changes were needed.\n        regex: istio-proxy\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        target_label: service_name\n      - target_label: job\n        replacement: envoy-access\n      - target_label: cloud\n        replacement: ${CLOUD_PROVIDER}\n      - target_label: env\n        replacement: ztlab\n      - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]\n        target_label: __path__\n        separator: /\n        regex: (.+)/(.+)\n        replacement: /var/log/pods/*$1/$2/*.log\n\n  # OPA decision logs — collected from opa container stdout (decision_logs: console: true)\n  - job_name: opa-decisions-k8s\n    kubernetes_sd_configs:\n      - role: pod\n    pipeline_stages:\n      - cri: {}\n      - json:\n          expressions:\n            decision_id: decision_id\n            opa_result: result\n            # A5.1 — thesis feature group B (\"số danh tính đích khác nhau\").\n            # OPA logs the full Envoy ext_authz `input` (decision_logs.console:\n            # true), so source/destination principal are already in the log\n            # body and queryable via `| json`. Promoting them to first-class\n            # labels here makes the count directly computable and immune to a\n            # future `output:` stage rewriting the body. Cardinality is low\n            # (~a dozen SPIFFE IDs, far below `request_path`).\n            source_principal: input.attributes.source.principal\n            destination_principal: input.attributes.destination.principal\n      - regex:\n          expression: '\"[:]?path\":\"(?P\u003crequest_path\u003e[^\"]+)\"'\n      - labels:\n          opa_result:\n          request_path:\n          source_principal:\n          destination_principal:\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_node_name]\n        action: keep\n        regex: ${NODE_NAME}\n      - source_labels: [__meta_kubernetes_namespace]\n        action: keep\n        regex: crapi\n      - source_labels: [__meta_kubernetes_pod_container_name]\n        action: keep\n        regex: opa\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n      - target_label: job\n        replacement: opa-decisions\n      - target_label: cloud\n        replacement: ${CLOUD_PROVIDER}\n      - target_label: env\n        replacement: ztlab\n      - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]\n        target_label: __path__\n        separator: /\n        regex: (.+)/(.+)\n        replacement: /var/log/pods/*$1/$2/*.log\n\n  # A2 — ModSecurity/CRS JSON audit log from the `waf` container stdout.\n  # Engine is DetectionOnly, so a record here means CRS *flagged* the request\n  # but let it through. The full JSON transaction is shipped verbatim\n  # (queryable via `| json`); labels stay low-cardinality.\n  - job_name: waf-audit-k8s\n    kubernetes_sd_configs:\n      - role: pod\n    pipeline_stages:\n      - cri: {}\n      # ModSec audit lines are a JSON object with a top-level \"transaction\";\n      # nginx access lines are not — drop everything without \"transaction\".\n      - match:\n          selector: '{job=\"waf-audit\"} !~ \"\\\"transaction\\\"\"'\n          action: drop\n      # ModSec v3 JSON audit: fields live under `transaction` (not audit_data).\n      - json:\n          expressions:\n            transaction_id: transaction.unique_id\n            client_ip: transaction.client_ip\n            request_uri: transaction.request.uri\n            request_method: transaction.request.method\n            response_code: transaction.response.http_code\n            secrules_engine: transaction.producer.secrules_engine\n      - labels:\n          request_method:\n          secrules_engine:\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_node_name]\n        action: keep\n        regex: ${NODE_NAME}\n      - source_labels: [__meta_kubernetes_namespace]\n        action: keep\n        regex: crapi\n      - source_labels: [__meta_kubernetes_pod_container_name]\n        action: keep\n        regex: waf\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n      - target_label: job\n        replacement: waf-audit\n      - target_label: cloud\n        replacement: ${CLOUD_PROVIDER}\n      - target_label: env\n        replacement: ztlab\n      - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]\n        target_label: __path__\n        separator: /\n        regex: (.+)/(.+)\n        replacement: /var/log/pods/*$1/$2/*.log\n\n  - job_name: system-aws\n    static_configs:\n      - targets: [\"localhost\"]\n        labels:\n          job: \"system\"\n          cloud: \"aws\"\n          env: \"ztlab\"\n          __path__: /var/log/syslog\n    pipeline_stages:\n      - regex:\n          expression: '^(?P\u003ctimestamp\u003e\\S+\\s+\\S+\\s+\\S+) (?P\u003chostname\u003e\\S+) (?P\u003cprogram\u003e[^\\[:]+)(?:\\[(?P\u003cpid\u003e\\d+)\\])?: (?P\u003cmessage\u003e.*)$'\n      - labels:\n          program:\n      - output:\n          source: message\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"promtail-config","namespace":"plg-stack"}}
+  creationTimestamp: "2026-10-27T06:25:44Z"
+  name: promtail-config
+  namespace: plg-stack
+  resourceVersion: "20698"
+  uid: d8b94737-b8cb-42b9-a9b7-9805d3e8d2d8

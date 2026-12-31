@@ -50,6 +50,7 @@ try:
     from shared.posture import DEVICE_POSTURE, DEVICE_POSTURE_REASONS
 except Exception:  # pragma: no cover
     DEVICE_POSTURE, DEVICE_POSTURE_REASONS = "compliant", []
+import object_authz
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("bff")
@@ -115,6 +116,14 @@ SENSITIVE_ACTIONS = [
     ])))
 ]
 
+# ── Nơi ra quyết định (PDP) ──────────────────────────────────────────────────
+# "bff": BFF tự chặn token hết hạn/vai trò/thiết bị/step-up trước khi gọi backend (hành vi cũ) nên OPA không thấy
+#        các request này và không có decision log cho chúng.
+# "pdp": BFF chuyển request kèm tín hiệu cho sidecar, OPA quyết định; BFF chỉ diễn đạt lại lý do từ chối cho
+#        trình duyệt. Chỉ bật SAU khi chính sách có deny_reason đã chạy ở cả hai cụm và user_gate_enforced = true.
+ZT_ENFORCE_AT = os.getenv("ZT_ENFORCE_AT", "bff").strip().lower()
+_PDP_REASON_HEADER = "x-zt-deny-reason"
+
 # ── Session ────────────────────────────────────────────────────────────────
 SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_urlsafe(32)
 SESSION_COOKIE = "ztlab_bff_session"
@@ -170,6 +179,8 @@ def _revoked_device_ids() -> set[str]:
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://redis.crapi.svc.cluster.local:6379/0")
 LOKI_URL = os.getenv("LOKI_URL", "http://loki.plg-stack.svc.cluster.local:3100").rstrip("/")
+
+OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "0"))
 
 _signer = URLSafeTimedSerializer(SESSION_SECRET)
 # Session store: Redis (bff có thể scale + phiên sống qua restart). Fallback
@@ -439,6 +450,33 @@ def _evaluate_device_cert(request: Request) -> dict:
     return _cert_fields_to_device(_parse_cert_info(cert_info))
 
 
+async def _object_authz_attr(ref: tuple[str, str], username: str) -> str:
+    try:
+        owners = await redis_client.smembers(object_authz.grant_key(ref))
+    except Exception as exc:
+        await _audit("object_authz_lookup_error", error=str(exc)[:200])
+        return f"{ref[0]}:unknown"
+    return object_authz.attribute(ref, owners, username)
+
+
+async def _learn_object_grants(username: str, method: str, path: str, status: int, content: bytes) -> None:
+    if not username or status != 200 or not (
+            (method == "GET" and path == object_authz.OWN_LIST_PATH) or
+            (method == "POST" and path == object_authz.CREATE_PATH)):
+        return
+    try:
+        refs = object_authz.grants_from_response(method, path, status, json.loads(content))
+        for ref in refs:
+            key = object_authz.grant_key(ref)
+            await redis_client.sadd(key, username)
+            if OBJECT_GRANT_TTL > 0:          # 0 = giữ chủ sở hữu vĩnh viễn
+                await redis_client.expire(key, OBJECT_GRANT_TTL)
+            else:
+                await redis_client.persist(key)
+    except Exception as exc:
+        await _audit("object_grant_learn_error", error=str(exc)[:200])
+
+
 async def _audit(event: str, **kw: Any) -> None:
     # §1.4: sid + request_id (khoá ghép phiên) vào BODY mọi dòng audit. Lấy từ
     # ContextVar của request hiện tại; call site có thể override bằng kw.
@@ -492,12 +530,13 @@ def _rbac_ok(roles: list[str], method: str, path: str) -> bool:
     rs = set(roles)
     if not rs & {"crapi-user", "crapi-mechanic", "crapi-admin", "soc-analyst"}:
         return False
+    # Admin resources require the admin role for reads as well as writes.
+    if any(path.startswith(p) for p in _ADMIN_PREFIXES):
+        return "crapi-admin" in rs and method in {"GET", "HEAD", "OPTIONS", *_WRITE_METHODS}
     if method in ("GET", "HEAD", "OPTIONS"):
         return True
     if method not in _WRITE_METHODS:
         return False
-    if any(path.startswith(p) for p in _ADMIN_PREFIXES):
-        return "crapi-admin" in rs
     if any(path.startswith(p) for p in _MECHANIC_PREFIXES):
         return bool(rs & {"crapi-mechanic", "crapi-admin"})
     # write thường: crapi-user/mechanic/admin (KHÔNG soc-analyst)
@@ -590,8 +629,11 @@ async def auth_callback(request: Request, code: str = "", state: str = "", error
     }
     resp = RedirectResponse("/", status_code=302)
     resp.delete_cookie(PKCE_COOKIE)
-    await _set_session(resp, data)
-    await _audit("user_login", username=username, email=email, roles=realm_roles, acr=acr,
+    sid = await _set_session(resp, data)
+    # sid mới tạo phải vào dòng audit: request callback chưa có phiên nên _ctx_sid rỗng, và
+    # phiên ngắn (vd lượt BOLA ~40 s, toàn 200) không bao giờ sinh token_refreshed/rbac_denied
+    # → không vào bản đồ sid→user của featurizer → lời gọi tấn công mất entity (2026-10-29).
+    await _audit("user_login", sid=sid, username=username, email=email, roles=realm_roles, acr=acr,
                  device_id=device["device_id"], device_trust=device["device_trust"],
                  device_posture=device["posture"], stepup=(client_id == KEYCLOAK_STEPUP_CLIENT_ID))
     return resp
@@ -652,6 +694,35 @@ async def kc_proxy(path: str, request: Request):
     return resp
 
 
+
+
+async def _deny(reason: str, session: dict, method: str, path: str, decided_by: str,
+                live_revoked: bool = False) -> JSONResponse:
+    """Phản hồi + audit cho một lần từ chối. Dùng chung cho cả hai nơi quyết định nên trình duyệt, luật cảnh báo
+    (bff-audit: rbac_denied, step_up_required, device_trust_denied) và bộ trích đặc trưng không thấy khác biệt."""
+    user = session.get("username")
+    if reason == "invalid_token":
+        return JSONResponse({"error": "unauthenticated", "reason": "token_rejected",
+                             "login_url": "/auth/start"}, status_code=401)
+    if reason == "suspicious_device":
+        await _audit("device_trust_denied", username=user, path=path,
+                     reason="revoked" if live_revoked else "suspicious", decided_by=decided_by)
+        return JSONResponse({"error": "forbidden",
+                             "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
+    if reason == "device_posture":
+        await _audit("device_trust_denied", username=user, path=path, reason="posture", decided_by=decided_by)
+        return JSONResponse({"error": "forbidden", "reason": "device_posture"}, status_code=403)
+    if reason == "insufficient_role":
+        await _audit("rbac_denied", username=user, path=path, method=method, roles=session.get("roles"),
+                     decided_by=decided_by)
+        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
+    if reason == "step_up_required":
+        await _audit("step_up_required", username=user, path=path, method=method, acr=session.get("acr", ""),
+                     decided_by=decided_by)
+        return JSONResponse({"error": "step_up_required", "stepup_url": "/auth/start-stepup"}, status_code=401)
+    await _audit("pdp_denied", username=user, path=path, method=method, reason=reason, decided_by=decided_by)
+    return JSONResponse({"error": "forbidden", "reason": "policy"}, status_code=403)
+
 # ── reverse proxy → crAPI ──────────────────────────────────────────────────
 async def _proxy(request: Request, base: str, upstream_path: str,
                  inject: dict[str, str] | None = None) -> Response:
@@ -663,7 +734,7 @@ async def _proxy(request: Request, base: str, upstream_path: str,
     # client KHÔNG được tự đặt các header tin cậy (x-device-cert-info là tín
     # hiệu nội bộ bff↔Gateway — không được lộ ra hop sau)
     for h in ("authorization", "x-access-token", "x-device-trust", "x-device-posture",
-              _DEVICE_CERT_HEADER_V2):
+              object_authz.HEADER, _DEVICE_CERT_HEADER_V2):
         fwd.pop(h, None)
         fwd.pop(h.title(), None)
     if inject:
@@ -682,7 +753,76 @@ async def _proxy(request: Request, base: str, upstream_path: str,
     return resp
 
 
-@app.api_route("/{svc}/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"])
+# Script chèn vào trang HTML của crAPI: bỏ bước gõ lại email/mật khẩu ở form đăng nhập của SPA.
+# SPA chỉ giữ trạng thái đăng nhập trong bộ nhớ (Redux) nên BFF không gán được từ ngoài; script
+# dùng chính form của SPA. Chỉ chạy khi cầu nối /identity/api/auth/login trả 200 (đã có phiên BFF);
+# mỗi tab chỉ tự gửi form một lần (sessionStorage) để đăng xuất không bị tự đăng nhập lại.
+_AUTOLOGIN_JS = """(function () {
+  var KEY = 'ztlab_autologin_done';
+  function setVal(el, v) {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+  fetch('/identity/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'})
+    .then(function (r) {
+      if (!r.ok) { sessionStorage.removeItem(KEY); return; }
+      if (sessionStorage.getItem(KEY)) return;
+      var t0 = Date.now();
+      var iv = setInterval(function () {
+        var e = document.getElementById('basic_email'), p = document.getElementById('basic_password');
+        if (e && p) {
+          clearInterval(iv);
+          sessionStorage.setItem(KEY, '1');
+          setVal(e, 'sso@ztlab.local');
+          setVal(p, 'sso-session');
+          var f = e.closest('form');
+          setTimeout(function () { if (f.requestSubmit) f.requestSubmit(); }, 150);
+        } else if (Date.now() - t0 > 15000) { clearInterval(iv); }
+      }, 200);
+    }).catch(function () {});
+})();
+"""
+_AUTOLOGIN_TAG = b'<script src="/ztlab-autologin.js"></script>'
+
+
+def _inject_autologin(resp: Response) -> Response:
+    ct = resp.headers.get("content-type", "")
+    if resp.status_code != 200 or not ct.startswith("text/html") or b"</body>" not in resp.body:
+        return resp
+    new = Response(content=resp.body.replace(b"</body>", _AUTOLOGIN_TAG + b"</body>", 1),
+                   status_code=200, media_type=ct)
+    for k, v in resp.headers.raw:
+        if k.lower() not in (b"content-length", b"content-type"):
+            new.headers.append(k.decode(), v.decode())
+    return new
+
+
+@app.get("/ztlab-autologin.js")
+async def autologin_js():
+    return Response(content=_AUTOLOGIN_JS, media_type="application/javascript",
+                    headers={"Cache-Control": "no-store"})
+
+
+@app.post("/identity/api/auth/login")
+async def spa_login_bridge(request: Request):
+    """Cầu nối cho giao diện crAPI (React SPA).
+
+    SPA chỉ coi là "đã đăng nhập" khi POST /identity/api/auth/login trả về token (lưu trong
+    bộ nhớ Redux), còn BFF chặn mọi /identity/* khi chưa có phiên → người dùng đã qua
+    Keycloak vẫn quay về trang login. Khi ĐÃ có phiên BFF hợp lệ, trả đúng dạng phản hồi
+    đăng nhập của crAPI với token phiên của BFF; mật khẩu người dùng gõ vào form bị bỏ qua
+    và KHÔNG được chuyển tiếp tới crAPI. Chưa có phiên → 401 như api_proxy. Mọi lời gọi
+    sau đó vẫn đi qua api_proxy (kiểm tra phiên, posture, RBAC, step-up) và Authorization
+    do BFF tự gắn, nên không mở thêm quyền nào."""
+    session = await _get_session(request)
+    if not session or not await _ensure_fresh_access_token(request, session):
+        return JSONResponse({"error": "unauthenticated", "login_url": "/auth/start"}, status_code=401)
+    await _audit("spa_login_bridge", username=session.get("username"))
+    return JSONResponse({"token": session["crapi_token"], "type": "Bearer",
+                         "message": "Login successful", "mfaRequired": False})
+
+
+@app.api_route("/{svc}/{path:path}", methods=["GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"])
 async def api_proxy(svc: str, path: str, request: Request):
     if svc not in _BACKENDS:
         return await _proxy(request, CRAPI_WEB_URL, request.url.path)  # rơi về static
@@ -706,32 +846,35 @@ async def api_proxy(svc: str, path: str, request: Request):
     # nhập tiếp theo.
     device_id = session.get("device_id")
     live_revoked = bool(device_id) and device_id in _revoked_device_ids()
-    if (session.get("device_trust") == "suspicious" or live_revoked) and request.method in ("POST", "PUT", "PATCH", "DELETE"):
-        await _audit("device_trust_denied", username=session.get("username"), path=full_path,
-                     reason="revoked" if live_revoked else "suspicious")
-        return JSONResponse({"error": "forbidden", "reason": "device_revoked" if live_revoked else "suspicious_device"}, status_code=403)
-
-    # RBAC (gương của OPA — cần cho hop cross-cloud bff→identity)
-    if not _rbac_ok(session.get("roles", []), request.method, full_path):
-        await _audit("rbac_denied", username=session.get("username"),
-                     path=full_path, method=request.method, roles=session.get("roles"))
-        return JSONResponse({"error": "forbidden", "reason": "insufficient_role"}, status_code=403)
-
-    # step-up: hành động nhạy cảm cần acr=high (OPA cũng chặn ở Phase 3)
-    if _is_sensitive(request.method, full_path) and session.get("acr") != "high":
-        await _audit("step_up_required", username=session.get("username"), path=full_path,
-                     method=request.method, acr=session.get("acr", ""))
-        return JSONResponse({"error": "step_up_required",
-                             "stepup_url": "/auth/start-stepup"}, status_code=401)
+    device_trust = "suspicious" if live_revoked else session.get("device_trust", "suspicious")
+    if ZT_ENFORCE_AT != "pdp":
+        reason = ""
+        if device_trust == "suspicious" and request.method in _WRITE_METHODS:
+            reason = "suspicious_device"
+        elif not _rbac_ok(session.get("roles", []), request.method, full_path):
+            reason = "insufficient_role"
+        elif _is_sensitive(request.method, full_path) and session.get("acr") != "high":
+            reason = "step_up_required"
+        if reason:
+            return await _deny(reason, session, request.method, full_path, "bff", live_revoked)
 
     inject = {
         "authorization": f"Bearer {session['crapi_token']}",
         "x-access-token": session["access_token"],
-        "x-device-trust": session.get("device_trust", "suspicious"),
+        "x-device-trust": device_trust,
         "x-device-posture": session.get("device_posture", "unknown"),
         "x-forwarded-for": _client_ip(request),
     }
+    ref = object_authz.object_ref(request.method, full_path + ("?" + request.url.query if request.url.query else ""))
+    if ref:
+        inject[object_authz.HEADER] = await _object_authz_attr(ref, session.get("username", ""))
     resp = await _proxy(request, _BACKENDS[svc], full_path, inject)
+    pdp_reason = resp.headers.get(_PDP_REASON_HEADER, "")
+    if pdp_reason:
+        if resp.status_code == 403:
+            return await _deny(pdp_reason, session, request.method, full_path, "pdp", live_revoked)
+        del resp.headers[_PDP_REASON_HEADER]  # tín hiệu nội bộ, không trả ra trình duyệt
+    await _learn_object_grants(session.get("username", ""), request.method, full_path, resp.status_code, resp.body)
     if _is_sensitive(request.method, full_path) and resp.status_code < 400:
         await _audit("sensitive_action_ok", username=session.get("username"),
                      path=full_path, method=request.method, status=resp.status_code)
@@ -741,9 +884,9 @@ async def api_proxy(svc: str, path: str, request: Request):
 # fallthrough: mọi path còn lại → crapi-web (index.html / static / images)
 @app.api_route("/{path:path}", methods=["GET", "HEAD"])
 async def static_proxy(path: str, request: Request):
-    return await _proxy(request, CRAPI_WEB_URL, request.url.path)
+    return _inject_autologin(await _proxy(request, CRAPI_WEB_URL, request.url.path))
 
 
 @app.get("/")
 async def root(request: Request):
-    return await _proxy(request, CRAPI_WEB_URL, "/")
+    return _inject_autologin(await _proxy(request, CRAPI_WEB_URL, "/"))

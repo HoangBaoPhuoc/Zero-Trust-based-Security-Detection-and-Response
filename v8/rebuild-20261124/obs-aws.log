@@ -1,0 +1,59 @@
+[0;34m[DEPLOY-ALL][0m Deploying Vault (Zero-Trust secrets component) and seeding smtp-secret KV
+namespace/vault created
+configmap/vault-config created
+statefulset.apps/vault created
+service/vault created
+serviceaccount/vault created
+clusterrolebinding.rbac.authorization.k8s.io/vault-token-review created
+pod/vault-0 condition met
+[0;34m[DEPLOY-ALL][0m Vault not initialized — running operator init (1 key share, lab-grade)
+secret/vault-unseal-keys created
+[0;34m[DEPLOY-ALL][0m Unsealing Vault
+command terminated with exit code 2
+command terminated with exit code 2
+[0;32m[  OK  ][0m Vault ready: unsealed, kubernetes auth configured, smtp-secret + grafana-smtp + crapi-jwt-key seeded
+configmap/loki-config created
+deployment.apps/loki created
+persistentvolumeclaim/loki-data-pvc created
+service/loki created
+Waiting for deployment "loki" rollout to finish: 0 of 1 updated replicas are available...
+deployment "loki" successfully rolled out
+secret/grafana-smtp-secret created
+secret/grafana-admin-secret created
+[0;34m[DEPLOY-ALL][0m Provisioning Grafana ConfigMaps
+configmap/grafana-datasources created
+configmap/grafana-dashboard-provider created
+configmap/grafana-dashboards created
+configmap/grafana-alerting created
+persistentvolumeclaim/grafana-data-pvc created
+deployment.apps/grafana created
+service/grafana created
+Waiting for deployment "grafana" rollout to finish: 0 of 1 updated replicas are available...
+deployment "grafana" successfully rolled out
+serviceaccount/promtail created
+clusterrole.rbac.authorization.k8s.io/promtail created
+clusterrolebinding.rbac.authorization.k8s.io/promtail created
+configmap/promtail-config created
+daemonset.apps/promtail created
+Waiting for daemon set "promtail" rollout to finish: 0 of 3 updated pods are available...
+Waiting for daemon set "promtail" rollout to finish: 1 of 3 updated pods are available...
+Waiting for daemon set "promtail" rollout to finish: 2 of 3 updated pods are available...
+daemon set "promtail" successfully rolled out
+serviceaccount/incident-analyzer created
+persistentvolumeclaim/incident-analyzer-data created
+deployment.apps/incident-analyzer created
+service/incident-analyzer created
+deployment.apps/mailhog created
+service/mailhog created
+Waiting for deployment "mailhog" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mailhog" successfully rolled out
+deployment "incident-analyzer" successfully rolled out
+configmap/prometheus-config created
+serviceaccount/prometheus created
+persistentvolumeclaim/prometheus-data-pvc created
+deployment.apps/prometheus created
+service/prometheus created
+ingressroute.traefik.io/prometheus created
+Waiting for deployment "prometheus" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus" successfully rolled out
+OBS_AWS_DONE

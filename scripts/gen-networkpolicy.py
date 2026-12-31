@@ -131,21 +131,17 @@ def render_policy(
     # since that's its real listening port (a NodePort's l4_ports value is
     # the externally-visible port, already rewritten by kube-proxy DNAT by
     # the time NetworkPolicy admission actually inspects the packet).
+    grouped: dict[tuple, list[str]] = {}
     for cidr, ports, intended_cidr in cross_cluster_ingress or []:
-        from_blocks.append(
-            f"""    # Ý ĐỊNH thật: {intended_cidr} (private_cidr của cụm đích) — kube-router
-    # (iptables v1.8.7 nf_tables) không match được ipBlock CIDR cụ thể cho
-    # traffic NAT qua gateway cross-cloud (đã thử /24 lẫn /32 chính xác, đều
-    # fail; chỉ 0.0.0.0/0 chạy) nên dòng dưới PHẢI dùng {cidr}, giới hạn đúng
-    # port — bảo vệ thật cho hop này là L7 (STRICT mТLS + OPA ext_authz), xem
-    # scripts/gen-networkpolicy.py cho lý do đầy đủ (Phần 1.6 remediation
-    # 2026-09-18: workaround của CNI, không phải ý định thiết kế).
-    - from:
-        - ipBlock:
-            cidr: {cidr}
-      ports:
-{render_ports(ports)}"""
-        )
+        grouped.setdefault((tuple(ports), intended_cidr), []).append(cidr)
+    for (ports, intended_cidr), cidrs in grouped.items():
+        if "0.0.0.0/0" in cidrs:
+            note = (f"    # CHƯA SIẾT: cụm này chưa khai nodeport_source_cidrs nên phải mở 0.0.0.0/0 "
+                    f"(ý định: {intended_cidr}).")
+        else:
+            note = "    # Xuyên cloud qua NodePort: nguồn thật là nodeport_source_cidrs trong service-graph."
+        peers = "\n".join(f"        - ipBlock: {{ cidr: {c} }}" for c in cidrs)
+        from_blocks.append(f"{note}\n    - from:\n{peers}\n      ports:\n{render_ports(list(ports))}")
     ingress = "\n".join(from_blocks)
     return f"""apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -248,7 +244,10 @@ def gen_for_cluster(graph: dict, cluster: str, prefix: str, allow_list_file: str
     intended_cidr = graph["clusters"][cluster]["private_cidr"]
     cross_ingress: dict[str, list[tuple[str, list[int], str]]] = {}
     for dest, ports in cross_ingress_raw.items():
-        cross_ingress.setdefault(dest, []).append(("0.0.0.0/0", sorted(ports), intended_cidr))
+        sources = (graph["workloads"][dest].get("nodeport_source_cidrs")
+                   or graph["clusters"][cluster].get("nodeport_source_cidrs"))
+        for cidr in sources or ["0.0.0.0/0"]:
+            cross_ingress.setdefault(dest, []).append((cidr, sorted(ports), intended_cidr))
 
     policies = [HEADER.format(allow_list_file=allow_list_file)]
     for dest in sorted(by_dest):
@@ -388,25 +387,33 @@ def gen_baseline(graph: dict, cluster: str) -> str:
                                           _intra_ns_egress_ports(graph, cluster))
     egress_rules += _cross_cloud_egress_rules(graph, cluster)
 
-    parts = [BASELINE_HEADER, "---",
-              "apiVersion: networking.k8s.io/v1",
-              "kind: NetworkPolicy",
-              "metadata:",
-              f"  name: {name}-crapi-allow-baseline",
-              f"  namespace: {NS}",
-              "spec:",
-              "  podSelector: {}",
-              "  policyTypes: [Ingress, Egress]",
-              "  ingress:"]
-    for rule in ingress_rules:
-        if rule.get("comment"):
-            parts.append(f"    # {rule['comment']}")
-        parts.append(_render_peer_rule("ingress", rule))
-    parts.append("  egress:")
-    for rule in egress_rules:
-        if rule.get("comment"):
-            parts.append(f"    # {rule['comment']}")
-        parts.append(_render_peer_rule("egress", rule))
+    # MỖI POLICY CHỈ MỘT CHIỀU (sửa H3 / AUDIT-THUC-THI §3.4). kube-router v2.0.1
+    # (nhúng trong k3s v1.29.3) xử lý policy có cả hai chiều khác với policy một
+    # chiều: pkg/controllers/netpol/pod.go::setupPodNetpolRules nhảy vào chain
+    # của policy "Both" mà KHÔNG lọc `-d <podIP>`/`-s <podIP>`, trong khi policy
+    # chỉ Ingress có `-d` và policy chỉ Egress có `-s`. Vì vậy gói đi TỚI pod
+    # đích cũng được xét bằng rule egress "cùng ns :<cổng>" của chính policy đó,
+    # khớp, được đánh dấu cho phép và bỏ qua mọi rule ingress theo pod đích.
+    # Tách làm hai policy cùng podSelector, cùng rule là đủ để đúng đặc tả.
+    def _doc(direction: str, rules: list[dict]) -> list[str]:
+        title = direction.capitalize()
+        out = ["---",
+               "apiVersion: networking.k8s.io/v1",
+               "kind: NetworkPolicy",
+               "metadata:",
+               f"  name: {name}-crapi-allow-baseline-{direction}",
+               f"  namespace: {NS}",
+               "spec:",
+               "  podSelector: {}",
+               f"  policyTypes: [{title}]",
+               f"  {direction}:"]
+        for rule in rules:
+            if rule.get("comment"):
+                out.append(f"    # {rule['comment']}")
+            out.append(_render_peer_rule(direction, rule))
+        return out
+
+    parts = [BASELINE_HEADER.rstrip("\n")] + _doc("ingress", ingress_rules) + _doc("egress", egress_rules)
     return "\n".join(parts) + "\n"
 
 

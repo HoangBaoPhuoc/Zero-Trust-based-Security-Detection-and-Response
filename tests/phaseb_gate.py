@@ -96,8 +96,11 @@ def _norm_path(p: str) -> str:
     p = p.split("?")[0]
     # chuẩn hoá tham số số/uuid thành {id} để path-class ổn định
     import re
-    p = re.sub(r"/\d+", "/{id}", p)
-    p = re.sub(r"/[0-9a-fA-F-]{8,}", "/{id}", p)
+    # uuid TRƯỚC, và chỉ khớp cả đoạn path — nếu để "/\d+" chạy trước nó cắt đầu
+    # uuid bắt đầu bằng số ("/70bb0a35-…" → "/{id}bb0a35-…") làm path vehicle không gộp được
+    p = re.sub(r"/[0-9a-fA-F]{8}-[0-9a-fA-F-]{4,}(?=/|$)", "/{id}", p)
+    p = re.sub(r"/\d+(?=/|$)", "/{id}", p)
+    p = re.sub(r"/[0-9a-fA-F-]{8,}(?=/|$)", "/{id}", p)
     return p
 
 def _target_ids(p: str):

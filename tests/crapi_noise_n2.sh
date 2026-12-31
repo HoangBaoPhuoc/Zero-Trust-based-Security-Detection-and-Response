@@ -32,12 +32,37 @@ IFS=',' read -ra NOISE_TYPES <<<"${NOISE_TYPES:-$(IFS=,; echo "${ALL_TYPES[*]}")
 # công". Gồm pool kẻ tấn công (crapi_common.sh) + merchant01. Mỗi phiên nhiễu
 # chọn 1 user; pick_n2_user đặt $_N2_USER (KHÔNG chạy trong subshell để biến
 # truyền được tới record_run), các hàm noise_* dùng lại $_N2_USER.
-read -r -a N2_USER_POOL <<<"${N2_USER_POOL:-${CRAPI_ATTACKER_POOL[*]}}"
+#
+# Sửa lần 2 (30/10, sau khi kiểm khúc c0001 — BAOCAO-TONG-HOP §9.5): dồn N2 vào
+# ĐÚNG 3 tài khoản tấn công (≈1 phiên nhiễu mỗi 30 s) làm 97,8–98,6% cửa sổ 5 phút
+# của chúng chạm một phiên N2 → hầu như không còn cửa sổ `benign`, và deny/posture
+# của N2 trộn vào cửa sổ BOLA (đặc trưng nhóm B). Nay chỉ N2_ATTACKER_PCT% phiên
+# nhiễu (mặc định 10) rơi vào pool kẻ tấn công, phần còn lại rải qua victim01..15.
+# Vẫn GIỮ nhiễu lành tính trên tài khoản tấn công (đúng ý định lần 1: không để
+# "entity X + deny" thành đường tắt) nhưng chỉ ≈30% cửa sổ chạm nhiễu, ≈70% là benign.
+# KHÔNG đổi phương pháp đề cương (mục 6 bước 3 không quy định tài khoản nào chạy luồng nào).
+read -r -a N2_ATTACKER_POOL <<<"${N2_ATTACKER_POOL:-${CRAPI_ATTACKER_POOL[*]}}"
+read -r -a N2_OTHER_POOL <<<"${N2_OTHER_POOL:-$(for k in $(seq -w 1 15); do printf 'victim%s ' "$k"; done)}"
+N2_ATTACKER_PCT="${N2_ATTACKER_PCT:-10}"
+# Cho phép ghi đè cả pool như cũ: N2_USER_POOL="u1 u2 ..." (bỏ qua tỉ lệ).
+[[ -n "${N2_USER_POOL:-}" ]] && read -r -a _N2_FORCED <<<"$N2_USER_POOL" || _N2_FORCED=()
 _N2_USER="testuser01"
-pick_n2_user(){ _N2_USER="${N2_USER_POOL[RANDOM % ${#N2_USER_POOL[@]}]}"; }
+pick_n2_user(){
+  if (( ${#_N2_FORCED[@]} )); then _N2_USER="${_N2_FORCED[RANDOM % ${#_N2_FORCED[@]}]}"
+  elif (( RANDOM % 100 < N2_ATTACKER_PCT )); then _N2_USER="${N2_ATTACKER_POOL[RANDOM % ${#N2_ATTACKER_POOL[@]}]}"
+  else _N2_USER="${N2_OTHER_POOL[RANDOM % ${#N2_OTHER_POOL[@]}]}"; fi
+}
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 
-ADMIN_PATHS=(/workshop/api/management/users/all /identity/api/v2/admin/videos/1 /workshop/api/shop/orders/all)
+# Request admin/management mà crapi-user bị RBAC TỪ CHỐI (403) — đo 2026-10-27. Chỉ method GHI
+# mới 403; GET cùng path KHÔNG phải deny (users/all → 200, admin/videos/1 → 405, shop/orders/all
+# → 200), nên bản cũ (GET) gần như không sinh deny nào cho role_mismatch/client_retry.
+# /workshop/api/management/shop* chỉ có ở bfla (PUT shop/orders/1) → nếu N2 không chạm thì path-class
+# thành nhãn attack hoàn hảo (path_leakage); GET shop* trả 404 nên cũng phải dùng method ghi.
+ADMIN_REQS=("POST /workshop/api/management/users/all" "POST /identity/api/v2/admin/videos/1"
+            "DELETE /identity/api/v2/admin/videos/1" "PUT /identity/api/v2/admin/videos/1"
+            "PUT /workshop/api/management/shop/orders/1" "POST /workshop/api/management/shop/orders"
+            "PUT /workshop/api/management/shop" "DELETE /workshop/api/management/shop/orders/1")
 READS=(/identity/api/v2/user/dashboard /workshop/api/shop/products /community/api/v2/community/posts/recent)
 NONCOMPLIANT_CERT="$CA_DIR/issued/test-noncompliant/device.crt"
 NONCOMPLIANT_KEY="$CA_DIR/issued/test-noncompliant/device.key"
@@ -82,12 +107,13 @@ login_user() { crapi_login "$1" 'Test1234!' 2>/dev/null; }
 # 1) role_mismatch — user thường gọi path admin 1–3 lần RẢI RÁC (không liên tiếp)
 #    xen hành vi bình thường. Deny vì RBAC, không phải ý định.
 noise_role_mismatch() {
-  local jar hits; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
+  local jar hits w; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
   hits="$(rand 1 3)"
   for ((h=0; h<hits; h++)); do
     req role_mismatch "$jar" GET "${READS[RANDOM % ${#READS[@]}]}" >/dev/null
     rand_sleep 1 4
-    req role_mismatch "$jar" GET "${ADMIN_PATHS[RANDOM % ${#ADMIN_PATHS[@]}]}" >/dev/null
+    w="${ADMIN_REQS[RANDOM % ${#ADMIN_REQS[@]}]}"
+    req role_mismatch "$jar" "${w% *}" "${w#* }" '{"x":1}' >/dev/null
     rand_sleep 2 6
     req role_mismatch "$jar" GET "${READS[RANDOM % ${#READS[@]}]}" >/dev/null
   done
@@ -147,9 +173,10 @@ noise_stepup_abandoned() {
 # 5) client_retry — retry 3–8 lần một request bị từ chối, giãn cách KHÔNG đều.
 noise_client_retry() {
   local jar tries path; pick_n2_user; jar="$(login_user "$_N2_USER")" || return 0
-  path="${ADMIN_PATHS[RANDOM % ${#ADMIN_PATHS[@]}]}"   # bị RBAC deny
+  local w="${ADMIN_REQS[RANDOM % ${#ADMIN_REQS[@]}]}"   # bị RBAC deny (403)
+  local method="${w% *}" path="${w#* }" body='{"x":1}'
   tries="$(rand 3 8)"
-  for ((t=0; t<tries; t++)); do req client_retry "$jar" GET "$path" >/dev/null; rand_sleep 0.5 6; done
+  for ((t=0; t<tries; t++)); do req client_retry "$jar" "$method" "$path" "$body" >/dev/null; rand_sleep 0.5 6; done
   rm -f "$jar"
 }
 

@@ -1,0 +1,10 @@
+aws_region      = "ap-southeast-1"
+aws_profile     = null
+admin_ip        = "34.135.113.119/32"
+aws_primary_az  = null
+create_key_pair = false
+key_pair_name   = "ztlab-key"
+
+# Tài khoản AWS free-plan: dùng bản flex (m7i-flex.large 2 vCPU 8GiB) cho k3s để chạy istiod + sidecar
+instance_type_k3s_master = "m7i-flex.large"
+instance_type_k3s_worker = "m7i-flex.large"

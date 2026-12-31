@@ -1,0 +1,71 @@
+--- a/services/bff/main.py
++++ b/services/bff/main.py
+@@ -50,6 +50,7 @@
+     from shared.posture import DEVICE_POSTURE, DEVICE_POSTURE_REASONS
+ except Exception:  # pragma: no cover
+     DEVICE_POSTURE, DEVICE_POSTURE_REASONS = "compliant", []
++import object_authz
+ 
+ logging.basicConfig(level=logging.INFO, format="%(message)s")
+ logger = logging.getLogger("bff")
+@@ -171,6 +172,8 @@
+ REDIS_URL = os.getenv("REDIS_URL", "redis://redis.crapi.svc.cluster.local:6379/0")
+ LOKI_URL = os.getenv("LOKI_URL", "http://loki.plg-stack.svc.cluster.local:3100").rstrip("/")
+ 
++OBJECT_GRANT_TTL = int(os.getenv("OBJECT_GRANT_TTL_SECONDS", "86400"))
++
+ _signer = URLSafeTimedSerializer(SESSION_SECRET)
+ # Session store: Redis (bff có thể scale + phiên sống qua restart). Fallback
+ # in-process nếu Redis lỗi. Cookie chỉ mang {sid} đã ký.
+@@ -439,6 +442,30 @@
+     return _cert_fields_to_device(_parse_cert_info(cert_info))
+ 
+ 
++async def _object_authz_attr(ref: tuple[str, str], username: str) -> str:
++    try:
++        owners = await redis_client.smembers(object_authz.grant_key(ref))
++    except Exception as exc:
++        await _audit("object_authz_lookup_error", error=str(exc)[:200])
++        return f"{ref[0]}:unknown"
++    return object_authz.attribute(ref, owners, username)
++
++
++async def _learn_object_grants(username: str, method: str, path: str, status: int, content: bytes) -> None:
++    if not username or status != 200 or not (
++            (method == "GET" and path == object_authz.OWN_LIST_PATH) or
++            (method == "POST" and path == object_authz.CREATE_PATH)):
++        return
++    try:
++        refs = object_authz.grants_from_response(method, path, status, json.loads(content))
++        for ref in refs:
++            key = object_authz.grant_key(ref)
++            await redis_client.sadd(key, username)
++            await redis_client.expire(key, OBJECT_GRANT_TTL)
++    except Exception as exc:
++        await _audit("object_grant_learn_error", error=str(exc)[:200])
++
++
+ async def _audit(event: str, **kw: Any) -> None:
+     # §1.4: sid + request_id (khoá ghép phiên) vào BODY mọi dòng audit. Lấy từ
+     # ContextVar của request hiện tại; call site có thể override bằng kw.
+@@ -667,7 +694,7 @@
+     # client KHÔNG được tự đặt các header tin cậy (x-device-cert-info là tín
+     # hiệu nội bộ bff↔Gateway — không được lộ ra hop sau)
+     for h in ("authorization", "x-access-token", "x-device-trust", "x-device-posture",
+-              _DEVICE_CERT_HEADER_V2):
++              object_authz.HEADER, _DEVICE_CERT_HEADER_V2):
+         fwd.pop(h, None)
+         fwd.pop(h.title(), None)
+     if inject:
+@@ -735,7 +762,11 @@
+         "x-device-posture": session.get("device_posture", "unknown"),
+         "x-forwarded-for": _client_ip(request),
+     }
++    ref = object_authz.object_ref(request.method, full_path + ("?" + request.url.query if request.url.query else ""))
++    if ref:
++        inject[object_authz.HEADER] = await _object_authz_attr(ref, session.get("username", ""))
+     resp = await _proxy(request, _BACKENDS[svc], full_path, inject)
++    await _learn_object_grants(session.get("username", ""), request.method, full_path, resp.status_code, resp.body)
+     if _is_sensitive(request.method, full_path) and resp.status_code < 400:
+         await _audit("sensitive_action_ok", username=session.get("username"),
+                      path=full_path, method=request.method, status=resp.status_code)

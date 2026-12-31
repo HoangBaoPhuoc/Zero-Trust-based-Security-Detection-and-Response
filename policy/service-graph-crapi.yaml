@@ -18,14 +18,26 @@ trust_domain: ztlab.local
 # (register_node_alias) — không đổi tuỳ tiện, mọi workload entry parent vào đây.
 clusters:
   aws:       { context: ctx-aws,       node_parent: "spiffe://ztlab.local/nodes/aws-k3s",  private_cidr: 10.10.1.0/24 }
-  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24 }
+  # nodeport_source_cidrs: địa chỉ nguồn mà NetworkPolicy ở node ĐÍCH nhìn thấy khi có gọi xuyên cloud qua NodePort.
+  # AWS luôn gọi vào 192.168.101.11 (os-k3s-master, xem k8s/crapi/cross-cloud-aws.yaml).
+  #   - Pod đích nằm trên master: kube-router xét ở FORWARD, TRƯỚC khi kube-proxy MASQUERADE ở POSTROUTING, nên nguồn
+  #     là IP SNAT của os_gateway, 192.168.101.1. Địa chỉ 10.42.0.1 mà ứng dụng (pg_stat_activity) hay chiều trả lời của
+  #     conntrack cho thấy là địa chỉ SAU MASQUERADE, không phải địa chỉ được xét.
+  #   - Pod đích nằm ở worker: gói đã MASQUERADE khi ra flannel.1 của master nên nguồn là 10.42.0.0.
+  # KHÔNG khai cả 192.168.101.0/24 hay flannel của worker: pod lạ gọi vòng qua NodePort của node khác sẽ mang đúng các địa
+  # chỉ đó và lọt qua policy. Workload nào không có sidecar (Postgres) thì ghi đè bằng đúng IP gateway.
+  # Đổi podCIDR của master hoặc node mà AWS gọi vào thì phải sửa ở đây.
+  openstack: { context: ctx-openstack, node_parent: "spiffe://ztlab.local/nodes/os-k3s",   private_cidr: 192.168.101.0/24,
+               nodeport_source_cidrs: [192.168.101.1/32, 10.42.0.0/32] }
 
 workloads:
   aws/waf:              { cluster: aws, namespace: crapi, service_account: waf }
   # Phần 1.3 — biên vào mesh thật (Istio IngressGateway, k8s/istio/istio-operator.yaml
   # components.ingressGateways), thay hop Traefik->waf (không sidecar, đã chứng
   # minh trong KIEM-KE-HOP.md là KHÔNG hề có source_principal/enforcement).
-  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account }
+  # app_label: nhãn thật của pod gateway là `app: istio-ingressgateway` (k8s/istio/istio-operator.yaml);
+  # thiếu trường này thì aws-pod-waf chọn nhầm theo tên ServiceAccount và không khớp pod nào.
+  aws/edge-gateway:     { cluster: aws, namespace: istio-system, service_account: istio-ingressgateway-service-account, app_label: istio-ingressgateway }
   aws/bff:              { cluster: aws, namespace: crapi, service_account: bff }
   aws/crapi-web:        { cluster: aws, namespace: crapi, service_account: crapi-web }
   aws/crapi-community:  { cluster: aws, namespace: crapi, service_account: crapi-community }
@@ -52,7 +64,10 @@ workloads:
   # PERMISSIVE có chủ đích, giới hạn CHỈ GET /health bằng cùng AuthorizationPolicy.
   aws/opa:              { cluster: aws, namespace: crapi, service_account: opa }
   openstack/crapi-identity: { cluster: openstack, namespace: crapi, service_account: crapi-identity }
-  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false }
+  # Không có sidecar nên L4 là lớp chặn duy nhất: chỉ nhận IP của gateway. Điều kiện: pod nằm trên os-k3s-master (PVC
+  # local-path giữ pod ở đó). Pod chuyển sang node khác thì lưu lượng từ AWS sẽ bị chặn, là hỏng theo hướng đóng.
+  openstack/postgresdb:     { cluster: openstack, namespace: crapi, app_label: postgresdb, spiffe: false,
+                              nodeport_source_cidrs: [192.168.101.1/32] }
   openstack/opa:            { cluster: openstack, namespace: crapi, service_account: opa }
   # Phần 1.2 (remediation 2026-09) — Keycloak (ns identity, OpenStack) vào mesh
   # thật: sidecar + SPIFFE riêng, không còn `spiffe: false`/DestinationRule
@@ -172,6 +187,15 @@ edges:
       - { method: POST, paths: ["/identity/api/v2/vehicle/resend_email", "/identity/api/v2/vehicle/add_vehicle"] }
     l4_ports: [8080, 15006]
 
+  # contact_mechanic calls receive_report inside the workshop service.
+  # Keep the query delimiter: the ACL matcher uses startswith, and this
+  # endpoint requires query parameters. Do not allow receive_report_* routes.
+  - from: aws/crapi-workshop
+    to: aws/crapi-workshop
+    rules:
+      - { method: GET, paths: ["/workshop/api/mechanic/receive_report?"] }
+    l4_ports: [8000, 15006]
+
   # ── Hạ tầng (L4 thuần, không qua OPA service_acl) ────────────────────────
   - { from: aws/bff,             to: aws/redis,             l4_only: true, l4_ports: [6379] }
   - { from: aws/crapi-community, to: aws/mongodb,           l4_only: true, l4_ports: [27017] }
@@ -251,12 +275,9 @@ edges:
 netpol_baseline:
   aws:
     ingress:
-      - from_ns: kube-system
-        ports: [8080, 15006]
-        comment: "Traefik (kube-system) -> waf :8080 (bien CU, giu song song toi khi bien MOI verify xong - Phan 1.3)"
-      - from_ns: istio-system
-        ports: [8080, 15006]
-        comment: "Istio IngressGateway (istio-system) -> waf :8080 (bien MOI, Phan 1.3) - xac nhan song 2026-09-13: thieu rule nay lam ECONNREFUSED tu gateway pod, kube-router THAT SU enforce netpol namespace-scoped cho traffic nay (khac mo ta chung 'khong enforce cho sidecar' trong tai lieu - do la ve L7/rule khac, khong phai default-deny theo namespace)"
+      # Đã bỏ hai rule `from_ns: kube-system` (Traefik, không còn trên đường crAPI) và
+      # `from_ns: istio-system` :8080/:15006. Baseline chọn MỌI pod nên hai rule này mở
+      # cả bff:8080 cho gateway, bỏ qua WAF. Quyền gateway -> waf nay nằm ở aws-pod-waf.
       - from_ns: monitoring
         ports: [8080, 15006, 8181]
         comment: "Prometheus scrape"
@@ -314,18 +335,10 @@ netpol_baseline:
         comment: "opa-jwks-fetcher -> kube-apiserver node thật (VIP bị DNAT trước khi netpol filter chạy)"
   openstack:
     ingress:
-      - from_cidrs: [10.10.1.0/24, 10.10.0.0/24, 10.200.0.0/24, 10.42.0.0/16, 192.168.101.0/24]
-        ports: [8080, 5432, 15006, 8181, 9191]
-        # Phần 2.2 remediation (2026-09-19, BAOCAO-VONG-2026-09-19.md) — 9191
-        # (ext_authz thật của OPA) THIẾU ở đây từ đầu; "fix" ban đầu tối nay
-        # (đăng ký thêm edge keycloak->opa ở dưới, sinh ra os-pod-opa) dựa vào
-        # rule podSelector — bản 2026-09-19 kết luận "0% hiệu lực vì node thiếu
-        # ipset": KẾT LUẬN ĐÓ SAI (đã đo lại 2026-09-26: k3s tự có ipset, policy
-        # podSelector chạy đúng; baocao-hatang/AUDIT-THUC-THI.md §3.1). Thêm 9191 thẳng vào
-        # baseline này vẫn là fix đúng (cổng ext_authz phải nằm trong danh sách
-        # cho phép của baseline). Verify sống: sau khi thêm, keycloak -> opa:9191
-        # (ext_authz) hết cx_connect_fail, decision log xuất hiện lại.
-        comment: "cross-cloud AWS k3s nodes + pod CIDR -> identity/postgres NodePort + opa ext_authz"
+      # Đã bỏ rule from_cidrs [.., 10.42.0.0/16, 192.168.101.0/24] :8080/:5432/:8181/:9191/:15006.
+      # 10.42.0.0/16 là dải pod của chính cụm, nên rule đó cho MỌI pod ở MỌI namespace vào thẳng
+      # Postgres, OPA và crapi-identity. Quyền xuyên cloud nay nằm ở từng policy os-pod-* với
+      # nodeport_source_cidrs; quyền keycloak -> opa:9191 nằm ở os-pod-opa.
       - from_ns: monitoring
         ports: [8080, 15006]
         comment: "Prometheus scrape"

@@ -2,7 +2,7 @@ apiVersion: 1
 
 # crAPI (KE-HOACH-CRAPI.md Phase 7). Lateral movement = một crapi backend
 # (crapi-community/crapi-workshop) gọi backend khác theo đường KHÔNG có trong
-# service_acl → OPA deny. `request_path` label do promtail parse từ decision log.
+# service_acl → OPA deny với deny_reason = service_acl.
 groups:
   - orgId: 1
     name: lateral-movement
@@ -15,18 +15,20 @@ groups:
         condition: A
         data:
           - refId: A
-            relativeTimeRange: { from: 600, to: 0 }
+            relativeTimeRange: { from: 300, to: 0 }
             datasourceUid: Loki
             model:
               datasource: { type: loki, uid: Loki }
-              # OPA deny + request_path (label promtail parse từ decision log) là
-              # API nghiệp vụ — loại trừ /verify (đường verify JWT service-to-service
-              # hợp lệ trong service_acl).
-              expr: >
-                sum(count_over_time(
-                  {job="opa-decisions", opa_result="false",
-                   request_path=~"/(workshop|community)/api/.*|/identity/api/v2/.*"}
-                  != "/identity/api/auth/verify" [10m]))
+              # Ba nguồn, có một lần là bắn:
+              # (1) PDP từ chối vì gọi ngoài service_acl hoặc không có SVID hợp lệ. Dựa vào lý do, không dựa vào đường dẫn.
+              # (2)(3) NetworkPolicy chặn ngay ở L4 nên request không tới được OPA. Dấu vết duy nhất là sidecar của pod
+              #     GỌI ghi response_flags có UF (không kết nối được). Bỏ các đích hợp lệ của từng dịch vụ để lúc
+              #     identity, Postgres hoặc MongoDB sập không thành cảnh báo giả.
+              # Mỗi bên gọi một cảnh báo riêng: (1) theo SPIFFE ID, (2)(3) theo pod.
+              expr: >-
+                sum by (source_principal) (count_over_time({job="opa-decisions", opa_result="false", deny_reason=~"service_acl|invalid_svid"} [5m]))
+                or sum by (pod) (count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-web-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(istio-system|plg-stack).*" [5m]))
+                or sum by (pod) (count_over_time({job="envoy-access", namespace="crapi", pod=~"crapi-(community|workshop)-.*"} | json | response_flags=~".*UF.*" | upstream_cluster!~"inbound.*|.*(crapi-identity|postgres|mongodb|istio-system|plg-stack).*" [5m]))
               instant: true
               queryType: instant
               refId: A

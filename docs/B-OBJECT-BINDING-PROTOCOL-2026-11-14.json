@@ -1,0 +1,50 @@
+{
+  "status": "FROZEN with results/bola-confirmation2-20261114/PREREG.sha256 before any traffic",
+  "role": "Confirmatory protocol for ONE pre-declared B recipe on BOLA only. Development evidence is exploratory.",
+  "motivation_from_development": {
+    "source": "results/b-directions-20261114/evaluation/comparison.json, http-controls/controls.json",
+    "observations": [
+      "A_base 14 columns (the proposal's A): PR-AUC 0.9836, recall 0.9677, FPR 0.24%.",
+      "A_base+B_core (7 cols) and A_base+B_context (+7 cols): no gain. 14 extra noisy columns with ~31 positive windows is an over-parameterized B.",
+      "A_base+B_workload_object (5 ib_* columns): PR-AUC 1.0, recall 1.0, FPR 0 on development selection.",
+      "Against A_base+HTTP_route_control, B_workload_object increment CI95 = [-0.0, 0.0392]: positive trend, not yet significant, limited by 31 positive windows.",
+      "A_strong already includes object history and saturates at 1.0, so no room for B there; kept as robustness comparator, not primary."
+    ],
+    "limitation": "Development selection chunks and historical test were inspected; none of this is confirmation."
+  },
+  "pre_declared_recipe": {
+    "A_primary": "A_base: the 14 existing base HTTP/user-object columns (proposal definition)",
+    "B_primary": "B_workload_object: 5 ib_* columns (object-to-workload-edge binding novelty). No other B column set may be promoted as primary.",
+    "secondary_reported_not_primary": [
+      "A_strong",
+      "A_base+HTTP_route_control",
+      "A_base+B_core",
+      "A_base+B_context",
+      "request_graph",
+      "fusion"
+    ],
+    "no_model_or_feature_change_after_freeze": true,
+    "hyperparameters": "results/final/param_select_clean/chosen.json, unchanged",
+    "threshold": "same calibration procedure as docs/AB-FEATURE-PROTOCOL-2026-11-14.json; never fit on confirmation"
+  },
+  "data_requirements": {
+    "attack_family": "BOLA only (tests/crapi_bola.sh)",
+    "min_independent_BOLA_runs": 40,
+    "split_file": "docs/bola-hard-variants-split-2026-11-14.json",
+    "background_traffic": "same generators as the frozen campaign; no attack headers, no policy changes, no direct backend access",
+    "isolation": "Run only after existing benchmark/measurement stages are finished; do not run concurrently with another confirmation window.",
+    "collection_design": "8 consecutive 4h chunks (fixed in advance), first 30 min of each chunk is N1/N2 warm-up with no attack; analysis runs on all valid chunks/runs completed, no early or optional stopping",
+    "time_constraint_note": "Reduced from 100 to 40 runs because of the report deadline; CI will be wider. Whatever runs are valid after the 8 fixed chunks are analysed.",
+    "shadow_n1_24h": "Skipped by decision to free the cluster; perf + crosscloud measurements completed first. Shadow FPR must be rerun later and is NOT claimed here."
+  },
+  "acceptance": {
+    "primary": "recall>=0.80 (pooled out-of-time threshold is frozen from calibration, not from confirmation) at FPR<=1%; CI95 of PR-AUC(A_base+B_workload_object - A_base) excludes 0 (paired run/block bootstrap, 1000 samples); holdout-variant recall>=0.70; negative control PR-AUC ~ base rate",
+    "if_not_met": "Report as a negative result for B on BOLA with the structural explanation (BOLA traverses the same workload chain as benign traffic); do not alter A, B or the metric afterwards."
+  },
+  "forbidden": [
+    "removing or weakening columns of A to enlarge the gap",
+    "choosing the B recipe, A comparator or threshold after seeing confirmation results",
+    "dropping attack runs or windows after unblinding unless the quality rule fixed here says so"
+  ],
+  "frozen_recipes_used": "results/b-directions-20261114/evaluation/all-methods.joblib via ml/confirm_b_directions.py evaluate (freeze.json hashes verified); A_base+B_workload_object vs A_base is the preregistered primary row; all other rows reported"
+}

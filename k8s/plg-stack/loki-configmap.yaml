@@ -40,6 +40,8 @@ data:
       ingestion_rate_mb: 32
       ingestion_burst_size_mb: 64
       max_streams_per_user: 10000
+      # Giới hạn có hiệu lực là số NHỎ hơn trong hai khoá; khoá này mặc định 5000 nên chỉ khai khoá trên thì vô ích.
+      max_global_streams_per_user: 10000
       max_entries_limit_per_query: 50000
       # Phần 3.6 remediation (2026-09-19): retention THẬT SỰ nằm ở đây —
       # table_manager (đã xoá khỏi file này, legacy boltdb-shipper era) KHÔNG

@@ -269,6 +269,19 @@ verify_quick() {
   fi
 }
 
+# The manifests pin ztlab images by a repair tag that exists only as a local docker image (it is not rebuilt). A fresh
+# cluster must get it imported too, else bff and incident-analyzer never start (seen on the 15/12 rebuild).
+import_pinned_images() {
+  local refs tar=/tmp/ztlab-pinned-images.tar
+  refs=$(grep -ohE 'ztlab/[a-z-]+:[A-Za-z0-9._-]+' "$REPO_ROOT/k8s/crapi/bff.yaml" "$REPO_ROOT/k8s/plg-stack/incident-analyzer.yaml" | sort -u | grep -v ":${IMAGE_TAG}$" || true)
+  [[ -n "$refs" ]] || return 0
+  log "Importing pinned images: $(echo $refs)"
+  docker save -o "$tar" $refs
+  ansible "$K3S_TARGETS" -i "$INVENTORY_FILE" -m copy -a "src=$tar dest=$tar mode=0644"
+  ansible "$K3S_TARGETS" -i "$INVENTORY_FILE" -m shell -a "sudo -n ctr -n k8s.io images import $tar && rm -f $tar"
+  rm -f "$tar"
+}
+
 main() {
   if [[ "${1:-}" == "--print-digests" ]]; then
     require_cmd curl
@@ -305,6 +318,7 @@ main() {
   save_archive
   copy_archive_to_nodes
   import_archive_on_nodes
+  import_pinned_images
 
   # Ảnh bên thứ 3 (crAPI/postgres/mongo) KHÔNG sync ở đây: manifest ghim digest,
   # node K3s tự pull từ Docker Hub. `docker save` gộp nhiều ảnh multi-arch làm

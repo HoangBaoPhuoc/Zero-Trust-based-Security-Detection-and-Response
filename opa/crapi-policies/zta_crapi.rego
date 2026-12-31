@@ -90,6 +90,13 @@ role_read_ok if {
   some r in realm_roles
   r in {"crapi-user", "crapi-mechanic", "crapi-admin", "soc-analyst"}
   method in ["GET", "OPTIONS", "HEAD"]
+  not admin_path
+}
+
+role_read_ok if {
+  "crapi-admin" in realm_roles
+  method in ["GET", "OPTIONS", "HEAD"]
+  admin_path
 }
 
 role_write_ok if {
@@ -103,6 +110,7 @@ role_write_ok if {
 role_write_ok if {
   some r in realm_roles
   r in {"crapi-mechanic", "crapi-admin"}
+  method in ["POST", "PUT", "PATCH", "DELETE"]
   mechanic_only_path
 }
 

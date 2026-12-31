@@ -36,6 +36,7 @@ def run_attack(
     X-Attack-Run-Id vào header của mọi request tấn công để SV1 log riêng field
     này ra Envoy, dùng để đối chiếu chính xác request nào thuộc attack run nào
     khi gán nhãn ở Bước 3 (khỏi phải đối chiếu theo IP/thời gian)."""
+    raise RuntimeError("Unverified prototype retired; use scripts/run_thesis_collection_v5.sh")
     attack_run_id = str(uuid.uuid4())
     headers = {
         "Authorization": f"Bearer {attacker_token}",
@@ -68,6 +69,7 @@ def run_attack(
 
 
 if __name__ == "__main__":
+    raise SystemExit("Retired unverified prototype. Use scripts/run_thesis_collection_v5.sh for vehicle/report BOLA.")
     import sys
 
     attacker_token = login("attacker@test.local", "Attacker123@")

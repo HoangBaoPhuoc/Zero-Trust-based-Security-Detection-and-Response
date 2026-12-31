@@ -1,0 +1,41 @@
+# Nhật ký cấp KẾT NỐI ở gateway biên. Bắt tay TLS hỏng (không có chứng chỉ, chứng chỉ của CA khác, hết hạn) kết thúc
+# trước khi có request HTTP nên accessLogFile của Istio không ghi gì: thiết bị lạ bị chặn mà không để lại dấu vết.
+# %DOWNSTREAM_TRANSPORT_FAILURE_REASON% chỉ có giá trị ở access log của LISTENER, không có ở access log của HTTP.
+# https://www.envoyproxy.io/docs/envoy/latest/configuration/advanced/substitution_formatter
+#
+# Mỗi kết nối một dòng, log_type = edge_connection. Bắt tay thành công: tls_failure = null.
+# Promtail job kubernetes-pods đã thu ns istio-system nên không cần job mới:
+#   {namespace="istio-system", app="istio-ingressgateway"} |= "edge_connection" | json | tls_failure != ""
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: edge-gateway-connection-log
+  namespace: istio-system
+spec:
+  workloadSelector:
+    labels:
+      istio: ingressgateway
+  configPatches:
+    - applyTo: LISTENER
+      match:
+        context: GATEWAY
+        listener:
+          portNumber: 8443
+      patch:
+        operation: MERGE
+        value:
+          access_log:
+            - name: envoy.access_loggers.file
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog
+                path: /dev/stdout
+                log_format:
+                  json_format:
+                    log_type: edge_connection
+                    timestamp: "%START_TIME(%Y-%m-%dT%H:%M:%S.%3fZ)%"
+                    tls_failure: "%DOWNSTREAM_TRANSPORT_FAILURE_REASON%"
+                    source_ip: "%DOWNSTREAM_DIRECT_REMOTE_ADDRESS_WITHOUT_PORT%"
+                    peer_subject: "%DOWNSTREAM_PEER_SUBJECT%"
+                    peer_issuer: "%DOWNSTREAM_PEER_ISSUER%"
+                    peer_san: "%DOWNSTREAM_PEER_URI_SAN%"
+                    peer_serial: "%DOWNSTREAM_PEER_SERIAL%"

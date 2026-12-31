@@ -1,0 +1,13 @@
+[2026-11-24T11:02:24Z] step 0: preflight (backups in /home/usr_23520414_gm_uit_edu_vn/KLTN/Zero-Trust-based-Security-Detection-and-Response/v6/backup-20261124T110224Z)
+[2026-11-24T11:02:30Z] step 1: add object_authz_v6.rego to opa-policies-crapi
+[2026-11-24T11:04:10Z] step 1 OK: v6 rules loaded and answering on every pod
+[2026-11-24T11:04:10Z] step 2: ConfigMap opa-owners-data + mount + --watch
+[2026-11-24T11:04:56Z] step 2 OK
+[2026-11-24T11:04:56Z] step 3: publish the first ownership data from Redis
+kinds: {}
+[2026-11-24T11:05:04Z] step 3 OK (the loop in tmux session v6-owners keeps it fresh)
+[2026-11-24T11:05:04Z] step 4: switch ext_authz path to zta/crapi/authz/decision (risky step)
+[2026-11-24T11:06:03Z] step 4 OK: traffic still allowed through the edge
+[2026-11-24T11:06:03Z] step 5: decision log must now contain object_verdict
+[2026-11-24T11:06:29Z] step 5 OK: 17 decision-log lines with object_verdict
+[2026-11-24T11:06:29Z] v6 DEPLOYED. Start the sync loop:  tmux new -d -s v6-owners 'bash v6/owners_sync_loop.sh 2>&1 | tee v6/owners-sync.log'

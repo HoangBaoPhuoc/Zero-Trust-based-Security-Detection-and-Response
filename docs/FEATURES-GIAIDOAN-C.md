@@ -102,13 +102,22 @@ lưu lại làm bằng chứng tham khảo, chỉ không dùng để PASS/FAIL.
 
 Trộn đơn vị đo là nguồn kết luận sai. Chốt:
 
-- **RECALL tính THEO LƯỢT TẤN CÔNG.** Một lượt được coi là PHÁT HIỆN nếu mô hình
-  gắn cờ **≥1 cửa sổ thuộc lượt đó**. Đây là đơn vị cho **cả** tiêu chí đề cương
-  **≥0,80** (tổng) **và ≥0,70 trên biến thể HOLDOUT**. `phaseb_gate.py` in
-  `recall_by_run` {all, train, holdout}.
+> **Cập nhật (đồng bộ với đề cương chi tiết mục 6–7 và `ml/README.md`).** Bản chốt
+> trước đây lấy recall theo lượt làm tiêu chí; đề cương lại quy định recall theo
+> **cửa sổ 5 phút**. Văn bản chấm là đề cương nên đổi như sau. Kết quả gate của
+> Giai đoạn B (`phaseb_gate.py`) vẫn giữ nguyên số liệu cũ, chỉ đổi vai trò.
+
+- **TIÊU CHÍ CHÍNH (đề cương):** recall **theo cửa sổ 5 phút** (trượt 1 phút) tại
+  **FPR 1%** trên lưu lượng lành tính (N1 + N2), ngưỡng chọn trên tập validation,
+  **≥ 0,80** cho A+B và **≥ 0,70** trên biến thể HOLDOUT chưa thấy khi huấn luyện.
+  Kèm PR-AUC và CI bootstrap 95% (theo khối) của chênh lệch A+B so với A và
+  so với baseline ngưỡng. Do `ml/evaluate.py` tính.
+- **SỐ BỔ SUNG (chặt hơn đề cương):** recall **theo lượt** (lượt phát hiện nếu
+  ≥1 cửa sổ bị gắn cờ) **bắt buộc báo kèm độ trễ phát hiện** (`detection_delay_sec`:
+  trung vị, p90, max). Recall theo lượt một mình dễ cao theo cấu trúc với lượt
+  dài; độ trễ cho biết phát hiện sớm hay muộn. `recall_by_run` của
+  `phaseb_gate.py` chỉ còn là số tham khảo của Giai đoạn B.
 - **FPR tính THEO CỬA SỔ** trên lưu lượng LÀNH TÍNH (N1 + N2). `fpr_by_window`.
-- **Window-recall là SỐ PHỤ** (`window_recall_secondary`) — đại lượng KHÁC, báo
-  kèm để tham khảo, KHÔNG dùng cho tiêu chí.
 
 ### Gán nhãn cửa sổ (§B1d — theo REQUEST THẬT, không theo khoảng thời gian)
 Một cửa sổ chỉ mang nhãn `attack` khi nó CHỨA ≥1 request **thuộc chính lượt đó**

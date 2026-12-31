@@ -1,0 +1,81 @@
+{
+  "format": "campaign-evaluation-bundle-v1",
+  "role": "pre-registered evaluation protocol for campaign v7 (v6 PDP); NOT a trained model. Fit blocks only are used to fit; test blocks are scored once.",
+  "preregistration": [
+    "docs/CAMPAIGN-V7-PLAN-DRAFT.md"
+  ],
+  "split_by_unit_round": {
+    "fit": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "calibration": [
+      4
+    ],
+    "test_seen": [
+      5
+    ],
+    "test_unseen_holdout_slow": [
+      6,
+      7,
+      8
+    ],
+    "test_unseen_holdout_interleave": [
+      9,
+      10
+    ]
+  },
+  "buffer_seconds_between_blocks": 8000,
+  "model": "XGBoost (params of ml/bola_experiment.PARAMS), identical for A and B",
+  "recipes": {
+    "A": "feature_contract.A_COLS",
+    "B": "A + zt_features.COLUMNS + object_authz_features_v6 oa_* columns",
+    "B_zt_only": "A + zt_features.COLUMNS (ablation)",
+    "B_oa_only": "A + oa_* (ablation)",
+    "A_strong": "A + http_experiment_data.STRONG (secondary)",
+    "rules": [
+      "threshold on request rate",
+      "threshold on deny count",
+      "threshold on n_obj",
+      "rule_oa_foreign (secondary, reported separately)"
+    ]
+  },
+  "evidence_regimes": {
+    "full_grants": "as logged",
+    "thinned": [
+      0.3,
+      0.5
+    ],
+    "no_grants": "pm_* only"
+  },
+  "threshold": "from calibration negatives only, target FPR 0.01",
+  "ci": "temporal block bootstrap (bola_experiment.difference_ci)",
+  "primary_criteria": "docs/PREREGISTRATION-B-AUTHZ-2026-11-17.md section 'Hipotesis chinh (H1) va tieu chi'",
+  "claims_limits": "docs/PREREGISTRATION-B-AUTHZ-2026-11-17.md and ADDENDUM-REGIME3 'Quy tac gioi han khang dinh'",
+  "eligibility": "ml/campaign_eligibility.eligible_unpaired (unpaired campaign design)",
+  "forbidden": [
+    "optional stopping",
+    "replacing failed units",
+    "selecting recipe after seeing test",
+    "owner map / ledger / run id / pair id as features"
+  ],
+  "methods": {
+    "Rule": "threshold rule WITHOUT ML and WITHOUT ZT data: request rate, deny count, object count on HTTP columns; threshold from calibration negatives at FPR 0.01",
+    "A": "ML on HTTP features only (feature_contract.A_COLS)",
+    "B": "ML on A + ZT features: ml/zt_features.py (zt_*) + PDP object verdict columns oa_* from v6 (ml/object_authz_features_v6.py)"
+  },
+  "hypotheses": {
+    "H1": "B > A on test blocks (Recall@FPR1%, PR-AUC)",
+    "H2": "B > Rule on test blocks",
+    "reporting": "secondary, reported separately and not part of the primary claim: A_strong, rule_oa_foreign, thinned/no-grant regimes; ablation by ZT group (zt_* only, oa_* only)"
+  },
+  "labels": "object ownership from fixtures (actor owns exactly one vehicle) and per attack unit; the PDP verdict is never a label",
+  "collection": {
+    "plan": "tests/campaign_plan_v7.py",
+    "adapter": "tests/campaign_adapter_v7.py",
+    "background": "tests/campaign_background_v7.py (adds n3_benign_anomaly)",
+    "interleave_rows": "verified_label=benign_interleaved (setup phase) inside attack episodes"
+  }
+}
