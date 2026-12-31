@@ -344,3 +344,7 @@ Không đăng nhập bằng form gốc của crAPI: BFF chặn `/identity/*` khi
 5. OWASP crAPI — Completely Ridiculous API. https://github.com/OWASP/crAPI
 6. OWASP API Security Top 10 (2023). https://owasp.org/API-Security/
 7. MITRE ATT&CK. https://attack.mitre.org
+
+## Dữ liệu ML và log thô
+
+Cách train, test từ một file CSV và cách lấy log thô: xem [EVIDENCE.md](EVIDENCE.md).
